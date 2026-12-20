@@ -1,0 +1,17 @@
+id: mlperf-tiny
+title: MLPerf Tiny Benchmark
+year: 2021
+venue: NeurIPS 2021 Datasets & Benchmarks
+authors: Banbury et al.
+arxiv: '2106.07597'
+url: https://arxiv.org/abs/2106.07597
+domain: tinyml
+cluster: runtimes-benchmarks
+tags:
+- benchmark
+builds_on:
+- tflite-micro
+why_it_matters: Standard four-task benchmark (KWS, VWW, image classification, anomaly detection) for tiny
+  inference.
+viz_idea: Four task cards each with latency/energy dials.
+scene: null

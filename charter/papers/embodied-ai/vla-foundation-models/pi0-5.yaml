@@ -1,0 +1,19 @@
+id: pi0-5
+title: 'π0.5: a Vision-Language-Action Model with Open-World Generalization'
+year: 2025
+venue: CoRL 2025
+authors: Physical Intelligence
+arxiv: '2504.16054'
+url: https://arxiv.org/abs/2504.16054
+domain: embodied-ai
+cluster: vla-foundation-models
+tags:
+- vla
+- co-training
+- open-world
+builds_on:
+- pi0
+why_it_matters: Co-training on heterogeneous data lets a VLA clean up entirely unseen homes.
+viz_idea: 'Hierarchy: high-level subtask text decoded, then low-level flow actions, in an unseen kitchen
+  map.'
+scene: null

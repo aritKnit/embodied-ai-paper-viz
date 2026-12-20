@@ -1,0 +1,19 @@
+id: dactyl
+title: Learning Dexterous In-Hand Manipulation
+year: 2018
+venue: IJRR 2020
+authors: OpenAI
+arxiv: '1808.00177'
+url: https://arxiv.org/abs/1808.00177
+domain: robot-rl
+cluster: sim-to-real
+tags:
+- dexterous
+- domain-randomization
+- ppo
+builds_on:
+- domain-randomization
+- ppo
+why_it_matters: Sim-only PPO with heavy randomization reorients a block on a real Shadow hand.
+viz_idea: Distribution of physics parameters widening; policy staying robust across it.
+scene: null

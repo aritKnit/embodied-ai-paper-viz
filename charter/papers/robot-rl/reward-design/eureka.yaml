@@ -1,0 +1,19 @@
+id: eureka
+title: 'Eureka: Human-Level Reward Design via Coding Large Language Models'
+year: 2023
+venue: ICLR 2024
+authors: Ma et al. (NVIDIA, UPenn)
+arxiv: '2310.12931'
+url: https://arxiv.org/abs/2310.12931
+domain: robot-rl
+cluster: reward-design
+tags:
+- llm
+- reward-code
+- evolutionary-search
+builds_on:
+- legged-gym
+- code-as-policies
+why_it_matters: GPT-4 writes and evolves reward functions that beat expert-written ones.
+viz_idea: Reward code mutating across generations, fitness bars climbing.
+scene: null

@@ -1,0 +1,15 @@
+id: distillation
+title: Distilling the Knowledge in a Neural Network
+year: 2015
+venue: NeurIPS DL Workshop 2014
+authors: Hinton, Vinyals, Dean
+arxiv: '1503.02531'
+url: https://arxiv.org/abs/1503.02531
+domain: tinyml
+cluster: compression-quantization
+tags:
+- knowledge-distillation
+builds_on: []
+why_it_matters: Soft targets from a big teacher train a small student.
+viz_idea: Softmax with temperature T flattening; dark knowledge appearing in the small bars.
+scene: null

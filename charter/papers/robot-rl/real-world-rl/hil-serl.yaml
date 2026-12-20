@@ -1,0 +1,18 @@
+id: hil-serl
+title: Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning
+year: 2024
+venue: Science Robotics 2025
+authors: Luo, Xu, Wu, Levine
+arxiv: '2410.21845'
+url: https://arxiv.org/abs/2410.21845
+domain: robot-rl
+cluster: real-world-rl
+tags:
+- human-in-the-loop
+- real-robot
+builds_on:
+- serl
+why_it_matters: Human corrections + RL reach near-perfect success on precise contact-rich tasks in 1-2.5
+  hours.
+viz_idea: Interventions as spikes on a timeline, success-rate curve converging to 100%.
+scene: null

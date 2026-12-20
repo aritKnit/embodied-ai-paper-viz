@@ -1,0 +1,18 @@
+id: on-device-training-256kb
+title: On-Device Training Under 256KB Memory
+year: 2022
+venue: NeurIPS 2022
+authors: Lin et al. (MIT)
+arxiv: '2206.15472'
+url: https://arxiv.org/abs/2206.15472
+domain: tinyml
+cluster: on-device-learning
+tags:
+- sparse-update
+- quantization-aware-scaling
+builds_on:
+- tinytl
+- mcunet
+why_it_matters: Quantization-aware scaling + sparse layer updates make training fit in 256 KB SRAM.
+viz_idea: Backward graph pruned to a sparse subset of layers, fitting under a 256 KB line.
+scene: null

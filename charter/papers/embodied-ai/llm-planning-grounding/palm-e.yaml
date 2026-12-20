@@ -1,0 +1,18 @@
+id: palm-e
+title: 'PaLM-E: An Embodied Multimodal Language Model'
+year: 2023
+venue: ICML 2023
+authors: Driess et al. (Google)
+arxiv: '2303.03378'
+url: https://arxiv.org/abs/2303.03378
+domain: embodied-ai
+cluster: llm-planning-grounding
+tags:
+- multimodal-llm
+- embodied-reasoning
+builds_on:
+- saycan
+why_it_matters: Injects continuous sensor embeddings directly into an LLM's token stream for embodied
+  reasoning.
+viz_idea: Sensor vectors morphing into word-like tokens interleaved inside a sentence.
+scene: null

@@ -1,0 +1,18 @@
+id: ppo
+title: Proximal Policy Optimization Algorithms
+year: 2017
+venue: arXiv
+authors: Schulman et al.
+arxiv: '1707.06347'
+url: https://arxiv.org/abs/1707.06347
+domain: robot-rl
+cluster: rl-algorithms
+tags:
+- policy-gradient
+- clipping
+builds_on:
+- trpo
+why_it_matters: 'Clipped surrogate objective: TRPO''s stability with first-order simplicity; default for
+  sim-to-real locomotion.'
+viz_idea: The clipped objective plotted vs ratio r, for positive and negative advantage.
+scene: null

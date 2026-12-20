@@ -1,0 +1,16 @@
+id: visuomotor-e2e
+title: End-to-End Training of Deep Visuomotor Policies
+year: 2015
+venue: JMLR 2016
+authors: Levine, Finn, Darrell, Abbeel
+arxiv: '1504.00702'
+url: https://arxiv.org/abs/1504.00702
+domain: embodied-ai
+cluster: imitation-learning
+tags:
+- guided-policy-search
+- end-to-end
+builds_on: []
+why_it_matters: First to train a CNN mapping raw pixels to motor torques on a real robot.
+viz_idea: Pixels -> spatial-softmax keypoints -> torques; keypoints tracking objects as the arm moves.
+scene: null

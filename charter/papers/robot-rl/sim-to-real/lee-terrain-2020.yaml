@@ -1,0 +1,18 @@
+id: lee-terrain-2020
+title: Learning Quadrupedal Locomotion over Challenging Terrain
+year: 2020
+venue: Science Robotics 2020
+authors: Lee et al. (ETH Zurich)
+arxiv: '2010.11251'
+url: https://arxiv.org/abs/2010.11251
+domain: robot-rl
+cluster: sim-to-real
+tags:
+- legged
+- teacher-student
+- proprioception
+builds_on:
+- anymal-hwangbo
+why_it_matters: Privileged teacher -> proprioceptive student distillation for blind robust locomotion.
+viz_idea: Teacher with terrain map distilling into a student that only feels joint history.
+scene: null

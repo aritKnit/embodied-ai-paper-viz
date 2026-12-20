@@ -1,0 +1,18 @@
+id: legged-gym
+title: Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning
+year: 2021
+venue: CoRL 2021
+authors: Rudin et al. (ETH Zurich, NVIDIA)
+arxiv: '2109.11978'
+url: https://arxiv.org/abs/2109.11978
+domain: robot-rl
+cluster: sim-to-real
+tags:
+- gpu-simulation
+- isaac-gym
+- curriculum
+builds_on:
+- ppo
+why_it_matters: Thousands of GPU-parallel robots learn to walk in minutes; game-inspired terrain curriculum.
+viz_idea: Grid of 4096 tiny robots, terrain difficulty rising per-robot as they succeed.
+scene: null

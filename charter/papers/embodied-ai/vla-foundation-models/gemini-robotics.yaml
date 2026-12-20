@@ -1,0 +1,17 @@
+id: gemini-robotics
+title: 'Gemini Robotics: Bringing AI into the Physical World'
+year: 2025
+venue: arXiv
+authors: Gemini Robotics Team (Google DeepMind)
+arxiv: '2503.20020'
+url: https://arxiv.org/abs/2503.20020
+domain: embodied-ai
+cluster: vla-foundation-models
+tags:
+- vla
+- embodied-reasoning
+builds_on:
+- rt-2
+why_it_matters: Builds a VLA and an embodied-reasoning model (ER) on Gemini 2.0.
+viz_idea: 3D pointing and grasp prediction overlaid on a scene, then actions streaming out.
+scene: null

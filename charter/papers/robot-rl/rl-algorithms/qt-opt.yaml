@@ -1,0 +1,18 @@
+id: qt-opt
+title: 'QT-Opt: Scalable Deep RL for Vision-Based Robotic Manipulation'
+year: 2018
+venue: CoRL 2018
+authors: Kalashnikov et al. (Google)
+arxiv: '1806.10293'
+url: https://arxiv.org/abs/1806.10293
+domain: robot-rl
+cluster: rl-algorithms
+tags:
+- q-learning
+- grasping
+- large-scale
+builds_on:
+- ddpg
+why_it_matters: 580k real grasp attempts across a robot farm; Q-learning with CEM action selection.
+viz_idea: Cross-entropy method sampling actions, refitting a Gaussian, converging on the best grasp.
+scene: null

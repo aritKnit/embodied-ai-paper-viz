@@ -1,0 +1,17 @@
+id: pulp-dronet
+title: A 64mW DNN-based Visual Navigation Engine for Autonomous Nano-Drones
+year: 2018
+venue: IEEE IoT Journal 2019
+authors: Palossi et al. (ETH Zurich)
+arxiv: '1805.01831'
+url: https://arxiv.org/abs/1805.01831
+domain: tinyml
+cluster: edge-robotics
+tags:
+- nano-drone
+- parallel-ultra-low-power
+builds_on:
+- integer-quantization
+why_it_matters: Fully onboard CNN navigation on a 27 g Crazyflie nano-drone at ~64 mW.
+viz_idea: Power budget pie of a nano-drone with the CNN slice highlighted.
+scene: null

@@ -1,0 +1,20 @@
+id: octo
+title: 'Octo: An Open-Source Generalist Robot Policy'
+year: 2024
+venue: RSS 2024
+authors: Octo Model Team
+arxiv: '2405.12213'
+url: https://arxiv.org/abs/2405.12213
+domain: embodied-ai
+cluster: vla-foundation-models
+tags:
+- open-source
+- diffusion-head
+- cross-embodiment
+builds_on:
+- open-x-embodiment
+- diffusion-policy
+why_it_matters: Open transformer policy with a diffusion action head, designed for fast fine-tuning to
+  new robots.
+viz_idea: 'Modular token blocks: tasks, observations, readout tokens feeding a diffusion head.'
+scene: null

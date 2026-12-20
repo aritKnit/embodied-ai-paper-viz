@@ -1,0 +1,16 @@
+id: trpo
+title: Trust Region Policy Optimization
+year: 2015
+venue: ICML 2015
+authors: Schulman et al.
+arxiv: '1502.05477'
+url: https://arxiv.org/abs/1502.05477
+domain: robot-rl
+cluster: rl-algorithms
+tags:
+- policy-gradient
+- trust-region
+builds_on: []
+why_it_matters: Monotonic-improvement policy updates via a KL trust region.
+viz_idea: Policy step constrained inside a KL ball on a surrogate-objective landscape.
+scene: null

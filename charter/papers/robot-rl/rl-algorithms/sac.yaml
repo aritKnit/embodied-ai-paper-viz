@@ -1,0 +1,18 @@
+id: sac
+title: 'Soft Actor-Critic: Off-Policy Maximum Entropy Deep RL with a Stochastic Actor'
+year: 2018
+venue: ICML 2018
+authors: Haarnoja et al.
+arxiv: '1801.01290'
+url: https://arxiv.org/abs/1801.01290
+domain: robot-rl
+cluster: rl-algorithms
+tags:
+- max-entropy
+- off-policy
+builds_on:
+- ddpg
+why_it_matters: 'Entropy-regularized off-policy actor-critic: sample-efficient and robust, the real-robot
+  RL workhorse.'
+viz_idea: Policy distribution widening/narrowing as temperature alpha changes.
+scene: null

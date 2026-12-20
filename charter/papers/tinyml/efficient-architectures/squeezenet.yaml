@@ -1,0 +1,16 @@
+id: squeezenet
+title: 'SqueezeNet: AlexNet-level Accuracy with 50x Fewer Parameters and <0.5MB Model Size'
+year: 2016
+venue: arXiv
+authors: Iandola et al.
+arxiv: '1602.07360'
+url: https://arxiv.org/abs/1602.07360
+domain: tinyml
+cluster: efficient-architectures
+tags:
+- fire-module
+- small-cnn
+builds_on: []
+why_it_matters: Fire modules (squeeze 1x1 then expand) shrank CNNs to under 0.5 MB.
+viz_idea: 'Fire module: narrow squeeze channel then wide expand, parameter counter falling.'
+scene: null

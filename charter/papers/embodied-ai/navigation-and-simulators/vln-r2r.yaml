@@ -1,0 +1,17 @@
+id: vln-r2r
+title: 'Vision-and-Language Navigation: Interpreting Visually-Grounded Navigation Instructions in Real
+  Environments'
+year: 2018
+venue: CVPR 2018
+authors: Anderson et al.
+arxiv: '1711.07280'
+url: https://arxiv.org/abs/1711.07280
+domain: embodied-ai
+cluster: navigation-and-simulators
+tags:
+- vln
+- benchmark
+builds_on: []
+why_it_matters: Introduced the Room-to-Room benchmark and the VLN task.
+viz_idea: Navigation graph over a house with instruction words lighting up as nodes are visited.
+scene: null

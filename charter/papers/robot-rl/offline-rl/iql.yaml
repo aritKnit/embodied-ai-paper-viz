@@ -1,0 +1,17 @@
+id: iql
+title: Offline Reinforcement Learning with Implicit Q-Learning
+year: 2021
+venue: ICLR 2022
+authors: Kostrikov, Nair, Levine
+arxiv: '2110.06169'
+url: https://arxiv.org/abs/2110.06169
+domain: robot-rl
+cluster: offline-rl
+tags:
+- expectile-regression
+- in-sample
+builds_on:
+- cql
+why_it_matters: 'Never queries unseen actions: expectile regression on in-sample values.'
+viz_idea: Expectile tau sliding from mean toward max of a value distribution.
+scene: null

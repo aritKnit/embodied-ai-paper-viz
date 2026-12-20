@@ -1,0 +1,18 @@
+id: lottery-ticket
+title: 'The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks'
+year: 2018
+venue: ICLR 2019
+authors: Frankle, Carbin
+arxiv: '1803.03635'
+url: https://arxiv.org/abs/1803.03635
+domain: tinyml
+cluster: compression-quantization
+tags:
+- pruning
+- sparsity
+builds_on:
+- deep-compression
+why_it_matters: Dense nets contain sparse subnetworks that train to full accuracy from their original
+  init.
+viz_idea: Network edges fading out over pruning rounds; a winning sparse ticket remains.
+scene: null

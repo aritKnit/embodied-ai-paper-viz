@@ -1,0 +1,19 @@
+id: swift-drone-racing
+title: Champion-level Drone Racing Using Deep Reinforcement Learning (Swift)
+year: 2023
+venue: Nature 2023
+authors: Kaufmann et al. (UZH)
+arxiv: null
+url: https://doi.org/10.1038/s41586-023-06419-4
+domain: robot-rl
+cluster: sim-to-real
+tags:
+- drones
+- ppo
+- residual-models
+builds_on:
+- ppo
+why_it_matters: 'First autonomous system to beat human world champions in a real physical sport. DOI:
+  10.1038/s41586-023-06419-4'
+viz_idea: Race track with the RL drone's trajectory vs the human champion's, lap times ticking.
+scene: null

@@ -1,0 +1,18 @@
+id: cql
+title: Conservative Q-Learning for Offline Reinforcement Learning
+year: 2020
+venue: NeurIPS 2020
+authors: Kumar, Zhou, Tucker, Levine
+arxiv: '2006.04779'
+url: https://arxiv.org/abs/2006.04779
+domain: robot-rl
+cluster: offline-rl
+tags:
+- conservatism
+- q-learning
+builds_on:
+- sac
+why_it_matters: Push down Q on out-of-distribution actions so offline policies don't exploit extrapolation
+  errors.
+viz_idea: True Q vs learned Q curve; CQL lowering the curve outside the data support.
+scene: null

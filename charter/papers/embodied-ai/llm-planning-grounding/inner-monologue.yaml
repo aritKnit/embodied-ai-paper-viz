@@ -1,0 +1,18 @@
+id: inner-monologue
+title: 'Inner Monologue: Embodied Reasoning through Planning with Language Models'
+year: 2022
+venue: CoRL 2022
+authors: Huang et al. (Google)
+arxiv: '2207.05608'
+url: https://arxiv.org/abs/2207.05608
+domain: embodied-ai
+cluster: llm-planning-grounding
+tags:
+- closed-loop
+- feedback
+builds_on:
+- saycan
+why_it_matters: Closes the loop by feeding success detection and scene descriptions back into the LLM's
+  prompt.
+viz_idea: Scrolling dialogue transcript between planner, robot and environment feedback.
+scene: null

@@ -1,0 +1,19 @@
+id: dreamerv3
+title: Mastering Diverse Domains through World Models (DreamerV3)
+year: 2023
+venue: Nature 2025
+authors: Hafner et al.
+arxiv: '2301.04104'
+url: https://arxiv.org/abs/2301.04104
+domain: embodied-ai
+cluster: world-models
+tags:
+- rssm
+- symlog
+- minecraft-diamond
+builds_on:
+- dreamer
+why_it_matters: One fixed set of hyperparameters across 150+ tasks; first to collect Minecraft diamonds
+  from scratch.
+viz_idea: symlog transform squashing a wide-range reward axis.
+scene: null

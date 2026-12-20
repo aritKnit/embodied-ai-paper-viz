@@ -1,0 +1,17 @@
+id: anymal-hwangbo
+title: Learning Agile and Dynamic Motor Skills for Legged Robots
+year: 2019
+venue: Science Robotics 2019
+authors: Hwangbo et al. (ETH Zurich)
+arxiv: '1901.08652'
+url: https://arxiv.org/abs/1901.08652
+domain: robot-rl
+cluster: sim-to-real
+tags:
+- legged
+- actuator-network
+builds_on:
+- trpo
+why_it_matters: Learned actuator network closed the sim-to-real gap for ANYmal locomotion.
+viz_idea: Sim box with a learned actuator MLP plugged between policy and rigid-body physics.
+scene: null

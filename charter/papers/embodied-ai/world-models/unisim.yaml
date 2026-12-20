@@ -1,0 +1,17 @@
+id: unisim
+title: Learning Interactive Real-World Simulators (UniSim)
+year: 2023
+venue: ICLR 2024
+authors: Yang et al.
+arxiv: '2310.06114'
+url: https://arxiv.org/abs/2310.06114
+domain: embodied-ai
+cluster: world-models
+tags:
+- video-generation
+- simulator
+builds_on:
+- world-models
+why_it_matters: Action-conditioned video model used as a learned simulator to train policies.
+viz_idea: Action arrows conditioning a stack of predicted frames.
+scene: null

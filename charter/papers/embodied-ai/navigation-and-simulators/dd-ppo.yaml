@@ -1,0 +1,18 @@
+id: dd-ppo
+title: 'DD-PPO: Learning Near-Perfect PointGoal Navigators from 2.5 Billion Frames'
+year: 2019
+venue: ICLR 2020
+authors: Wijmans et al.
+arxiv: '1911.00357'
+url: https://arxiv.org/abs/1911.00357
+domain: embodied-ai
+cluster: navigation-and-simulators
+tags:
+- distributed-rl
+- pointnav
+builds_on:
+- habitat
+- ppo
+why_it_matters: Decentralized distributed PPO reached near-perfect PointNav after 2.5B frames.
+viz_idea: Success-rate curve vs frames on a log axis climbing toward 100%.
+scene: null

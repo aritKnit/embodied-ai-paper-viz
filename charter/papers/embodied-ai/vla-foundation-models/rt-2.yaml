@@ -1,0 +1,19 @@
+id: rt-2
+title: 'RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control'
+year: 2023
+venue: CoRL 2023
+authors: Brohan et al. (Google DeepMind)
+arxiv: '2307.15818'
+url: https://arxiv.org/abs/2307.15818
+domain: embodied-ai
+cluster: vla-foundation-models
+tags:
+- vla
+- vlm
+- tokenized-actions
+builds_on:
+- rt-1
+- palm-e
+why_it_matters: 'Coined ''VLA'': co-fine-tunes a web-scale VLM to emit robot actions as text tokens.'
+viz_idea: Action vector -> integers -> string tokens, appended to the VLM vocabulary.
+scene: null

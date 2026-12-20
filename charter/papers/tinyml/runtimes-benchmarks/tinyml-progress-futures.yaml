@@ -1,0 +1,17 @@
+id: tinyml-progress-futures
+title: 'Tiny Machine Learning: Progress and Futures'
+year: 2024
+venue: IEEE Circuits and Systems Magazine 2023
+authors: Lin et al. (MIT)
+arxiv: '2403.19076'
+url: https://arxiv.org/abs/2403.19076
+domain: tinyml
+cluster: runtimes-benchmarks
+tags:
+- survey
+builds_on:
+- mcunet
+- on-device-training-256kb
+why_it_matters: Survey of the MCUNet line and the road to tiny LLMs/VLMs.
+viz_idea: Timeline of memory budgets vs model capability.
+scene: null

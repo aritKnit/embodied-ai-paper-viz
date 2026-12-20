@@ -1,0 +1,17 @@
+id: ddpg
+title: Continuous Control with Deep Reinforcement Learning (DDPG)
+year: 2015
+venue: ICLR 2016
+authors: Lillicrap et al.
+arxiv: '1509.02971'
+url: https://arxiv.org/abs/1509.02971
+domain: robot-rl
+cluster: rl-algorithms
+tags:
+- actor-critic
+- off-policy
+- continuous-control
+builds_on: []
+why_it_matters: Brought DQN-style off-policy learning to continuous action spaces.
+viz_idea: Critic Q-surface with the actor's action climbing its gradient.
+scene: null

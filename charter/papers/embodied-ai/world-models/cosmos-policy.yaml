@@ -1,0 +1,17 @@
+id: cosmos-policy
+title: 'Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning'
+year: 2026
+venue: arXiv
+authors: NVIDIA
+arxiv: '2601.16163'
+url: https://arxiv.org/abs/2601.16163
+domain: embodied-ai
+cluster: world-models
+tags:
+- world-action-model
+- video-model
+builds_on:
+- video-generators-robot-policies
+why_it_matters: Fine-tunes a pretrained video world model into a policy that also plans.
+viz_idea: Video latents and action latents denoised jointly.
+scene: null

@@ -1,0 +1,17 @@
+id: her
+title: Hindsight Experience Replay
+year: 2017
+venue: NeurIPS 2017
+authors: Andrychowicz et al. (OpenAI)
+arxiv: '1707.01495'
+url: https://arxiv.org/abs/1707.01495
+domain: robot-rl
+cluster: reward-design
+tags:
+- sparse-reward
+- goal-relabelling
+builds_on:
+- ddpg
+why_it_matters: Relabel failures as successes for the goal you actually reached.
+viz_idea: A missed target sliding to where the puck landed, turning a fail into a success.
+scene: null

@@ -1,0 +1,17 @@
+id: serl
+title: 'SERL: A Software Suite for Sample-Efficient Robotic Reinforcement Learning'
+year: 2024
+venue: ICRA 2024
+authors: Luo et al. (Berkeley)
+arxiv: '2401.16013'
+url: https://arxiv.org/abs/2401.16013
+domain: robot-rl
+cluster: real-world-rl
+tags:
+- sample-efficiency
+- open-source
+builds_on:
+- sac
+why_it_matters: Packaged recipe for real-world manipulation RL in under an hour per task.
+viz_idea: Actor and learner processes exchanging transitions over a replay buffer.
+scene: null
