@@ -117,7 +117,7 @@ s=\{(\text{pose}_i,\ \text{open}_i,\ \text{sliced}_i,\ \text{filled}_i,\dots)\}_
 
 **On screen:** the table of facts with two exits. One pipe goes to "reward" and "expert", with a green tick. The other one goes to "policy input", and a red barrier comes down.
 
-**Source:** Sec. 2.7 (metadata is often withheld, and used for rewards, imitation and data sets); see [learning by cheating on ANYmal](../../robot-rl/sim-to-real/anymal-challenging-terrain.md).
+**Source:** Sec. 2.7 (metadata is often withheld, and used for rewards, imitation and data sets); see [learning by cheating on ANYmal](../../robot-rl/sim-to-real/lee-terrain-2020.md).
 
 ## 8. A first policy
 

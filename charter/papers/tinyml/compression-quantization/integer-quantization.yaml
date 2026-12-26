@@ -13,4 +13,5 @@ tags:
 builds_on: []
 why_it_matters: The affine int8 scheme (scale + zero-point) behind TFLite and nearly all MCU deployment.
 viz_idea: Real number line mapped onto int8 ticks via r = S(q - Z).
+script: scripts/tinyml/compression-quantization/integer-quantization.md
 scene: null

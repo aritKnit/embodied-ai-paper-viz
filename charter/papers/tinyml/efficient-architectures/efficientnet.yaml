@@ -14,4 +14,5 @@ builds_on:
 - mobilenetv2
 why_it_matters: Compound scaling of depth, width and resolution together.
 viz_idea: A 3D box scaled along three axes with a single coefficient phi.
+script: scripts/tinyml/efficient-architectures/efficientnet.md
 scene: null

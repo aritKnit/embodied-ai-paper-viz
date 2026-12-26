@@ -176,13 +176,13 @@ _Networks designed for tight memory, compute and energy budgets._
 
 | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
 |---|---|---|---|---|---|---|
-| 2016 | [SqueezeNet: AlexNet-level Accuracy with 50x Fewer Parameters and <0.5MB Model Size](https://arxiv.org/abs/1602.07360) <br>`squeezenet` | arXiv | Fire modules (squeeze 1x1 then expand) shrank CNNs to under 0.5 MB. |  |  |  |
-| 2017 | [MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications](https://arxiv.org/abs/1704.04861) <br>`mobilenets` | arXiv | Depthwise-separable convolutions cut compute ~8-9x vs standard convolutions. |  |  |  |
-| 2018 | [MobileNetV2: Inverted Residuals and Linear Bottlenecks](https://arxiv.org/abs/1801.04381) <br>`mobilenetv2` | CVPR 2018 | Inverted residual blocks: the backbone of most MCU vision models since. | `mobilenets` |  |  |
-| 2019 | [EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks](https://arxiv.org/abs/1905.11946) <br>`efficientnet` | ICML 2019 | Compound scaling of depth, width and resolution together. | `mobilenetv2` |  |  |
+| 2016 | [SqueezeNet: AlexNet-level Accuracy with 50x Fewer Parameters and <0.5MB Model Size](https://arxiv.org/abs/1602.07360) <br>`squeezenet` | arXiv | Fire modules (squeeze 1x1 then expand) shrank CNNs to under 0.5 MB. |  | [read](scripts/tinyml/efficient-architectures/squeezenet.md) |  |
+| 2017 | [MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications](https://arxiv.org/abs/1704.04861) <br>`mobilenets` | arXiv | Depthwise-separable convolutions cut compute ~8-9x vs standard convolutions. |  | [read](scripts/tinyml/efficient-architectures/mobilenets.md) |  |
+| 2018 | [MobileNetV2: Inverted Residuals and Linear Bottlenecks](https://arxiv.org/abs/1801.04381) <br>`mobilenetv2` | CVPR 2018 | Inverted residual blocks: the backbone of most MCU vision models since. | `mobilenets` | [read](scripts/tinyml/efficient-architectures/mobilenetv2.md) |  |
+| 2019 | [EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks](https://arxiv.org/abs/1905.11946) <br>`efficientnet` | ICML 2019 | Compound scaling of depth, width and resolution together. | `mobilenetv2` | [read](scripts/tinyml/efficient-architectures/efficientnet.md) |  |
 | 2020 | [MCUNet: Tiny Deep Learning on IoT Devices](https://arxiv.org/abs/2007.10319) <br>`mcunet` | NeurIPS 2020 | TinyNAS + TinyEngine co-design: first ImageNet >70% top-1 on an off-the-shelf MCU. | `mobilenetv2`, `tflite-micro` | [read](scripts/tinyml/efficient-architectures/mcunet.md) |  |
-| 2020 | [MicroNets: Neural Network Architectures for Deploying TinyML Applications on Commodity Microcontrollers](https://arxiv.org/abs/2010.11267) <br>`micronets` | MLSys 2021 | Shows MCU latency is ~linear in ops, enabling cheap differentiable NAS for MCUs. | `mobilenetv2` |  |  |
-| 2021 | [MCUNetV2: Memory-Efficient Patch-based Inference for Tiny Deep Learning](https://arxiv.org/abs/2110.15352) <br>`mcunetv2` | NeurIPS 2021 | Patch-by-patch inference for the memory-heavy early layers cuts peak SRAM ~4-8x. | `mcunet` |  |  |
+| 2020 | [MicroNets: Neural Network Architectures for Deploying TinyML Applications on Commodity Microcontrollers](https://arxiv.org/abs/2010.11267) <br>`micronets` | MLSys 2021 | Shows MCU latency is ~linear in ops, enabling cheap differentiable NAS for MCUs. | `mobilenetv2` | [read](scripts/tinyml/efficient-architectures/micronets.md) |  |
+| 2021 | [MCUNetV2: Memory-Efficient Patch-based Inference for Tiny Deep Learning](https://arxiv.org/abs/2110.15352) <br>`mcunetv2` | NeurIPS 2021 | Patch-by-patch inference for the memory-heavy early layers cuts peak SRAM ~4-8x. | `mcunet` | [read](scripts/tinyml/efficient-architectures/mcunetv2.md) |  |
 
 ### Compression, quantization & distillation
 
@@ -190,10 +190,10 @@ _Making trained networks smaller and integer-friendly._
 
 | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
 |---|---|---|---|---|---|---|
-| 2015 | [Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding](https://arxiv.org/abs/1510.00149) <br>`deep-compression` | ICLR 2016 | Three-stage pipeline shrinking networks 35-49x with no accuracy loss. |  |  |  |
-| 2015 | [Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531) <br>`distillation` | NeurIPS DL Workshop 2014 | Soft targets from a big teacher train a small student. |  |  |  |
-| 2017 | [Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference](https://arxiv.org/abs/1712.05877) <br>`integer-quantization` | CVPR 2018 | The affine int8 scheme (scale + zero-point) behind TFLite and nearly all MCU deployment. |  |  |  |
-| 2018 | [The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks](https://arxiv.org/abs/1803.03635) <br>`lottery-ticket` | ICLR 2019 | Dense nets contain sparse subnetworks that train to full accuracy from their original init. | `deep-compression` |  |  |
+| 2015 | [Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding](https://arxiv.org/abs/1510.00149) <br>`deep-compression` | ICLR 2016 | Three-stage pipeline shrinking networks 35-49x with no accuracy loss. |  | [read](scripts/tinyml/compression-quantization/deep-compression.md) |  |
+| 2015 | [Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531) <br>`distillation` | NeurIPS DL Workshop 2014 | Soft targets from a big teacher train a small student. |  | [read](scripts/tinyml/compression-quantization/distillation.md) |  |
+| 2017 | [Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference](https://arxiv.org/abs/1712.05877) <br>`integer-quantization` | CVPR 2018 | The affine int8 scheme (scale + zero-point) behind TFLite and nearly all MCU deployment. |  | [read](scripts/tinyml/compression-quantization/integer-quantization.md) |  |
+| 2018 | [The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks](https://arxiv.org/abs/1803.03635) <br>`lottery-ticket` | ICLR 2019 | Dense nets contain sparse subnetworks that train to full accuracy from their original init. | `deep-compression` | [read](scripts/tinyml/compression-quantization/lottery-ticket.md) |  |
 
 ### Runtimes, kernels & benchmarks
 

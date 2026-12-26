@@ -14,4 +14,5 @@ builds_on:
 - mobilenetv2
 why_it_matters: Shows MCU latency is ~linear in ops, enabling cheap differentiable NAS for MCUs.
 viz_idea: Scatter of ops vs latency with a straight fit line.
+script: scripts/tinyml/efficient-architectures/micronets.md
 scene: null

@@ -1409,6 +1409,7 @@
       "builds_on": [],
       "why_it_matters": "Three-stage pipeline shrinking networks 35-49x with no accuracy loss.",
       "viz_idea": "Weight matrix: zeros knocked out, remaining values snapping to k-means centroids, then Huffman bits.",
+      "script": "scripts/tinyml/compression-quantization/deep-compression.md",
       "scene": null
     },
     {
@@ -1427,6 +1428,7 @@
       "builds_on": [],
       "why_it_matters": "Soft targets from a big teacher train a small student.",
       "viz_idea": "Softmax with temperature T flattening; dark knowledge appearing in the small bars.",
+      "script": "scripts/tinyml/compression-quantization/distillation.md",
       "scene": null
     },
     {
@@ -1446,6 +1448,7 @@
       "builds_on": [],
       "why_it_matters": "The affine int8 scheme (scale + zero-point) behind TFLite and nearly all MCU deployment.",
       "viz_idea": "Real number line mapped onto int8 ticks via r = S(q - Z).",
+      "script": "scripts/tinyml/compression-quantization/integer-quantization.md",
       "scene": null
     },
     {
@@ -1467,6 +1470,7 @@
       ],
       "why_it_matters": "Dense nets contain sparse subnetworks that train to full accuracy from their original init.",
       "viz_idea": "Network edges fading out over pruning rounds; a winning sparse ticket remains.",
+      "script": "scripts/tinyml/compression-quantization/lottery-ticket.md",
       "scene": null
     },
     {
@@ -1554,6 +1558,7 @@
       ],
       "why_it_matters": "Compound scaling of depth, width and resolution together.",
       "viz_idea": "A 3D box scaled along three axes with a single coefficient phi.",
+      "script": "scripts/tinyml/efficient-architectures/efficientnet.md",
       "scene": null
     },
     {
@@ -1599,6 +1604,7 @@
       ],
       "why_it_matters": "Patch-by-patch inference for the memory-heavy early layers cuts peak SRAM ~4-8x.",
       "viz_idea": "Activation map tiled into patches processed one at a time, peak-memory curve flattening.",
+      "script": "scripts/tinyml/efficient-architectures/mcunetv2.md",
       "scene": null
     },
     {
@@ -1620,6 +1626,7 @@
       ],
       "why_it_matters": "Shows MCU latency is ~linear in ops, enabling cheap differentiable NAS for MCUs.",
       "viz_idea": "Scatter of ops vs latency with a straight fit line.",
+      "script": "scripts/tinyml/efficient-architectures/micronets.md",
       "scene": null
     },
     {
@@ -1638,6 +1645,7 @@
       "builds_on": [],
       "why_it_matters": "Depthwise-separable convolutions cut compute ~8-9x vs standard convolutions.",
       "viz_idea": "A 3D conv kernel splitting into per-channel depthwise slices plus a 1x1 pointwise mix, FLOP count shrinking.",
+      "script": "scripts/tinyml/efficient-architectures/mobilenets.md",
       "scene": null
     },
     {
@@ -1658,6 +1666,7 @@
       ],
       "why_it_matters": "Inverted residual blocks: the backbone of most MCU vision models since.",
       "viz_idea": "Narrow -> wide -> narrow block with a linear (no-ReLU) bottleneck.",
+      "script": "scripts/tinyml/efficient-architectures/mobilenetv2.md",
       "scene": null
     },
     {
@@ -1677,6 +1686,7 @@
       "builds_on": [],
       "why_it_matters": "Fire modules (squeeze 1x1 then expand) shrank CNNs to under 0.5 MB.",
       "viz_idea": "Fire module: narrow squeeze channel then wide expand, parameter counter falling.",
+      "script": "scripts/tinyml/efficient-architectures/squeezenet.md",
       "scene": null
     },
     {

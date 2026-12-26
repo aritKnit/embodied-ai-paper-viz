@@ -13,4 +13,5 @@ builds_on:
 - mobilenets
 why_it_matters: 'Inverted residual blocks: the backbone of most MCU vision models since.'
 viz_idea: Narrow -> wide -> narrow block with a linear (no-ReLU) bottleneck.
+script: scripts/tinyml/efficient-architectures/mobilenetv2.md
 scene: null

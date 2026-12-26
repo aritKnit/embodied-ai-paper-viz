@@ -13,4 +13,5 @@ builds_on: []
 why_it_matters: Depthwise-separable convolutions cut compute ~8-9x vs standard convolutions.
 viz_idea: A 3D conv kernel splitting into per-channel depthwise slices plus a 1x1 pointwise mix, FLOP
   count shrinking.
+script: scripts/tinyml/efficient-architectures/mobilenets.md
 scene: null

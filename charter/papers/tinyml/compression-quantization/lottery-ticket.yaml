@@ -15,4 +15,5 @@ builds_on:
 why_it_matters: Dense nets contain sparse subnetworks that train to full accuracy from their original
   init.
 viz_idea: Network edges fading out over pruning rounds; a winning sparse ticket remains.
+script: scripts/tinyml/compression-quantization/lottery-ticket.md
 scene: null

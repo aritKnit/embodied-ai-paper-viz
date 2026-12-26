@@ -12,4 +12,5 @@ tags:
 builds_on: []
 why_it_matters: Soft targets from a big teacher train a small student.
 viz_idea: Softmax with temperature T flattening; dark knowledge appearing in the small bars.
+script: scripts/tinyml/compression-quantization/distillation.md
 scene: null
