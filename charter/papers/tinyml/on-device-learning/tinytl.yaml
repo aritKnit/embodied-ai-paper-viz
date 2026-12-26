@@ -15,4 +15,5 @@ builds_on:
 why_it_matters: 'Freeze weights, learn biases + lite residuals: training memory is about activations,
   not parameters.'
 viz_idea: Memory bar split into weights vs activations, activations shrinking.
+script: scripts/tinyml/on-device-learning/tinytl.md
 scene: null

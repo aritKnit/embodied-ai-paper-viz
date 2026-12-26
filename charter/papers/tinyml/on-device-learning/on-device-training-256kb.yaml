@@ -15,4 +15,5 @@ builds_on:
 - mcunet
 why_it_matters: Quantization-aware scaling + sparse layer updates make training fit in 256 KB SRAM.
 viz_idea: Backward graph pruned to a sparse subset of layers, fitting under a 256 KB line.
+script: scripts/tinyml/on-device-learning/on-device-training-256kb.md
 scene: null

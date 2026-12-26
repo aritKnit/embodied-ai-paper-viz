@@ -16,4 +16,5 @@ builds_on:
 - tinyvla
 why_it_matters: ~450M-parameter VLA trained on community data that runs on consumer hardware.
 viz_idea: 'Async inference: action chunk executing while the next one is computed.'
+script: scripts/tinyml/edge-robotics/smolvla.md
 scene: null

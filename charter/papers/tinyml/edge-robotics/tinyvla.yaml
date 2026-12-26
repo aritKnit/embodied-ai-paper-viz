@@ -16,4 +16,5 @@ builds_on:
 why_it_matters: 'Compact VLAs with a diffusion head: faster inference, no large-scale robot pretraining
   needed.'
 viz_idea: Parameter-count and latency bars, TinyVLA vs OpenVLA.
+script: scripts/tinyml/edge-robotics/tinyvla.md
 scene: null

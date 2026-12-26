@@ -201,11 +201,11 @@ _The software stack and yardsticks for MCU inference._
 
 | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
 |---|---|---|---|---|---|---|
-| 2017 | [Hello Edge: Keyword Spotting on Microcontrollers](https://arxiv.org/abs/1711.07128) <br>`hello-edge` | arXiv | Established the KWS-on-MCU design space that became the 'hello world' of TinyML. | `mobilenets` |  |  |
-| 2018 | [CMSIS-NN: Efficient Neural Network Kernels for Arm Cortex-M CPUs](https://arxiv.org/abs/1801.06601) <br>`cmsis-nn` | arXiv | Optimized int8/int16 kernels giving ~4.6x speed and ~4.9x energy gains on Cortex-M. | `integer-quantization` |  |  |
-| 2020 | [TensorFlow Lite Micro: Embedded Machine Learning on TinyML Systems](https://arxiv.org/abs/2010.08678) <br>`tflite-micro` | MLSys 2021 | Portable interpreter-based runtime for KB-scale devices. | `cmsis-nn` |  |  |
-| 2021 | [MLPerf Tiny Benchmark](https://arxiv.org/abs/2106.07597) <br>`mlperf-tiny` | NeurIPS 2021 Datasets & Benchmarks | Standard four-task benchmark (KWS, VWW, image classification, anomaly detection) for tiny inference. | `tflite-micro` |  |  |
-| 2024 | [Tiny Machine Learning: Progress and Futures](https://arxiv.org/abs/2403.19076) <br>`tinyml-progress-futures` | IEEE Circuits and Systems Magazine 2023 | Survey of the MCUNet line and the road to tiny LLMs/VLMs. | `mcunet`, `on-device-training-256kb` |  |  |
+| 2017 | [Hello Edge: Keyword Spotting on Microcontrollers](https://arxiv.org/abs/1711.07128) <br>`hello-edge` | arXiv | Established the KWS-on-MCU design space that became the 'hello world' of TinyML. | `mobilenets` | [read](scripts/tinyml/runtimes-benchmarks/hello-edge.md) |  |
+| 2018 | [CMSIS-NN: Efficient Neural Network Kernels for Arm Cortex-M CPUs](https://arxiv.org/abs/1801.06601) <br>`cmsis-nn` | arXiv | Optimized int8/int16 kernels giving ~4.6x speed and ~4.9x energy gains on Cortex-M. | `integer-quantization` | [read](scripts/tinyml/runtimes-benchmarks/cmsis-nn.md) |  |
+| 2020 | [TensorFlow Lite Micro: Embedded Machine Learning on TinyML Systems](https://arxiv.org/abs/2010.08678) <br>`tflite-micro` | MLSys 2021 | Portable interpreter-based runtime for KB-scale devices. | `cmsis-nn` | [read](scripts/tinyml/runtimes-benchmarks/tflite-micro.md) |  |
+| 2021 | [MLPerf Tiny Benchmark](https://arxiv.org/abs/2106.07597) <br>`mlperf-tiny` | NeurIPS 2021 Datasets & Benchmarks | Standard four-task benchmark (KWS, VWW, image classification, anomaly detection) for tiny inference. | `tflite-micro` | [read](scripts/tinyml/runtimes-benchmarks/mlperf-tiny.md) |  |
+| 2024 | [Tiny Machine Learning: Progress and Futures](https://arxiv.org/abs/2403.19076) <br>`tinyml-progress-futures` | IEEE Circuits and Systems Magazine 2023 | Survey of the MCUNet line and the road to tiny LLMs/VLMs. | `mcunet`, `on-device-training-256kb` | [read](scripts/tinyml/runtimes-benchmarks/tinyml-progress-futures.md) |  |
 
 ### On-device learning
 
@@ -213,8 +213,8 @@ _Training and adapting models under kilobyte memory budgets._
 
 | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
 |---|---|---|---|---|---|---|
-| 2020 | [TinyTL: Reduce Memory, Not Parameters for Efficient On-Device Learning](https://arxiv.org/abs/2007.11622) <br>`tinytl` | NeurIPS 2020 | Freeze weights, learn biases + lite residuals: training memory is about activations, not parameters. | `mcunet` |  |  |
-| 2022 | [On-Device Training Under 256KB Memory](https://arxiv.org/abs/2206.15472) <br>`on-device-training-256kb` | NeurIPS 2022 | Quantization-aware scaling + sparse layer updates make training fit in 256 KB SRAM. | `tinytl`, `mcunet` |  |  |
+| 2020 | [TinyTL: Reduce Memory, Not Parameters for Efficient On-Device Learning](https://arxiv.org/abs/2007.11622) <br>`tinytl` | NeurIPS 2020 | Freeze weights, learn biases + lite residuals: training memory is about activations, not parameters. | `mcunet` | [read](scripts/tinyml/on-device-learning/tinytl.md) |  |
+| 2022 | [On-Device Training Under 256KB Memory](https://arxiv.org/abs/2206.15472) <br>`on-device-training-256kb` | NeurIPS 2022 | Quantization-aware scaling + sparse layer updates make training fit in 256 KB SRAM. | `tinytl`, `mcunet` | [read](scripts/tinyml/on-device-learning/on-device-training-256kb.md) |  |
 
 ### Edge robotics & tiny policies
 
@@ -222,9 +222,9 @@ _Where TinyML meets embodied AI, from nano-drones to small VLAs._
 
 | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
 |---|---|---|---|---|---|---|
-| 2018 | [A 64mW DNN-based Visual Navigation Engine for Autonomous Nano-Drones](https://arxiv.org/abs/1805.01831) <br>`pulp-dronet` | IEEE IoT Journal 2019 | Fully onboard CNN navigation on a 27 g Crazyflie nano-drone at ~64 mW. | `integer-quantization` |  |  |
-| 2024 | [TinyVLA: Towards Fast, Data-Efficient Vision-Language-Action Models for Robotic Manipulation](https://arxiv.org/abs/2409.12514) <br>`tinyvla` | IEEE RA-L 2025 | Compact VLAs with a diffusion head: faster inference, no large-scale robot pretraining needed. | `openvla`, `diffusion-policy` |  |  |
-| 2025 | [SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics](https://arxiv.org/abs/2506.01844) <br>`smolvla` | arXiv | ~450M-parameter VLA trained on community data that runs on consumer hardware. | `pi0`, `tinyvla` |  |  |
+| 2018 | [A 64mW DNN-based Visual Navigation Engine for Autonomous Nano-Drones](https://arxiv.org/abs/1805.01831) <br>`pulp-dronet` | IEEE IoT Journal 2019 | Fully onboard CNN navigation on a 27 g Crazyflie nano-drone at ~64 mW. | `integer-quantization` | [read](scripts/tinyml/edge-robotics/pulp-dronet.md) |  |
+| 2024 | [TinyVLA: Towards Fast, Data-Efficient Vision-Language-Action Models for Robotic Manipulation](https://arxiv.org/abs/2409.12514) <br>`tinyvla` | IEEE RA-L 2025 | Compact VLAs with a diffusion head: faster inference, no large-scale robot pretraining needed. | `openvla`, `diffusion-policy` | [read](scripts/tinyml/edge-robotics/tinyvla.md) |  |
+| 2025 | [SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics](https://arxiv.org/abs/2506.01844) <br>`smolvla` | arXiv | ~450M-parameter VLA trained on community data that runs on consumer hardware. | `pi0`, `tinyvla` | [read](scripts/tinyml/edge-robotics/smolvla.md) |  |
 
 <a id="lineage-graph"></a>
 ## Lineage graph

@@ -14,4 +14,5 @@ builds_on:
 - integer-quantization
 why_it_matters: Fully onboard CNN navigation on a 27 g Crazyflie nano-drone at ~64 mW.
 viz_idea: Power budget pie of a nano-drone with the CNN slice highlighted.
+script: scripts/tinyml/edge-robotics/pulp-dronet.md
 scene: null

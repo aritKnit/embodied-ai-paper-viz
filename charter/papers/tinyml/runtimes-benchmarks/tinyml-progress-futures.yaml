@@ -14,4 +14,5 @@ builds_on:
 - on-device-training-256kb
 why_it_matters: Survey of the MCUNet line and the road to tiny LLMs/VLMs.
 viz_idea: Timeline of memory budgets vs model capability.
+script: scripts/tinyml/runtimes-benchmarks/tinyml-progress-futures.md
 scene: null

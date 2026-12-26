@@ -14,4 +14,5 @@ builds_on:
 - cmsis-nn
 why_it_matters: Portable interpreter-based runtime for KB-scale devices.
 viz_idea: 'Arena allocator: tensors packing into a single fixed memory block.'
+script: scripts/tinyml/runtimes-benchmarks/tflite-micro.md
 scene: null

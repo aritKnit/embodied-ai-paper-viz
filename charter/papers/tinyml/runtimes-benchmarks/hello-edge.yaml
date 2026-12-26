@@ -14,4 +14,5 @@ builds_on:
 - mobilenets
 why_it_matters: Established the KWS-on-MCU design space that became the 'hello world' of TinyML.
 viz_idea: MFCC spectrogram scrolling into a DS-CNN, 'yes/no' lighting up.
+script: scripts/tinyml/runtimes-benchmarks/hello-edge.md
 scene: null

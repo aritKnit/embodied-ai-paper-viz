@@ -1492,6 +1492,7 @@
       ],
       "why_it_matters": "Fully onboard CNN navigation on a 27 g Crazyflie nano-drone at ~64 mW.",
       "viz_idea": "Power budget pie of a nano-drone with the CNN slice highlighted.",
+      "script": "scripts/tinyml/edge-robotics/pulp-dronet.md",
       "scene": null
     },
     {
@@ -1515,6 +1516,7 @@
       ],
       "why_it_matters": "~450M-parameter VLA trained on community data that runs on consumer hardware.",
       "viz_idea": "Async inference: action chunk executing while the next one is computed.",
+      "script": "scripts/tinyml/edge-robotics/smolvla.md",
       "scene": null
     },
     {
@@ -1537,6 +1539,7 @@
       ],
       "why_it_matters": "Compact VLAs with a diffusion head: faster inference, no large-scale robot pretraining needed.",
       "viz_idea": "Parameter-count and latency bars, TinyVLA vs OpenVLA.",
+      "script": "scripts/tinyml/edge-robotics/tinyvla.md",
       "scene": null
     },
     {
@@ -1709,6 +1712,7 @@
       ],
       "why_it_matters": "Quantization-aware scaling + sparse layer updates make training fit in 256 KB SRAM.",
       "viz_idea": "Backward graph pruned to a sparse subset of layers, fitting under a 256 KB line.",
+      "script": "scripts/tinyml/on-device-learning/on-device-training-256kb.md",
       "scene": null
     },
     {
@@ -1730,6 +1734,7 @@
       ],
       "why_it_matters": "Freeze weights, learn biases + lite residuals: training memory is about activations, not parameters.",
       "viz_idea": "Memory bar split into weights vs activations, activations shrinking.",
+      "script": "scripts/tinyml/on-device-learning/tinytl.md",
       "scene": null
     },
     {
@@ -1752,6 +1757,7 @@
       ],
       "why_it_matters": "Optimized int8/int16 kernels giving ~4.6x speed and ~4.9x energy gains on Cortex-M.",
       "viz_idea": "SIMD lanes processing four int8 MACs per cycle.",
+      "script": "scripts/tinyml/runtimes-benchmarks/cmsis-nn.md",
       "scene": null
     },
     {
@@ -1773,6 +1779,7 @@
       ],
       "why_it_matters": "Established the KWS-on-MCU design space that became the 'hello world' of TinyML.",
       "viz_idea": "MFCC spectrogram scrolling into a DS-CNN, 'yes/no' lighting up.",
+      "script": "scripts/tinyml/runtimes-benchmarks/hello-edge.md",
       "scene": null
     },
     {
@@ -1793,6 +1800,7 @@
       ],
       "why_it_matters": "Standard four-task benchmark (KWS, VWW, image classification, anomaly detection) for tiny inference.",
       "viz_idea": "Four task cards each with latency/energy dials.",
+      "script": "scripts/tinyml/runtimes-benchmarks/mlperf-tiny.md",
       "scene": null
     },
     {
@@ -1814,6 +1822,7 @@
       ],
       "why_it_matters": "Portable interpreter-based runtime for KB-scale devices.",
       "viz_idea": "Arena allocator: tensors packing into a single fixed memory block.",
+      "script": "scripts/tinyml/runtimes-benchmarks/tflite-micro.md",
       "scene": null
     },
     {
@@ -1835,6 +1844,7 @@
       ],
       "why_it_matters": "Survey of the MCUNet line and the road to tiny LLMs/VLMs.",
       "viz_idea": "Timeline of memory budgets vs model capability.",
+      "script": "scripts/tinyml/runtimes-benchmarks/tinyml-progress-futures.md",
       "scene": null
     }
   ]

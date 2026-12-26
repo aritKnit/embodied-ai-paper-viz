@@ -15,4 +15,5 @@ builds_on:
 - integer-quantization
 why_it_matters: Optimized int8/int16 kernels giving ~4.6x speed and ~4.9x energy gains on Cortex-M.
 viz_idea: SIMD lanes processing four int8 MACs per cycle.
+script: scripts/tinyml/runtimes-benchmarks/cmsis-nn.md
 scene: null
