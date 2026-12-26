@@ -1,0 +1,19 @@
+id: tinyvla
+title: 'TinyVLA: Towards Fast, Data-Efficient Vision-Language-Action Models for Robotic Manipulation'
+year: 2024
+venue: IEEE RA-L 2025
+authors: Wen et al.
+arxiv: '2409.12514'
+url: https://arxiv.org/abs/2409.12514
+domain: tinyml
+cluster: edge-robotics
+tags:
+- small-vla
+- diffusion-head
+builds_on:
+- openvla
+- diffusion-policy
+why_it_matters: 'Compact VLAs with a diffusion head: faster inference, no large-scale robot pretraining
+  needed.'
+viz_idea: Parameter-count and latency bars, TinyVLA vs OpenVLA.
+scene: null

@@ -1,0 +1,18 @@
+id: tinytl
+title: 'TinyTL: Reduce Memory, Not Parameters for Efficient On-Device Learning'
+year: 2020
+venue: NeurIPS 2020
+authors: Cai et al. (MIT)
+arxiv: '2007.11622'
+url: https://arxiv.org/abs/2007.11622
+domain: tinyml
+cluster: on-device-learning
+tags:
+- transfer-learning
+- activation-memory
+builds_on:
+- mcunet
+why_it_matters: 'Freeze weights, learn biases + lite residuals: training memory is about activations,
+  not parameters.'
+viz_idea: Memory bar split into weights vs activations, activations shrinking.
+scene: null

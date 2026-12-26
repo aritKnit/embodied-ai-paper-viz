@@ -1,0 +1,16 @@
+id: mobilenetv2
+title: 'MobileNetV2: Inverted Residuals and Linear Bottlenecks'
+year: 2018
+venue: CVPR 2018
+authors: Sandler et al. (Google)
+arxiv: '1801.04381'
+url: https://arxiv.org/abs/1801.04381
+domain: tinyml
+cluster: efficient-architectures
+tags:
+- inverted-residual
+builds_on:
+- mobilenets
+why_it_matters: 'Inverted residual blocks: the backbone of most MCU vision models since.'
+viz_idea: Narrow -> wide -> narrow block with a linear (no-ReLU) bottleneck.
+scene: null

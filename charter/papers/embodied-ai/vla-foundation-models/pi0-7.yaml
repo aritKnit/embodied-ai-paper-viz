@@ -1,0 +1,18 @@
+id: pi0-7
+title: 'π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities'
+year: 2026
+venue: arXiv
+authors: Physical Intelligence
+arxiv: '2604.15483'
+url: https://arxiv.org/abs/2604.15483
+domain: embodied-ai
+cluster: vla-foundation-models
+tags:
+- vla
+- steerability
+builds_on:
+- pi0-5
+- pi-star-0-6
+why_it_matters: Next π generation, framed around steerability and emergent capabilities.
+viz_idea: Same scene, different steering prompts, diverging action trajectories.
+scene: null

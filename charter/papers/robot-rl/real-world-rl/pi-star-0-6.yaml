@@ -1,0 +1,20 @@
+id: pi-star-0-6
+title: 'π*0.6: a VLA That Learns From Experience'
+year: 2025
+venue: RSS 2026
+authors: Physical Intelligence
+arxiv: '2511.14759'
+url: https://arxiv.org/abs/2511.14759
+domain: robot-rl
+cluster: real-world-rl
+tags:
+- vla
+- rl-fine-tuning
+- advantage-conditioning
+builds_on:
+- pi0-5
+- hil-serl
+why_it_matters: 'RECAP: advantage-conditioned RL from autonomous rollouts and corrections improves a VLA''s
+  throughput on real tasks.'
+viz_idea: Rollouts labelled by an advantage value, policy conditioned on 'good' token.
+scene: null

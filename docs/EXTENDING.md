@@ -1,0 +1,52 @@
+# Extending the charter
+
+The charter is data. Everything in `CHARTER.md` is generated from YAML.
+
+## Add a paper
+
+```bash
+python tools/new_paper.py --id rdt-1b \
+  --title "RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation" \
+  --year 2024 --arxiv 2410.07864 --venue "ICLR 2025" \
+  --domain embodied-ai --cluster vla-foundation-models \
+  --tags diffusion,bimanual --builds-on diffusion-policy,octo \
+  --why "..." --viz "..." --scene         # --scene also creates a scene stub
+make charter
+```
+
+Or copy any YAML file and edit it. Fields:
+
+| Field | Required | Notes |
+|---|---|---|
+| `id` | yes | kebab-case, must equal the filename |
+| `title`, `year` | yes | year = first public release (usually arXiv v1) |
+| `venue`, `authors`, `arxiv`, `url` | no | `url` defaults to the arXiv abs page |
+| `domain`, `cluster` | yes | must exist in `charter/taxonomy.yaml`; file must live in `papers/<domain>/<cluster>/` |
+| `tags` | yes | free-form, used for search and cross-cutting themes |
+| `builds_on` | no | ids of earlier papers; drives the lineage graph, may cross domains |
+| `why_it_matters` | yes | one sentence |
+| `viz_idea` | no | the visual hook for a future scene |
+| `scene` | no | path to `scene.py`, filled in when an animation exists |
+
+## Add a cluster or a whole new branch
+
+1. Add it to `charter/taxonomy.yaml`, e.g. a new domain `humanoids` with clusters
+   `whole-body-control`, `teleoperation`.
+2. Create `charter/papers/humanoids/whole-body-control/` and add papers.
+3. `make charter`. The validator rejects papers that point to undeclared
+   domains or clusters, so typos surface immediately.
+
+To move a paper between clusters, change `cluster:` and move the file; the
+validator tells you if they disagree.
+
+## Add a scene
+
+Put it at `animations/<domain>/<cluster>/<id>/scene.py`, subclass
+`ResearchScene` from `animations/common/style.py`, and set `scene:` in the
+paper's YAML. `python tools/render.py <id>` then finds and renders it. Keep one
+paper per folder; extra assets (SVGs, data) go next to `scene.py`.
+
+Style conventions (see `style.py`): dark canvas with a faint grid, domain
+accent colour (blue embodied AI, yellow robot RL, teal TinyML), monospace
+margin notes for the "live notebook" feel, a paper tag in the top-right
+corner, and the citation on screen at the end.

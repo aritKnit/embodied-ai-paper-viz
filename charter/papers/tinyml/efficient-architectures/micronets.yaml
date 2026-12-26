@@ -1,0 +1,17 @@
+id: micronets
+title: 'MicroNets: Neural Network Architectures for Deploying TinyML Applications on Commodity Microcontrollers'
+year: 2020
+venue: MLSys 2021
+authors: Banbury et al. (Arm)
+arxiv: '2010.11267'
+url: https://arxiv.org/abs/2010.11267
+domain: tinyml
+cluster: efficient-architectures
+tags:
+- tiny-nas
+- mcu
+builds_on:
+- mobilenetv2
+why_it_matters: Shows MCU latency is ~linear in ops, enabling cheap differentiable NAS for MCUs.
+viz_idea: Scatter of ops vs latency with a straight fit line.
+scene: null

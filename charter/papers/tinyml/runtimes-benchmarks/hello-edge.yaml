@@ -1,0 +1,17 @@
+id: hello-edge
+title: 'Hello Edge: Keyword Spotting on Microcontrollers'
+year: 2017
+venue: arXiv
+authors: Zhang et al. (Arm)
+arxiv: '1711.07128'
+url: https://arxiv.org/abs/1711.07128
+domain: tinyml
+cluster: runtimes-benchmarks
+tags:
+- keyword-spotting
+- audio
+builds_on:
+- mobilenets
+why_it_matters: Established the KWS-on-MCU design space that became the 'hello world' of TinyML.
+viz_idea: MFCC spectrogram scrolling into a DS-CNN, 'yes/no' lighting up.
+scene: null

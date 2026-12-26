@@ -1,0 +1,18 @@
+id: alfred
+title: 'ALFRED: A Benchmark for Interpreting Grounded Instructions for Everyday Tasks'
+year: 2020
+venue: CVPR 2020
+authors: Shridhar et al.
+arxiv: '1912.01734'
+url: https://arxiv.org/abs/1912.01734
+domain: embodied-ai
+cluster: navigation-and-simulators
+tags:
+- benchmark
+- long-horizon
+- instruction-following
+builds_on:
+- ai2-thor
+why_it_matters: Long-horizon household instruction-following benchmark in AI2-THOR.
+viz_idea: Goal decomposed into a timeline of sub-goals with state changes.
+scene: null

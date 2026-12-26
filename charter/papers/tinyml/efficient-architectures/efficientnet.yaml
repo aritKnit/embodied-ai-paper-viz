@@ -1,0 +1,17 @@
+id: efficientnet
+title: 'EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks'
+year: 2019
+venue: ICML 2019
+authors: Tan, Le
+arxiv: '1905.11946'
+url: https://arxiv.org/abs/1905.11946
+domain: tinyml
+cluster: efficient-architectures
+tags:
+- compound-scaling
+- nas
+builds_on:
+- mobilenetv2
+why_it_matters: Compound scaling of depth, width and resolution together.
+viz_idea: A 3D box scaled along three axes with a single coefficient phi.
+scene: null

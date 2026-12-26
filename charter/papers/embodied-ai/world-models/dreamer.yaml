@@ -1,0 +1,17 @@
+id: dreamer
+title: 'Dream to Control: Learning Behaviors by Latent Imagination'
+year: 2019
+venue: ICLR 2020
+authors: Hafner et al.
+arxiv: '1912.01603'
+url: https://arxiv.org/abs/1912.01603
+domain: embodied-ai
+cluster: world-models
+tags:
+- rssm
+- latent-imagination
+builds_on:
+- world-models
+why_it_matters: Learns behaviours by backpropagating value gradients through imagined latent trajectories.
+viz_idea: Latent state tree branching into imagined futures with value gradients flowing back.
+scene: null

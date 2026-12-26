@@ -1,0 +1,16 @@
+id: ai2-thor
+title: 'AI2-THOR: An Interactive 3D Environment for Visual AI'
+year: 2017
+venue: arXiv
+authors: Kolve et al. (AI2)
+arxiv: '1712.05474'
+url: https://arxiv.org/abs/1712.05474
+domain: embodied-ai
+cluster: navigation-and-simulators
+tags:
+- simulator
+- interactive
+builds_on: []
+why_it_matters: Interactive household simulator that underlies many embodied benchmarks.
+viz_idea: Room assembling from object meshes, each with state toggles (open/closed, on/off).
+scene: null

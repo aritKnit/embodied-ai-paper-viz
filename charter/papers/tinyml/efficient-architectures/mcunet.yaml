@@ -1,0 +1,19 @@
+id: mcunet
+title: 'MCUNet: Tiny Deep Learning on IoT Devices'
+year: 2020
+venue: NeurIPS 2020
+authors: Lin et al. (MIT)
+arxiv: '2007.10319'
+url: https://arxiv.org/abs/2007.10319
+domain: tinyml
+cluster: efficient-architectures
+tags:
+- tiny-nas
+- co-design
+- mcu
+builds_on:
+- mobilenetv2
+- tflite-micro
+why_it_matters: 'TinyNAS + TinyEngine co-design: first ImageNet >70% top-1 on an off-the-shelf MCU.'
+viz_idea: Two gears (NAS and engine) meshing; memory bar fitting under a 320 KB SRAM line.
+scene: null

@@ -1,0 +1,16 @@
+id: bc-z
+title: 'BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning'
+year: 2022
+venue: CoRL 2021
+authors: Jang et al. (Google)
+arxiv: '2202.02005'
+url: https://arxiv.org/abs/2202.02005
+domain: embodied-ai
+cluster: imitation-learning
+tags:
+- language-conditioned
+- zero-shot
+builds_on: []
+why_it_matters: Large-scale language/video-conditioned BC that generalizes zero-shot to unseen tasks.
+viz_idea: Embedding space where instruction and video embeddings of the same task cluster together.
+scene: null

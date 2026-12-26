@@ -1,0 +1,17 @@
+id: genie
+title: 'Genie: Generative Interactive Environments'
+year: 2024
+venue: ICML 2024
+authors: Bruce et al. (Google DeepMind)
+arxiv: '2402.15391'
+url: https://arxiv.org/abs/2402.15391
+domain: embodied-ai
+cluster: world-models
+tags:
+- latent-actions
+- video-tokenizer
+builds_on:
+- world-models
+why_it_matters: Learns a latent action space from unlabelled video, yielding playable worlds.
+viz_idea: Unlabelled frame pairs -> VQ latent action codebook of 8 buttons.
+scene: null

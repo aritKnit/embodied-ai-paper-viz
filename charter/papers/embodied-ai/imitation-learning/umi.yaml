@@ -1,0 +1,17 @@
+id: umi
+title: 'Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots'
+year: 2024
+venue: RSS 2024
+authors: Chi et al. (Stanford, Columbia, TRI)
+arxiv: '2402.10329'
+url: https://arxiv.org/abs/2402.10329
+domain: embodied-ai
+cluster: imitation-learning
+tags:
+- data-collection
+- handheld-gripper
+builds_on:
+- diffusion-policy
+why_it_matters: Hand-held GoPro grippers collect robot-ready demos anywhere, no robot needed.
+viz_idea: Fisheye camera frame + SLAM trajectory traced in 3D, then replayed by an arm.
+scene: null

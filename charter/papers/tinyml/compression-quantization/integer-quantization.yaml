@@ -1,0 +1,16 @@
+id: integer-quantization
+title: Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference
+year: 2017
+venue: CVPR 2018
+authors: Jacob et al. (Google)
+arxiv: '1712.05877'
+url: https://arxiv.org/abs/1712.05877
+domain: tinyml
+cluster: compression-quantization
+tags:
+- int8
+- quantization-aware-training
+builds_on: []
+why_it_matters: The affine int8 scheme (scale + zero-point) behind TFLite and nearly all MCU deployment.
+viz_idea: Real number line mapped onto int8 ticks via r = S(q - Z).
+scene: null

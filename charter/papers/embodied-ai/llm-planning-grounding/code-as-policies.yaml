@@ -1,0 +1,17 @@
+id: code-as-policies
+title: 'Code as Policies: Language Model Programs for Embodied Control'
+year: 2022
+venue: ICRA 2023
+authors: Liang et al. (Google)
+arxiv: '2209.07753'
+url: https://arxiv.org/abs/2209.07753
+domain: embodied-ai
+cluster: llm-planning-grounding
+tags:
+- code-generation
+- llm
+builds_on:
+- saycan
+why_it_matters: LLMs write Python policy code that calls perception and control APIs.
+viz_idea: Instruction typing out, code lines appearing, each line triggering a motion.
+scene: null

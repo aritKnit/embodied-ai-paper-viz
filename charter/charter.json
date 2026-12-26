@@ -1,0 +1,1770 @@
+{
+  "taxonomy": {
+    "embodied-ai": {
+      "title": "Embodied AI",
+      "blurb": "Agents that perceive, reason and act in physical or simulated worlds.",
+      "clusters": {
+        "vla-foundation-models": {
+          "title": "Vision-Language-Action & robot foundation models",
+          "blurb": "Large pretrained policies mapping pixels + language to actions."
+        },
+        "imitation-learning": {
+          "title": "Imitation learning & visuomotor policies",
+          "blurb": "Learning manipulation from demonstrations, and the hardware to collect them."
+        },
+        "llm-planning-grounding": {
+          "title": "LLM planning & grounding",
+          "blurb": "Using language models as planners, coders and reasoners for robots."
+        },
+        "navigation-and-simulators": {
+          "title": "Embodied navigation & simulators",
+          "blurb": "Simulation platforms and benchmarks for embodied agents."
+        },
+        "world-models": {
+          "title": "World models & world-action models",
+          "blurb": "Learning predictive models of the world and acting through them."
+        }
+      }
+    },
+    "robot-rl": {
+      "title": "Robot Reinforcement Learning",
+      "blurb": "Learning control through trial, error and reward.",
+      "clusters": {
+        "rl-algorithms": {
+          "title": "Core deep RL algorithms",
+          "blurb": "The policy-gradient and actor-critic workhorses used across robotics."
+        },
+        "sim-to-real": {
+          "title": "Sim-to-real & massively parallel training",
+          "blurb": "Train in simulation, transfer to hardware."
+        },
+        "offline-rl": {
+          "title": "Offline RL & sequence modelling",
+          "blurb": "Learning policies from fixed datasets."
+        },
+        "real-world-rl": {
+          "title": "Real-world RL & RL fine-tuning of generalists",
+          "blurb": "Learning directly on robots, including RL on top of VLAs."
+        },
+        "reward-design": {
+          "title": "Reward design & goal relabelling",
+          "blurb": "Where the reward comes from."
+        }
+      }
+    },
+    "tinyml": {
+      "title": "TinyML",
+      "blurb": "Machine learning on microcontrollers and milliwatt-scale hardware.",
+      "clusters": {
+        "efficient-architectures": {
+          "title": "Efficient architectures & tiny NAS",
+          "blurb": "Networks designed for tight memory, compute and energy budgets."
+        },
+        "compression-quantization": {
+          "title": "Compression, quantization & distillation",
+          "blurb": "Making trained networks smaller and integer-friendly."
+        },
+        "runtimes-benchmarks": {
+          "title": "Runtimes, kernels & benchmarks",
+          "blurb": "The software stack and yardsticks for MCU inference."
+        },
+        "on-device-learning": {
+          "title": "On-device learning",
+          "blurb": "Training and adapting models under kilobyte memory budgets."
+        },
+        "edge-robotics": {
+          "title": "Edge robotics & tiny policies",
+          "blurb": "Where TinyML meets embodied AI, from nano-drones to small VLAs."
+        }
+      }
+    }
+  },
+  "papers": [
+    {
+      "id": "act-aloha",
+      "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ACT / ALOHA)",
+      "year": 2023,
+      "venue": "RSS 2023",
+      "authors": "Zhao, Kumar, Levine, Finn",
+      "arxiv": "2304.13705",
+      "url": "https://arxiv.org/abs/2304.13705",
+      "domain": "embodied-ai",
+      "cluster": "imitation-learning",
+      "tags": [
+        "action-chunking",
+        "bimanual",
+        "low-cost-hardware"
+      ],
+      "builds_on": [],
+      "why_it_matters": "Action Chunking with Transformers + a ~$20k teleop rig made fine bimanual skills learnable from 50 demos.",
+      "viz_idea": "Overlapping action chunks blending via temporal ensembling.",
+      "scene": null
+    },
+    {
+      "id": "bc-z",
+      "title": "BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning",
+      "year": 2022,
+      "venue": "CoRL 2021",
+      "authors": "Jang et al. (Google)",
+      "arxiv": "2202.02005",
+      "url": "https://arxiv.org/abs/2202.02005",
+      "domain": "embodied-ai",
+      "cluster": "imitation-learning",
+      "tags": [
+        "language-conditioned",
+        "zero-shot"
+      ],
+      "builds_on": [],
+      "why_it_matters": "Large-scale language/video-conditioned BC that generalizes zero-shot to unseen tasks.",
+      "viz_idea": "Embedding space where instruction and video embeddings of the same task cluster together.",
+      "scene": null
+    },
+    {
+      "id": "diffusion-policy",
+      "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+      "year": 2023,
+      "venue": "RSS 2023",
+      "authors": "Chi et al. (Columbia, TRI)",
+      "arxiv": "2303.04137",
+      "url": "https://arxiv.org/abs/2303.04137",
+      "domain": "embodied-ai",
+      "cluster": "imitation-learning",
+      "tags": [
+        "diffusion",
+        "multimodal-actions",
+        "action-chunking"
+      ],
+      "builds_on": [],
+      "why_it_matters": "Treats action generation as conditional denoising, capturing multimodal demos gracefully.",
+      "viz_idea": "A 2D push-T: noisy trajectories denoising into one of two valid modes (go left / go right).",
+      "scene": "animations/embodied-ai/imitation-learning/diffusion-policy/scene.py"
+    },
+    {
+      "id": "mobile-aloha",
+      "title": "Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation",
+      "year": 2024,
+      "venue": "CoRL 2024",
+      "authors": "Fu, Zhao, Finn",
+      "arxiv": "2401.02117",
+      "url": "https://arxiv.org/abs/2401.02117",
+      "domain": "embodied-ai",
+      "cluster": "imitation-learning",
+      "tags": [
+        "mobile-manipulation",
+        "co-training"
+      ],
+      "builds_on": [
+        "act-aloha"
+      ],
+      "why_it_matters": "Adds a mobile base and shows co-training with static ALOHA data boosts success.",
+      "viz_idea": "Base velocity + two arms as one whole-body action vector.",
+      "scene": null
+    },
+    {
+      "id": "umi",
+      "title": "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots",
+      "year": 2024,
+      "venue": "RSS 2024",
+      "authors": "Chi et al. (Stanford, Columbia, TRI)",
+      "arxiv": "2402.10329",
+      "url": "https://arxiv.org/abs/2402.10329",
+      "domain": "embodied-ai",
+      "cluster": "imitation-learning",
+      "tags": [
+        "data-collection",
+        "handheld-gripper"
+      ],
+      "builds_on": [
+        "diffusion-policy"
+      ],
+      "why_it_matters": "Hand-held GoPro grippers collect robot-ready demos anywhere, no robot needed.",
+      "viz_idea": "Fisheye camera frame + SLAM trajectory traced in 3D, then replayed by an arm.",
+      "scene": null
+    },
+    {
+      "id": "visuomotor-e2e",
+      "title": "End-to-End Training of Deep Visuomotor Policies",
+      "year": 2015,
+      "venue": "JMLR 2016",
+      "authors": "Levine, Finn, Darrell, Abbeel",
+      "arxiv": "1504.00702",
+      "url": "https://arxiv.org/abs/1504.00702",
+      "domain": "embodied-ai",
+      "cluster": "imitation-learning",
+      "tags": [
+        "guided-policy-search",
+        "end-to-end"
+      ],
+      "builds_on": [],
+      "why_it_matters": "First to train a CNN mapping raw pixels to motor torques on a real robot.",
+      "viz_idea": "Pixels -> spatial-softmax keypoints -> torques; keypoints tracking objects as the arm moves.",
+      "scene": null
+    },
+    {
+      "id": "code-as-policies",
+      "title": "Code as Policies: Language Model Programs for Embodied Control",
+      "year": 2022,
+      "venue": "ICRA 2023",
+      "authors": "Liang et al. (Google)",
+      "arxiv": "2209.07753",
+      "url": "https://arxiv.org/abs/2209.07753",
+      "domain": "embodied-ai",
+      "cluster": "llm-planning-grounding",
+      "tags": [
+        "code-generation",
+        "llm"
+      ],
+      "builds_on": [
+        "saycan"
+      ],
+      "why_it_matters": "LLMs write Python policy code that calls perception and control APIs.",
+      "viz_idea": "Instruction typing out, code lines appearing, each line triggering a motion.",
+      "scene": null
+    },
+    {
+      "id": "inner-monologue",
+      "title": "Inner Monologue: Embodied Reasoning through Planning with Language Models",
+      "year": 2022,
+      "venue": "CoRL 2022",
+      "authors": "Huang et al. (Google)",
+      "arxiv": "2207.05608",
+      "url": "https://arxiv.org/abs/2207.05608",
+      "domain": "embodied-ai",
+      "cluster": "llm-planning-grounding",
+      "tags": [
+        "closed-loop",
+        "feedback"
+      ],
+      "builds_on": [
+        "saycan"
+      ],
+      "why_it_matters": "Closes the loop by feeding success detection and scene descriptions back into the LLM's prompt.",
+      "viz_idea": "Scrolling dialogue transcript between planner, robot and environment feedback.",
+      "scene": null
+    },
+    {
+      "id": "palm-e",
+      "title": "PaLM-E: An Embodied Multimodal Language Model",
+      "year": 2023,
+      "venue": "ICML 2023",
+      "authors": "Driess et al. (Google)",
+      "arxiv": "2303.03378",
+      "url": "https://arxiv.org/abs/2303.03378",
+      "domain": "embodied-ai",
+      "cluster": "llm-planning-grounding",
+      "tags": [
+        "multimodal-llm",
+        "embodied-reasoning"
+      ],
+      "builds_on": [
+        "saycan"
+      ],
+      "why_it_matters": "Injects continuous sensor embeddings directly into an LLM's token stream for embodied reasoning.",
+      "viz_idea": "Sensor vectors morphing into word-like tokens interleaved inside a sentence.",
+      "scene": null
+    },
+    {
+      "id": "saycan",
+      "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+      "year": 2022,
+      "venue": "CoRL 2022",
+      "authors": "Ahn et al. (Google)",
+      "arxiv": "2204.01691",
+      "url": "https://arxiv.org/abs/2204.01691",
+      "domain": "embodied-ai",
+      "cluster": "llm-planning-grounding",
+      "tags": [
+        "llm",
+        "affordance",
+        "planning"
+      ],
+      "builds_on": [],
+      "why_it_matters": "Scores LLM-proposed skills by a learned value function so plans stay physically feasible.",
+      "viz_idea": "Two bar charts multiplying: LLM 'say' probability x robot 'can' value, the argmax skill lighting up.",
+      "scene": null
+    },
+    {
+      "id": "voxposer",
+      "title": "VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models",
+      "year": 2023,
+      "venue": "CoRL 2023",
+      "authors": "Huang et al. (Stanford)",
+      "arxiv": "2307.05973",
+      "url": "https://arxiv.org/abs/2307.05973",
+      "domain": "embodied-ai",
+      "cluster": "llm-planning-grounding",
+      "tags": [
+        "value-map",
+        "zero-shot",
+        "vlm"
+      ],
+      "builds_on": [
+        "code-as-policies"
+      ],
+      "why_it_matters": "LLM-written code composes 3D affordance/avoidance voxel maps that a motion planner follows.",
+      "viz_idea": "3D voxel heatmaps summing (attract - avoid) and a trajectory sliding down the gradient.",
+      "scene": null
+    },
+    {
+      "id": "voyager",
+      "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+      "year": 2023,
+      "venue": "TMLR 2024",
+      "authors": "Wang et al. (NVIDIA, Caltech)",
+      "arxiv": "2305.16291",
+      "url": "https://arxiv.org/abs/2305.16291",
+      "domain": "embodied-ai",
+      "cluster": "llm-planning-grounding",
+      "tags": [
+        "lifelong-learning",
+        "skill-library",
+        "minecraft"
+      ],
+      "builds_on": [
+        "code-as-policies"
+      ],
+      "why_it_matters": "GPT-4 agent in Minecraft that grows a reusable skill library through an automatic curriculum.",
+      "viz_idea": "Skill library graph growing node by node as the tech tree unlocks.",
+      "scene": null
+    },
+    {
+      "id": "ai2-thor",
+      "title": "AI2-THOR: An Interactive 3D Environment for Visual AI",
+      "year": 2017,
+      "venue": "arXiv",
+      "authors": "Kolve et al. (AI2)",
+      "arxiv": "1712.05474",
+      "url": "https://arxiv.org/abs/1712.05474",
+      "domain": "embodied-ai",
+      "cluster": "navigation-and-simulators",
+      "tags": [
+        "simulator",
+        "interactive"
+      ],
+      "builds_on": [],
+      "why_it_matters": "Interactive household simulator that underlies many embodied benchmarks.",
+      "viz_idea": "Room assembling from object meshes, each with state toggles (open/closed, on/off).",
+      "scene": null
+    },
+    {
+      "id": "alfred",
+      "title": "ALFRED: A Benchmark for Interpreting Grounded Instructions for Everyday Tasks",
+      "year": 2020,
+      "venue": "CVPR 2020",
+      "authors": "Shridhar et al.",
+      "arxiv": "1912.01734",
+      "url": "https://arxiv.org/abs/1912.01734",
+      "domain": "embodied-ai",
+      "cluster": "navigation-and-simulators",
+      "tags": [
+        "benchmark",
+        "long-horizon",
+        "instruction-following"
+      ],
+      "builds_on": [
+        "ai2-thor"
+      ],
+      "why_it_matters": "Long-horizon household instruction-following benchmark in AI2-THOR.",
+      "viz_idea": "Goal decomposed into a timeline of sub-goals with state changes.",
+      "scene": null
+    },
+    {
+      "id": "dd-ppo",
+      "title": "DD-PPO: Learning Near-Perfect PointGoal Navigators from 2.5 Billion Frames",
+      "year": 2019,
+      "venue": "ICLR 2020",
+      "authors": "Wijmans et al.",
+      "arxiv": "1911.00357",
+      "url": "https://arxiv.org/abs/1911.00357",
+      "domain": "embodied-ai",
+      "cluster": "navigation-and-simulators",
+      "tags": [
+        "distributed-rl",
+        "pointnav"
+      ],
+      "builds_on": [
+        "habitat",
+        "ppo"
+      ],
+      "why_it_matters": "Decentralized distributed PPO reached near-perfect PointNav after 2.5B frames.",
+      "viz_idea": "Success-rate curve vs frames on a log axis climbing toward 100%.",
+      "scene": null
+    },
+    {
+      "id": "habitat",
+      "title": "Habitat: A Platform for Embodied AI Research",
+      "year": 2019,
+      "venue": "ICCV 2019",
+      "authors": "Savva et al. (FAIR)",
+      "arxiv": "1904.01201",
+      "url": "https://arxiv.org/abs/1904.01201",
+      "domain": "embodied-ai",
+      "cluster": "navigation-and-simulators",
+      "tags": [
+        "simulator",
+        "fast-rendering",
+        "pointnav"
+      ],
+      "builds_on": [
+        "ai2-thor"
+      ],
+      "why_it_matters": "Thousands-of-FPS photorealistic simulator that made large-scale embodied RL practical.",
+      "viz_idea": "FPS counter racing upward as many agents render in parallel.",
+      "scene": null
+    },
+    {
+      "id": "vln-r2r",
+      "title": "Vision-and-Language Navigation: Interpreting Visually-Grounded Navigation Instructions in Real Environments",
+      "year": 2018,
+      "venue": "CVPR 2018",
+      "authors": "Anderson et al.",
+      "arxiv": "1711.07280",
+      "url": "https://arxiv.org/abs/1711.07280",
+      "domain": "embodied-ai",
+      "cluster": "navigation-and-simulators",
+      "tags": [
+        "vln",
+        "benchmark"
+      ],
+      "builds_on": [],
+      "why_it_matters": "Introduced the Room-to-Room benchmark and the VLN task.",
+      "viz_idea": "Navigation graph over a house with instruction words lighting up as nodes are visited.",
+      "scene": null
+    },
+    {
+      "id": "gemini-robotics-1-5",
+      "title": "Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer",
+      "year": 2025,
+      "venue": "arXiv",
+      "authors": "Gemini Robotics Team (Google DeepMind)",
+      "arxiv": "2510.03342",
+      "url": "https://arxiv.org/abs/2510.03342",
+      "domain": "embodied-ai",
+      "cluster": "vla-foundation-models",
+      "tags": [
+        "thinking-vla",
+        "motion-transfer",
+        "cross-embodiment"
+      ],
+      "builds_on": [
+        "gemini-robotics"
+      ],
+      "why_it_matters": "VLA that 'thinks before acting' and transfers motions across embodiments.",
+      "viz_idea": "Interleaved thought bubbles and action segments on a timeline, one policy driving three different robots.",
+      "scene": null
+    },
+    {
+      "id": "gemini-robotics",
+      "title": "Gemini Robotics: Bringing AI into the Physical World",
+      "year": 2025,
+      "venue": "arXiv",
+      "authors": "Gemini Robotics Team (Google DeepMind)",
+      "arxiv": "2503.20020",
+      "url": "https://arxiv.org/abs/2503.20020",
+      "domain": "embodied-ai",
+      "cluster": "vla-foundation-models",
+      "tags": [
+        "vla",
+        "embodied-reasoning"
+      ],
+      "builds_on": [
+        "rt-2"
+      ],
+      "why_it_matters": "Builds a VLA and an embodied-reasoning model (ER) on Gemini 2.0.",
+      "viz_idea": "3D pointing and grasp prediction overlaid on a scene, then actions streaming out.",
+      "scene": null
+    },
+    {
+      "id": "gr00t-n1",
+      "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+      "year": 2025,
+      "venue": "arXiv",
+      "authors": "NVIDIA",
+      "arxiv": "2503.14734",
+      "url": "https://arxiv.org/abs/2503.14734",
+      "domain": "embodied-ai",
+      "cluster": "vla-foundation-models",
+      "tags": [
+        "humanoid",
+        "dual-system",
+        "synthetic-data"
+      ],
+      "builds_on": [
+        "pi0"
+      ],
+      "why_it_matters": "Dual-system (System 2 VLM + System 1 diffusion transformer) humanoid foundation model trained on a data pyramid of real, synthetic and human video.",
+      "viz_idea": "Data pyramid (web video / sim / real) feeding a slow-thinking and fast-acting pair of modules.",
+      "scene": null
+    },
+    {
+      "id": "octo",
+      "title": "Octo: An Open-Source Generalist Robot Policy",
+      "year": 2024,
+      "venue": "RSS 2024",
+      "authors": "Octo Model Team",
+      "arxiv": "2405.12213",
+      "url": "https://arxiv.org/abs/2405.12213",
+      "domain": "embodied-ai",
+      "cluster": "vla-foundation-models",
+      "tags": [
+        "open-source",
+        "diffusion-head",
+        "cross-embodiment"
+      ],
+      "builds_on": [
+        "open-x-embodiment",
+        "diffusion-policy"
+      ],
+      "why_it_matters": "Open transformer policy with a diffusion action head, designed for fast fine-tuning to new robots.",
+      "viz_idea": "Modular token blocks: tasks, observations, readout tokens feeding a diffusion head.",
+      "scene": null
+    },
+    {
+      "id": "open-x-embodiment",
+      "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
+      "year": 2023,
+      "venue": "ICRA 2024",
+      "authors": "Open X-Embodiment Collaboration",
+      "arxiv": "2310.08864",
+      "url": "https://arxiv.org/abs/2310.08864",
+      "domain": "embodied-ai",
+      "cluster": "vla-foundation-models",
+      "tags": [
+        "dataset",
+        "cross-embodiment"
+      ],
+      "builds_on": [
+        "rt-1",
+        "rt-2"
+      ],
+      "why_it_matters": "Pooled 1M+ trajectories from 22 robot types and showed positive transfer across embodiments.",
+      "viz_idea": "22 robot silhouettes pouring data streams into a single shared policy.",
+      "scene": null
+    },
+    {
+      "id": "openvla",
+      "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+      "year": 2024,
+      "venue": "CoRL 2024",
+      "authors": "Kim et al. (Stanford, Berkeley, TRI)",
+      "arxiv": "2406.09246",
+      "url": "https://arxiv.org/abs/2406.09246",
+      "domain": "embodied-ai",
+      "cluster": "vla-foundation-models",
+      "tags": [
+        "vla",
+        "open-source",
+        "lora"
+      ],
+      "builds_on": [
+        "rt-2",
+        "open-x-embodiment"
+      ],
+      "why_it_matters": "7B open VLA (Llama 2 + DINOv2/SigLIP) that beat the 55B RT-2-X with 7x fewer parameters.",
+      "viz_idea": "Two vision encoders fusing, projected into Llama, size comparison bars vs RT-2-X.",
+      "scene": null
+    },
+    {
+      "id": "pi0-5",
+      "title": "π0.5: a Vision-Language-Action Model with Open-World Generalization",
+      "year": 2025,
+      "venue": "CoRL 2025",
+      "authors": "Physical Intelligence",
+      "arxiv": "2504.16054",
+      "url": "https://arxiv.org/abs/2504.16054",
+      "domain": "embodied-ai",
+      "cluster": "vla-foundation-models",
+      "tags": [
+        "vla",
+        "co-training",
+        "open-world"
+      ],
+      "builds_on": [
+        "pi0"
+      ],
+      "why_it_matters": "Co-training on heterogeneous data lets a VLA clean up entirely unseen homes.",
+      "viz_idea": "Hierarchy: high-level subtask text decoded, then low-level flow actions, in an unseen kitchen map.",
+      "scene": null
+    },
+    {
+      "id": "pi0-7",
+      "title": "π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities",
+      "year": 2026,
+      "venue": "arXiv",
+      "authors": "Physical Intelligence",
+      "arxiv": "2604.15483",
+      "url": "https://arxiv.org/abs/2604.15483",
+      "domain": "embodied-ai",
+      "cluster": "vla-foundation-models",
+      "tags": [
+        "vla",
+        "steerability"
+      ],
+      "builds_on": [
+        "pi0-5",
+        "pi-star-0-6"
+      ],
+      "why_it_matters": "Next π generation, framed around steerability and emergent capabilities.",
+      "viz_idea": "Same scene, different steering prompts, diverging action trajectories.",
+      "scene": null
+    },
+    {
+      "id": "pi0",
+      "title": "π0: A Vision-Language-Action Flow Model for General Robot Control",
+      "year": 2024,
+      "venue": "RSS 2025",
+      "authors": "Black et al. (Physical Intelligence)",
+      "arxiv": "2410.24164",
+      "url": "https://arxiv.org/abs/2410.24164",
+      "domain": "embodied-ai",
+      "cluster": "vla-foundation-models",
+      "tags": [
+        "vla",
+        "flow-matching",
+        "action-expert"
+      ],
+      "builds_on": [
+        "openvla",
+        "diffusion-policy"
+      ],
+      "why_it_matters": "Adds a flow-matching action expert to a VLM for 50 Hz continuous, dexterous control.",
+      "viz_idea": "Noise vectors flowing along a learned velocity field into a smooth action chunk.",
+      "scene": null
+    },
+    {
+      "id": "rt-1",
+      "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
+      "year": 2022,
+      "venue": "RSS 2023",
+      "authors": "Brohan et al. (Google)",
+      "arxiv": "2212.06817",
+      "url": "https://arxiv.org/abs/2212.06817",
+      "domain": "embodied-ai",
+      "cluster": "vla-foundation-models",
+      "tags": [
+        "transformer",
+        "tokenized-actions",
+        "large-scale-data"
+      ],
+      "builds_on": [
+        "saycan"
+      ],
+      "why_it_matters": "Showed a single transformer trained on 130k real demos generalizes across 700+ tasks.",
+      "viz_idea": "Image + instruction flow through FiLM-EfficientNet into TokenLearner tokens, out come discretized action bins.",
+      "scene": null
+    },
+    {
+      "id": "rt-2",
+      "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+      "year": 2023,
+      "venue": "CoRL 2023",
+      "authors": "Brohan et al. (Google DeepMind)",
+      "arxiv": "2307.15818",
+      "url": "https://arxiv.org/abs/2307.15818",
+      "domain": "embodied-ai",
+      "cluster": "vla-foundation-models",
+      "tags": [
+        "vla",
+        "vlm",
+        "tokenized-actions"
+      ],
+      "builds_on": [
+        "rt-1",
+        "palm-e"
+      ],
+      "why_it_matters": "Coined 'VLA': co-fine-tunes a web-scale VLM to emit robot actions as text tokens.",
+      "viz_idea": "Action vector -> integers -> string tokens, appended to the VLM vocabulary.",
+      "scene": null
+    },
+    {
+      "id": "cosmos-policy",
+      "title": "Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning",
+      "year": 2026,
+      "venue": "arXiv",
+      "authors": "NVIDIA",
+      "arxiv": "2601.16163",
+      "url": "https://arxiv.org/abs/2601.16163",
+      "domain": "embodied-ai",
+      "cluster": "world-models",
+      "tags": [
+        "world-action-model",
+        "video-model"
+      ],
+      "builds_on": [
+        "video-generators-robot-policies"
+      ],
+      "why_it_matters": "Fine-tunes a pretrained video world model into a policy that also plans.",
+      "viz_idea": "Video latents and action latents denoised jointly.",
+      "scene": null
+    },
+    {
+      "id": "dreamer",
+      "title": "Dream to Control: Learning Behaviors by Latent Imagination",
+      "year": 2019,
+      "venue": "ICLR 2020",
+      "authors": "Hafner et al.",
+      "arxiv": "1912.01603",
+      "url": "https://arxiv.org/abs/1912.01603",
+      "domain": "embodied-ai",
+      "cluster": "world-models",
+      "tags": [
+        "rssm",
+        "latent-imagination"
+      ],
+      "builds_on": [
+        "world-models"
+      ],
+      "why_it_matters": "Learns behaviours by backpropagating value gradients through imagined latent trajectories.",
+      "viz_idea": "Latent state tree branching into imagined futures with value gradients flowing back.",
+      "scene": null
+    },
+    {
+      "id": "dreamerv3",
+      "title": "Mastering Diverse Domains through World Models (DreamerV3)",
+      "year": 2023,
+      "venue": "Nature 2025",
+      "authors": "Hafner et al.",
+      "arxiv": "2301.04104",
+      "url": "https://arxiv.org/abs/2301.04104",
+      "domain": "embodied-ai",
+      "cluster": "world-models",
+      "tags": [
+        "rssm",
+        "symlog",
+        "minecraft-diamond"
+      ],
+      "builds_on": [
+        "dreamer"
+      ],
+      "why_it_matters": "One fixed set of hyperparameters across 150+ tasks; first to collect Minecraft diamonds from scratch.",
+      "viz_idea": "symlog transform squashing a wide-range reward axis.",
+      "scene": null
+    },
+    {
+      "id": "dreamzero",
+      "title": "DreamZero: World Action Models are Zero-shot Policies",
+      "year": 2026,
+      "venue": "arXiv",
+      "authors": "NVIDIA",
+      "arxiv": "2602.15922",
+      "url": "https://arxiv.org/abs/2602.15922",
+      "domain": "embodied-ai",
+      "cluster": "world-models",
+      "tags": [
+        "world-action-model",
+        "zero-shot"
+      ],
+      "builds_on": [
+        "cosmos-policy"
+      ],
+      "why_it_matters": "Claims world-action models generalize zero-shot as policies.",
+      "viz_idea": "World model imagination and action stream sharing one backbone.",
+      "scene": null
+    },
+    {
+      "id": "genie",
+      "title": "Genie: Generative Interactive Environments",
+      "year": 2024,
+      "venue": "ICML 2024",
+      "authors": "Bruce et al. (Google DeepMind)",
+      "arxiv": "2402.15391",
+      "url": "https://arxiv.org/abs/2402.15391",
+      "domain": "embodied-ai",
+      "cluster": "world-models",
+      "tags": [
+        "latent-actions",
+        "video-tokenizer"
+      ],
+      "builds_on": [
+        "world-models"
+      ],
+      "why_it_matters": "Learns a latent action space from unlabelled video, yielding playable worlds.",
+      "viz_idea": "Unlabelled frame pairs -> VQ latent action codebook of 8 buttons.",
+      "scene": null
+    },
+    {
+      "id": "unisim",
+      "title": "Learning Interactive Real-World Simulators (UniSim)",
+      "year": 2023,
+      "venue": "ICLR 2024",
+      "authors": "Yang et al.",
+      "arxiv": "2310.06114",
+      "url": "https://arxiv.org/abs/2310.06114",
+      "domain": "embodied-ai",
+      "cluster": "world-models",
+      "tags": [
+        "video-generation",
+        "simulator"
+      ],
+      "builds_on": [
+        "world-models"
+      ],
+      "why_it_matters": "Action-conditioned video model used as a learned simulator to train policies.",
+      "viz_idea": "Action arrows conditioning a stack of predicted frames.",
+      "scene": null
+    },
+    {
+      "id": "v-jepa-2",
+      "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+      "year": 2025,
+      "venue": "arXiv",
+      "authors": "Assran et al. (Meta FAIR)",
+      "arxiv": "2506.09985",
+      "url": "https://arxiv.org/abs/2506.09985",
+      "domain": "embodied-ai",
+      "cluster": "world-models",
+      "tags": [
+        "jepa",
+        "latent-prediction",
+        "planning"
+      ],
+      "builds_on": [
+        "world-models"
+      ],
+      "why_it_matters": "Predict in representation space, not pixels; a small action-conditioned head enables zero-shot robot planning.",
+      "viz_idea": "Masked video patches predicted in embedding space; MPC rollouts in latent space.",
+      "scene": null
+    },
+    {
+      "id": "video-generators-robot-policies",
+      "title": "Video Generators are Robot Policies",
+      "year": 2025,
+      "venue": "arXiv",
+      "authors": "Liang et al.",
+      "arxiv": "2508.00795",
+      "url": "https://arxiv.org/abs/2508.00795",
+      "domain": "embodied-ai",
+      "cluster": "world-models",
+      "tags": [
+        "video-policy",
+        "world-action-model"
+      ],
+      "builds_on": [
+        "unisim"
+      ],
+      "why_it_matters": "Argues video generation pretraining can directly serve as a policy backbone.",
+      "viz_idea": "Generated future frames with an action decoder reading off them.",
+      "scene": null
+    },
+    {
+      "id": "world-models",
+      "title": "World Models",
+      "year": 2018,
+      "venue": "NeurIPS 2018",
+      "authors": "Ha, Schmidhuber",
+      "arxiv": "1803.10122",
+      "url": "https://arxiv.org/abs/1803.10122",
+      "domain": "embodied-ai",
+      "cluster": "world-models",
+      "tags": [
+        "vae",
+        "mdn-rnn",
+        "dreaming"
+      ],
+      "builds_on": [],
+      "why_it_matters": "V-M-C: compress with a VAE, predict with an MDN-RNN, act with a tiny controller, even inside the dream.",
+      "viz_idea": "Three boxes V, M, C; then the agent training inside its own hallucinated rollouts.",
+      "scene": null
+    },
+    {
+      "id": "cql",
+      "title": "Conservative Q-Learning for Offline Reinforcement Learning",
+      "year": 2020,
+      "venue": "NeurIPS 2020",
+      "authors": "Kumar, Zhou, Tucker, Levine",
+      "arxiv": "2006.04779",
+      "url": "https://arxiv.org/abs/2006.04779",
+      "domain": "robot-rl",
+      "cluster": "offline-rl",
+      "tags": [
+        "conservatism",
+        "q-learning"
+      ],
+      "builds_on": [
+        "sac"
+      ],
+      "why_it_matters": "Push down Q on out-of-distribution actions so offline policies don't exploit extrapolation errors.",
+      "viz_idea": "True Q vs learned Q curve; CQL lowering the curve outside the data support.",
+      "scene": null
+    },
+    {
+      "id": "decision-transformer",
+      "title": "Decision Transformer: Reinforcement Learning via Sequence Modeling",
+      "year": 2021,
+      "venue": "NeurIPS 2021",
+      "authors": "Chen et al.",
+      "arxiv": "2106.01345",
+      "url": "https://arxiv.org/abs/2106.01345",
+      "domain": "robot-rl",
+      "cluster": "offline-rl",
+      "tags": [
+        "sequence-modeling",
+        "return-conditioning"
+      ],
+      "builds_on": [],
+      "why_it_matters": "RL as conditional sequence modelling over (return-to-go, state, action) tokens.",
+      "viz_idea": "Token stream R, s, a, R, s, a with causal attention arcs.",
+      "scene": null
+    },
+    {
+      "id": "iql",
+      "title": "Offline Reinforcement Learning with Implicit Q-Learning",
+      "year": 2021,
+      "venue": "ICLR 2022",
+      "authors": "Kostrikov, Nair, Levine",
+      "arxiv": "2110.06169",
+      "url": "https://arxiv.org/abs/2110.06169",
+      "domain": "robot-rl",
+      "cluster": "offline-rl",
+      "tags": [
+        "expectile-regression",
+        "in-sample"
+      ],
+      "builds_on": [
+        "cql"
+      ],
+      "why_it_matters": "Never queries unseen actions: expectile regression on in-sample values.",
+      "viz_idea": "Expectile tau sliding from mean toward max of a value distribution.",
+      "scene": null
+    },
+    {
+      "id": "daydreamer",
+      "title": "DayDreamer: World Models for Physical Robot Learning",
+      "year": 2022,
+      "venue": "CoRL 2022",
+      "authors": "Wu, Escontrela, Hafner, Goldberg, Abbeel",
+      "arxiv": "2206.14176",
+      "url": "https://arxiv.org/abs/2206.14176",
+      "domain": "robot-rl",
+      "cluster": "real-world-rl",
+      "tags": [
+        "world-models",
+        "real-robot"
+      ],
+      "builds_on": [
+        "dreamer"
+      ],
+      "why_it_matters": "Dreamer learns quadruped walking on hardware in ~1 hour, no simulator.",
+      "viz_idea": "Clock ticking alongside a real-robot reward curve rising.",
+      "scene": null
+    },
+    {
+      "id": "hil-serl",
+      "title": "Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning",
+      "year": 2024,
+      "venue": "Science Robotics 2025",
+      "authors": "Luo, Xu, Wu, Levine",
+      "arxiv": "2410.21845",
+      "url": "https://arxiv.org/abs/2410.21845",
+      "domain": "robot-rl",
+      "cluster": "real-world-rl",
+      "tags": [
+        "human-in-the-loop",
+        "real-robot"
+      ],
+      "builds_on": [
+        "serl"
+      ],
+      "why_it_matters": "Human corrections + RL reach near-perfect success on precise contact-rich tasks in 1-2.5 hours.",
+      "viz_idea": "Interventions as spikes on a timeline, success-rate curve converging to 100%.",
+      "scene": null
+    },
+    {
+      "id": "pi-star-0-6",
+      "title": "π*0.6: a VLA That Learns From Experience",
+      "year": 2025,
+      "venue": "RSS 2026",
+      "authors": "Physical Intelligence",
+      "arxiv": "2511.14759",
+      "url": "https://arxiv.org/abs/2511.14759",
+      "domain": "robot-rl",
+      "cluster": "real-world-rl",
+      "tags": [
+        "vla",
+        "rl-fine-tuning",
+        "advantage-conditioning"
+      ],
+      "builds_on": [
+        "pi0-5",
+        "hil-serl"
+      ],
+      "why_it_matters": "RECAP: advantage-conditioned RL from autonomous rollouts and corrections improves a VLA's throughput on real tasks.",
+      "viz_idea": "Rollouts labelled by an advantage value, policy conditioned on 'good' token.",
+      "scene": null
+    },
+    {
+      "id": "serl",
+      "title": "SERL: A Software Suite for Sample-Efficient Robotic Reinforcement Learning",
+      "year": 2024,
+      "venue": "ICRA 2024",
+      "authors": "Luo et al. (Berkeley)",
+      "arxiv": "2401.16013",
+      "url": "https://arxiv.org/abs/2401.16013",
+      "domain": "robot-rl",
+      "cluster": "real-world-rl",
+      "tags": [
+        "sample-efficiency",
+        "open-source"
+      ],
+      "builds_on": [
+        "sac"
+      ],
+      "why_it_matters": "Packaged recipe for real-world manipulation RL in under an hour per task.",
+      "viz_idea": "Actor and learner processes exchanging transitions over a replay buffer.",
+      "scene": null
+    },
+    {
+      "id": "eureka",
+      "title": "Eureka: Human-Level Reward Design via Coding Large Language Models",
+      "year": 2023,
+      "venue": "ICLR 2024",
+      "authors": "Ma et al. (NVIDIA, UPenn)",
+      "arxiv": "2310.12931",
+      "url": "https://arxiv.org/abs/2310.12931",
+      "domain": "robot-rl",
+      "cluster": "reward-design",
+      "tags": [
+        "llm",
+        "reward-code",
+        "evolutionary-search"
+      ],
+      "builds_on": [
+        "legged-gym",
+        "code-as-policies"
+      ],
+      "why_it_matters": "GPT-4 writes and evolves reward functions that beat expert-written ones.",
+      "viz_idea": "Reward code mutating across generations, fitness bars climbing.",
+      "scene": null
+    },
+    {
+      "id": "her",
+      "title": "Hindsight Experience Replay",
+      "year": 2017,
+      "venue": "NeurIPS 2017",
+      "authors": "Andrychowicz et al. (OpenAI)",
+      "arxiv": "1707.01495",
+      "url": "https://arxiv.org/abs/1707.01495",
+      "domain": "robot-rl",
+      "cluster": "reward-design",
+      "tags": [
+        "sparse-reward",
+        "goal-relabelling"
+      ],
+      "builds_on": [
+        "ddpg"
+      ],
+      "why_it_matters": "Relabel failures as successes for the goal you actually reached.",
+      "viz_idea": "A missed target sliding to where the puck landed, turning a fail into a success.",
+      "scene": null
+    },
+    {
+      "id": "ddpg",
+      "title": "Continuous Control with Deep Reinforcement Learning (DDPG)",
+      "year": 2015,
+      "venue": "ICLR 2016",
+      "authors": "Lillicrap et al.",
+      "arxiv": "1509.02971",
+      "url": "https://arxiv.org/abs/1509.02971",
+      "domain": "robot-rl",
+      "cluster": "rl-algorithms",
+      "tags": [
+        "actor-critic",
+        "off-policy",
+        "continuous-control"
+      ],
+      "builds_on": [],
+      "why_it_matters": "Brought DQN-style off-policy learning to continuous action spaces.",
+      "viz_idea": "Critic Q-surface with the actor's action climbing its gradient.",
+      "scene": null
+    },
+    {
+      "id": "ppo",
+      "title": "Proximal Policy Optimization Algorithms",
+      "year": 2017,
+      "venue": "arXiv",
+      "authors": "Schulman et al.",
+      "arxiv": "1707.06347",
+      "url": "https://arxiv.org/abs/1707.06347",
+      "domain": "robot-rl",
+      "cluster": "rl-algorithms",
+      "tags": [
+        "policy-gradient",
+        "clipping"
+      ],
+      "builds_on": [
+        "trpo"
+      ],
+      "why_it_matters": "Clipped surrogate objective: TRPO's stability with first-order simplicity; default for sim-to-real locomotion.",
+      "viz_idea": "The clipped objective plotted vs ratio r, for positive and negative advantage.",
+      "scene": null
+    },
+    {
+      "id": "qt-opt",
+      "title": "QT-Opt: Scalable Deep RL for Vision-Based Robotic Manipulation",
+      "year": 2018,
+      "venue": "CoRL 2018",
+      "authors": "Kalashnikov et al. (Google)",
+      "arxiv": "1806.10293",
+      "url": "https://arxiv.org/abs/1806.10293",
+      "domain": "robot-rl",
+      "cluster": "rl-algorithms",
+      "tags": [
+        "q-learning",
+        "grasping",
+        "large-scale"
+      ],
+      "builds_on": [
+        "ddpg"
+      ],
+      "why_it_matters": "580k real grasp attempts across a robot farm; Q-learning with CEM action selection.",
+      "viz_idea": "Cross-entropy method sampling actions, refitting a Gaussian, converging on the best grasp.",
+      "scene": null
+    },
+    {
+      "id": "sac",
+      "title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep RL with a Stochastic Actor",
+      "year": 2018,
+      "venue": "ICML 2018",
+      "authors": "Haarnoja et al.",
+      "arxiv": "1801.01290",
+      "url": "https://arxiv.org/abs/1801.01290",
+      "domain": "robot-rl",
+      "cluster": "rl-algorithms",
+      "tags": [
+        "max-entropy",
+        "off-policy"
+      ],
+      "builds_on": [
+        "ddpg"
+      ],
+      "why_it_matters": "Entropy-regularized off-policy actor-critic: sample-efficient and robust, the real-robot RL workhorse.",
+      "viz_idea": "Policy distribution widening/narrowing as temperature alpha changes.",
+      "scene": null
+    },
+    {
+      "id": "trpo",
+      "title": "Trust Region Policy Optimization",
+      "year": 2015,
+      "venue": "ICML 2015",
+      "authors": "Schulman et al.",
+      "arxiv": "1502.05477",
+      "url": "https://arxiv.org/abs/1502.05477",
+      "domain": "robot-rl",
+      "cluster": "rl-algorithms",
+      "tags": [
+        "policy-gradient",
+        "trust-region"
+      ],
+      "builds_on": [],
+      "why_it_matters": "Monotonic-improvement policy updates via a KL trust region.",
+      "viz_idea": "Policy step constrained inside a KL ball on a surrogate-objective landscape.",
+      "scene": null
+    },
+    {
+      "id": "anymal-hwangbo",
+      "title": "Learning Agile and Dynamic Motor Skills for Legged Robots",
+      "year": 2019,
+      "venue": "Science Robotics 2019",
+      "authors": "Hwangbo et al. (ETH Zurich)",
+      "arxiv": "1901.08652",
+      "url": "https://arxiv.org/abs/1901.08652",
+      "domain": "robot-rl",
+      "cluster": "sim-to-real",
+      "tags": [
+        "legged",
+        "actuator-network"
+      ],
+      "builds_on": [
+        "trpo"
+      ],
+      "why_it_matters": "Learned actuator network closed the sim-to-real gap for ANYmal locomotion.",
+      "viz_idea": "Sim box with a learned actuator MLP plugged between policy and rigid-body physics.",
+      "scene": null
+    },
+    {
+      "id": "dactyl",
+      "title": "Learning Dexterous In-Hand Manipulation",
+      "year": 2018,
+      "venue": "IJRR 2020",
+      "authors": "OpenAI",
+      "arxiv": "1808.00177",
+      "url": "https://arxiv.org/abs/1808.00177",
+      "domain": "robot-rl",
+      "cluster": "sim-to-real",
+      "tags": [
+        "dexterous",
+        "domain-randomization",
+        "ppo"
+      ],
+      "builds_on": [
+        "domain-randomization",
+        "ppo"
+      ],
+      "why_it_matters": "Sim-only PPO with heavy randomization reorients a block on a real Shadow hand.",
+      "viz_idea": "Distribution of physics parameters widening; policy staying robust across it.",
+      "scene": null
+    },
+    {
+      "id": "domain-randomization",
+      "title": "Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World",
+      "year": 2017,
+      "venue": "IROS 2017",
+      "authors": "Tobin et al.",
+      "arxiv": "1703.06907",
+      "url": "https://arxiv.org/abs/1703.06907",
+      "domain": "robot-rl",
+      "cluster": "sim-to-real",
+      "tags": [
+        "domain-randomization"
+      ],
+      "builds_on": [],
+      "why_it_matters": "Randomize rendering enough and reality looks like just another variation.",
+      "viz_idea": "A scene re-texturing wildly each frame, with the real photo sliding in as one more sample.",
+      "scene": null
+    },
+    {
+      "id": "lee-terrain-2020",
+      "title": "Learning Quadrupedal Locomotion over Challenging Terrain",
+      "year": 2020,
+      "venue": "Science Robotics 2020",
+      "authors": "Lee et al. (ETH Zurich)",
+      "arxiv": "2010.11251",
+      "url": "https://arxiv.org/abs/2010.11251",
+      "domain": "robot-rl",
+      "cluster": "sim-to-real",
+      "tags": [
+        "legged",
+        "teacher-student",
+        "proprioception"
+      ],
+      "builds_on": [
+        "anymal-hwangbo"
+      ],
+      "why_it_matters": "Privileged teacher -> proprioceptive student distillation for blind robust locomotion.",
+      "viz_idea": "Teacher with terrain map distilling into a student that only feels joint history.",
+      "scene": null
+    },
+    {
+      "id": "legged-gym",
+      "title": "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning",
+      "year": 2021,
+      "venue": "CoRL 2021",
+      "authors": "Rudin et al. (ETH Zurich, NVIDIA)",
+      "arxiv": "2109.11978",
+      "url": "https://arxiv.org/abs/2109.11978",
+      "domain": "robot-rl",
+      "cluster": "sim-to-real",
+      "tags": [
+        "gpu-simulation",
+        "isaac-gym",
+        "curriculum"
+      ],
+      "builds_on": [
+        "ppo"
+      ],
+      "why_it_matters": "Thousands of GPU-parallel robots learn to walk in minutes; game-inspired terrain curriculum.",
+      "viz_idea": "Grid of 4096 tiny robots, terrain difficulty rising per-robot as they succeed.",
+      "scene": null
+    },
+    {
+      "id": "rma",
+      "title": "RMA: Rapid Motor Adaptation for Legged Robots",
+      "year": 2021,
+      "venue": "RSS 2021",
+      "authors": "Kumar, Fu, Pathak, Malik",
+      "arxiv": "2107.04034",
+      "url": "https://arxiv.org/abs/2107.04034",
+      "domain": "robot-rl",
+      "cluster": "sim-to-real",
+      "tags": [
+        "adaptation",
+        "legged",
+        "extrinsics"
+      ],
+      "builds_on": [
+        "lee-terrain-2020"
+      ],
+      "why_it_matters": "Online estimate of environment extrinsics from history lets the policy adapt in fractions of a second.",
+      "viz_idea": "Latent extrinsics vector updating in real time as the floor changes.",
+      "scene": null
+    },
+    {
+      "id": "rubiks-cube",
+      "title": "Solving Rubik's Cube with a Robot Hand",
+      "year": 2019,
+      "venue": "arXiv",
+      "authors": "OpenAI",
+      "arxiv": "1910.07113",
+      "url": "https://arxiv.org/abs/1910.07113",
+      "domain": "robot-rl",
+      "cluster": "sim-to-real",
+      "tags": [
+        "automatic-domain-randomization",
+        "dexterous"
+      ],
+      "builds_on": [
+        "dactyl"
+      ],
+      "why_it_matters": "Automatic Domain Randomization grows the randomization range as the policy improves.",
+      "viz_idea": "Parameter ranges expanding outward like rings whenever performance crosses a threshold.",
+      "scene": null
+    },
+    {
+      "id": "swift-drone-racing",
+      "title": "Champion-level Drone Racing Using Deep Reinforcement Learning (Swift)",
+      "year": 2023,
+      "venue": "Nature 2023",
+      "authors": "Kaufmann et al. (UZH)",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41586-023-06419-4",
+      "domain": "robot-rl",
+      "cluster": "sim-to-real",
+      "tags": [
+        "drones",
+        "ppo",
+        "residual-models"
+      ],
+      "builds_on": [
+        "ppo"
+      ],
+      "why_it_matters": "First autonomous system to beat human world champions in a real physical sport. DOI: 10.1038/s41586-023-06419-4",
+      "viz_idea": "Race track with the RL drone's trajectory vs the human champion's, lap times ticking.",
+      "scene": null
+    },
+    {
+      "id": "deep-compression",
+      "title": "Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding",
+      "year": 2015,
+      "venue": "ICLR 2016",
+      "authors": "Han, Mao, Dally",
+      "arxiv": "1510.00149",
+      "url": "https://arxiv.org/abs/1510.00149",
+      "domain": "tinyml",
+      "cluster": "compression-quantization",
+      "tags": [
+        "pruning",
+        "quantization",
+        "huffman"
+      ],
+      "builds_on": [],
+      "why_it_matters": "Three-stage pipeline shrinking networks 35-49x with no accuracy loss.",
+      "viz_idea": "Weight matrix: zeros knocked out, remaining values snapping to k-means centroids, then Huffman bits.",
+      "scene": null
+    },
+    {
+      "id": "distillation",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "year": 2015,
+      "venue": "NeurIPS DL Workshop 2014",
+      "authors": "Hinton, Vinyals, Dean",
+      "arxiv": "1503.02531",
+      "url": "https://arxiv.org/abs/1503.02531",
+      "domain": "tinyml",
+      "cluster": "compression-quantization",
+      "tags": [
+        "knowledge-distillation"
+      ],
+      "builds_on": [],
+      "why_it_matters": "Soft targets from a big teacher train a small student.",
+      "viz_idea": "Softmax with temperature T flattening; dark knowledge appearing in the small bars.",
+      "scene": null
+    },
+    {
+      "id": "integer-quantization",
+      "title": "Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference",
+      "year": 2017,
+      "venue": "CVPR 2018",
+      "authors": "Jacob et al. (Google)",
+      "arxiv": "1712.05877",
+      "url": "https://arxiv.org/abs/1712.05877",
+      "domain": "tinyml",
+      "cluster": "compression-quantization",
+      "tags": [
+        "int8",
+        "quantization-aware-training"
+      ],
+      "builds_on": [],
+      "why_it_matters": "The affine int8 scheme (scale + zero-point) behind TFLite and nearly all MCU deployment.",
+      "viz_idea": "Real number line mapped onto int8 ticks via r = S(q - Z).",
+      "scene": null
+    },
+    {
+      "id": "lottery-ticket",
+      "title": "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks",
+      "year": 2018,
+      "venue": "ICLR 2019",
+      "authors": "Frankle, Carbin",
+      "arxiv": "1803.03635",
+      "url": "https://arxiv.org/abs/1803.03635",
+      "domain": "tinyml",
+      "cluster": "compression-quantization",
+      "tags": [
+        "pruning",
+        "sparsity"
+      ],
+      "builds_on": [
+        "deep-compression"
+      ],
+      "why_it_matters": "Dense nets contain sparse subnetworks that train to full accuracy from their original init.",
+      "viz_idea": "Network edges fading out over pruning rounds; a winning sparse ticket remains.",
+      "scene": null
+    },
+    {
+      "id": "pulp-dronet",
+      "title": "A 64mW DNN-based Visual Navigation Engine for Autonomous Nano-Drones",
+      "year": 2018,
+      "venue": "IEEE IoT Journal 2019",
+      "authors": "Palossi et al. (ETH Zurich)",
+      "arxiv": "1805.01831",
+      "url": "https://arxiv.org/abs/1805.01831",
+      "domain": "tinyml",
+      "cluster": "edge-robotics",
+      "tags": [
+        "nano-drone",
+        "parallel-ultra-low-power"
+      ],
+      "builds_on": [
+        "integer-quantization"
+      ],
+      "why_it_matters": "Fully onboard CNN navigation on a 27 g Crazyflie nano-drone at ~64 mW.",
+      "viz_idea": "Power budget pie of a nano-drone with the CNN slice highlighted.",
+      "scene": null
+    },
+    {
+      "id": "smolvla",
+      "title": "SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics",
+      "year": 2025,
+      "venue": "arXiv",
+      "authors": "Shukor et al. (Hugging Face)",
+      "arxiv": "2506.01844",
+      "url": "https://arxiv.org/abs/2506.01844",
+      "domain": "tinyml",
+      "cluster": "edge-robotics",
+      "tags": [
+        "small-vla",
+        "community-data",
+        "async-inference"
+      ],
+      "builds_on": [
+        "pi0",
+        "tinyvla"
+      ],
+      "why_it_matters": "~450M-parameter VLA trained on community data that runs on consumer hardware.",
+      "viz_idea": "Async inference: action chunk executing while the next one is computed.",
+      "scene": null
+    },
+    {
+      "id": "tinyvla",
+      "title": "TinyVLA: Towards Fast, Data-Efficient Vision-Language-Action Models for Robotic Manipulation",
+      "year": 2024,
+      "venue": "IEEE RA-L 2025",
+      "authors": "Wen et al.",
+      "arxiv": "2409.12514",
+      "url": "https://arxiv.org/abs/2409.12514",
+      "domain": "tinyml",
+      "cluster": "edge-robotics",
+      "tags": [
+        "small-vla",
+        "diffusion-head"
+      ],
+      "builds_on": [
+        "openvla",
+        "diffusion-policy"
+      ],
+      "why_it_matters": "Compact VLAs with a diffusion head: faster inference, no large-scale robot pretraining needed.",
+      "viz_idea": "Parameter-count and latency bars, TinyVLA vs OpenVLA.",
+      "scene": null
+    },
+    {
+      "id": "efficientnet",
+      "title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+      "year": 2019,
+      "venue": "ICML 2019",
+      "authors": "Tan, Le",
+      "arxiv": "1905.11946",
+      "url": "https://arxiv.org/abs/1905.11946",
+      "domain": "tinyml",
+      "cluster": "efficient-architectures",
+      "tags": [
+        "compound-scaling",
+        "nas"
+      ],
+      "builds_on": [
+        "mobilenetv2"
+      ],
+      "why_it_matters": "Compound scaling of depth, width and resolution together.",
+      "viz_idea": "A 3D box scaled along three axes with a single coefficient phi.",
+      "scene": null
+    },
+    {
+      "id": "mcunet",
+      "title": "MCUNet: Tiny Deep Learning on IoT Devices",
+      "year": 2020,
+      "venue": "NeurIPS 2020",
+      "authors": "Lin et al. (MIT)",
+      "arxiv": "2007.10319",
+      "url": "https://arxiv.org/abs/2007.10319",
+      "domain": "tinyml",
+      "cluster": "efficient-architectures",
+      "tags": [
+        "tiny-nas",
+        "co-design",
+        "mcu"
+      ],
+      "builds_on": [
+        "mobilenetv2",
+        "tflite-micro"
+      ],
+      "why_it_matters": "TinyNAS + TinyEngine co-design: first ImageNet >70% top-1 on an off-the-shelf MCU.",
+      "viz_idea": "Two gears (NAS and engine) meshing; memory bar fitting under a 320 KB SRAM line.",
+      "scene": null
+    },
+    {
+      "id": "mcunetv2",
+      "title": "MCUNetV2: Memory-Efficient Patch-based Inference for Tiny Deep Learning",
+      "year": 2021,
+      "venue": "NeurIPS 2021",
+      "authors": "Lin et al. (MIT)",
+      "arxiv": "2110.15352",
+      "url": "https://arxiv.org/abs/2110.15352",
+      "domain": "tinyml",
+      "cluster": "efficient-architectures",
+      "tags": [
+        "patch-inference",
+        "peak-memory"
+      ],
+      "builds_on": [
+        "mcunet"
+      ],
+      "why_it_matters": "Patch-by-patch inference for the memory-heavy early layers cuts peak SRAM ~4-8x.",
+      "viz_idea": "Activation map tiled into patches processed one at a time, peak-memory curve flattening.",
+      "scene": null
+    },
+    {
+      "id": "micronets",
+      "title": "MicroNets: Neural Network Architectures for Deploying TinyML Applications on Commodity Microcontrollers",
+      "year": 2020,
+      "venue": "MLSys 2021",
+      "authors": "Banbury et al. (Arm)",
+      "arxiv": "2010.11267",
+      "url": "https://arxiv.org/abs/2010.11267",
+      "domain": "tinyml",
+      "cluster": "efficient-architectures",
+      "tags": [
+        "tiny-nas",
+        "mcu"
+      ],
+      "builds_on": [
+        "mobilenetv2"
+      ],
+      "why_it_matters": "Shows MCU latency is ~linear in ops, enabling cheap differentiable NAS for MCUs.",
+      "viz_idea": "Scatter of ops vs latency with a straight fit line.",
+      "scene": null
+    },
+    {
+      "id": "mobilenets",
+      "title": "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications",
+      "year": 2017,
+      "venue": "arXiv",
+      "authors": "Howard et al. (Google)",
+      "arxiv": "1704.04861",
+      "url": "https://arxiv.org/abs/1704.04861",
+      "domain": "tinyml",
+      "cluster": "efficient-architectures",
+      "tags": [
+        "depthwise-separable"
+      ],
+      "builds_on": [],
+      "why_it_matters": "Depthwise-separable convolutions cut compute ~8-9x vs standard convolutions.",
+      "viz_idea": "A 3D conv kernel splitting into per-channel depthwise slices plus a 1x1 pointwise mix, FLOP count shrinking.",
+      "scene": null
+    },
+    {
+      "id": "mobilenetv2",
+      "title": "MobileNetV2: Inverted Residuals and Linear Bottlenecks",
+      "year": 2018,
+      "venue": "CVPR 2018",
+      "authors": "Sandler et al. (Google)",
+      "arxiv": "1801.04381",
+      "url": "https://arxiv.org/abs/1801.04381",
+      "domain": "tinyml",
+      "cluster": "efficient-architectures",
+      "tags": [
+        "inverted-residual"
+      ],
+      "builds_on": [
+        "mobilenets"
+      ],
+      "why_it_matters": "Inverted residual blocks: the backbone of most MCU vision models since.",
+      "viz_idea": "Narrow -> wide -> narrow block with a linear (no-ReLU) bottleneck.",
+      "scene": null
+    },
+    {
+      "id": "squeezenet",
+      "title": "SqueezeNet: AlexNet-level Accuracy with 50x Fewer Parameters and <0.5MB Model Size",
+      "year": 2016,
+      "venue": "arXiv",
+      "authors": "Iandola et al.",
+      "arxiv": "1602.07360",
+      "url": "https://arxiv.org/abs/1602.07360",
+      "domain": "tinyml",
+      "cluster": "efficient-architectures",
+      "tags": [
+        "fire-module",
+        "small-cnn"
+      ],
+      "builds_on": [],
+      "why_it_matters": "Fire modules (squeeze 1x1 then expand) shrank CNNs to under 0.5 MB.",
+      "viz_idea": "Fire module: narrow squeeze channel then wide expand, parameter counter falling.",
+      "scene": null
+    },
+    {
+      "id": "on-device-training-256kb",
+      "title": "On-Device Training Under 256KB Memory",
+      "year": 2022,
+      "venue": "NeurIPS 2022",
+      "authors": "Lin et al. (MIT)",
+      "arxiv": "2206.15472",
+      "url": "https://arxiv.org/abs/2206.15472",
+      "domain": "tinyml",
+      "cluster": "on-device-learning",
+      "tags": [
+        "sparse-update",
+        "quantization-aware-scaling"
+      ],
+      "builds_on": [
+        "tinytl",
+        "mcunet"
+      ],
+      "why_it_matters": "Quantization-aware scaling + sparse layer updates make training fit in 256 KB SRAM.",
+      "viz_idea": "Backward graph pruned to a sparse subset of layers, fitting under a 256 KB line.",
+      "scene": null
+    },
+    {
+      "id": "tinytl",
+      "title": "TinyTL: Reduce Memory, Not Parameters for Efficient On-Device Learning",
+      "year": 2020,
+      "venue": "NeurIPS 2020",
+      "authors": "Cai et al. (MIT)",
+      "arxiv": "2007.11622",
+      "url": "https://arxiv.org/abs/2007.11622",
+      "domain": "tinyml",
+      "cluster": "on-device-learning",
+      "tags": [
+        "transfer-learning",
+        "activation-memory"
+      ],
+      "builds_on": [
+        "mcunet"
+      ],
+      "why_it_matters": "Freeze weights, learn biases + lite residuals: training memory is about activations, not parameters.",
+      "viz_idea": "Memory bar split into weights vs activations, activations shrinking.",
+      "scene": null
+    },
+    {
+      "id": "cmsis-nn",
+      "title": "CMSIS-NN: Efficient Neural Network Kernels for Arm Cortex-M CPUs",
+      "year": 2018,
+      "venue": "arXiv",
+      "authors": "Lai, Suda, Chandra (Arm)",
+      "arxiv": "1801.06601",
+      "url": "https://arxiv.org/abs/1801.06601",
+      "domain": "tinyml",
+      "cluster": "runtimes-benchmarks",
+      "tags": [
+        "kernels",
+        "cortex-m",
+        "simd"
+      ],
+      "builds_on": [
+        "integer-quantization"
+      ],
+      "why_it_matters": "Optimized int8/int16 kernels giving ~4.6x speed and ~4.9x energy gains on Cortex-M.",
+      "viz_idea": "SIMD lanes processing four int8 MACs per cycle.",
+      "scene": null
+    },
+    {
+      "id": "hello-edge",
+      "title": "Hello Edge: Keyword Spotting on Microcontrollers",
+      "year": 2017,
+      "venue": "arXiv",
+      "authors": "Zhang et al. (Arm)",
+      "arxiv": "1711.07128",
+      "url": "https://arxiv.org/abs/1711.07128",
+      "domain": "tinyml",
+      "cluster": "runtimes-benchmarks",
+      "tags": [
+        "keyword-spotting",
+        "audio"
+      ],
+      "builds_on": [
+        "mobilenets"
+      ],
+      "why_it_matters": "Established the KWS-on-MCU design space that became the 'hello world' of TinyML.",
+      "viz_idea": "MFCC spectrogram scrolling into a DS-CNN, 'yes/no' lighting up.",
+      "scene": null
+    },
+    {
+      "id": "mlperf-tiny",
+      "title": "MLPerf Tiny Benchmark",
+      "year": 2021,
+      "venue": "NeurIPS 2021 Datasets & Benchmarks",
+      "authors": "Banbury et al.",
+      "arxiv": "2106.07597",
+      "url": "https://arxiv.org/abs/2106.07597",
+      "domain": "tinyml",
+      "cluster": "runtimes-benchmarks",
+      "tags": [
+        "benchmark"
+      ],
+      "builds_on": [
+        "tflite-micro"
+      ],
+      "why_it_matters": "Standard four-task benchmark (KWS, VWW, image classification, anomaly detection) for tiny inference.",
+      "viz_idea": "Four task cards each with latency/energy dials.",
+      "scene": null
+    },
+    {
+      "id": "tflite-micro",
+      "title": "TensorFlow Lite Micro: Embedded Machine Learning on TinyML Systems",
+      "year": 2020,
+      "venue": "MLSys 2021",
+      "authors": "David et al. (Google, Harvard)",
+      "arxiv": "2010.08678",
+      "url": "https://arxiv.org/abs/2010.08678",
+      "domain": "tinyml",
+      "cluster": "runtimes-benchmarks",
+      "tags": [
+        "interpreter",
+        "runtime"
+      ],
+      "builds_on": [
+        "cmsis-nn"
+      ],
+      "why_it_matters": "Portable interpreter-based runtime for KB-scale devices.",
+      "viz_idea": "Arena allocator: tensors packing into a single fixed memory block.",
+      "scene": null
+    },
+    {
+      "id": "tinyml-progress-futures",
+      "title": "Tiny Machine Learning: Progress and Futures",
+      "year": 2024,
+      "venue": "IEEE Circuits and Systems Magazine 2023",
+      "authors": "Lin et al. (MIT)",
+      "arxiv": "2403.19076",
+      "url": "https://arxiv.org/abs/2403.19076",
+      "domain": "tinyml",
+      "cluster": "runtimes-benchmarks",
+      "tags": [
+        "survey"
+      ],
+      "builds_on": [
+        "mcunet",
+        "on-device-training-256kb"
+      ],
+      "why_it_matters": "Survey of the MCUNet line and the road to tiny LLMs/VLMs.",
+      "viz_idea": "Timeline of memory budgets vs model capability.",
+      "scene": null
+    }
+  ]
+}

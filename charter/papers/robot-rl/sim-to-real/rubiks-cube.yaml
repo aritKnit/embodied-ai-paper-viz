@@ -1,0 +1,17 @@
+id: rubiks-cube
+title: Solving Rubik's Cube with a Robot Hand
+year: 2019
+venue: arXiv
+authors: OpenAI
+arxiv: '1910.07113'
+url: https://arxiv.org/abs/1910.07113
+domain: robot-rl
+cluster: sim-to-real
+tags:
+- automatic-domain-randomization
+- dexterous
+builds_on:
+- dactyl
+why_it_matters: Automatic Domain Randomization grows the randomization range as the policy improves.
+viz_idea: Parameter ranges expanding outward like rings whenever performance crosses a threshold.
+scene: null

@@ -1,0 +1,16 @@
+id: decision-transformer
+title: 'Decision Transformer: Reinforcement Learning via Sequence Modeling'
+year: 2021
+venue: NeurIPS 2021
+authors: Chen et al.
+arxiv: '2106.01345'
+url: https://arxiv.org/abs/2106.01345
+domain: robot-rl
+cluster: offline-rl
+tags:
+- sequence-modeling
+- return-conditioning
+builds_on: []
+why_it_matters: RL as conditional sequence modelling over (return-to-go, state, action) tokens.
+viz_idea: Token stream R, s, a, R, s, a with causal attention arcs.
+scene: null

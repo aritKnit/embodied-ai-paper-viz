@@ -1,0 +1,17 @@
+id: mobile-aloha
+title: 'Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation'
+year: 2024
+venue: CoRL 2024
+authors: Fu, Zhao, Finn
+arxiv: '2401.02117'
+url: https://arxiv.org/abs/2401.02117
+domain: embodied-ai
+cluster: imitation-learning
+tags:
+- mobile-manipulation
+- co-training
+builds_on:
+- act-aloha
+why_it_matters: Adds a mobile base and shows co-training with static ALOHA data boosts success.
+viz_idea: Base velocity + two arms as one whole-body action vector.
+scene: null

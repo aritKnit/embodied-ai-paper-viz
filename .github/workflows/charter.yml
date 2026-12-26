@@ -1,0 +1,39 @@
+name: charter
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  charter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Validate YAML
+        run: python tools/build_charter.py --check
+      - name: CHARTER.md is up to date
+        run: |
+          python tools/build_charter.py
+          git diff --exit-code CHARTER.md charter/charter.json || (echo "Run 'make charter' and commit the result" && exit 1)
+      - name: Verify arXiv ids
+        run: python tools/verify_arxiv.py
+
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y libcairo2-dev libpango1.0-dev pkg-config ffmpeg
+      - run: pip install -r requirements.txt
+      - run: python tools/render.py --all -q l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: renders-480p
+          path: media/videos/**/*.mp4

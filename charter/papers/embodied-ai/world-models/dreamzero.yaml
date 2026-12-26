@@ -1,0 +1,17 @@
+id: dreamzero
+title: 'DreamZero: World Action Models are Zero-shot Policies'
+year: 2026
+venue: arXiv
+authors: NVIDIA
+arxiv: '2602.15922'
+url: https://arxiv.org/abs/2602.15922
+domain: embodied-ai
+cluster: world-models
+tags:
+- world-action-model
+- zero-shot
+builds_on:
+- cosmos-policy
+why_it_matters: Claims world-action models generalize zero-shot as policies.
+viz_idea: World model imagination and action stream sharing one backbone.
+scene: null

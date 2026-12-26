@@ -1,0 +1,17 @@
+id: video-generators-robot-policies
+title: Video Generators are Robot Policies
+year: 2025
+venue: arXiv
+authors: Liang et al.
+arxiv: '2508.00795'
+url: https://arxiv.org/abs/2508.00795
+domain: embodied-ai
+cluster: world-models
+tags:
+- video-policy
+- world-action-model
+builds_on:
+- unisim
+why_it_matters: Argues video generation pretraining can directly serve as a policy backbone.
+viz_idea: Generated future frames with an action decoder reading off them.
+scene: null

@@ -1,0 +1,19 @@
+id: smolvla
+title: 'SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics'
+year: 2025
+venue: arXiv
+authors: Shukor et al. (Hugging Face)
+arxiv: '2506.01844'
+url: https://arxiv.org/abs/2506.01844
+domain: tinyml
+cluster: edge-robotics
+tags:
+- small-vla
+- community-data
+- async-inference
+builds_on:
+- pi0
+- tinyvla
+why_it_matters: ~450M-parameter VLA trained on community data that runs on consumer hardware.
+viz_idea: 'Async inference: action chunk executing while the next one is computed.'
+scene: null

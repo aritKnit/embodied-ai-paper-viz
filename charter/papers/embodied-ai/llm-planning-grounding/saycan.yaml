@@ -1,0 +1,18 @@
+id: saycan
+title: 'Do As I Can, Not As I Say: Grounding Language in Robotic Affordances'
+year: 2022
+venue: CoRL 2022
+authors: Ahn et al. (Google)
+arxiv: '2204.01691'
+url: https://arxiv.org/abs/2204.01691
+domain: embodied-ai
+cluster: llm-planning-grounding
+tags:
+- llm
+- affordance
+- planning
+builds_on: []
+why_it_matters: Scores LLM-proposed skills by a learned value function so plans stay physically feasible.
+viz_idea: 'Two bar charts multiplying: LLM ''say'' probability x robot ''can'' value, the argmax skill
+  lighting up.'
+scene: null

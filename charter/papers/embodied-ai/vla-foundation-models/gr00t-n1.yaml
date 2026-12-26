@@ -1,0 +1,19 @@
+id: gr00t-n1
+title: 'GR00T N1: An Open Foundation Model for Generalist Humanoid Robots'
+year: 2025
+venue: arXiv
+authors: NVIDIA
+arxiv: '2503.14734'
+url: https://arxiv.org/abs/2503.14734
+domain: embodied-ai
+cluster: vla-foundation-models
+tags:
+- humanoid
+- dual-system
+- synthetic-data
+builds_on:
+- pi0
+why_it_matters: Dual-system (System 2 VLM + System 1 diffusion transformer) humanoid foundation model
+  trained on a data pyramid of real, synthetic and human video.
+viz_idea: Data pyramid (web video / sim / real) feeding a slow-thinking and fast-acting pair of modules.
+scene: null

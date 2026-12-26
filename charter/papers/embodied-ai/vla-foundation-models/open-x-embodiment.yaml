@@ -1,0 +1,18 @@
+id: open-x-embodiment
+title: 'Open X-Embodiment: Robotic Learning Datasets and RT-X Models'
+year: 2023
+venue: ICRA 2024
+authors: Open X-Embodiment Collaboration
+arxiv: '2310.08864'
+url: https://arxiv.org/abs/2310.08864
+domain: embodied-ai
+cluster: vla-foundation-models
+tags:
+- dataset
+- cross-embodiment
+builds_on:
+- rt-1
+- rt-2
+why_it_matters: Pooled 1M+ trajectories from 22 robot types and showed positive transfer across embodiments.
+viz_idea: 22 robot silhouettes pouring data streams into a single shared policy.
+scene: null

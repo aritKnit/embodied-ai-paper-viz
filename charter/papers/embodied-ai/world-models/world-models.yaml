@@ -1,0 +1,18 @@
+id: world-models
+title: World Models
+year: 2018
+venue: NeurIPS 2018
+authors: Ha, Schmidhuber
+arxiv: '1803.10122'
+url: https://arxiv.org/abs/1803.10122
+domain: embodied-ai
+cluster: world-models
+tags:
+- vae
+- mdn-rnn
+- dreaming
+builds_on: []
+why_it_matters: 'V-M-C: compress with a VAE, predict with an MDN-RNN, act with a tiny controller, even
+  inside the dream.'
+viz_idea: Three boxes V, M, C; then the agent training inside its own hallucinated rollouts.
+scene: null

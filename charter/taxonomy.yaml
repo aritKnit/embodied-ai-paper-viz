@@ -1,0 +1,65 @@
+# Taxonomy of the charter.
+# Add a domain or cluster here first, then drop paper files into
+# charter/papers/<domain>/<cluster>/. `make validate` checks that every paper
+# points at a domain/cluster declared below.
+
+domains:
+  embodied-ai:
+    title: Embodied AI
+    blurb: Agents that perceive, reason and act in physical or simulated worlds.
+    clusters:
+      vla-foundation-models:
+        title: Vision-Language-Action & robot foundation models
+        blurb: Large pretrained policies mapping pixels + language to actions.
+      imitation-learning:
+        title: Imitation learning & visuomotor policies
+        blurb: Learning manipulation from demonstrations, and the hardware to collect them.
+      llm-planning-grounding:
+        title: LLM planning & grounding
+        blurb: Using language models as planners, coders and reasoners for robots.
+      navigation-and-simulators:
+        title: Embodied navigation & simulators
+        blurb: Simulation platforms and benchmarks for embodied agents.
+      world-models:
+        title: World models & world-action models
+        blurb: Learning predictive models of the world and acting through them.
+
+  robot-rl:
+    title: Robot Reinforcement Learning
+    blurb: Learning control through trial, error and reward.
+    clusters:
+      rl-algorithms:
+        title: Core deep RL algorithms
+        blurb: The policy-gradient and actor-critic workhorses used across robotics.
+      sim-to-real:
+        title: Sim-to-real & massively parallel training
+        blurb: Train in simulation, transfer to hardware.
+      offline-rl:
+        title: Offline RL & sequence modelling
+        blurb: Learning policies from fixed datasets.
+      real-world-rl:
+        title: Real-world RL & RL fine-tuning of generalists
+        blurb: Learning directly on robots, including RL on top of VLAs.
+      reward-design:
+        title: Reward design & goal relabelling
+        blurb: Where the reward comes from.
+
+  tinyml:
+    title: TinyML
+    blurb: Machine learning on microcontrollers and milliwatt-scale hardware.
+    clusters:
+      efficient-architectures:
+        title: Efficient architectures & tiny NAS
+        blurb: Networks designed for tight memory, compute and energy budgets.
+      compression-quantization:
+        title: Compression, quantization & distillation
+        blurb: Making trained networks smaller and integer-friendly.
+      runtimes-benchmarks:
+        title: Runtimes, kernels & benchmarks
+        blurb: The software stack and yardsticks for MCU inference.
+      on-device-learning:
+        title: On-device learning
+        blurb: Training and adapting models under kilobyte memory budgets.
+      edge-robotics:
+        title: Edge robotics & tiny policies
+        blurb: Where TinyML meets embodied AI, from nano-drones to small VLAs.

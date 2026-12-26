@@ -1,0 +1,18 @@
+id: act-aloha
+title: Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ACT / ALOHA)
+year: 2023
+venue: RSS 2023
+authors: Zhao, Kumar, Levine, Finn
+arxiv: '2304.13705'
+url: https://arxiv.org/abs/2304.13705
+domain: embodied-ai
+cluster: imitation-learning
+tags:
+- action-chunking
+- bimanual
+- low-cost-hardware
+builds_on: []
+why_it_matters: Action Chunking with Transformers + a ~$20k teleop rig made fine bimanual skills learnable
+  from 50 demos.
+viz_idea: Overlapping action chunks blending via temporal ensembling.
+scene: null

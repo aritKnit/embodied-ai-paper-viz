@@ -1,0 +1,19 @@
+id: openvla
+title: 'OpenVLA: An Open-Source Vision-Language-Action Model'
+year: 2024
+venue: CoRL 2024
+authors: Kim et al. (Stanford, Berkeley, TRI)
+arxiv: '2406.09246'
+url: https://arxiv.org/abs/2406.09246
+domain: embodied-ai
+cluster: vla-foundation-models
+tags:
+- vla
+- open-source
+- lora
+builds_on:
+- rt-2
+- open-x-embodiment
+why_it_matters: 7B open VLA (Llama 2 + DINOv2/SigLIP) that beat the 55B RT-2-X with 7x fewer parameters.
+viz_idea: Two vision encoders fusing, projected into Llama, size comparison bars vs RT-2-X.
+scene: null

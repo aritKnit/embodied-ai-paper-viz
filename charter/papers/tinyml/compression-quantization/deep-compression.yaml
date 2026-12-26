@@ -1,0 +1,19 @@
+id: deep-compression
+title: 'Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman
+  Coding'
+year: 2015
+venue: ICLR 2016
+authors: Han, Mao, Dally
+arxiv: '1510.00149'
+url: https://arxiv.org/abs/1510.00149
+domain: tinyml
+cluster: compression-quantization
+tags:
+- pruning
+- quantization
+- huffman
+builds_on: []
+why_it_matters: Three-stage pipeline shrinking networks 35-49x with no accuracy loss.
+viz_idea: 'Weight matrix: zeros knocked out, remaining values snapping to k-means centroids, then Huffman
+  bits.'
+scene: null

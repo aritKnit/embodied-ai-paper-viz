@@ -1,0 +1,17 @@
+id: mcunetv2
+title: 'MCUNetV2: Memory-Efficient Patch-based Inference for Tiny Deep Learning'
+year: 2021
+venue: NeurIPS 2021
+authors: Lin et al. (MIT)
+arxiv: '2110.15352'
+url: https://arxiv.org/abs/2110.15352
+domain: tinyml
+cluster: efficient-architectures
+tags:
+- patch-inference
+- peak-memory
+builds_on:
+- mcunet
+why_it_matters: Patch-by-patch inference for the memory-heavy early layers cuts peak SRAM ~4-8x.
+viz_idea: Activation map tiled into patches processed one at a time, peak-memory curve flattening.
+scene: null

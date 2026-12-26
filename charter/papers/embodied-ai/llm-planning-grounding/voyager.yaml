@@ -1,0 +1,18 @@
+id: voyager
+title: 'Voyager: An Open-Ended Embodied Agent with Large Language Models'
+year: 2023
+venue: TMLR 2024
+authors: Wang et al. (NVIDIA, Caltech)
+arxiv: '2305.16291'
+url: https://arxiv.org/abs/2305.16291
+domain: embodied-ai
+cluster: llm-planning-grounding
+tags:
+- lifelong-learning
+- skill-library
+- minecraft
+builds_on:
+- code-as-policies
+why_it_matters: GPT-4 agent in Minecraft that grows a reusable skill library through an automatic curriculum.
+viz_idea: Skill library graph growing node by node as the tech tree unlocks.
+scene: null
