@@ -1192,6 +1192,7 @@
       ],
       "why_it_matters": "Learned actuator network closed the sim-to-real gap for ANYmal locomotion.",
       "viz_idea": "Sim box with a learned actuator MLP plugged between policy and rigid-body physics.",
+      "script": "scripts/robot-rl/sim-to-real/anymal-hwangbo.md",
       "scene": null
     },
     {
@@ -1215,6 +1216,7 @@
       ],
       "why_it_matters": "Sim-only PPO with heavy randomization reorients a block on a real Shadow hand.",
       "viz_idea": "Distribution of physics parameters widening; policy staying robust across it.",
+      "script": "scripts/robot-rl/sim-to-real/dactyl.md",
       "scene": null
     },
     {
@@ -1233,6 +1235,7 @@
       "builds_on": [],
       "why_it_matters": "Randomize rendering enough and reality looks like just another variation.",
       "viz_idea": "A scene re-texturing wildly each frame, with the real photo sliding in as one more sample.",
+      "script": "scripts/robot-rl/sim-to-real/domain-randomization.md",
       "scene": null
     },
     {
@@ -1255,6 +1258,7 @@
       ],
       "why_it_matters": "Privileged teacher -> proprioceptive student distillation for blind robust locomotion.",
       "viz_idea": "Teacher with terrain map distilling into a student that only feels joint history.",
+      "script": "scripts/robot-rl/sim-to-real/lee-terrain-2020.md",
       "scene": null
     },
     {
@@ -1277,6 +1281,7 @@
       ],
       "why_it_matters": "Thousands of GPU-parallel robots learn to walk in minutes; game-inspired terrain curriculum.",
       "viz_idea": "Grid of 4096 tiny robots, terrain difficulty rising per-robot as they succeed.",
+      "script": "scripts/robot-rl/sim-to-real/legged-gym.md",
       "scene": null
     },
     {
@@ -1321,6 +1326,7 @@
       ],
       "why_it_matters": "Automatic Domain Randomization grows the randomization range as the policy improves.",
       "viz_idea": "Parameter ranges expanding outward like rings whenever performance crosses a threshold.",
+      "script": "scripts/robot-rl/sim-to-real/rubiks-cube.md",
       "scene": null
     },
     {
@@ -1343,6 +1349,7 @@
       ],
       "why_it_matters": "First autonomous system to beat human world champions in a real physical sport. DOI: 10.1038/s41586-023-06419-4",
       "viz_idea": "Race track with the RL drone's trajectory vs the human champion's, lap times ticking.",
+      "script": "scripts/robot-rl/sim-to-real/swift-drone-racing.md",
       "scene": null
     },
     {

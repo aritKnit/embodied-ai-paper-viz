@@ -15,4 +15,5 @@ builds_on:
 - ppo
 why_it_matters: Thousands of GPU-parallel robots learn to walk in minutes; game-inspired terrain curriculum.
 viz_idea: Grid of 4096 tiny robots, terrain difficulty rising per-robot as they succeed.
+script: scripts/robot-rl/sim-to-real/legged-gym.md
 scene: null

@@ -14,4 +14,5 @@ builds_on:
 - dactyl
 why_it_matters: Automatic Domain Randomization grows the randomization range as the policy improves.
 viz_idea: Parameter ranges expanding outward like rings whenever performance crosses a threshold.
+script: scripts/robot-rl/sim-to-real/rubiks-cube.md
 scene: null

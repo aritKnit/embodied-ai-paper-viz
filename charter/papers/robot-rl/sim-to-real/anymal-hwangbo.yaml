@@ -14,4 +14,5 @@ builds_on:
 - trpo
 why_it_matters: Learned actuator network closed the sim-to-real gap for ANYmal locomotion.
 viz_idea: Sim box with a learned actuator MLP plugged between policy and rigid-body physics.
+script: scripts/robot-rl/sim-to-real/anymal-hwangbo.md
 scene: null
