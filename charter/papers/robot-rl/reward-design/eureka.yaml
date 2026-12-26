@@ -16,4 +16,5 @@ builds_on:
 - code-as-policies
 why_it_matters: GPT-4 writes and evolves reward functions that beat expert-written ones.
 viz_idea: Reward code mutating across generations, fitness bars climbing.
+script: scripts/robot-rl/reward-design/eureka.md
 scene: null

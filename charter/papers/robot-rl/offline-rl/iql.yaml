@@ -14,4 +14,5 @@ builds_on:
 - cql
 why_it_matters: 'Never queries unseen actions: expectile regression on in-sample values.'
 viz_idea: Expectile tau sliding from mean toward max of a value distribution.
+script: scripts/robot-rl/offline-rl/iql.md
 scene: null

@@ -141,9 +141,9 @@ _Learning policies from fixed datasets._
 
 | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
 |---|---|---|---|---|---|---|
-| 2020 | [Conservative Q-Learning for Offline Reinforcement Learning](https://arxiv.org/abs/2006.04779) <br>`cql` | NeurIPS 2020 | Push down Q on out-of-distribution actions so offline policies don't exploit extrapolation errors. | `sac` |  |  |
-| 2021 | [Decision Transformer: Reinforcement Learning via Sequence Modeling](https://arxiv.org/abs/2106.01345) <br>`decision-transformer` | NeurIPS 2021 | RL as conditional sequence modelling over (return-to-go, state, action) tokens. |  |  |  |
-| 2021 | [Offline Reinforcement Learning with Implicit Q-Learning](https://arxiv.org/abs/2110.06169) <br>`iql` | ICLR 2022 | Never queries unseen actions: expectile regression on in-sample values. | `cql` |  |  |
+| 2020 | [Conservative Q-Learning for Offline Reinforcement Learning](https://arxiv.org/abs/2006.04779) <br>`cql` | NeurIPS 2020 | Push down Q on out-of-distribution actions so offline policies don't exploit extrapolation errors. | `sac` | [read](scripts/robot-rl/offline-rl/cql.md) |  |
+| 2021 | [Decision Transformer: Reinforcement Learning via Sequence Modeling](https://arxiv.org/abs/2106.01345) <br>`decision-transformer` | NeurIPS 2021 | RL as conditional sequence modelling over (return-to-go, state, action) tokens. |  | [read](scripts/robot-rl/offline-rl/decision-transformer.md) |  |
+| 2021 | [Offline Reinforcement Learning with Implicit Q-Learning](https://arxiv.org/abs/2110.06169) <br>`iql` | ICLR 2022 | Never queries unseen actions: expectile regression on in-sample values. | `cql` | [read](scripts/robot-rl/offline-rl/iql.md) |  |
 
 ### Real-world RL & RL fine-tuning of generalists
 
@@ -162,8 +162,8 @@ _Where the reward comes from._
 
 | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
 |---|---|---|---|---|---|---|
-| 2017 | [Hindsight Experience Replay](https://arxiv.org/abs/1707.01495) <br>`her` | NeurIPS 2017 | Relabel failures as successes for the goal you actually reached. | `ddpg` |  |  |
-| 2023 | [Eureka: Human-Level Reward Design via Coding Large Language Models](https://arxiv.org/abs/2310.12931) <br>`eureka` | ICLR 2024 | GPT-4 writes and evolves reward functions that beat expert-written ones. | `legged-gym`, `code-as-policies` |  |  |
+| 2017 | [Hindsight Experience Replay](https://arxiv.org/abs/1707.01495) <br>`her` | NeurIPS 2017 | Relabel failures as successes for the goal you actually reached. | `ddpg` | [read](scripts/robot-rl/reward-design/her.md) |  |
+| 2023 | [Eureka: Human-Level Reward Design via Coding Large Language Models](https://arxiv.org/abs/2310.12931) <br>`eureka` | ICLR 2024 | GPT-4 writes and evolves reward functions that beat expert-written ones. | `legged-gym`, `code-as-policies` | [read](scripts/robot-rl/reward-design/eureka.md) |  |
 
 <a id="tinyml"></a>
 ## TinyML

@@ -888,6 +888,7 @@
       ],
       "why_it_matters": "Push down Q on out-of-distribution actions so offline policies don't exploit extrapolation errors.",
       "viz_idea": "True Q vs learned Q curve; CQL lowering the curve outside the data support.",
+      "script": "scripts/robot-rl/offline-rl/cql.md",
       "scene": null
     },
     {
@@ -907,6 +908,7 @@
       "builds_on": [],
       "why_it_matters": "RL as conditional sequence modelling over (return-to-go, state, action) tokens.",
       "viz_idea": "Token stream R, s, a, R, s, a with causal attention arcs.",
+      "script": "scripts/robot-rl/offline-rl/decision-transformer.md",
       "scene": null
     },
     {
@@ -928,6 +930,7 @@
       ],
       "why_it_matters": "Never queries unseen actions: expectile regression on in-sample values.",
       "viz_idea": "Expectile tau sliding from mean toward max of a value distribution.",
+      "script": "scripts/robot-rl/offline-rl/iql.md",
       "scene": null
     },
     {
@@ -1037,6 +1040,7 @@
       ],
       "why_it_matters": "GPT-4 writes and evolves reward functions that beat expert-written ones.",
       "viz_idea": "Reward code mutating across generations, fitness bars climbing.",
+      "script": "scripts/robot-rl/reward-design/eureka.md",
       "scene": null
     },
     {
@@ -1058,6 +1062,7 @@
       ],
       "why_it_matters": "Relabel failures as successes for the goal you actually reached.",
       "viz_idea": "A missed target sliding to where the puck landed, turning a fail into a success.",
+      "script": "scripts/robot-rl/reward-design/her.md",
       "scene": null
     },
     {

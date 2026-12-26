@@ -15,4 +15,5 @@ builds_on:
 why_it_matters: Push down Q on out-of-distribution actions so offline policies don't exploit extrapolation
   errors.
 viz_idea: True Q vs learned Q curve; CQL lowering the curve outside the data support.
+script: scripts/robot-rl/offline-rl/cql.md
 scene: null
