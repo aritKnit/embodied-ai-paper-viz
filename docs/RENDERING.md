@@ -1,7 +1,10 @@
 # Rendering scenes
 
-Scenes use only `Text`/`MarkupText`, so **LaTeX is not required**. If you add
-`MathTex`/`Tex`, install a TeX distribution too (see the end).
+There are two kinds of animation:
+
+- **Scenes** (`scene.py`): short, silent, `Text` only. No LaTeX needed.
+- **Films** (`film.py`): the full narrated script, with equations. These need
+  LaTeX, and optionally a voice. See [Films](#films).
 
 ## Locally
 
@@ -56,6 +59,36 @@ manim -pql animations/<domain>/<cluster>/<id>/scene.py <SceneClass>
 
 Output goes to `media/videos/scene/<quality>/<SceneClass>.mp4` (git-ignored).
 
-## Optional: LaTeX for MathTex
-- Ubuntu: `sudo apt-get install -y texlive texlive-latex-extra texlive-fonts-extra dvisvgm`
-- macOS: `brew install --cask mactex-no-gui`
+## Films
+
+A film has one Scene class per section of the paper's script (`S01`, `S02`, ...).
+
+### 1. Install LaTeX
+- Ubuntu: `sudo apt-get install -y texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended cm-super dvisvgm fonts-jetbrains-mono`
+- macOS: `brew install --cask mactex-no-gui font-jetbrains-mono`
+
+### 2. Generate the voice (optional)
+Without this step the film still renders with the right timing, but silent,
+because the length of every paragraph is stored in `timing.json`.
+
+The voice is [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), an open
+text-to-speech model that runs on the CPU. The model files are about 340 MB.
+
+```bash
+python3 -m venv .venv-voice && .venv-voice/bin/pip install -r requirements-voice.txt
+mkdir -p ~/kokoro && cd ~/kokoro
+curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+cd - && KOKORO_DIR=~/kokoro .venv-voice/bin/python tools/narrate.py diffusion-policy
+```
+
+Run it again after editing a script: only changed paragraphs are regenerated.
+
+### 3. Render
+```bash
+python tools/build_film.py diffusion-policy           # 480p check
+python tools/build_film.py diffusion-policy -q h      # 1080p30
+python tools/build_film.py diffusion-policy -s 4 6    # only sections 4 and 6
+```
+
+Output: `media/films/<id>-<height>p.mp4`, with subtitles inside and as `.srt`.

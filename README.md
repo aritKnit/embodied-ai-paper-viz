@@ -8,7 +8,7 @@ research-notebook style.
 - **Data:** one YAML file per paper in `charter/papers/<domain>/<cluster>/<id>.yaml`
 - **Taxonomy:** [`charter/taxonomy.yaml`](charter/taxonomy.yaml) declares domains and clusters
 - **Scripts:** `scripts/<domain>/<cluster>/<paper-id>.md`, written and approved before each animation ([guide](scripts/README.md))
-- **Animations:** `animations/<domain>/<cluster>/<paper-id>/scene.py`
+- **Animations:** `animations/<domain>/<cluster>/<paper-id>/`, with `film.py` (full narrated film) or `scene.py` (short silent scene)
 - **Machine-readable export:** `charter/charter.json`
 
 ## Layout
@@ -26,11 +26,14 @@ charter/
   charter.json                       # generated
 animations/
   common/style.py                    # shared look: palette, grid, ResearchScene base
-  embodied-ai/imitation-learning/diffusion-policy/scene.py
+  common/narrated.py                 # NarratedScene: keeps visuals in step with the voice
+  embodied-ai/imitation-learning/diffusion-policy/{film,model,scene}.py
 tools/
   build_charter.py                   # validate + generate CHARTER.md / charter.json
   new_paper.py                       # scaffold a paper (and scene stub)
   render.py                          # render a paper's scene by id
+  narrate.py                         # script -> narration audio + timing.json
+  build_film.py                      # render a film's sections and join them
   verify_arxiv.py                    # check arXiv ids resolve to the right titles
 CHARTER.md                           # generated
 ```
@@ -43,6 +46,7 @@ source .venv/bin/activate
 make charter                             # validate + regenerate CHARTER.md
 make render PAPER=diffusion-policy       # 480p preview -> media/videos/...
 make render PAPER=diffusion-policy QUALITY=h   # 1080p60
+make film PAPER=diffusion-policy QUALITY=h     # full narrated film (needs LaTeX)
 ```
 
 - Rendering locally or in a sandbox: [`docs/RENDERING.md`](docs/RENDERING.md)
@@ -64,4 +68,4 @@ graph crosses domain boundaries naturally.
 
 Every push runs `.github/workflows/charter.yml`: validates the YAML, checks that
 `CHARTER.md` is up to date, verifies every arXiv id against the arXiv API, and
-renders all registered scenes at 480p (downloadable as a workflow artifact).
+renders all registered short scenes at 480p (downloadable as a workflow artifact).

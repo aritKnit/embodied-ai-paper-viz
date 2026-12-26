@@ -1,0 +1,252 @@
+{
+ "1": [
+  {
+   "text": "A robot arm has to get past an obstacle. We record two demonstrations. In one, the operator goes left. In the other, the operator goes right. Both are perfect.",
+   "seconds": 10.603,
+   "key": "51ff1c77371b"
+  },
+  {
+   "text": "Call the sideways action a. Left is minus one, right is plus one. Now train a network the usual way, with mean squared error. What does it learn?",
+   "seconds": 9.344,
+   "key": "c06443af86c0"
+  },
+  {
+   "text": "Let's just compute it. Suppose the network says plus one. Half the time the demonstration agrees, and the error is zero. The other half, the error is two, squared, four. The average loss is two.",
+   "seconds": 11.904,
+   "key": "6803527cedab"
+  },
+  {
+   "text": "Now suppose it says zero, straight into the obstacle. Every demonstration is one unit away. The average loss is one.",
+   "seconds": 7.595,
+   "key": "4e341b9138d4"
+  },
+  {
+   "text": "So the crash scores better than either correct answer. The optimiser isn't failing. It is doing exactly what we asked. Squared error asks for the conditional mean, and the mean of two good plans is not a good plan.",
+   "seconds": 13.013,
+   "key": "68aab08f99f9"
+  }
+ ],
+ "2": [
+  {
+   "text": "What if we predict a distribution instead of a point? Three natural attempts.",
+   "seconds": 4.373,
+   "key": "9eba17ef457a"
+  },
+  {
+   "text": "First, a mixture of Gaussians. That handles left and right, but we have to choose the number of modes in advance, and real demonstrations don't tell us that number.",
+   "seconds": 9.813,
+   "key": "46601fb86538"
+  },
+  {
+   "text": "Second, chop the action into bins and classify. That works for one dimension. But suppose we want sixteen future steps of a two-dimensional action, with a hundred bins each. The joint table has a hundred to the power thirty-two entries.",
+   "seconds": 14.741,
+   "key": "9ded8ca21637"
+  },
+  {
+   "text": "Third, and this is the interesting one: learn an energy. Low energy means a good action. The probability is e to the minus energy, divided by a constant Z that makes everything sum to one. Any shape is allowed, with any number of modes.",
+   "seconds": 15.531,
+   "key": "9d6e78b409be"
+  },
+  {
+   "text": "The trouble is Z. It is an integral over every possible action, and it changes with every observation. We can't compute it, so training has to estimate it from sampled bad actions. The paper traces the instability of implicit behaviour cloning to exactly this estimate.",
+   "seconds": 17.408,
+   "key": "c826ddac3647"
+  },
+  {
+   "text": "So here is the state of play. We like the energy. We hate the constant. Can we keep one and lose the other?",
+   "seconds": 6.379,
+   "key": "de801644e268"
+  }
+ ],
+ "3": [
+  {
+   "text": "Take the logarithm of the probability. It becomes minus the energy, minus log Z. Now differentiate with respect to the action.",
+   "seconds": 8.491,
+   "key": "8aa26d6bb612"
+  },
+  {
+   "text": "Z depends on the observation. It does not depend on the action, because the action has already been integrated out. So its derivative is zero. It's gone.",
+   "seconds": 9.963,
+   "key": "74127afec8b8"
+  },
+  {
+   "text": "What's left is the gradient of the log probability. It's called the score. Think of it as an arrow at every point in action space, pointing toward more plausible actions. If we know the arrows, we can start anywhere and walk uphill, and we never need Z.",
+   "seconds": 15.509,
+   "key": "8137e292396f"
+  },
+  {
+   "text": "But how do we train a network to output arrows, when nobody ever labelled an arrow?",
+   "seconds": 4.565,
+   "key": "d5a50d1fa1c0"
+  }
+ ],
+ "4": [
+  {
+   "text": "Take a real action. Add noise that we chose ourselves. Now ask the network: what noise did I add? We know the answer, so this is ordinary supervised learning, with ordinary squared error.",
+   "seconds": 11.84,
+   "key": "bdb330997265"
+  },
+  {
+   "text": "Wait. Squared error is what caused the crash. Why is it safe now?",
+   "seconds": 3.733,
+   "key": "20440216efd4"
+  },
+  {
+   "text": "Go back to our two actions, plus one and minus one. Add Gaussian noise of width sigma, and look at a noisy value, a. Where did it come from? Compare two Gaussian likelihoods. Their ratio is e to the two a over sigma squared. Work out the average clean action from those weights, and you get something very clean: the hyperbolic tangent of a over sigma squared.",
+   "seconds": 21.611,
+   "key": "cc1902ebb818"
+  },
+  {
+   "text": "Now put numbers in. Say the noisy value is zero point three. With sigma equal to one, the best guess is zero point two nine. The noise is large, both sides are plausible, so the network hedges near the middle. With sigma at one half, the guess is zero point eight three. With sigma at zero point two, it's one, to three decimal places. It has committed to the right.",
+   "seconds": 22.229,
+   "key": "911bd9aa4b05"
+  },
+  {
+   "text": "So the network still predicts a mean. But it's the mean given this noisy sample, at this noise level. Early on, hedging is the honest answer. By the end, the sample itself has chosen a side, and the average is over one mode only.",
+   "seconds": 14.293,
+   "key": "e8e710ce4a06"
+  },
+  {
+   "text": "And what if we start at exactly zero? Then the pull is zero as well. It's a ball balanced on a ridge. The random start and the noise added at each step knock it off, to one side or the other. That is where the choice comes from. The paper names the same two sources: random initialisation, and random sampling.",
+   "seconds": 19.051,
+   "key": "2738c84948e1"
+  }
+ ],
+ "5": [
+  {
+   "text": "The simple picture was: clean action plus noise. Real implementations also shrink the clean action as they add noise, so the total variance stays near one. The amount of signal left at level k is called alpha bar.",
+   "seconds": 14.08,
+   "key": "5395edda0894"
+  },
+  {
+   "text": "At level zero, alpha bar is one: pure action. At level one hundred, it's practically zero: pure noise. The square root of alpha bar multiplies the action, and the square root of one minus alpha bar multiplies the noise.",
+   "seconds": 14.635,
+   "key": "53d028d7c2b8"
+  },
+  {
+   "text": "Training is four lines. Pick a random level. Pick random noise. Mix. Ask the network for the noise.",
+   "seconds": 6.485,
+   "key": "80ab550f4bff"
+  },
+  {
+   "text": "Now take one step back by hand. Say alpha bar is one half, and our noisy value is zero point three. The two-mode formula, with the shrinking included, gives a clean guess of zero point four zero. So the implied noise is about zero point zero two four. Now rebuild the sample at a cleaner level, with alpha bar at zero point nine. Mostly clean guess, plus a little of that same noise. We land at zero point three nine. A small step to the right, and the next guess will be more confident.",
+   "seconds": 31.055,
+   "key": "264fa1c38668"
+  },
+  {
+   "text": "And here is the link to the arrows. The score is minus the predicted noise, divided by the noise scale. The paper writes this without the scale, which is fine for intuition. In code, the scale matters.",
+   "seconds": 12.779,
+   "key": "2c755b6edef6"
+  }
+ ],
+ "6": [
+  {
+   "text": "A robot needs more than one number. There's a second trap here. Suppose we sample a fresh action every step. At one step we sample left. At the next, right. Each choice is valid, and the arm shivers in front of the obstacle.",
+   "seconds": 13.995,
+   "key": "8a3b971b6b12"
+  },
+  {
+   "text": "So don't sample an action. Sample a whole sequence, and denoise it together. Left at step one is now tied to left at step two.",
+   "seconds": 7.701,
+   "key": "beb5d7c4d5bf"
+  },
+  {
+   "text": "The paper uses three horizons. Look at the last two observations. Predict sixteen future actions. Execute eight, then throw the rest away and plan again. If you know model predictive control, this is the same receding-horizon habit. The difference is that no explicit model or cost is being optimised. The plan is sampled from what demonstrators did.",
+   "seconds": 22.571,
+   "key": "6c42433def26"
+  },
+  {
+   "text": "Eight is a compromise. Execute more, and the motion is consistent but slow to react. Execute less, and it reacts quickly but can start to dither. In their ablation, eight was best for most tasks.",
+   "seconds": 12.352,
+   "key": "11d5731ac4e4"
+  },
+  {
+   "text": "One more design choice. The images are a condition, not something to denoise. So the vision network runs once per plan, and only the small action network runs repeatedly.",
+   "seconds": 10.688,
+   "key": "9ee5a379be0d"
+  }
+ ],
+ "7": [
+  {
+   "text": "Let's place this in the language of policies. A Gaussian policy gives you a formula for log pi. You can evaluate it, and differentiate it.",
+   "seconds": 8.235,
+   "key": "8c666e1490e0"
+  },
+  {
+   "text": "This policy gives you no such formula. You can sample from it, by denoising. You can get the slope of log pi, the score. But the value of log pi itself isn't available cheaply.",
+   "seconds": 11.307,
+   "key": "6b50593d7727"
+  },
+  {
+   "text": "For cloning, that doesn't matter. The denoising loss stands in for maximum likelihood, and every demonstration has weight one.",
+   "seconds": 7.467,
+   "key": "4071caae4fb3"
+  },
+  {
+   "text": "For reinforcement learning, it matters a lot. PPO needs the ratio of new to old probabilities, and we've just said we can't compute them directly. So you can't take this policy and simply switch on PPO. Later work gets around that, for example by treating every denoising step as a small Gaussian policy of its own, since each of those steps does have a formula.",
+   "seconds": 22.421,
+   "key": "594ec6202999"
+  }
+ ],
+ "8": [
+  {
+   "text": "Now the question a latency-minded engineer asks first. If every action needs a hundred network passes, how does this run on a robot?",
+   "seconds": 8.491,
+   "key": "36f59c76ce95"
+  },
+  {
+   "text": "They train with one hundred noise levels, but use a deterministic sampler, DDIM, that skips most of them. With ten passes, they report about a tenth of a second on an RTX 3080.",
+   "seconds": 12.587,
+   "key": "c89493853605"
+  },
+  {
+   "text": "Do the budget. In their real-robot test, actions come at ten hertz, and each chunk executes six of them. That's six tenths of a second of motion. Inference takes about one tenth. The chunk pays for the compute. The ten hertz commands are then interpolated to a hundred and twenty-five hertz for the arm.",
+   "seconds": 18.773,
+   "key": "bba5e343d126"
+  },
+  {
+   "text": "There's a subtle finding here. Most cloning work preferred velocity commands. This policy does better with position commands. An error in velocity integrates over time. An error in position does not. And with position commands, performance held up with delays of up to four steps.",
+   "seconds": 17.493,
+   "key": "031711fb6a60"
+  },
+  {
+   "text": "As a sanity check, they take a linear system, with an expert that applies minus K times the state. For a one-step horizon, the ideal denoiser converges to exactly minus K times the state. When the right answer is a linear feedback law, diffusion gives you that law back.",
+   "seconds": 17.195,
+   "key": "091852f66173"
+  }
+ ],
+ "9": [
+  {
+   "text": "Across fifteen tasks from four benchmarks, the reported average improvement is forty-six point nine percent. Read the fine print: that compares the best diffusion variant with the best baseline on each task. It's a fair summary of potential, not a promise for one fixed configuration.",
+   "seconds": 18.091,
+   "key": "157c7fa79547"
+  },
+  {
+   "text": "The real-robot test is pushing a T-shaped block onto a target. The end-to-end policy succeeds ninety-five percent of the time, with an overlap of zero point eight. The human demonstrator reaches zero point eight four.",
+   "seconds": 13.76,
+   "key": "08928b00e110"
+  },
+  {
+   "text": "And a detail worth remembering: in that test, the vision encoder trained end to end beat both frozen pretrained encoders they tried.",
+   "seconds": 8.171,
+   "key": "ae42fc09ce84"
+  }
+ ],
+ "10": [
+  {
+   "text": "Diffusion fixes how we represent the demonstrations. It does not fix the demonstrations. If nobody showed a recovery, the policy has no reason to know one. This is still behaviour cloning.",
+   "seconds": 12.331,
+   "key": "f4c2ebcc80ad"
+  },
+  {
+   "text": "It also costs more compute than a single forward pass, and chunking hides that delay rather than removing it. If something moves in the middle of a chunk, the robot is briefly working from old information.",
+   "seconds": 12.117,
+   "key": "d00ae31b4f79"
+  },
+  {
+   "text": "But the central idea travels far. Don't ask a network for the answer when there are many answers. Ask it which way is better from here, and take several small steps. Pi-zero takes that idea, straightens the path, and attaches it to a vision-language model. That's a later video.",
+   "seconds": 16.555,
+   "key": "5626dd22d7cf"
+  }
+ ]
+}

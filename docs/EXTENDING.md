@@ -27,7 +27,8 @@ Or copy any YAML file and edit it. Fields:
 | `why_it_matters` | yes | one sentence |
 | `viz_idea` | no | the visual hook for a future scene |
 | `script` | no | path to the approved script, see `scripts/README.md` |
-| `scene` | no | path to `scene.py`, filled in when an animation exists |
+| `scene` | no | path to `scene.py`, a short silent scene |
+| `film` | no | path to `film.py`, the full narrated film |
 
 ## Add a cluster or a whole new branch
 
@@ -55,3 +56,17 @@ Style conventions (see `style.py`): dark canvas with a faint grid, domain
 accent colour (blue embodied AI, yellow robot RL, teal TinyML), monospace
 margin notes for the "live notebook" feel, a paper tag in the top-right
 corner, and the citation on screen at the end.
+
+## Add a film
+
+A film follows an approved script section by section. Copy the structure of
+[`diffusion-policy/film.py`](../animations/embodied-ai/imitation-learning/diffusion-policy/film.py):
+
+1. `python tools/narrate.py <id>` turns the script's `>` paragraphs into audio and `timing.json`.
+2. Write one class per section, `S01`, `S02`, ..., on top of `NarratedScene`
+   from `animations/common/narrated.py`.
+3. Wrap the visuals of paragraph *i* in `with self.beat(i):`. The beat plays the
+   paragraph and waits for it to finish. Inside it, `self.until("some words")`
+   waits until those words are about to be spoken.
+4. Put anything numerical in `model.py`, so that the curves are computed, not drawn by hand.
+5. Set `film:` in the paper's YAML and run `python tools/build_film.py <id>`.

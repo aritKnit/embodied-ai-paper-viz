@@ -69,7 +69,7 @@ def render_md(papers: list[dict], tax: dict) -> str:
                 link = f"[{p['title']}]({p['url']})" if p.get("url") else p["title"]
                 builds = ", ".join(f"`{b}`" for b in p.get("builds_on") or [])
                 script = f"[read]({p['script']})" if p.get("script") else ""
-                scene = f"[▶]({p['scene']})" if p.get("scene") else ""
+                scene = " · ".join(f"[{k}]({p[k]})" for k in ("film", "scene") if p.get(k))
                 out.append(f"| {p['year']} | {link} <br>`{p['id']}` | {p.get('venue', '')} | "
                            f"{p['why_it_matters']} | {builds} | {script} | {scene} |")
             out.append("")
