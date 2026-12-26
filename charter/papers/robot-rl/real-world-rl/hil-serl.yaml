@@ -15,4 +15,5 @@ builds_on:
 why_it_matters: Human corrections + RL reach near-perfect success on precise contact-rich tasks in 1-2.5
   hours.
 viz_idea: Interventions as spikes on a timeline, success-rate curve converging to 100%.
+script: scripts/robot-rl/real-world-rl/hil-serl.md
 scene: null

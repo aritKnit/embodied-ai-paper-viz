@@ -121,7 +121,7 @@ w(c_T)\propto \Pr\big(\text{Tr}(c_T,\pi)\in[0.5,\,0.9]\big),\qquad \text{Tr}(c_T
 >
 > They load ten kilograms on its back, almost a quarter of its own weight. That was never in training. It still climbs steps of thirteen centimetres. The old controller doesn't climb any with that load.
 >
-> And then the hard test: a robotics competition in an abandoned power plant. Two robots, four missions of an hour each, in the dark, with rubble and stairs. The number of falls because of the locomotion: zero.
+> And then the hard test: a robotics competition in an unfinished power plant. Two robots, four missions of an hour each, in the dark, with rubble and stairs. The number of falls because of the locomotion: zero.
 >
 > All of this with a simulator that only knows hard ground. Mud isn't in there. But mud feels like a foot that sinks and slips, and there were many reasons for that in training.
 

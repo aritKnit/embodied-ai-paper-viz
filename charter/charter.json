@@ -952,6 +952,7 @@
       ],
       "why_it_matters": "Dreamer learns quadruped walking on hardware in ~1 hour, no simulator.",
       "viz_idea": "Clock ticking alongside a real-robot reward curve rising.",
+      "script": "scripts/robot-rl/real-world-rl/daydreamer.md",
       "scene": null
     },
     {
@@ -973,6 +974,7 @@
       ],
       "why_it_matters": "Human corrections + RL reach near-perfect success on precise contact-rich tasks in 1-2.5 hours.",
       "viz_idea": "Interventions as spikes on a timeline, success-rate curve converging to 100%.",
+      "script": "scripts/robot-rl/real-world-rl/hil-serl.md",
       "scene": null
     },
     {
@@ -996,6 +998,7 @@
       ],
       "why_it_matters": "RECAP: advantage-conditioned RL from autonomous rollouts and corrections improves a VLA's throughput on real tasks.",
       "viz_idea": "Rollouts labelled by an advantage value, policy conditioned on 'good' token.",
+      "script": "scripts/robot-rl/real-world-rl/pi-star-0-6.md",
       "scene": null
     },
     {
@@ -1017,6 +1020,7 @@
       ],
       "why_it_matters": "Packaged recipe for real-world manipulation RL in under an hour per task.",
       "viz_idea": "Actor and learner processes exchanging transitions over a replay buffer.",
+      "script": "scripts/robot-rl/real-world-rl/serl.md",
       "scene": null
     },
     {

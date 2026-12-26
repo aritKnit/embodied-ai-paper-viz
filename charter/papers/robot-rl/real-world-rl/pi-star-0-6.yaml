@@ -17,4 +17,5 @@ builds_on:
 why_it_matters: 'RECAP: advantage-conditioned RL from autonomous rollouts and corrections improves a VLA''s
   throughput on real tasks.'
 viz_idea: Rollouts labelled by an advantage value, policy conditioned on 'good' token.
+script: scripts/robot-rl/real-world-rl/pi-star-0-6.md
 scene: null

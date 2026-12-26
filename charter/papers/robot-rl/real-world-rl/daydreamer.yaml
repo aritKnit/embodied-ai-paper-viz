@@ -14,4 +14,5 @@ builds_on:
 - dreamer
 why_it_matters: Dreamer learns quadruped walking on hardware in ~1 hour, no simulator.
 viz_idea: Clock ticking alongside a real-robot reward curve rising.
+script: scripts/robot-rl/real-world-rl/daydreamer.md
 scene: null

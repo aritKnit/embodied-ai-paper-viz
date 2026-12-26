@@ -151,10 +151,10 @@ _Learning directly on robots, including RL on top of VLAs._
 
 | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
 |---|---|---|---|---|---|---|
-| 2022 | [DayDreamer: World Models for Physical Robot Learning](https://arxiv.org/abs/2206.14176) <br>`daydreamer` | CoRL 2022 | Dreamer learns quadruped walking on hardware in ~1 hour, no simulator. | `dreamer` |  |  |
-| 2024 | [Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning](https://arxiv.org/abs/2410.21845) <br>`hil-serl` | Science Robotics 2025 | Human corrections + RL reach near-perfect success on precise contact-rich tasks in 1-2.5 hours. | `serl` |  |  |
-| 2024 | [SERL: A Software Suite for Sample-Efficient Robotic Reinforcement Learning](https://arxiv.org/abs/2401.16013) <br>`serl` | ICRA 2024 | Packaged recipe for real-world manipulation RL in under an hour per task. | `sac` |  |  |
-| 2025 | [π*0.6: a VLA That Learns From Experience](https://arxiv.org/abs/2511.14759) <br>`pi-star-0-6` | RSS 2026 | RECAP: advantage-conditioned RL from autonomous rollouts and corrections improves a VLA's throughput on real tasks. | `pi0-5`, `hil-serl` |  |  |
+| 2022 | [DayDreamer: World Models for Physical Robot Learning](https://arxiv.org/abs/2206.14176) <br>`daydreamer` | CoRL 2022 | Dreamer learns quadruped walking on hardware in ~1 hour, no simulator. | `dreamer` | [read](scripts/robot-rl/real-world-rl/daydreamer.md) |  |
+| 2024 | [Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning](https://arxiv.org/abs/2410.21845) <br>`hil-serl` | Science Robotics 2025 | Human corrections + RL reach near-perfect success on precise contact-rich tasks in 1-2.5 hours. | `serl` | [read](scripts/robot-rl/real-world-rl/hil-serl.md) |  |
+| 2024 | [SERL: A Software Suite for Sample-Efficient Robotic Reinforcement Learning](https://arxiv.org/abs/2401.16013) <br>`serl` | ICRA 2024 | Packaged recipe for real-world manipulation RL in under an hour per task. | `sac` | [read](scripts/robot-rl/real-world-rl/serl.md) |  |
+| 2025 | [π*0.6: a VLA That Learns From Experience](https://arxiv.org/abs/2511.14759) <br>`pi-star-0-6` | RSS 2026 | RECAP: advantage-conditioned RL from autonomous rollouts and corrections improves a VLA's throughput on real tasks. | `pi0-5`, `hil-serl` | [read](scripts/robot-rl/real-world-rl/pi-star-0-6.md) |  |
 
 ### Reward design & goal relabelling
 
