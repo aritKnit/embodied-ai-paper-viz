@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from charter_lib import ROOT, load_papers
 
-QUALITY = {"l": ("854,480", 15), "m": ("1280,720", 30), "h": ("1920,1080", 30)}
+QUALITY = {"d": ("854,480", 5), "l": ("854,480", 15), "m": ("1280,720", 30), "h": ("1920,1080", 30)}
 
 
 def stamp(t: float) -> str:
@@ -95,16 +95,19 @@ def main() -> int:
     srt = target.with_suffix(".srt")
     srt.write_text(subtitles(a.paper, names, offsets), encoding="utf-8")
 
-    # Audio and video of each clip are padded to the same length before joining, so sync cannot drift.
-    cmd, graph = ["ffmpeg", "-y", "-v", "error"], ""
-    for i, c in enumerate(clips):
+    # The clips share one encoder and one size, so their video is joined without encoding it again.
+    # Each clip's audio is padded to the length of its file, so sync cannot drift.
+    joined = work / "clips.txt"
+    joined.write_text("".join(f"file '{c}'\n" for c in clips), encoding="utf-8")
+    cmd, graph = ["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(joined)], ""
+    for i, c in enumerate(clips, 1):
         cmd += ["-i", str(c)]
         source = f"[{i}:a]aresample=48000,apad" if has_audio(c) else "anullsrc=r=48000:cl=stereo"
         graph += f"{source},atrim=0:{seconds(c):.3f},aformat=channel_layouts=stereo[a{i}];"
-    graph += "".join(f"[{i}:v][a{i}]" for i in range(len(clips))) + f"concat=n={len(clips)}:v=1:a=1[v][a]"
-    cmd += ["-i", str(srt), "-filter_complex", graph, "-map", "[v]", "-map", "[a]", "-map", f"{len(clips)}:s",
-            "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
-            "-c:s", "mov_text", "-movflags", "+faststart", str(target)]
+    n = len(clips)
+    graph += "".join(f"[a{i}]" for i in range(1, n + 1)) + f"concat=n={n}:v=0:a=1[a]"
+    cmd += ["-i", str(srt), "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-map", f"{n + 1}:s",
+            "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-c:s", "mov_text", "-movflags", "+faststart", str(target)]
     subprocess.run(cmd, check=True)
     print(f"{target.relative_to(ROOT)}  {t / 60:.1f} min")
     return 0

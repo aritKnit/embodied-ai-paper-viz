@@ -14,4 +14,5 @@ builds_on: []
 why_it_matters: RL as conditional sequence modelling over (return-to-go, state, action) tokens.
 viz_idea: Token stream R, s, a, R, s, a with causal attention arcs.
 script: scripts/robot-rl/offline-rl/decision-transformer.md
+film: animations/robot-rl/offline-rl/decision-transformer/film.py
 scene: null

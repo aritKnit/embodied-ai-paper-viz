@@ -15,4 +15,5 @@ builds_on:
 why_it_matters: Relabel failures as successes for the goal you actually reached.
 viz_idea: A missed target sliding to where the puck landed, turning a fail into a success.
 script: scripts/robot-rl/reward-design/her.md
+film: animations/robot-rl/reward-design/her/film.py
 scene: null

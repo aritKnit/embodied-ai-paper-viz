@@ -1,0 +1,207 @@
+{
+ "1": [
+  {
+   "text": "A robot arm should slide a puck to a red mark on a long table. The reward is honest: zero if the puck stops at the mark, and minus one otherwise.",
+   "seconds": 9.088,
+   "key": "39fa26c254c0"
+  },
+  {
+   "text": "The untrained arm swings, and the puck ends up somewhere. Minus one. It swings again. Somewhere else. Minus one. After a thousand attempts, we have a thousand recordings, and every single number in them is the same.",
+   "seconds": 13.248,
+   "key": "8220dbb4dc71"
+  },
+  {
+   "text": "The critic learns quickly. Everything is worth the same. That's a perfect fit, and it's useless. There's no slope to climb.",
+   "seconds": 6.912,
+   "key": "907945690b98"
+  },
+  {
+   "text": "But look at those recordings as a human would. On the third try, the puck landed twenty centimetres to the left. You learned something from that. You learned how to hit twenty centimetres to the left.",
+   "seconds": 10.752,
+   "key": "66e4920203ad"
+  }
+ ],
+ "2": [
+  {
+   "text": "Let's measure the problem on something tiny. A row of n lamps, on or off. An action flips one lamp. Start with a random pattern, and try to reach another random pattern. You have n flips. The reward is minus one, until the pattern matches.",
+   "seconds": 15.36,
+   "key": "40835858bdff"
+  },
+  {
+   "text": "If you know the rule, it's trivial. Flip the lamps that differ. But a learner that acts at random has to hit one pattern among two to the power n. With thirteen lamps, that's eight thousand. A random episode finds it about once in six hundred. With forty lamps, it's a trillion patterns. You will never see a success. Not once.",
+   "seconds": 19.52,
+   "key": "d2a0cce5c481"
+  },
+  {
+   "text": "In the paper, a deep Q-network solves this up to thirteen lamps, and then it stops. More training doesn't help, and neither does a larger network. There's nothing in the data.",
+   "seconds": 10.091,
+   "key": "7e8c9a08b1ea"
+  }
+ ],
+ "3": [
+  {
+   "text": "The usual repair is to give hints. Reward the arm for bringing the puck closer. This is called reward shaping, and every robotics lab has spent weeks on it.",
+   "seconds": 9.792,
+   "key": "ae97b69175a6"
+  },
+  {
+   "text": "The authors tried it here, seriously. Distance, squared distance, the change in distance, with different weights. None of them solved any of the tasks.",
+   "seconds": 8.896,
+   "key": "e0adb245137a"
+  },
+  {
+   "text": "They give two reasons. First, the hint isn't the goal. Getting closer on average is a different objective from being there at the end. Second, a hint punishes. If the arm touches the puck clumsily and it moves away, that costs something. So the safest thing is never to touch it. The robot learns to keep its hands to itself.",
+   "seconds": 19.669,
+   "key": "09bb5fce0441"
+  },
+  {
+   "text": "The honest reward, yes or no, has neither problem. It's exactly what we want. It's just silent.",
+   "seconds": 5.973,
+   "key": "cfc88877c212"
+  }
+ ],
+ "4": [
+  {
+   "text": "Here's the idea. The attempt failed at reaching the red mark. But it succeeded, perfectly, at reaching the place where the puck stopped.",
+   "seconds": 7.808,
+   "key": "65d45d3bd431"
+  },
+  {
+   "text": "So take the recording, and change one thing. Pretend that this place had been the goal all along. Now the last step has a reward of zero instead of minus one. The same movement, the same physics, and suddenly there's a success in the data.",
+   "seconds": 14.251,
+   "key": "991a18e2bb70"
+  },
+  {
+   "text": "For this, the policy has to know which goal it's working on. So it gets the goal as an extra input. State and goal in, action out. The critic too: how good is this action, in this state, for this goal?",
+   "seconds": 11.904,
+   "key": "b119fc27ed85"
+  },
+  {
+   "text": "And then every failure is a lesson for some goal. Goals that are near each other need similar movements. So the lessons spread, from the places where pucks happen to land, to the place we care about.",
+   "seconds": 11.264,
+   "key": "f8ef36c89ba7"
+  }
+ ],
+ "5": [
+  {
+   "text": "Four lamps. Start: all off. Goal: all on. The policy, which knows nothing, flips the first lamp, then the third, then the first again. We end with only the third lamp on. Three rewards of minus one.",
+   "seconds": 12.523,
+   "key": "1ccf5636c977"
+  },
+  {
+   "text": "Now relabel with the final state. The goal is: only the third lamp on. Go through the steps again. After the first flip, lamp one is on: not the goal. Minus one. After the second, one and three: minus one. After the third, only three: the goal. Zero.",
+   "seconds": 16.0,
+   "key": "60b67b7a6a70"
+  },
+  {
+   "text": "The critic now has something. In the last state, for this goal, flipping lamp one is worth zero. One step earlier, it's worth minus one. The values start to count the distance.",
+   "seconds": 10.795,
+   "key": "5fa5f5b4d908"
+  },
+  {
+   "text": "And the network can notice what all these examples share: flip a lamp where state and goal differ. That rule isn't about any particular goal. That's why it works for goals that it has never reached. With this trick, the same network solves fifty lamps.",
+   "seconds": 14.336,
+   "key": "88b3616d85eb"
+  }
+ ],
+ "6": [
+  {
+   "text": "We changed the goal after the fact. Isn't the data now a lie?",
+   "seconds": 3.584,
+   "key": "510b93ac1e6c"
+  },
+  {
+   "text": "Ask what a transition claims. In this state, this action led to that state. That's true, whatever we were hoping for. Physics doesn't know our goal. Only the reward depends on it, and we can compute the reward for any goal we like.",
+   "seconds": 13.163,
+   "key": "ac8b44d242e8"
+  },
+  {
+   "text": "What isn't true any more is that our policy, working on the new goal, would have chosen this action. So the data doesn't come from the current policy. For PPO, that's forbidden: it needs the probability under the policy that acted. A Q-learner doesn't care who acted, or why. So this needs an off-policy method. In the paper, that's DDPG.",
+   "seconds": 20.693,
+   "key": "d02a5a2609d2"
+  },
+  {
+   "text": "There's one real condition. The goal must not change the physics. If the goal were \"leave through the left door\", and the door only opens for people who chose it, then relabelling would lie.",
+   "seconds": 11.221,
+   "key": "68e20ed9517c"
+  },
+  {
+   "text": "And one subtle bias. If the world is random, you only relabel with what happened to occur. Lucky outcomes look more reachable than they are.",
+   "seconds": 8.725,
+   "key": "adc3dd3a4494"
+  }
+ ],
+ "7": [
+  {
+   "text": "A recording has fifty steps. Which places should we use as pretend goals?",
+   "seconds": 4.267,
+   "key": "a05ac84d247c"
+  },
+  {
+   "text": "The final one is the simplest. Better, it turns out: for every step, pick four random moments that came later in the same episode. Whatever was achieved then becomes the goal. This gives many goals at many distances. Some are one step away, and some are forty.",
+   "seconds": 16.789,
+   "key": "5634f4e74b19"
+  },
+  {
+   "text": "The number four matters. Each real transition is joined by four relabelled ones. So eighty percent of the buffer is hindsight, and twenty percent is the original question. With more than eight, performance drops, because the learner hardly ever sees the goals we actually want.",
+   "seconds": 16.96,
+   "key": "f6eb0ce8a4f7"
+  },
+  {
+   "text": "Goals from random other episodes don't help. Most of them have nothing to do with this movement, so the reward is minus one again.",
+   "seconds": 7.637,
+   "key": "8d8d05a89aa6"
+  }
+ ],
+ "8": [
+  {
+   "text": "Now the setup, as you'd build it. The policy sees the gripper, the object relative to the gripper, and the target relative to the object. It outputs four numbers: where to move the gripper, and how far to open the fingers. It's deterministic, as in DDPG. Three layers of sixty-four units. No log probability anywhere.",
+   "seconds": 20.459,
+   "key": "20dbcb1f2e25"
+  },
+  {
+   "text": "The values have a known range. Each step costs at most one, and the discount is zero point nine eight. So the worst possible value is minus fifty, and the best is zero. The authors clip every target to that range. It's a small line of code that makes an exploding critic impossible.",
+   "seconds": 17.707,
+   "key": "780592ed922c"
+  },
+  {
+   "text": "For exploration: one time in five, a completely random action. Otherwise the policy's action, plus a little noise.",
+   "seconds": 7.509,
+   "key": "a94684c35efa"
+  },
+  {
+   "text": "And notice what we didn't need: no reward engineering, no demonstrations for pushing and sliding, and no curriculum. The curriculum creates itself. At first the pretend goals are near, because the arm barely moves things. As it improves, they get further away.",
+   "seconds": 15.936,
+   "key": "9281d1eda6a0"
+  }
+ ],
+ "9": [
+  {
+   "text": "Three tasks in simulation. Push a box, slide a puck, and pick up a box and hold it at a point in the air. Without hindsight, DDPG solves none of them. With it, all three, almost perfectly, using the best relabelling strategy. For pushing and picking, that's about two and a half hours on eight processor cores.",
+   "seconds": 19.925,
+   "key": "afba8e9ec1cf"
+  },
+  {
+   "text": "Picking needed a little help. Half of the training episodes started with the box already in the gripper. Otherwise the arm never lifts anything, and then there's no achieved goal in the air to learn from. That tells you where the limit is. Hindsight can only teach what happens by accident.",
+   "seconds": 16.981,
+   "key": "0723316b8dc8"
+  },
+  {
+   "text": "Then the real robot, without any further training. A camera and a separate network estimate the position of the box. Two successes out of five. The policy had never seen an imprecise position. They trained again, with a centimetre of noise on the observation: five out of five. A small sample. But a good lesson about what simulation leaves out.",
+   "seconds": 21.483,
+   "key": "4b1edc1a6a27"
+  }
+ ],
+ "10": [
+  {
+   "text": "Hindsight has clear limits. You need goals that can be read off a state. \"The box is here\" works. \"The kitchen is tidy\" is harder. And you need accidents that are at least somewhat related to what you want.",
+   "seconds": 12.224,
+   "key": "66a403c7a4fc"
+  },
+  {
+   "text": "But the idea keeps returning in new clothes. Decision Transformer labels each trajectory with the return it happened to achieve, and later asks for more. Instruction-following robots label a recording with a sentence that describes what happened, even if the operator had something else in mind. It's all the same move. Don't ask whether the attempt succeeded. Ask what it succeeded at.",
+   "seconds": 22.848,
+   "key": "e019cbd76347"
+  }
+ ]
+}

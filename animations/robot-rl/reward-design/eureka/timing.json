@@ -1,0 +1,207 @@
+{
+ "1": [
+  {
+   "text": "A simulated hand has to turn a cube to a target orientation. You're the engineer. You write a reward. Something like: e to the minus k times the angle error. The closer, the better.",
+   "seconds": 11.883,
+   "key": "f81981878cb7"
+  },
+  {
+   "text": "What's k? Try twenty. Now compute it. At a tenth of a radian, the reward is zero point one four. At half a radian, five hundred-thousandths. At one radian, two billionths. The hand starts far from the target, and from there, the reward is a flat plain. It learns nothing.",
+   "seconds": 17.024,
+   "key": "eee631d63d88"
+  },
+  {
+   "text": "Try two. At one radian you now get zero point one four, and there's a slope to follow. The hand turns.",
+   "seconds": 6.421,
+   "key": "fdbb3f75393d"
+  },
+  {
+   "text": "One number in one line decided between a skill and a paperweight. And nothing in the code warned you. You found out after an hour of training. Now imagine ten such terms, with ten such numbers. That's a normal week in robot learning.",
+   "seconds": 14.229,
+   "key": "93b3661f8fcd"
+  }
+ ],
+ "2": [
+  {
+   "text": "Let's untangle something. There are two functions here, and we tend to mix them up.",
+   "seconds": 4.267,
+   "key": "8b62325eb2a2"
+  },
+  {
+   "text": "The first says what we want. Did the cube reach the orientation, yes or no? How far did the robot run? It's easy to write, and often hard to learn from. The paper calls it the fitness.",
+   "seconds": 11.413,
+   "key": "6630eba9ff49"
+  },
+  {
+   "text": "The second is a teaching device. It gives credit for small progress, and penalises jerky motion. Nobody cares about its value. It's good if, after training on it, the first number is high.",
+   "seconds": 11.669,
+   "key": "ef16f2d8c5c1"
+  },
+  {
+   "text": "So designing a reward is an optimisation problem itself. The variable is a program. The score is the fitness, after a complete reinforcement learning run. No gradient, and each evaluation costs up to hours. That's a search, and usually the search algorithm is a tired graduate student.",
+   "seconds": 18.731,
+   "key": "52a824a5f041"
+  }
+ ],
+ "3": [
+  {
+   "text": "So ask a language model. It has read a lot of code, and a lot of robotics. \"Write a reward function that makes the hand turn the cube.\"",
+   "seconds": 8.235,
+   "key": "9cf14d4fdecc"
+  },
+  {
+   "text": "The first problem is mundane. It doesn't know your variables. Is it called object rotation, or cube quat? Is it a tensor for thousands of environments? The code doesn't run.",
+   "seconds": 11.029,
+   "key": "2cb89e093367"
+  },
+  {
+   "text": "The authors' solution is simple. Paste in the source code of the environment. Not the reward, just the part that defines the observations. Now the model sees what exists, what it's called, and what shape it has.",
+   "seconds": 13.099,
+   "key": "865d7cb54173"
+  },
+  {
+   "text": "The second problem is deeper. The code runs, but the k is wrong. The model can't know which number works. You couldn't either. The information isn't in the text. It's in the physics, and in the learning process.",
+   "seconds": 12.501,
+   "key": "d5e8be6262bd"
+  }
+ ],
+ "4": [
+  {
+   "text": "So don't ask once. Ask sixteen times. The answers differ: other terms, other weights. Some crash. But the chance that all sixteen crash is tiny. In every environment, at least one of the first sixteen ran.",
+   "seconds": 13.333,
+   "key": "a763eb94645a"
+  },
+  {
+   "text": "Think about that. If half of the programs fail, the probability that sixteen fail together is one in sixty-five thousand. Sampling turns an unreliable author into a reliable source.",
+   "seconds": 11.947,
+   "key": "5e908d6f3650"
+  },
+  {
+   "text": "Train a policy with each one, in parallel. Thousands of simulated robots on a graphics card make that feasible. Measure the fitness. Keep the best.",
+   "seconds": 9.237,
+   "key": "1244a03d2440"
+  },
+  {
+   "text": "Is that enough? The authors test it. Thirty-two samples in one round, without any iteration. It's worse than two rounds of sixteen. The same budget, with less result. So the second look is worth more than more tickets in the lottery.",
+   "seconds": 14.187,
+   "key": "ac49c177dc33"
+  }
+ ],
+ "5": [
+  {
+   "text": "What does the second look consist of? You could just report the score. \"Zero point three. Do better.\" That's not much to go on.",
+   "seconds": 7.36,
+   "key": "8be97833a3c7"
+  },
+  {
+   "text": "A good engineer looks inside. How did each term behave during training? So the reward program must return its parts separately. During training, record each part at regular checkpoints, along with the fitness. Then give the model the table, as text.",
+   "seconds": 15.445,
+   "key": "bff13683a06e"
+  },
+  {
+   "text": "Now it can reason. The rotation term stays at zero from beginning to end: it isn't teaching anything, so change its temperature. The velocity penalty is a hundred times larger than everything else: scale it down. This term doesn't move at all: throw it out, or rewrite it.",
+   "seconds": 16.853,
+   "key": "4be472d23cab"
+  },
+  {
+   "text": "The paper calls this reward reflection. If you leave it out, the average score drops by almost twenty-nine percent. It's credit assignment, done with words.",
+   "seconds": 9.173,
+   "key": "5fc25089aaa1"
+  }
+ ],
+ "6": [
+  {
+   "text": "Here's the algorithm. Prompt the model with the task, and the environment code. Draw sixteen rewards. Train sixteen policies. Pick the best by fitness. Write the reflection. Put the best program and its reflection into the next prompt, and ask for improved versions. Five rounds.",
+   "seconds": 17.557,
+   "key": "087d81066b39"
+  },
+  {
+   "text": "That's an evolutionary algorithm. A population, a selection, and mutation. The unusual part is the mutation. In normal evolution, it's blind. Here, it has read the experiment's log.",
+   "seconds": 12.736,
+   "key": "675730d7789e"
+  },
+  {
+   "text": "Count what one search costs. Five rounds of sixteen: eighty trained policies. On eight large graphics cards, that's less than a day. For a task that a simulator can run thousands of times in parallel, it's fine. For a real robot, it's out of the question.",
+   "seconds": 16.0,
+   "key": "edb7b20e3135"
+  }
+ ],
+ "7": [
+  {
+   "text": "Where's the reinforcement learning? In the inner loop, and it's ordinary. PPO, with a Gaussian policy, a critic, and the settings that came with each environment. Nothing was tuned for the generated rewards.",
+   "seconds": 13.12,
+   "key": "4af75138a2ab"
+  },
+  {
+   "text": "But let's see what the reward does in there, mathematically. The policy gradient is the average of grad log pi, times the advantage. The reward enters only through the advantage.",
+   "seconds": 11.115,
+   "key": "afb2979703bf"
+  },
+  {
+   "text": "Two consequences. Add a constant to the reward, and with a good critic the advantage hardly changes. The constant is learned and subtracted. But change the relative scale of two terms, and you change which actions count as better than average. So the ratios between terms matter, and the offset mostly doesn't.",
+   "seconds": 19.243,
+   "key": "9c05764c3f7e"
+  },
+  {
+   "text": "And a flat term contributes zero advantage. Everywhere. That's the mathematical meaning of the sentence \"this component doesn't change\". It's what the reflection looks for.",
+   "seconds": 10.304,
+   "key": "f89b0fda7fb0"
+  }
+ ],
+ "8": [
+  {
+   "text": "Twenty-nine tasks, with ten kinds of robots. Nine classic ones, from cart-pole to a humanoid, and twenty that involve two dexterous hands. The comparison is with the rewards written by the researchers who built those environments.",
+   "seconds": 14.613,
+   "key": "d27f7c9c1647"
+  },
+  {
+   "text": "The generated rewards do better on eighty-three percent of the tasks, with an average improvement of fifty-two percent. On all of the classic tasks, they're at least as good. On the hands, in fifteen of twenty.",
+   "seconds": 12.651,
+   "key": "59c92138d301"
+  },
+  {
+   "text": "Are they just rediscovering what people wrote? No. The authors compared, state by state, how the two rewards rate the same situation. The correlation is mostly weak. In a few cases it's negative, and the result is still better. For the hand that turns a cube: a correlation of minus zero point two six, and a score one point four five times the human one.",
+   "seconds": 22.251,
+   "key": "fba03ad8ea04"
+  },
+  {
+   "text": "So the human reward wasn't the truth. It was one possible teacher.",
+   "seconds": 4.032,
+   "key": "5c5a3a2d220f"
+  }
+ ],
+ "9": [
+  {
+   "text": "The showpiece is a hand spinning a pen, as students do in lectures. Directly, it doesn't work, even with a good reward. So first they learn to turn the pen to random orientations, and then fine-tune on the sequence of a spin. Only the combination spins. A good reward didn't replace a good curriculum.",
+   "seconds": 19.179,
+   "key": "7e0c21a5c988"
+  },
+  {
+   "text": "People can step in, too. Give the system a mediocre human reward as its starting point, and it improves on it. It does better than either alone. Or write feedback in plain words. For a running humanoid, people asked for a more natural gait. The result was slower, five point six metres per second instead of seven point five. And fifteen of twenty viewers preferred it.",
+   "seconds": 22.123,
+   "key": "35e9a0cc2f63"
+  },
+  {
+   "text": "That's an important detail. Speed was measurable, so it was in the fitness. Natural movement wasn't. The search optimises exactly what you wrote down.",
+   "seconds": 9.451,
+   "key": "63be4086e1b6"
+  }
+ ],
+ "10": [
+  {
+   "text": "What does it need? A fast simulator. A fitness you can compute. And a lot of compute. If your fitness is wrong, you'll get an excellent solution to the wrong problem, and faster than before.",
+   "seconds": 10.987,
+   "key": "f598c268953c"
+  },
+  {
+   "text": "There's a gap to reality as well. In this paper, everything stays in simulation. A reward that produces the best score there may exploit something that no real motor can do. Follow-up work took that up, and let the model propose the randomisation as well.",
+   "seconds": 15.723,
+   "key": "1f2dd47093a5"
+  },
+  {
+   "text": "But the pattern is general, and you'll see it again. Don't use the language model as an oracle. Use it as a proposal generator, inside a loop with an honest measurement. The knowledge comes from the model. The truth comes from the experiment.",
+   "seconds": 14.037,
+   "key": "70e22448b833"
+  }
+ ]
+}

@@ -14,4 +14,5 @@ builds_on: []
 why_it_matters: Monotonic-improvement policy updates via a KL trust region.
 viz_idea: Policy step constrained inside a KL ball on a surrogate-objective landscape.
 script: scripts/robot-rl/rl-algorithms/trpo.md
+film: animations/robot-rl/rl-algorithms/trpo/film.py
 scene: null

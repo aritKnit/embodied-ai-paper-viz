@@ -17,4 +17,5 @@ why_it_matters: 'First autonomous system to beat human world champions in a real
   10.1038/s41586-023-06419-4'
 viz_idea: Race track with the RL drone's trajectory vs the human champion's, lap times ticking.
 script: scripts/robot-rl/sim-to-real/swift-drone-racing.md
+film: animations/robot-rl/sim-to-real/swift-drone-racing/film.py
 scene: null

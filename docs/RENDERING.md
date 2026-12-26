@@ -86,6 +86,7 @@ Run it again after editing a script: only changed paragraphs are regenerated.
 
 ### 3. Render
 ```bash
+python tools/build_film.py diffusion-policy -q d      # quick draft, low frame rate
 python tools/build_film.py diffusion-policy           # 480p check
 python tools/build_film.py diffusion-policy -q h      # 1080p30
 python tools/build_film.py diffusion-policy -s 4 6    # only sections 4 and 6

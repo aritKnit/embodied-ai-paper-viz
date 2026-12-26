@@ -16,4 +16,5 @@ why_it_matters: 'Clipped surrogate objective: TRPO''s stability with first-order
   sim-to-real locomotion.'
 viz_idea: The clipped objective plotted vs ratio r, for positive and negative advantage.
 script: scripts/robot-rl/rl-algorithms/ppo.md
+film: animations/robot-rl/rl-algorithms/ppo/film.py
 scene: null

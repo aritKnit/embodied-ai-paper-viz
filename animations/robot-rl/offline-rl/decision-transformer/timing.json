@@ -1,0 +1,212 @@
+{
+ "1": [
+  {
+   "text": "In one world, you collect a large dataset, choose a big model, minimise a cross-entropy, and it gets better with scale. That's language modelling.",
+   "seconds": 8.747,
+   "key": "f0b2da0de501"
+  },
+  {
+   "text": "In the other, you have two networks chasing each other, targets that move, slow copies to calm them down, and pessimism to stop them from hallucinating. That's offline reinforcement learning, as we've seen it so far.",
+   "seconds": 13.12,
+   "key": "236d7c7f6b06"
+  },
+  {
+   "text": "And the data is the same kind of thing. A trajectory is a sequence. State, action, reward, state, action, reward. If a transformer can continue a sentence, why can't it continue a trajectory?",
+   "seconds": 12.651,
+   "key": "95117d9ef96a"
+  },
+  {
+   "text": "This paper tries exactly that. No Bellman equation. No critic. No discount factor. One supervised loss.",
+   "seconds": 7.189,
+   "key": "155c072e1e3d"
+  }
+ ],
+ "2": [
+  {
+   "text": "Train a sequence model on logged trajectories, and it learns to produce logged trajectories. If the drivers were mediocre, it will be a very faithful mediocre driver. That's behaviour cloning with a longer memory.",
+   "seconds": 13.099,
+   "key": "6f92bd5dd7ec"
+  },
+  {
+   "text": "First repair: throw away the bad data. Keep only the best ten percent of trips, and clone those. It's crude, and it's a strong baseline. The authors test it honestly, and we'll see the result.",
+   "seconds": 11.861,
+   "key": "e82a270f657f"
+  },
+  {
+   "text": "But it wastes ninety percent of what you have. And bad trips contain information. They tell you what the world does. They tell you what a bad decision looks like.",
+   "seconds": 8.981,
+   "key": "216e2e5976ab"
+  },
+  {
+   "text": "So don't delete the bad trips. Label them. Tell the model how well each one went, and at test time, ask for a good one.",
+   "seconds": 7.168,
+   "key": "2af66e12b688"
+  }
+ ],
+ "3": [
+  {
+   "text": "Which label? Not the reward so far. That's the past, and the past can't guide a decision. Use the reward still to come. From this step to the end of the trip, how much will be collected? It's called the return-to-go.",
+   "seconds": 12.8,
+   "key": "d0a535a35b53"
+  },
+  {
+   "text": "We can compute it, because the log is finished. We know how every trip ended. That's called hindsight.",
+   "seconds": 5.653,
+   "key": "726fcd5c0629"
+  },
+  {
+   "text": "Now write each step as three tokens. Return-to-go, state, action. And train the model to predict the action, from everything before it. In effect: someone was in this state, and from here on they collected eighty. What did they do?",
+   "seconds": 14.165,
+   "key": "f5b48938dee6"
+  },
+  {
+   "text": "At test time, turn the question round. I'm in this state, and I want to collect eighty. What should I do?",
+   "seconds": 5.909,
+   "key": "add44ee1a93a"
+  }
+ ],
+ "4": [
+  {
+   "text": "The architecture is a small GPT. Each of the three kinds of token gets its own linear layer, to bring it to the model's width. A state that's an image goes through a small convolutional network first.",
+   "seconds": 12.907,
+   "key": "17b3c2241398"
+  },
+  {
+   "text": "There's one detail. The position embedding is per time step, and not per token. The three tokens of one step share it. The model should know that they belong together.",
+   "seconds": 9.856,
+   "key": "fccde6936325"
+  },
+  {
+   "text": "Causal attention, and then read the output at the position of the state token. It has seen the return we want, the state we're in, and the last K steps. It hasn't seen the action. Predict that. Cross-entropy for buttons, squared error for torques.",
+   "seconds": 14.72,
+   "key": "7ed4d795f677"
+  },
+  {
+   "text": "So what's the policy? A conditional distribution, as always: the action, given the history and the desired return. For continuous actions, with squared error, it's just the mean. One number per joint, no spread. The gradient is that of plain cloning, weight one for every sample.",
+   "seconds": 17.472,
+   "key": "738e632cd413"
+  }
+ ],
+ "5": [
+  {
+   "text": "Let's drive it. Choose a target. For the hopper, they ask for three thousand six hundred, which is about expert level.",
+   "seconds": 6.571,
+   "key": "d9e16020c39d"
+  },
+  {
+   "text": "The model sees thirty-six hundred, and the first state, and gives an action. The simulator answers with a reward, say three. So now thirty-five hundred and ninety-seven is still to come. Append that, append the new state, and ask again.",
+   "seconds": 14.059,
+   "key": "0946654081d2"
+  },
+  {
+   "text": "The target counts down as you collect. It's a promise to yourself, and at each step it says what remains to be delivered.",
+   "seconds": 6.976,
+   "key": "177ceb4996fa"
+  },
+  {
+   "text": "The context matters more than you'd think. On Atari Pong, with the last fifty steps, it scores a hundred and six. With only the current step, two point five. The authors suggest that the history lets the model work out which kind of player it's imitating.",
+   "seconds": 15.424,
+   "key": "5c1d598dafaa"
+  }
+ ],
+ "6": [
+  {
+   "text": "Can it do more than repeat a good trip? They show it on a small graph. Twenty nodes, and a thousand random walks. The goal is to reach one node by the shortest path. No walk was trying to do that.",
+   "seconds": 11.84,
+   "key": "d8ff42a85b7a"
+  },
+  {
+   "text": "Reward is minus one per step, so return-to-go is minus the number of steps left. Train on those random walks. Then ask for a short path. The model produces paths shorter than anything in the data from that start. It's combining the start of one walk with the end of another.",
+   "seconds": 16.875,
+   "key": "4d5e41a2fce6"
+  },
+  {
+   "text": "So there's some stitching. But look at where it comes from. The model has seen, at the middle node, both short and long continuations, each with its label. We ask for a short one, and it knows what that looks like from there.",
+   "seconds": 12.651,
+   "key": "c9a415db79b4"
+  },
+  {
+   "text": "Nothing computes that the pieces fit together. In Q-learning, that's the job of the Bellman equation. Here it has to emerge from generalisation. Sometimes it does.",
+   "seconds": 10.091,
+   "key": "20d39e8256ff"
+  }
+ ],
+ "7": [
+  {
+   "text": "Now the deepest problem, and it isn't in the experiments. Consider one decision. The safe action always pays one. The gamble pays five, one time in ten, and otherwise nothing. On average, a half. The safe action is better.",
+   "seconds": 14.933,
+   "key": "d1ed72d7a11f"
+  },
+  {
+   "text": "Ask the model for a return of five. Who in the data ever got five? Only the gamblers who were lucky. So the model gambles, every time. It gets a half on average, when it could have had one.",
+   "seconds": 11.264,
+   "key": "e1e2625b47df"
+  },
+  {
+   "text": "The label told us how well things went. It didn't tell us whether that was the decision or the dice. The model answers: what did people do when it went well? And we wanted: what should I do, so that it goes well?",
+   "seconds": 12.053,
+   "key": "481fc5977a81"
+  },
+  {
+   "text": "IQL separated those two on purpose. Lean over actions, average over the world. Here they're mixed in a single number. In worlds that are nearly deterministic, like most of these benchmarks, you'll hardly notice. With slippery floors and other people around, you will.",
+   "seconds": 16.491,
+   "key": "60d0e60062e4"
+  }
+ ],
+ "8": [
+  {
+   "text": "On the walking benchmarks, it averages seventy-four point seven, against sixty-three point nine for CQL as reported at the time. A strong result for a method without any reinforcement learning machinery.",
+   "seconds": 13.333,
+   "key": "2c04545d54f7"
+  },
+  {
+   "text": "But remember the crude baseline: clone the best ten percent. On the comparison that includes one more robot, it averages fifty-six point seven. Decision Transformer averages fifty-six point one. The same. On these datasets, a large part of the success is explained by finding the good trips.",
+   "seconds": 18.987,
+   "key": "6afbfad80391"
+  },
+  {
+   "text": "On Atari it's different. There, data is scarce, and cloning ten percent of it is far worse: two point five against a hundred and six on Pong. When data is short, using all of it matters.",
+   "seconds": 11.84,
+   "key": "a3c8ef1fe70e"
+  },
+  {
+   "text": "And in the mazes, where stitching is essential, IQL's authors measured it at a hundred and twelve in total, against three hundred and seventy-eight. That fits what we saw. No explicit mechanism for joining pieces.",
+   "seconds": 13.376,
+   "key": "563a702c51bc"
+  }
+ ],
+ "9": [
+  {
+   "text": "One setting suits it well. Suppose the reward only comes at the very end. Hopper, but you're told the total score after the last step. For CQL, almost every transition then says zero, and value has to travel back through hundreds of bootstrapped steps. Its score falls from a hundred and eleven to nine.",
+   "seconds": 18.709,
+   "key": "c4cc1a16ee68"
+  },
+  {
+   "text": "Decision Transformer hardly notices: a hundred and seven. The return-to-go is the same number at every step until the end, and attention can look directly at whatever mattered.",
+   "seconds": 10.944,
+   "key": "de6c2aa455cd"
+  },
+  {
+   "text": "There's a test for that too. Pick up a key in the first room, or don't. Wander through a second room. In the third, there's a door, and the key decides everything. Trained on random walks, it solves this seventy-two percent of the time with a thousand trajectories. CQL, thirteen.",
+   "seconds": 17.237,
+   "key": "8940e050bf58"
+  }
+ ],
+ "10": [
+  {
+   "text": "So is it reinforcement learning? There's no trial, no error, and no improvement step. It's imitation with a volume knob, and the knob is only trustworthy in the range the data covers. Ask for ten times the best return ever seen, and you shouldn't expect it.",
+   "seconds": 16.128,
+   "key": "f824c7f770ee"
+  },
+  {
+   "text": "But it changed how people think about robot data. A trajectory is a sequence of tokens. Then why only one task? Why only one robot? Why not add language, and images? R T one, Gato, Octo and the rest are built on that view. Most of them drop the return token, and condition on an instruction instead.",
+   "seconds": 19.669,
+   "key": "5d7408b23fbf"
+  },
+  {
+   "text": "The question to ask is always the same. What are you conditioning on, and is it a consequence of the decision, or of luck?",
+   "seconds": 7.467,
+   "key": "b894198b938e"
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "1": [
+  {
+   "text": "You have ten thousand hours of driving logs. Or a year of data from a factory arm. The operators were decent, not perfect. You'd like a controller that's better than them. And you're not allowed to try anything. No new data. Only the file.",
+   "seconds": 14.677,
+   "key": "3c330a25158f"
+  },
+  {
+   "text": "We already have a tool that learns from old data. Soft actor-critic takes random draws from a replay buffer. So load the file into the buffer, switch off data collection, and train.",
+   "seconds": 10.987,
+   "key": "6ad316a39bf7"
+  },
+  {
+   "text": "The authors report what happens, on a simulated hopper with mediocre data. That kind of critic predicts returns that are wrong by many orders of magnitude. With an ensemble of two critics, the error is twenty-six trillion. With twenty critics, it's still in the hundreds of thousands. The true scores are in the low thousands.",
+   "seconds": 19.947,
+   "key": "21ddbad9dae5"
+  },
+  {
+   "text": "Nothing was wrong with the code. What went wrong?",
+   "seconds": 2.496,
+   "key": "04f4f8daf43e"
+  }
+ ],
+ "2": [
+  {
+   "text": "Look at the label we use to train the critic. Reward, plus the discounted value of the next state, and in there, the value of the action that our new policy would take.",
+   "seconds": 9.515,
+   "key": "6185796957e5"
+  },
+  {
+   "text": "The log contains the operators' actions. The new policy proposes something else. Has anybody ever done that, in that state? If not, the critic is asked about a point where it has no data. It extrapolates. Sometimes too low, sometimes too high.",
+   "seconds": 15.488,
+   "key": "9c2bbf399159"
+  },
+  {
+   "text": "Too low is harmless: the policy ignores it. Too high is a magnet. The policy moves there, because it looks good. Then the inflated value is copied into the label of the previous state, and from there to the one before.",
+   "seconds": 13.483,
+   "key": "ec75454fe9e9"
+  },
+  {
+   "text": "Online, this heals itself. The robot tries the action, it's disappointed, and the value comes down. Offline, nobody ever tries it. The mistake has no way to be corrected.",
+   "seconds": 11.264,
+   "key": "c5618ea709f0"
+  }
+ ],
+ "3": [
+  {
+   "text": "Put a number on it. Ten actions, all worth exactly zero. The critic's estimates carry a little noise, with a standard deviation of one. Take the maximum of ten noisy zeros. On average, it's one point five four.",
+   "seconds": 14.315,
+   "key": "ef39b62f58b3"
+  },
+  {
+   "text": "So each step back in time adds one and a half units of pure imagination. With a discount of zero point nine nine, the imagination adds up over about a hundred steps. The total is about a hundred and fifty. From a world in which nothing is worth anything.",
+   "seconds": 15.957,
+   "key": "5fdb9e8d02ce"
+  },
+  {
+   "text": "And that's with fixed noise. In a real network, the policy actively searches for the largest error, so it's worse.",
+   "seconds": 6.677,
+   "key": "217e5c336ff2"
+  },
+  {
+   "text": "Two repairs suggest themselves. First: forbid the policy to leave the data. Stay close to what the operators did. Earlier methods do that. But you must first model the operators' behaviour, and if you hold on too tightly, you just copy them.",
+   "seconds": 15.083,
+   "key": "8074bb09f396"
+  }
+ ],
+ "4": [
+  {
+   "text": "The second repair is this paper's. Let the policy search wherever it likes. But make sure that the critic has nothing attractive to offer there.",
+   "seconds": 8.021,
+   "key": "148c634e9262"
+  },
+  {
+   "text": "Add a term to the critic's loss. Push down the values of the actions that the policy likes. That's it. If a high value isn't supported by data, nothing holds it up, and it sinks.",
+   "seconds": 10.795,
+   "key": "a536e6f40119"
+  },
+  {
+   "text": "But that would push down good actions too, so the whole surface becomes too gloomy. So add the opposite. Pull up the values of the actions that are really in the log.",
+   "seconds": 9.387,
+   "key": "d5c1ef1b6693"
+  },
+  {
+   "text": "Think of a rubber sheet. The data nails it at some points. Everywhere else, a weight pulls it down. The peaks of the sheet now lie at the nails. Maximise over that as much as you like: the maximum is somewhere we've been.",
+   "seconds": 13.163,
+   "key": "d7b865b5500e"
+  }
+ ],
+ "5": [
+  {
+   "text": "Which actions should we push? The ones with the highest values, since those attract the policy. So let mu be the distribution that looks for high values, with an entropy term, so that it isn't too sharp.",
+   "seconds": 11.563,
+   "key": "2ef68b9cffd5"
+  },
+  {
+   "text": "We've solved this before, in soft actor-critic. The best such distribution is e to the Q, normalised. Put it back in, and the expectation and the entropy collapse into the logarithm of the sum of e to the Q. A soft maximum.",
+   "seconds": 14.912,
+   "key": "947d397a45c6"
+  },
+  {
+   "text": "So the penalty is: the soft maximum over all actions, minus the value of the action in the data. Now look at that as a machine learning person. Negative Q of the true label, plus log-sum-exp. It's cross-entropy. The very loss of a classifier, with Q as the logits, and the logged action as the class.",
+   "seconds": 19.435,
+   "key": "62ae9ef28a25"
+  },
+  {
+   "text": "So it's behaviour cloning, hidden in the critic. The normal Bellman term says how good each action is. The new term says: and remember which ones we have evidence for.",
+   "seconds": 9.813,
+   "key": "7d1be23f7b0b"
+  }
+ ],
+ "6": [
+  {
+   "text": "Take one state and three actions. The critic currently says: one, one point two, and three. The log contains only the first two, equally often, with true values of one and one point two. The third was never tried. Its three is a hallucination.",
+   "seconds": 16.0,
+   "key": "144cf350dbf4"
+  },
+  {
+   "text": "The gradient of the penalty is a softmax minus the data frequencies. The softmax is ten, thirteen and seventy-seven percent. Subtract a half, a half, and nothing. So we get minus zero point four, minus zero point three seven, and plus zero point seven seven. Gradient descent lifts the first two a little, and pushes the third down hard.",
+   "seconds": 21.355,
+   "key": "bff02716b3e9"
+  },
+  {
+   "text": "Iterate. After a hundred steps the hallucination is at zero. After a thousand, minus two point seven. And the first two have settled at one point zero six and one point one six. Close to the truth, with the right order.",
+   "seconds": 14.251,
+   "key": "b9791b111c86"
+  },
+  {
+   "text": "And the third keeps falling, for ever, because no data holds it. In a table that's fine. In a neural network it means that alpha needs care.",
+   "seconds": 8.171,
+   "key": "e3984c7168b4"
+  }
+ ],
+ "7": [
+  {
+   "text": "The paper proves what this buys. In a simplified setting, and with alpha large enough, the value of the policy under this critic is a lower bound on its true value. If the critic says a hundred, then you get at least a hundred. For a machine you aren't allowed to test, that's precisely the kind of statement you want.",
+   "seconds": 18.048,
+   "key": "5ca8d2517f7a"
+  },
+  {
+   "text": "Notice that it's a bound on the value of the policy, not on every single action. In our example, the logged actions came out slightly too high. That's allowed. It's the trade for not being too gloomy.",
+   "seconds": 12.117,
+   "key": "eaed93bbaa85"
+  },
+  {
+   "text": "And measure it. On the hopper with mediocre data, the plain critic was off by trillions. This one predicts seven point five below the truth. Without the pull-up term, a hundred and fifty-seven below.",
+   "seconds": 11.925,
+   "key": "9770b40afbf7"
+  },
+  {
+   "text": "The proof doesn't cover deep networks trained by gradient descent. The authors say so. There, it's evidence, not a guarantee.",
+   "seconds": 7.637,
+   "key": "f4284ec6f412"
+  }
+ ],
+ "8": [
+  {
+   "text": "With joint torques you can't sum over all actions. So estimate the sum. Draw ten actions uniformly, and ten from the current policy. Weight each with one over its probability, and average. Twenty extra evaluations per state.",
+   "seconds": 14.464,
+   "key": "986465f5892e"
+  },
+  {
+   "text": "The policy itself doesn't change. It's the squashed Gaussian from soft actor-critic, with the same reparameterised gradient. All of the conservatism is in the critic. The authors count about twenty added lines.",
+   "seconds": 13.227,
+   "key": "6704ccec6e7b"
+  },
+  {
+   "text": "That leaves alpha. Too small, and the fantasies return. Too large, and the critic is only a classifier, and you're back to copying. In the robot experiments they adjust it automatically. Choose a threshold for the penalty: ten for the walking tasks, five for the manipulation tasks. If the penalty exceeds it, alpha rises.",
+   "seconds": 20.117,
+   "key": "bf1f1a44a9f3"
+  },
+  {
+   "text": "And here is the uncomfortable part. How do you choose these numbers, without trying the policy on the robot? You're offline. That's an open question in this whole field.",
+   "seconds": 9.664,
+   "key": "59f10d58ff6f"
+  }
+ ],
+ "9": [
+  {
+   "text": "The most revealing test is a maze. An ant with four legs, and logs that never contain a complete good route. To solve it, you have to join pieces from different journeys. Copying can't do that. In the medium maze, cloning scores zero. So do the earlier offline methods. CQL reaches sixty-one. In the large maze it's fifteen point eight. Not solved, but not zero.",
+   "seconds": 22.507,
+   "key": "7249f0760a62"
+  },
+  {
+   "text": "When the data comes from a mixture of experts and beginners, the gap is large as well. When it's nearly all expert, plain cloning is just as good: a hundred and twelve against a hundred and eleven on the hopper. Remember that. With excellent data, you may not need any of this.",
+   "seconds": 16.363,
+   "key": "dddef359bb67"
+  },
+  {
+   "text": "And on the human demonstrations with a dexterous hand, the scores are low for every method. Few demonstrations, many joints, and conservatism has little to work with.",
+   "seconds": 10.261,
+   "key": "683a74571396"
+  }
+ ],
+ "10": [
+  {
+   "text": "So: online, be optimistic, because the world will correct you. Offline, be pessimistic, because nobody will.",
+   "seconds": 6.848,
+   "key": "25260a9f3fd6"
+  },
+  {
+   "text": "CQL still asks about unseen actions. It asks, and then punishes the answer. That costs extra evaluations, and a delicate dial. It also makes fine-tuning on the robot awkward later, since the pessimism has to be unlearned first.",
+   "seconds": 15.616,
+   "key": "35808be87479"
+  },
+  {
+   "text": "Is there a way never to ask? To find the best action within the data, without evaluating a single one outside it? That sounds impossible, because the best action is a maximum over actions. It turns out that it only needs an unusual kind of average. That's IQL.",
+   "seconds": 16.299,
+   "key": "e5d7b53d0ac1"
+  }
+ ]
+}

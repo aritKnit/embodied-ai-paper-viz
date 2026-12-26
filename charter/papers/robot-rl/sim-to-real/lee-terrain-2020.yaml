@@ -16,4 +16,5 @@ builds_on:
 why_it_matters: Privileged teacher -> proprioceptive student distillation for blind robust locomotion.
 viz_idea: Teacher with terrain map distilling into a student that only feels joint history.
 script: scripts/robot-rl/sim-to-real/lee-terrain-2020.md
+film: animations/robot-rl/sim-to-real/lee-terrain-2020/film.py
 scene: null

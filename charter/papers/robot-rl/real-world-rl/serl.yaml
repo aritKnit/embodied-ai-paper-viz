@@ -15,4 +15,5 @@ builds_on:
 why_it_matters: Packaged recipe for real-world manipulation RL in under an hour per task.
 viz_idea: Actor and learner processes exchanging transitions over a replay buffer.
 script: scripts/robot-rl/real-world-rl/serl.md
+film: animations/robot-rl/real-world-rl/serl/film.py
 scene: null

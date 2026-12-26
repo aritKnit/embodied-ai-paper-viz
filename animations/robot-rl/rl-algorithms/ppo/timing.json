@@ -1,0 +1,217 @@
+{
+ "1": [
+  {
+   "text": "A robot in simulation runs for two thousand steps. We compute a gradient, take one step, and throw all of it away. Then we do it again.",
+   "seconds": 8.704,
+   "key": "acab643aa9b3"
+  },
+  {
+   "text": "It feels wasteful, and it is. In supervised learning we'd go over the same data for many epochs. Why not here?",
+   "seconds": 6.827,
+   "key": "5a27e119e9a0"
+  },
+  {
+   "text": "Because the gradient we computed belongs to the policy that collected the data. After one update, that policy no longer exists. After ten updates, the data describes a stranger.",
+   "seconds": 11.2,
+   "key": "512185e1cb9a"
+  },
+  {
+   "text": "TRPO took one careful step per batch, with conjugate gradients and a line search. The step was good. But it's still one step per batch, and the machinery is heavy. We'd like to take hundreds of cheap ones. What stops us?",
+   "seconds": 13.995,
+   "key": "f82cf45fc9ba"
+  }
+ ],
+ "2": [
+  {
+   "text": "First, correct for the mismatch. The data came from the old policy, and we want to evaluate the new one. So weight every sample by a ratio: how likely is this action now, over how likely it was then. If the new policy would do it twice as often, count it twice.",
+   "seconds": 16.341,
+   "key": "eab98e4a4db9"
+  },
+  {
+   "text": "This is importance sampling, and it's a sound way to reuse data. So take that objective, and run many epochs of gradient ascent on it.",
+   "seconds": 8.277,
+   "key": "1454f192eb68"
+  },
+  {
+   "text": "The authors tried this. They scored it so that zero means a random policy. It got minus zero point three nine. Worse than random. All the learning made the robot worse than no learning.",
+   "seconds": 11.776,
+   "key": "75ab82894fe1"
+  },
+  {
+   "text": "Let's see why, with one sample.",
+   "seconds": 1.856,
+   "key": "16112b030e36"
+  }
+ ],
+ "3": [
+  {
+   "text": "Our policy is a Gaussian with mean zero and standard deviation one. We sampled an action, one, and it turned out better than expected. Advantage: plus one.",
+   "seconds": 10.005,
+   "key": "807aad4891b9"
+  },
+  {
+   "text": "The objective is now the ratio itself. How do we make it larger? Slide the mean towards one. The ratio climbs. At a mean of one, it's one point six five, the most this can reach by moving the mean. But if the standard deviation can shrink as well, there's no limit. A narrower and narrower spike on that one action makes the ratio as large as you like.",
+   "seconds": 21.525,
+   "key": "db2c8efbafc4"
+  },
+  {
+   "text": "So the optimiser bets everything on a single lucky sample. It isn't a bug. It's exactly what we asked for. The advantage was a noisy estimate from one visit, and we treated it as a fact to be exploited.",
+   "seconds": 12.544,
+   "key": "9f3b7175c5b8"
+  },
+  {
+   "text": "The objective needs to say: thank you, that's enough.",
+   "seconds": 2.923,
+   "key": "295f5cf869f4"
+  }
+ ],
+ "4": [
+  {
+   "text": "TRPO's theory suggests charging for the change. Subtract the KL divergence, times a coefficient, beta. That's an ordinary loss, so ordinary gradient descent works.",
+   "seconds": 11.883,
+   "key": "6440f32fea34"
+  },
+  {
+   "text": "But which beta? The authors tried a range from zero point three to ten. All of them learn something, and none of them is best. The right price depends on the problem, and it changes during training.",
+   "seconds": 11.456,
+   "key": "1e302af68150"
+  },
+  {
+   "text": "So let it adapt. After each round, measure the KL. If it's well below target, halve beta. If it's well above, double it. It's a crude thermostat, and it works reasonably. Its best score is zero point seven four, against zero point seven two for the best fixed price.",
+   "seconds": 16.96,
+   "key": "40d676501c5f"
+  },
+  {
+   "text": "But there's something simpler.",
+   "seconds": 1.365,
+   "key": "3fced98c580c"
+  }
+ ],
+ "5": [
+  {
+   "text": "Instead of charging for going too far, stop paying for it.",
+   "seconds": 3.285,
+   "key": "b739dd17b755"
+  },
+  {
+   "text": "Take the ratio, and clip it between zero point eight and one point two. Now go back to our lucky sample. As the mean slides towards one, the objective rises, until the ratio reaches one point two. That happens at a mean of about zero point two. After that the objective is flat. No slope, no gradient, no reason to go on.",
+   "seconds": 20.544,
+   "key": "d75b2cbb4caf"
+  },
+  {
+   "text": "And look at what we got for free. If the standard deviation had been a tenth, the ratio would have hit one point two after moving only a tenth as far. The limit is set in probabilities, not in weights. It's TRPO's lesson, without the matrix.",
+   "seconds": 15.637,
+   "key": "e1508078e172"
+  },
+  {
+   "text": "At that point the KL is about zero point zero two, by the way. The same order as TRPO's budget. So a clip of zero point two is a trust region in disguise, one sample at a time.",
+   "seconds": 12.885,
+   "key": "dbca1e087122"
+  }
+ ],
+ "6": [
+  {
+   "text": "Why the minimum? Go through the cases. Two signs of the advantage, and two directions of the ratio.",
+   "seconds": 5.888,
+   "key": "9f63f3a1742d"
+  },
+  {
+   "text": "Good action, ratio too high: flat. We've been rewarded enough. Bad action, ratio too low: flat. We've avoided it enough. Those are the two places where the policy went the right way, too far.",
+   "seconds": 12.309,
+   "key": "f10212b6cc72"
+  },
+  {
+   "text": "Good action, ratio too low. Bad action, ratio too high. Here the policy has gone the wrong way, and the gradient stays fully alive. The minimum always picks the more pessimistic number, so mistakes stay visible.",
+   "seconds": 13.675,
+   "key": "876d3fe7e078"
+  },
+  {
+   "text": "Now the surprise. The clip doesn't hold the policy inside the box. It removes the reward for leaving. One large minibatch step, or pressure from other samples that share the same weights, can still carry the ratio to one point five, and nothing in this term pulls it back. That's why people who run PPO watch the KL during training, and often stop the epochs early when it grows.",
+   "seconds": 23.424,
+   "key": "26d59c5ee51c"
+  }
+ ],
+ "7": [
+  {
+   "text": "Now the pieces you'd code. For the simulated robots, the policy is a network with two hidden layers of sixty-four units, and it outputs the mean of a Gaussian. The standard deviations are free parameters that don't depend on the state. The log probability is exact, so the ratio is exact: subtract two log probabilities, and exponentiate.",
+   "seconds": 21.141,
+   "key": "c875de6a4ae4"
+  },
+  {
+   "text": "A second network of the same shape predicts the value of a state. It's trained by squared error against what actually happened. Its only job is to make the advantages less noisy.",
+   "seconds": 11.029,
+   "key": "39f7ca092722"
+  },
+  {
+   "text": "If the policy and the value function share a network, which they do on Atari, the two losses are added. There's also a small bonus for entropy, so that the policy doesn't become certain too early. On the robot tasks they use neither: separate networks, and no bonus.",
+   "seconds": 16.192,
+   "key": "99b01178d3ee"
+  },
+  {
+   "text": "And everything is first order. Compute the loss, call backward, step Adam. TRPO needed pages. This is a few lines on top of a plain policy gradient.",
+   "seconds": 10.475,
+   "key": "e238a326090b"
+  }
+ ],
+ "8": [
+  {
+   "text": "Let's count one training run, because the numbers show what we gained.",
+   "seconds": 3.648,
+   "key": "203b0cd4ad0a"
+  },
+  {
+   "text": "Collect two thousand and forty-eight steps. Compute advantages with G A E. Split into minibatches of sixty-four. That's thirty-two minibatches. Go through them ten times. Three hundred and twenty gradient steps, from one batch. TRPO took one.",
+   "seconds": 16.448,
+   "key": "8fcc9282c7dd"
+  },
+  {
+   "text": "A million steps of experience gives four hundred and eighty-eight batches. So about a hundred and fifty-six thousand small updates. Each sample is used ten times, and then it's gone.",
+   "seconds": 10.944,
+   "key": "374262e1e812"
+  },
+  {
+   "text": "That's better than once. But it's still on-policy: yesterday's data is worthless. On a real robot running at twenty hertz, a million steps is about fourteen hours of motion. For one task, in the best case. That's why PPO became the workhorse of simulation, where you can run thousands of robots at once, and rarely the choice on hardware.",
+   "seconds": 21.355,
+   "key": "32dea5e48ad4"
+  }
+ ],
+ "9": [
+  {
+   "text": "The first test compares the objectives themselves, on seven simulated robot tasks with three seeds each. A score of one is the best result among the settings. Clipping at zero point two gets zero point eight two. The best adaptive penalty gets zero point seven four. No constraint at all: minus zero point three nine.",
+   "seconds": 20.437,
+   "key": "5c9e05263e83"
+  },
+  {
+   "text": "Look also at the sensitivity. Clip at zero point one, two or three, and you stay between zero point seven and zero point eight two. You don't need to get it exactly right.",
+   "seconds": 10.667,
+   "key": "785998c7b9ca"
+  },
+  {
+   "text": "On forty-nine Atari games it's more nuanced. Judged by average reward over all of training, PPO wins thirty games, and its closest rival, ACER, eighteen. Judged only by the final hundred episodes, ACER wins twenty-eight and PPO nineteen. So PPO learns fast. It doesn't always finish highest. The simple method is competitive, and that was enough.",
+   "seconds": 23.467,
+   "key": "c7618326afa9"
+  }
+ ],
+ "10": [
+  {
+   "text": "What's missing? There's no guarantee of any kind. The clip is a heuristic that happens to be good. The method is still hungry for fresh data. And it learns only from its own attempts, never from a demonstration, or from last week's logs.",
+   "seconds": 14.229,
+   "key": "db1149e1bdfd"
+  },
+  {
+   "text": "But count how often you'll meet it. The adaptation policy in RMA, the walking robots in Legged Gym, the hand that turned a cube: all of them are PPO, with a lot of simulation behind it.",
+   "seconds": 12.629,
+   "key": "48d5e29d82e6"
+  },
+  {
+   "text": "The idea in one sentence: don't punish the policy for changing. Just stop rewarding it once it has changed enough.",
+   "seconds": 6.976,
+   "key": "b86deea9fc0b"
+  },
+  {
+   "text": "The other road is to keep every sample ever collected and learn from all of it. For that we need a critic we can trust far more than this one. That's the family that starts with DDPG.",
+   "seconds": 11.179,
+   "key": "50089b3027d1"
+  }
+ ]
+}

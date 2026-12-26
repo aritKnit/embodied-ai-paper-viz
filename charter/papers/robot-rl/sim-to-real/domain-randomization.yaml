@@ -13,4 +13,5 @@ builds_on: []
 why_it_matters: Randomize rendering enough and reality looks like just another variation.
 viz_idea: A scene re-texturing wildly each frame, with the real photo sliding in as one more sample.
 script: scripts/robot-rl/sim-to-real/domain-randomization.md
+film: animations/robot-rl/sim-to-real/domain-randomization/film.py
 scene: null

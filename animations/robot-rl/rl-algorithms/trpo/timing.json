@@ -1,0 +1,227 @@
+{
+ "1": [
+  {
+   "text": "In supervised learning, a step that's too large is annoying. The loss jumps, and the next batch pulls you back. The data didn't move.",
+   "seconds": 7.829,
+   "key": "980ef1e4be5e"
+  },
+  {
+   "text": "In reinforcement learning, the policy collects its own data. Take one bad step, and the robot falls over at once. The next batch is a thousand recordings of a robot lying on the floor. There's nothing in there about walking, so there's nothing to pull you back.",
+   "seconds": 15.36,
+   "key": "5a0130fcf248"
+  },
+  {
+   "text": "So the step size isn't a detail. It decides whether you still have a robot to learn from. And the gradient tells us nothing about it. A gradient is a statement about an infinitely small step.",
+   "seconds": 11.627,
+   "key": "ea8e598a4221"
+  },
+  {
+   "text": "The question for this video is simple. How far can we go?",
+   "seconds": 3.243,
+   "key": "d60adcbfb9c8"
+  }
+ ],
+ "2": [
+  {
+   "text": "The obvious answer is to keep the learning rate small. Small steps, no accidents. Let's test that on the smallest policy there is.",
+   "seconds": 8.064,
+   "key": "7af9df55e954"
+  },
+  {
+   "text": "One action, drawn from a Gaussian. We change the mean by a tenth. Is that a small step?",
+   "seconds": 5.312,
+   "key": "f5fa081b31ed"
+  },
+  {
+   "text": "If the standard deviation is one, the two bell curves almost coincide. Nobody could tell the policies apart from a few samples. If the standard deviation is one twentieth, the same change moves the curve by two full widths. That's a different policy.",
+   "seconds": 15.488,
+   "key": "a5f3eb5d784a"
+  },
+  {
+   "text": "Same step in the weights, and a completely different step in behaviour. The number that captures this is the KL divergence. In the first case it's zero point zero zero five. In the second, it's two. Four hundred times larger.",
+   "seconds": 14.613,
+   "key": "86821804d560"
+  },
+  {
+   "text": "And policies do become narrow as they learn. So a learning rate that was too timid at the start becomes reckless at the end. The weights are the wrong ruler. We should measure how much the behaviour changed.",
+   "seconds": 11.947,
+   "key": "a7b7edac1a10"
+  }
+ ],
+ "3": [
+  {
+   "text": "Now, what exactly goes stale when the policy changes?",
+   "seconds": 3.157,
+   "key": "e401b9947a6b"
+  },
+  {
+   "text": "There's an exact identity. The return of a new policy equals the return of the old one, plus the old policy's advantages, summed along the states that the new policy visits. It's almost useless as it stands. To know which states the new policy visits, we'd have to run it.",
+   "seconds": 16.981,
+   "key": "14263693f58a"
+  },
+  {
+   "text": "So cheat. Replace the new policy's states with the old policy's states, which we already have. Keep everything else. That's called the surrogate, L.",
+   "seconds": 8.533,
+   "key": "c33b03c695c0"
+  },
+  {
+   "text": "Notice what the cheat ignores. It accounts for choosing different actions. It ignores that different actions lead to different places. If I turn the wheel slightly, this road is still the right data. If I turn it a lot, I'm on another road.",
+   "seconds": 14.229,
+   "key": "bff77e796a9a"
+  },
+  {
+   "text": "At the old policy, the surrogate and the true return agree in value and in slope. Further out, they separate. The whole paper is about that gap.",
+   "seconds": 8.683,
+   "key": "20222cec38e9"
+  }
+ ],
+ "4": [
+  {
+   "text": "How wide can the gap be? The authors prove a bound. The true return is at least the surrogate, minus a constant, times the largest KL divergence over all states.",
+   "seconds": 10.731,
+   "key": "1594d8502260"
+  },
+  {
+   "text": "That gives us a beautiful algorithm. The right-hand side is a floor under the true return, and it touches the true return where we stand. So push the floor up. The truth has to rise with it. Repeat, and performance never goes down. Guaranteed.",
+   "seconds": 15.253,
+   "key": "17518bc8d287"
+  },
+  {
+   "text": "Then you look at the constant. Four, times the largest advantage, times gamma, over one minus gamma squared. With gamma at zero point nine nine, and a largest advantage of one, that's about forty thousand.",
+   "seconds": 13.248,
+   "key": "556d8ecc4f0f"
+  },
+  {
+   "text": "Put it into our one-number policy, with sigma one and a slope of one. The best guaranteed step moves the mean by twenty-five millionths. You would never reach walking.",
+   "seconds": 9.899,
+   "key": "a951e913c6c2"
+  },
+  {
+   "text": "So the theory gives us the right shape: improve the surrogate, and pay for KL. But its price is absurdly high.",
+   "seconds": 6.763,
+   "key": "dd71229e8698"
+  }
+ ],
+ "5": [
+  {
+   "text": "Here's the practical move. Don't charge for KL. Give a budget. Maximise the surrogate, as long as the KL stays below a limit, delta. In every experiment in the paper, delta is zero point zero one.",
+   "seconds": 13.845,
+   "key": "c29d4ccd61d0"
+  },
+  {
+   "text": "One more relaxation. The theory needs the largest KL over every state. We can't check every state. So take the average over the states we visited.",
+   "seconds": 9.28,
+   "key": "aca12cb185a1"
+  },
+  {
+   "text": "Be clear about what we've just given up. The proof no longer covers us. This is now a method inspired by a guarantee, and it has to earn its place in experiments.",
+   "seconds": 9.941,
+   "key": "97468190adf7"
+  },
+  {
+   "text": "Back to our Gaussian, with a budget of zero point zero one. With sigma one, the mean may move by zero point one four. With sigma one twentieth, by zero point zero zero seven. The step adapts to the policy by itself. Wide policies stride, and narrow ones tiptoe.",
+   "seconds": 17.813,
+   "key": "a377dc88c29d"
+  }
+ ],
+ "6": [
+  {
+   "text": "Let's be concrete about the policy, because we're about to differentiate it.",
+   "seconds": 3.925,
+   "key": "56ae46385e0f"
+  },
+  {
+   "text": "For the robots, a small network takes joint angles and velocities and outputs the mean of a Gaussian. The standard deviations are separate parameters that don't depend on the state. We can sample from it, we can compute the log probability of any action exactly, and the KL between two of these has a closed form. This method needs all three.",
+   "seconds": 20.864,
+   "key": "4d8c721a8a1f"
+  },
+  {
+   "text": "Now expand both parts of the problem for a small step. The surrogate is a straight line, with slope g. That's the ordinary policy gradient. The KL has no slope at all. It's zero where we stand, and it's positive on every side, so we're at the bottom of a bowl. Its curvature is a matrix, called the Fisher information matrix, F.",
+   "seconds": 20.821,
+   "key": "8d920f4b9cbd"
+  },
+  {
+   "text": "A line to climb, inside a bowl. The answer is F inverse, times g. Directions that change the behaviour a lot get shortened, and directions that hardly matter get stretched. This is the natural gradient, and it was known before this paper. Then scale it, so that it lands exactly on the budget.",
+   "seconds": 18.261,
+   "key": "3b96ab2a88ff"
+  }
+ ],
+ "7": [
+  {
+   "text": "There's an engineering problem. The walker's policy has about eight thousand parameters. Its Fisher matrix has sixty-seven million entries. And that's a tiny network.",
+   "seconds": 9.899,
+   "key": "3f0f0cfab2e7"
+  },
+  {
+   "text": "But look at what we need. Not F. Only the solution x of F x equals g. The conjugate gradient method finds it by asking one question, again and again: what is F times this vector?",
+   "seconds": 12.544,
+   "key": "b44df8c66e95"
+  },
+  {
+   "text": "And that question is cheap. Take the gradient of the KL, multiply it with the vector to get one number, and differentiate that number again. Two backward passes, and the matrix never exists.",
+   "seconds": 12.011,
+   "key": "6b458b402140"
+  },
+  {
+   "text": "Watch it on a two-by-two system. Start at zero. The first step lands at one quarter, one half. The second lands on the exact answer, one eleventh, seven elevenths. For n unknowns it would take n steps to be exact, but a good approximation comes much earlier. The authors stop after ten, for thousands of parameters. They also compute those products on only a tenth of the data.",
+   "seconds": 23.467,
+   "key": "7edfaa6646c3"
+  }
+ ],
+ "8": [
+  {
+   "text": "We solved an approximate problem. A straight line and a perfect bowl. The real curves bend. So before accepting the step, test it.",
+   "seconds": 8.256,
+   "key": "c8bc78c79b91"
+  },
+  {
+   "text": "Take the full step. Recompute the actual surrogate and the actual KL, on the data we have. If the surrogate didn't improve, or the budget is broken, shrink the step and try again. The authors say that without this line search, the algorithm occasionally takes a step that badly damages performance.",
+   "seconds": 18.368,
+   "key": "87b1ba127374"
+  },
+  {
+   "text": "Put it together. Collect a batch. Estimate advantages. Compute g. Ten rounds of conjugate gradient. Scale to the budget. Backtrack until it's safe. One policy update. Then throw the data away.",
+   "seconds": 13.995,
+   "key": "0507c80d6964"
+  },
+  {
+   "text": "One update, for up to a million simulated steps. The step is trustworthy, but it's expensive. Keep that in mind, because it's exactly what the next paper attacks.",
+   "seconds": 10.24,
+   "key": "86d90c3865d1"
+  }
+ ],
+ "9": [
+  {
+   "text": "They test on simulated robots: a swimmer, a hopper and a walker. The networks are tiny, and the rewards are simple. Go forward, use little effort, and don't fall.",
+   "seconds": 10.219,
+   "key": "cbc3baaf2a3f"
+  },
+  {
+   "text": "TRPO learns all three, with the same delta. The natural gradient with a fixed step size solves the easier two, but doesn't produce hopping or walking gaits that move forward. The direction is the same. The only difference is who sets the length. That's the cleanest evidence in the paper.",
+   "seconds": 18.517,
+   "key": "351ffb7d37b7"
+  },
+  {
+   "text": "They also play Atari from pixels, with the same method, and about thirty-three thousand parameters. Here the picture is mixed. It's ahead of deep Q-learning on Enduro, and far behind on Breakout: ten point eight against a hundred and sixty-eight. And those are single runs. So read it as a sign of generality, not as a win.",
+   "seconds": 19.648,
+   "key": "3cca4192fbff"
+  }
+ ],
+ "10": [
+  {
+   "text": "Three costs remain. It needs fresh data for every update, which rules out most real robots. It needs second-order machinery, which is awkward with dropout, or when policy and value share a network. And the guarantee was lost on the way to the practical version.",
+   "seconds": 16.363,
+   "key": "65a4a8ce4681"
+  },
+  {
+   "text": "But the central idea survived all of that. Don't ask how far the weights moved. Ask how much the behaviour changed.",
+   "seconds": 6.677,
+   "key": "380e33f9a910"
+  },
+  {
+   "text": "Can we keep that idea, and get rid of the matrix? Two years later, the same first author replaced all of this with one line of code. That's PPO, and that's next.",
+   "seconds": 10.261,
+   "key": "7b9c85030701"
+  }
+ ]
+}

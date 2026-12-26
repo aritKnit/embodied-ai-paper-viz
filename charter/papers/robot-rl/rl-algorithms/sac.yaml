@@ -16,4 +16,5 @@ why_it_matters: 'Entropy-regularized off-policy actor-critic: sample-efficient a
   RL workhorse.'
 viz_idea: Policy distribution widening/narrowing as temperature alpha changes.
 script: scripts/robot-rl/rl-algorithms/sac.md
+film: animations/robot-rl/rl-algorithms/sac/film.py
 scene: null

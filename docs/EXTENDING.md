@@ -68,5 +68,12 @@ A film follows an approved script section by section. Copy the structure of
 3. Wrap the visuals of paragraph *i* in `with self.beat(i):`. The beat plays the
    paragraph and waits for it to finish. Inside it, `self.until("some words")`
    waits until those words are about to be spoken.
-4. Put anything numerical in `model.py`, so that the curves are computed, not drawn by hand.
-5. Set `film:` in the paper's YAML and run `python tools/build_film.py <id>`.
+   `animations/common/kit.py` has the building blocks the robot RL films use: plots, bars,
+   flow charts, tables, arms, hands, quadrupeds and drones, and a `Film` base class whose
+   `self.cue("some words", animation)` waits and plays in one call.
+   [`ppo/film.py`](../animations/robot-rl/rl-algorithms/ppo/film.py) is a good example.
+4. Put anything numerical in `model.py` (or a function in `film.py`), so that the curves are computed, not drawn by hand.
+5. Run a quick draft with the layout check: `CHECK_LAYOUT=1 python tools/build_film.py <id> -q d`.
+   It saves one still per paragraph in `media/stills/<id>/` and warns about text that overlaps
+   or leaves the frame (see `media/sections/<id>-d/*.log`).
+6. Set `film:` in the paper's YAML and run `python tools/build_film.py <id> -q h`.

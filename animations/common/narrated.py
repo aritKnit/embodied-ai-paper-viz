@@ -15,10 +15,11 @@ tools/build_film.py can write matching subtitles.
 """
 import inspect
 import json
+import os
 from contextlib import contextmanager
 from pathlib import Path
 
-from manim import DL, UL, UR, FadeIn, Scene, Tex, logger
+from manim import DL, UL, UR, FadeIn, Scene, SingleStringMathTex, Tex, Text, logger
 
 from .style import BLUE, DIM, DOMAIN_COLORS, INK
 
@@ -45,6 +46,7 @@ class NarratedScene(Scene):
             head = T(self.heading, 30, DOMAIN_COLORS.get(self.domain, BLUE)).to_corner(UL, buff=0.35)
             tag = T(f"{self.section}", 24, DIM).to_corner(UR, buff=0.35)
             self.add(head, tag)
+        self._chrome = list(self.mobjects)
 
     @property
     def now(self):
@@ -64,6 +66,39 @@ class NarratedScene(Scene):
             self.wait(left)
         elif left < -0.05:
             logger.warning(f"section {self.section} beat {i}: visuals run {-left:.1f}s past the narration")
+        if os.environ.get("CHECK_LAYOUT"):
+            self.check_layout(i)
+
+    def check_layout(self, i):
+        """Save a still of the finished beat, and warn about text that overlaps or leaves the frame."""
+        out = ROOT / "media" / "stills" / self.paper_id
+        out.mkdir(parents=True, exist_ok=True)
+        self.renderer.update_frame(self)
+        self.renderer.camera.get_image().convert("RGB").save(out / f"s{self.section:02d}_p{i:02d}.jpg")
+        found = []
+
+        def walk(m):
+            if isinstance(m, (SingleStringMathTex, Text)):
+                glyph = next((c for c in m.family_members_with_points()), m)
+                if glyph.get_fill_opacity() > .3 and m.width > .02:
+                    name = getattr(m, "tex_string", None) or getattr(m, "text", "")
+                    found.append((name[:40], m.get_left()[0], m.get_right()[0], m.get_bottom()[1], m.get_top()[1]))
+                return
+            for c in m.submobjects:
+                walk(c)
+        for m in self.mobjects:
+            walk(m)
+        where = f"section {self.section} beat {i}"
+        for n, l, r, b, t in found:
+            if l < -7.05 or r > 7.05 or b < -3.95 or t > 3.95:
+                logger.warning(f"{where}: off screen: {n}")
+        for a in range(len(found)):
+            for c in range(a):
+                n1, l1, r1, b1, t1 = found[a]
+                n2, l2, r2, b2, t2 = found[c]
+                w, h = min(r1, r2) - max(l1, l2), min(t1, t2) - max(b1, b2)
+                if w > .06 and h > .06:
+                    logger.warning(f"{where}: overlap: {n1} | {n2}")
 
     def until(self, phrase, lead=0.25):
         """Wait until `phrase` is about to be spoken (estimated from its position in the text)."""

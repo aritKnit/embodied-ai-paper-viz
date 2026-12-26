@@ -1,0 +1,207 @@
+{
+ "1": [
+  {
+   "text": "Two people drive through a town. The first goes from A to B, quickly, and then gets lost. The second gets lost on the way to B, and then goes quickly from B to C.",
+   "seconds": 10.304,
+   "key": "8ef64e73889e"
+  },
+  {
+   "text": "You want to go from A to C. Nobody in the log ever did it well. But the answer is in there: the first half of one trip, and the second half of the other. This is called stitching, and it's the reason to use reinforcement learning on logs. A copy of either driver is mediocre.",
+   "seconds": 16.725,
+   "key": "9e511af53f26"
+  },
+  {
+   "text": "To stitch, you must know that B is a good place to be. That's a value function, and it has to carry information across trips.",
+   "seconds": 7.232,
+   "key": "e893e8ed208b"
+  },
+  {
+   "text": "But we've seen the danger. Standard Q-learning asks for the best action at B, over all actions, including ones that nobody ever took. And the critic answers with fantasies.",
+   "seconds": 10.965,
+   "key": "3f41fd5a1863"
+  }
+ ],
+ "2": [
+  {
+   "text": "There's a completely safe version. In the label, use the action that the driver really took next. State, action, reward, next state, next action. All five are in the log. The critic is never asked about anything unknown.",
+   "seconds": 14.059,
+   "key": "3658125f73ff"
+  },
+  {
+   "text": "What does it learn? The value of driving the way these drivers drove. On average. At B, half of them got lost, so B looks mediocre. The good second half is diluted by the bad one.",
+   "seconds": 11.328,
+   "key": "a27d77c2ff9d"
+  },
+  {
+   "text": "You can then improve on that, once, by picking the better actions. Some methods do exactly this, and on easy datasets it works well. But one step of improvement doesn't carry far. In the authors' maze, those values fade quickly with distance from the goal.",
+   "seconds": 15.467,
+   "key": "e8c5ef2f7960"
+  },
+  {
+   "text": "So here's the wish. Not the average over what the drivers did next. The best of what they did. But only from what they did.",
+   "seconds": 7.189,
+   "key": "5907b28d275e"
+  }
+ ],
+ "3": [
+  {
+   "text": "Now a tool from statistics. The mean of some numbers is the point that minimises the squared distance to all of them. Errors above and below count the same.",
+   "seconds": 9.621,
+   "key": "a8c83bfd1cc0"
+  },
+  {
+   "text": "Change one thing. Let errors on one side count more. If a number lies above my estimate, multiply its squared error by zero point nine. If it's below, by zero point one. Now it's expensive to be too low, and the estimate moves up.",
+   "seconds": 15.275,
+   "key": "81fc8c60a8ef"
+  },
+  {
+   "text": "The result is called an expectile. Take three numbers: zero, zero, and one. The mean is a third. At zero point seven, it's zero point five four. At zero point nine, zero point eight two. At zero point nine nine, zero point nine eight.",
+   "seconds": 16.299,
+   "key": "d4f0664276be"
+  },
+  {
+   "text": "As the dial goes to one, the estimate goes to the largest number. It never passes it. A maximum, obtained by regression. And nobody was asked about any number that wasn't on the list.",
+   "seconds": 11.499,
+   "key": "fea3812f7880"
+  }
+ ],
+ "4": [
+  {
+   "text": "So let's use it. Train a value function V, for states only. Its target is Q of the logged action. Its loss is the leaning one. V then learns roughly: the value of the better actions that people took here.",
+   "seconds": 13.461,
+   "key": "48467518cdd0"
+  },
+  {
+   "text": "Then train Q with ordinary squared error, towards the reward plus the discounted V of the next state. Look at what's needed: state, action, reward, next state. All from the log. No action is ever invented.",
+   "seconds": 13.461,
+   "key": "b04377dec2ea"
+  },
+  {
+   "text": "Why two networks? Why not lean directly in Q's loss? Because there's a second kind of randomness: the world. Suppose an action leads to a jackpot one time in a hundred. If Q leans towards the high outcomes, it'll believe that the jackpot is normal. It confuses a lucky outcome with a good decision.",
+   "seconds": 18.581,
+   "key": "9247eef84ce4"
+  },
+  {
+   "text": "So lean where you have a choice, over actions. And average where you don't, over the outcomes of the world. V leans, and Q averages. That separation is the core of the design.",
+   "seconds": 10.773,
+   "key": "96a9656b7549"
+  }
+ ],
+ "5": [
+  {
+   "text": "What does the dial do, over many steps? At one half, V is the average, and we're back to the safe method: evaluate the drivers, as they are. As tau approaches one, we get Q-learning, restricted to actions that somebody took. The paper proves both ends, assuming unlimited data and capacity.",
+   "seconds": 18.475,
+   "key": "ee77f49e58d9"
+  },
+  {
+   "text": "So one number slides from imitation to full optimisation.",
+   "seconds": 3.904,
+   "key": "c47a1dc397ae"
+  },
+  {
+   "text": "Why not turn it all the way? Because the estimates are noisy. Close to one, the maximum listens to the single largest error, and we have our old problem again. Also, the regression becomes hard: it learns from very few points.",
+   "seconds": 13.888,
+   "key": "c828d0f70c69"
+  },
+  {
+   "text": "For the walking robots they use zero point seven. For the mazes, where stitching is everything, zero point nine. In their ablation, that larger value is crucial in the mazes.",
+   "seconds": 11.136,
+   "key": "8dc5f60c8c11"
+  }
+ ],
+ "6": [
+  {
+   "text": "We have values, but nobody to act. And we can't use the usual trick, pushing the policy along the critic's slope. That would leave the data again.",
+   "seconds": 8.533,
+   "key": "f0f751aec65e"
+  },
+  {
+   "text": "So go back to imitation, with judgement. Clone the logged actions, but give each one a weight: e to the beta times its advantage. The advantage is Q of that action, minus V of the state. Was it better than what's usual here?",
+   "seconds": 14.293,
+   "key": "a3ffe1f52611"
+  },
+  {
+   "text": "With beta equal to three: an action that's zero point two better gets a weight of one point eight. One that's zero point three worse gets zero point four. Good decisions are copied loudly, and bad ones quietly.",
+   "seconds": 13.419,
+   "key": "eb3c353bbd7b"
+  },
+  {
+   "text": "This is the third time we meet the same formula. The gradient of log pi, times a weight. In cloning the weight was one. In PPO it was the advantage, and could be negative. Here it's an exponential of the advantage, so it's always positive. We never learn \"don't do this\". We only learn \"do this more\".",
+   "seconds": 18.688,
+   "key": "88724a930c2d"
+  }
+ ],
+ "7": [
+  {
+   "text": "Here's all of it. Three networks, plus a slow copy of Q. Each with two layers of two hundred and fifty-six units.",
+   "seconds": 6.891,
+   "key": "53aec4c7abbd"
+  },
+  {
+   "text": "Draw a batch. Update V with the leaning loss. Update Q with the plain one. Move the slow copy. Update the policy by weighted cloning.",
+   "seconds": 8.555,
+   "key": "8e591017a3a1"
+  },
+  {
+   "text": "And notice something odd. The policy appears in none of the value losses. You could train the values first, and the policy a week later. In most actor-critic methods, actor and critic chase each other. Here there's no loop between them, so there's one less way to become unstable.",
+   "seconds": 16.576,
+   "key": "355d31c970bc"
+  },
+  {
+   "text": "It's also cheap. No sampled actions, and no log-sum-exp. A million updates take less than twenty minutes on a graphics card from 2016. That's about four times faster than CQL in the authors' own implementation.",
+   "seconds": 14.784,
+   "key": "5ab086b6f632"
+  }
+ ],
+ "8": [
+  {
+   "text": "On the walking tasks, it's a tie. Six hundred and ninety-two points in total for IQL, six hundred and ninety-eight for CQL. Even cloning the best ten percent of trips gets six hundred and sixty-six. Those datasets contain good complete runs, so nobody needs to stitch.",
+   "seconds": 17.792,
+   "key": "8356060c2bef"
+  },
+  {
+   "text": "The mazes separate them. Decision Transformer, which we'll see next, gets a hundred and twelve in total. One-step improvement, a hundred and twenty-five. CQL three hundred and four. IQL three hundred and seventy-eight. In the largest maze, cloning scores zero, and IQL about forty.",
+   "seconds": 18.56,
+   "key": "e978c890e0cf"
+  },
+  {
+   "text": "So the more the answer is scattered over the log, the more you gain by letting values flow.",
+   "seconds": 4.843,
+   "key": "76b2f028d732"
+  }
+ ],
+ "9": [
+  {
+   "text": "Here's what makes this method popular in robotics. After the logs, you often do get a little time on the real system. So start from the offline result, and continue online, with one update per step.",
+   "seconds": 12.48,
+   "key": "83b969b5bd23"
+  },
+  {
+   "text": "CQL has a problem here. Its critic has been taught to be gloomy about everything new, and exploration is new. On three of the six mazes, its score fell to zero. IQL went up on all six, from three hundred and seventy to four hundred and seventy-four in total.",
+   "seconds": 16.832,
+   "key": "0c9b22e9f86c"
+  },
+  {
+   "text": "Because it never needed pessimism. It only ever learned about actions that happened. When new actions happen, it learns about those too, with the same three losses. Nothing has to be switched off.",
+   "seconds": 11.499,
+   "key": "9f44610363cc"
+  }
+ ],
+ "10": [
+  {
+   "text": "The price of never asking is that you never find out. The policy is a weighted copy. It can't discover an action between or beyond those in the log, even if the critic could have guessed correctly.",
+   "seconds": 11.776,
+   "key": "363ecf8c49fe"
+  },
+  {
+   "text": "And the policy here is one Gaussian. If the log contains two good ways around an obstacle, the weighted copy lands in the middle, and we're back at the very first scene of the Diffusion Policy film. People have since combined the two: values from this paper, and a diffusion model as the policy.",
+   "seconds": 17.856,
+   "key": "4ec47cb42805"
+  },
+  {
+   "text": "One idea to take with you. When you need a maximum but can't trust your model outside the data, use an average that leans.",
+   "seconds": 7.168,
+   "key": "eef08f50c173"
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "1": [
+  {
+   "text": "The policy gradient has an expensive habit. It learns from a batch, and discards it. The data belonged to the old policy.",
+   "seconds": 7.424,
+   "key": "898f705e4dc3"
+  },
+  {
+   "text": "But think about what a single step of robot data says. In this state, I applied this torque, I got this reward, and I landed there. That's a fact about the world. It stays true, whoever chose the torque. A fact like that should be usable for years.",
+   "seconds": 14.699,
+   "key": "fdd9737cdf15"
+  },
+  {
+   "text": "So let's look for a method that learns from facts, and not from one policy's behaviour. There is one. It's been known since the eighties, and in 2015 it had just learned to play Atari. It's called Q-learning. And it doesn't work on robots, for a very concrete reason.",
+   "seconds": 16.448,
+   "key": "f0f2c9644e65"
+  }
+ ],
+ "2": [
+  {
+   "text": "Suppose somebody gives you a function, Q. You give it a state and an action, and it returns the total future reward, if you take that action now, and behave well afterwards. With that function, control is easy. Try each action in Q, and take the best.",
+   "seconds": 15.872,
+   "key": "e7afa890a99c"
+  },
+  {
+   "text": "How do we get it? From consistency. The value of what I do now must equal the reward I receive, plus the discounted value of the best thing I can do next. If the two sides disagree, move the left side towards the right.",
+   "seconds": 13.717,
+   "key": "db74352cad1f"
+  },
+  {
+   "text": "Each transition in the library gives one such equation, and it doesn't matter who collected it. That's what we were looking for. It's called off-policy learning.",
+   "seconds": 9.045,
+   "key": "d4cefc797465"
+  },
+  {
+   "text": "But look at the right-hand side. The best thing I can do next. There's a maximum over actions in there. In Atari there are up to eighteen buttons, so you just check them all.",
+   "seconds": 9.771,
+   "key": "49a980976d33"
+  }
+ ],
+ "3": [
+  {
+   "text": "Now a robot arm with seven joints. Let's discretise as crudely as possible. Three choices per joint: push one way, push the other way, or nothing. Three to the power seven is two thousand, one hundred and eighty-seven combinations.",
+   "seconds": 14.848,
+   "key": "ffcec9f8260c"
+  },
+  {
+   "text": "That's for every state, at every time step, both to act and to learn. And with only three choices per joint, you can't do anything delicate. Finer bins make it explode.",
+   "seconds": 10.325,
+   "key": "a1ad659b5d89"
+  },
+  {
+   "text": "You could run an optimiser instead. Climb the Q surface at each step until you find its top. The authors point out that this is too slow to be practical, with large networks and an optimisation at every time step.",
+   "seconds": 13.376,
+   "key": "55defd6fa0f5"
+  },
+  {
+   "text": "So here's the question. Can we avoid solving that maximisation again and again, for states that look nearly the same?",
+   "seconds": 6.891,
+   "key": "c953b4674534"
+  }
+ ],
+ "4": [
+  {
+   "text": "Learn it. Train a second network, mu, whose job is to output the action that maximises Q. State in, one action out. It remembers the answers for states like this one.",
+   "seconds": 11.072,
+   "key": "a0f188f123ea"
+  },
+  {
+   "text": "How do we train it? There's no label for the best action. But we have something better. Q is a neural network, so it's differentiable with respect to its action input. We can ask the critic: if I had pushed slightly harder, would you have liked it more?",
+   "seconds": 14.208,
+   "key": "0c512f5d576b"
+  },
+  {
+   "text": "That's a slope in action space. It points towards better actions. Then the chain rule carries it into the actor's weights. Two factors. How Q changes with the action, times how the action changes with the weights.",
+   "seconds": 13.184,
+   "key": "8ccacc6ff114"
+  },
+  {
+   "text": "Compare this with the ordinary policy gradient. That one knows only a score for each action it tried. It has to infer the direction by comparing samples. Here the critic hands us the direction. One vector, with one number per joint. Notice, too, that this policy is not a distribution. There's no log probability anywhere. It's just a function.",
+   "seconds": 21.525,
+   "key": "56c419f6f43f"
+  }
+ ],
+ "5": [
+  {
+   "text": "Let's do one by hand. Say the critic has learned this: the value is minus the square of the action minus two times the state. So the best action is twice the state. The actor is a single gain, theta, times the state. It starts at zero point five.",
+   "seconds": 15.445,
+   "key": "4c4c914a881b"
+  },
+  {
+   "text": "Take state one. The actor says zero point five. The slope of Q there is three. Positive: push harder. The action changes by one for each unit of theta. So the gradient is three. With a learning rate of zero point one, theta becomes zero point eight. Then one point zero four. Then one point two three. It climbs towards two, which is right.",
+   "seconds": 22.123,
+   "key": "66b65f50fa52"
+  },
+  {
+   "text": "If you do control, you've seen this before. The actor is a feedback gain, and we're tuning it by gradient, against a learned cost-to-go. For a linear system with quadratic cost, the answer would be the L Q R gain.",
+   "seconds": 13.355,
+   "key": "4273063e2e80"
+  }
+ ],
+ "6": [
+  {
+   "text": "Now put it in code: two networks, trained on a stream of robot data. It blows up. For two separate reasons.",
+   "seconds": 6.741,
+   "key": "fdb8328e1f65"
+  },
+  {
+   "text": "First, the data. Consecutive samples from a robot are almost copies of each other. A network trained on them forgets everything else. The repair is the library. Store a million transitions, and train on random draws. The paper calls it a replay buffer, and it only works because we're off-policy.",
+   "seconds": 18.603,
+   "key": "e8ac4fb819d0"
+  },
+  {
+   "text": "Second, and more interesting: the target. We move Q towards the reward plus gamma times Q. The thing we chase is made from the thing we change.",
+   "seconds": 8.747,
+   "key": "5da55f271813"
+  },
+  {
+   "text": "Here's the smallest example I know. Two states. Their values are w and two w, sharing one weight. All rewards are zero, so the right answer is w equals zero. Start at one. The first state looks at the second, and is told it should be worth nearly two. So w goes up. But that raises the second as well. So the target goes up again. After a hundred updates, w isn't zero. It's eleven thousand.",
+   "seconds": 24.213,
+   "key": "d99a0992e6d5"
+  }
+ ],
+ "7": [
+  {
+   "text": "The repair is to chase something that moves slowly. Keep a second copy of each network, the target network. Compute the targets from the copy. And after every update, move the copy a tiny fraction towards the real one: one part in a thousand.",
+   "seconds": 15.253,
+   "key": "78517a0bdfad"
+  },
+  {
+   "text": "How slow is that? It takes about seven hundred updates for the copy to move halfway. So for hundreds of updates, learning Q is nearly ordinary regression, with nearly fixed labels.",
+   "seconds": 11.029,
+   "key": "a50cef4df595"
+  },
+  {
+   "text": "Run the two-bar example again. After a hundred updates, w is about two, not eleven thousand. But be honest: it still isn't zero, and it's still rising. The slow copy buys stability in practice. It doesn't prove convergence. The authors say this too. With nonlinear networks, the guarantees are gone.",
+   "seconds": 19.328,
+   "key": "eb45b322366b"
+  },
+  {
+   "text": "In their ablations, this is the ingredient that matters most. Without target networks, learning is very poor in many environments.",
+   "seconds": 8.0,
+   "key": "9e8fd62c2b28"
+  }
+ ],
+ "8": [
+  {
+   "text": "One problem is left. The policy is deterministic. In the same state, it always does the same thing. So it never finds out about anything else.",
+   "seconds": 8.96,
+   "key": "1265cd38acf4"
+  },
+  {
+   "text": "With an off-policy method, the fix is allowed to be simple. Add noise to the action while collecting data. The critic doesn't mind. A transition is a fact, whoever chose the action.",
+   "seconds": 11.179,
+   "key": "bbc2978808fd"
+  },
+  {
+   "text": "But independent noise at every step is a poor explorer for a physical system. Motors and masses average it out. Push left, push right, a hundred times a second, and the arm just trembles. So the paper uses noise with memory, an Ornstein-Uhlenbeck process. It drifts. It pushes one way for a while. After eight steps, about a quarter of the push is still there.",
+   "seconds": 22.187,
+   "key": "11e5583316d9"
+  },
+  {
+   "text": "It was a reasonable idea. Later work found that plain Gaussian noise often does just as well. But think about your own robot: what does noise at this rate actually do to the joint?",
+   "seconds": 10.987,
+   "key": "d8d072d503c8"
+  }
+ ],
+ "9": [
+  {
+   "text": "Put it together. Act, with noise. Store the transition. Draw sixty-four old ones at random. Compute targets with the slow copies. Fit the critic to them by squared error. Move the actor along the critic's slope. Move the slow copies by a thousandth. Repeat at every single time step.",
+   "seconds": 17.941,
+   "key": "4102141ac2ed"
+  },
+  {
+   "text": "The critic's learning rate is ten times the actor's. That's sensible: the actor follows the critic, so the critic should settle first.",
+   "seconds": 7.339,
+   "key": "8df32e3a6cc5"
+  },
+  {
+   "text": "There's one more tool. Joint angles, velocities and distances have very different scales. So they normalise each layer's inputs across the minibatch, and the same settings can then be used on every task.",
+   "seconds": 12.501,
+   "key": "0201f93d4ee5"
+  },
+  {
+   "text": "At run time, only the actor is needed. One forward pass of about a hundred thousand parameters. That's cheap enough for almost any controller. The expensive critic stays in the lab.",
+   "seconds": 11.093,
+   "key": "2cc109d6cf2c"
+  }
+ ],
+ "10": [
+  {
+   "text": "They test on more than twenty simulated tasks, with one set of hyperparameters, from joint readings and in many cases directly from pixels. Zero is a random policy. One is a planner that knows the true physics. On several tasks the learned policy does better than the planner. Most are solved within two and a half million steps, which they estimate is twenty times fewer than deep Q-learning needs for Atari.",
+   "seconds": 24.661,
+   "key": "c88c19061993"
+  },
+  {
+   "text": "Now look at the critic itself. On simple tasks, its predictions match the returns it really gets. On harder ones, they're off.",
+   "seconds": 7.531,
+   "key": "fd4c1c673745"
+  },
+  {
+   "text": "And here's why that's dangerous. The actor's whole job is to find actions the critic likes. If the critic is wrong somewhere, and too optimistic, that's exactly where the actor goes. It's an adversary, searching for errors. Then the target is computed at that same action, and the error feeds itself.",
+   "seconds": 18.304,
+   "key": "2f9098af70a8"
+  },
+  {
+   "text": "This is called overestimation. In practice it makes this algorithm brittle: great on one seed, dead on the next. The fixes came three years later. Take two critics and believe the lower one. And let the policy stay random. That's soft actor-critic.",
+   "seconds": 15.979,
+   "key": "29810a858756"
+  }
+ ]
+}

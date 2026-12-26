@@ -17,4 +17,5 @@ builds_on:
 why_it_matters: Sim-only PPO with heavy randomization reorients a block on a real Shadow hand.
 viz_idea: Distribution of physics parameters widening; policy staying robust across it.
 script: scripts/robot-rl/sim-to-real/dactyl.md
+film: animations/robot-rl/sim-to-real/dactyl/film.py
 scene: null

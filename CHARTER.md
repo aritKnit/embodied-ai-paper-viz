@@ -114,11 +114,11 @@ _The policy-gradient and actor-critic workhorses used across robotics._
 
 | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
 |---|---|---|---|---|---|---|
-| 2015 | [Continuous Control with Deep Reinforcement Learning (DDPG)](https://arxiv.org/abs/1509.02971) <br>`ddpg` | ICLR 2016 | Brought DQN-style off-policy learning to continuous action spaces. |  | [read](scripts/robot-rl/rl-algorithms/ddpg.md) |  |
-| 2015 | [Trust Region Policy Optimization](https://arxiv.org/abs/1502.05477) <br>`trpo` | ICML 2015 | Monotonic-improvement policy updates via a KL trust region. |  | [read](scripts/robot-rl/rl-algorithms/trpo.md) |  |
-| 2017 | [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347) <br>`ppo` | arXiv | Clipped surrogate objective: TRPO's stability with first-order simplicity; default for sim-to-real locomotion. | `trpo` | [read](scripts/robot-rl/rl-algorithms/ppo.md) |  |
-| 2018 | [QT-Opt: Scalable Deep RL for Vision-Based Robotic Manipulation](https://arxiv.org/abs/1806.10293) <br>`qt-opt` | CoRL 2018 | 580k real grasp attempts across a robot farm; Q-learning with CEM action selection. | `ddpg` | [read](scripts/robot-rl/rl-algorithms/qt-opt.md) |  |
-| 2018 | [Soft Actor-Critic: Off-Policy Maximum Entropy Deep RL with a Stochastic Actor](https://arxiv.org/abs/1801.01290) <br>`sac` | ICML 2018 | Entropy-regularized off-policy actor-critic: sample-efficient and robust, the real-robot RL workhorse. | `ddpg` | [read](scripts/robot-rl/rl-algorithms/sac.md) |  |
+| 2015 | [Continuous Control with Deep Reinforcement Learning (DDPG)](https://arxiv.org/abs/1509.02971) <br>`ddpg` | ICLR 2016 | Brought DQN-style off-policy learning to continuous action spaces. |  | [read](scripts/robot-rl/rl-algorithms/ddpg.md) | [film](animations/robot-rl/rl-algorithms/ddpg/film.py) |
+| 2015 | [Trust Region Policy Optimization](https://arxiv.org/abs/1502.05477) <br>`trpo` | ICML 2015 | Monotonic-improvement policy updates via a KL trust region. |  | [read](scripts/robot-rl/rl-algorithms/trpo.md) | [film](animations/robot-rl/rl-algorithms/trpo/film.py) |
+| 2017 | [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347) <br>`ppo` | arXiv | Clipped surrogate objective: TRPO's stability with first-order simplicity; default for sim-to-real locomotion. | `trpo` | [read](scripts/robot-rl/rl-algorithms/ppo.md) | [film](animations/robot-rl/rl-algorithms/ppo/film.py) |
+| 2018 | [QT-Opt: Scalable Deep RL for Vision-Based Robotic Manipulation](https://arxiv.org/abs/1806.10293) <br>`qt-opt` | CoRL 2018 | 580k real grasp attempts across a robot farm; Q-learning with CEM action selection. | `ddpg` | [read](scripts/robot-rl/rl-algorithms/qt-opt.md) | [film](animations/robot-rl/rl-algorithms/qt-opt/film.py) |
+| 2018 | [Soft Actor-Critic: Off-Policy Maximum Entropy Deep RL with a Stochastic Actor](https://arxiv.org/abs/1801.01290) <br>`sac` | ICML 2018 | Entropy-regularized off-policy actor-critic: sample-efficient and robust, the real-robot RL workhorse. | `ddpg` | [read](scripts/robot-rl/rl-algorithms/sac.md) | [film](animations/robot-rl/rl-algorithms/sac/film.py) |
 
 ### Sim-to-real & massively parallel training
 
@@ -126,14 +126,14 @@ _Train in simulation, transfer to hardware._
 
 | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
 |---|---|---|---|---|---|---|
-| 2017 | [Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World](https://arxiv.org/abs/1703.06907) <br>`domain-randomization` | IROS 2017 | Randomize rendering enough and reality looks like just another variation. |  | [read](scripts/robot-rl/sim-to-real/domain-randomization.md) |  |
-| 2018 | [Learning Dexterous In-Hand Manipulation](https://arxiv.org/abs/1808.00177) <br>`dactyl` | IJRR 2020 | Sim-only PPO with heavy randomization reorients a block on a real Shadow hand. | `domain-randomization`, `ppo` | [read](scripts/robot-rl/sim-to-real/dactyl.md) |  |
-| 2019 | [Learning Agile and Dynamic Motor Skills for Legged Robots](https://arxiv.org/abs/1901.08652) <br>`anymal-hwangbo` | Science Robotics 2019 | Learned actuator network closed the sim-to-real gap for ANYmal locomotion. | `trpo` | [read](scripts/robot-rl/sim-to-real/anymal-hwangbo.md) |  |
-| 2019 | [Solving Rubik's Cube with a Robot Hand](https://arxiv.org/abs/1910.07113) <br>`rubiks-cube` | arXiv | Automatic Domain Randomization grows the randomization range as the policy improves. | `dactyl` | [read](scripts/robot-rl/sim-to-real/rubiks-cube.md) |  |
-| 2020 | [Learning Quadrupedal Locomotion over Challenging Terrain](https://arxiv.org/abs/2010.11251) <br>`lee-terrain-2020` | Science Robotics 2020 | Privileged teacher -> proprioceptive student distillation for blind robust locomotion. | `anymal-hwangbo` | [read](scripts/robot-rl/sim-to-real/lee-terrain-2020.md) |  |
-| 2021 | [Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning](https://arxiv.org/abs/2109.11978) <br>`legged-gym` | CoRL 2021 | Thousands of GPU-parallel robots learn to walk in minutes; game-inspired terrain curriculum. | `ppo` | [read](scripts/robot-rl/sim-to-real/legged-gym.md) |  |
-| 2021 | [RMA: Rapid Motor Adaptation for Legged Robots](https://arxiv.org/abs/2107.04034) <br>`rma` | RSS 2021 | Online estimate of environment extrinsics from history lets the policy adapt in fractions of a second. | `lee-terrain-2020` | [read](scripts/robot-rl/sim-to-real/rma.md) |  |
-| 2023 | [Champion-level Drone Racing Using Deep Reinforcement Learning (Swift)](https://doi.org/10.1038/s41586-023-06419-4) <br>`swift-drone-racing` | Nature 2023 | First autonomous system to beat human world champions in a real physical sport. DOI: 10.1038/s41586-023-06419-4 | `ppo` | [read](scripts/robot-rl/sim-to-real/swift-drone-racing.md) |  |
+| 2017 | [Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World](https://arxiv.org/abs/1703.06907) <br>`domain-randomization` | IROS 2017 | Randomize rendering enough and reality looks like just another variation. |  | [read](scripts/robot-rl/sim-to-real/domain-randomization.md) | [film](animations/robot-rl/sim-to-real/domain-randomization/film.py) |
+| 2018 | [Learning Dexterous In-Hand Manipulation](https://arxiv.org/abs/1808.00177) <br>`dactyl` | IJRR 2020 | Sim-only PPO with heavy randomization reorients a block on a real Shadow hand. | `domain-randomization`, `ppo` | [read](scripts/robot-rl/sim-to-real/dactyl.md) | [film](animations/robot-rl/sim-to-real/dactyl/film.py) |
+| 2019 | [Learning Agile and Dynamic Motor Skills for Legged Robots](https://arxiv.org/abs/1901.08652) <br>`anymal-hwangbo` | Science Robotics 2019 | Learned actuator network closed the sim-to-real gap for ANYmal locomotion. | `trpo` | [read](scripts/robot-rl/sim-to-real/anymal-hwangbo.md) | [film](animations/robot-rl/sim-to-real/anymal-hwangbo/film.py) |
+| 2019 | [Solving Rubik's Cube with a Robot Hand](https://arxiv.org/abs/1910.07113) <br>`rubiks-cube` | arXiv | Automatic Domain Randomization grows the randomization range as the policy improves. | `dactyl` | [read](scripts/robot-rl/sim-to-real/rubiks-cube.md) | [film](animations/robot-rl/sim-to-real/rubiks-cube/film.py) |
+| 2020 | [Learning Quadrupedal Locomotion over Challenging Terrain](https://arxiv.org/abs/2010.11251) <br>`lee-terrain-2020` | Science Robotics 2020 | Privileged teacher -> proprioceptive student distillation for blind robust locomotion. | `anymal-hwangbo` | [read](scripts/robot-rl/sim-to-real/lee-terrain-2020.md) | [film](animations/robot-rl/sim-to-real/lee-terrain-2020/film.py) |
+| 2021 | [Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning](https://arxiv.org/abs/2109.11978) <br>`legged-gym` | CoRL 2021 | Thousands of GPU-parallel robots learn to walk in minutes; game-inspired terrain curriculum. | `ppo` | [read](scripts/robot-rl/sim-to-real/legged-gym.md) | [film](animations/robot-rl/sim-to-real/legged-gym/film.py) |
+| 2021 | [RMA: Rapid Motor Adaptation for Legged Robots](https://arxiv.org/abs/2107.04034) <br>`rma` | RSS 2021 | Online estimate of environment extrinsics from history lets the policy adapt in fractions of a second. | `lee-terrain-2020` | [read](scripts/robot-rl/sim-to-real/rma.md) | [film](animations/robot-rl/sim-to-real/rma/film.py) |
+| 2023 | [Champion-level Drone Racing Using Deep Reinforcement Learning (Swift)](https://doi.org/10.1038/s41586-023-06419-4) <br>`swift-drone-racing` | Nature 2023 | First autonomous system to beat human world champions in a real physical sport. DOI: 10.1038/s41586-023-06419-4 | `ppo` | [read](scripts/robot-rl/sim-to-real/swift-drone-racing.md) | [film](animations/robot-rl/sim-to-real/swift-drone-racing/film.py) |
 
 ### Offline RL & sequence modelling
 
@@ -141,9 +141,9 @@ _Learning policies from fixed datasets._
 
 | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
 |---|---|---|---|---|---|---|
-| 2020 | [Conservative Q-Learning for Offline Reinforcement Learning](https://arxiv.org/abs/2006.04779) <br>`cql` | NeurIPS 2020 | Push down Q on out-of-distribution actions so offline policies don't exploit extrapolation errors. | `sac` | [read](scripts/robot-rl/offline-rl/cql.md) |  |
-| 2021 | [Decision Transformer: Reinforcement Learning via Sequence Modeling](https://arxiv.org/abs/2106.01345) <br>`decision-transformer` | NeurIPS 2021 | RL as conditional sequence modelling over (return-to-go, state, action) tokens. |  | [read](scripts/robot-rl/offline-rl/decision-transformer.md) |  |
-| 2021 | [Offline Reinforcement Learning with Implicit Q-Learning](https://arxiv.org/abs/2110.06169) <br>`iql` | ICLR 2022 | Never queries unseen actions: expectile regression on in-sample values. | `cql` | [read](scripts/robot-rl/offline-rl/iql.md) |  |
+| 2020 | [Conservative Q-Learning for Offline Reinforcement Learning](https://arxiv.org/abs/2006.04779) <br>`cql` | NeurIPS 2020 | Push down Q on out-of-distribution actions so offline policies don't exploit extrapolation errors. | `sac` | [read](scripts/robot-rl/offline-rl/cql.md) | [film](animations/robot-rl/offline-rl/cql/film.py) |
+| 2021 | [Decision Transformer: Reinforcement Learning via Sequence Modeling](https://arxiv.org/abs/2106.01345) <br>`decision-transformer` | NeurIPS 2021 | RL as conditional sequence modelling over (return-to-go, state, action) tokens. |  | [read](scripts/robot-rl/offline-rl/decision-transformer.md) | [film](animations/robot-rl/offline-rl/decision-transformer/film.py) |
+| 2021 | [Offline Reinforcement Learning with Implicit Q-Learning](https://arxiv.org/abs/2110.06169) <br>`iql` | ICLR 2022 | Never queries unseen actions: expectile regression on in-sample values. | `cql` | [read](scripts/robot-rl/offline-rl/iql.md) | [film](animations/robot-rl/offline-rl/iql/film.py) |
 
 ### Real-world RL & RL fine-tuning of generalists
 
@@ -151,10 +151,10 @@ _Learning directly on robots, including RL on top of VLAs._
 
 | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
 |---|---|---|---|---|---|---|
-| 2022 | [DayDreamer: World Models for Physical Robot Learning](https://arxiv.org/abs/2206.14176) <br>`daydreamer` | CoRL 2022 | Dreamer learns quadruped walking on hardware in ~1 hour, no simulator. | `dreamer` | [read](scripts/robot-rl/real-world-rl/daydreamer.md) |  |
-| 2024 | [Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning](https://arxiv.org/abs/2410.21845) <br>`hil-serl` | Science Robotics 2025 | Human corrections + RL reach near-perfect success on precise contact-rich tasks in 1-2.5 hours. | `serl` | [read](scripts/robot-rl/real-world-rl/hil-serl.md) |  |
-| 2024 | [SERL: A Software Suite for Sample-Efficient Robotic Reinforcement Learning](https://arxiv.org/abs/2401.16013) <br>`serl` | ICRA 2024 | Packaged recipe for real-world manipulation RL in under an hour per task. | `sac` | [read](scripts/robot-rl/real-world-rl/serl.md) |  |
-| 2025 | [π*0.6: a VLA That Learns From Experience](https://arxiv.org/abs/2511.14759) <br>`pi-star-0-6` | RSS 2026 | RECAP: advantage-conditioned RL from autonomous rollouts and corrections improves a VLA's throughput on real tasks. | `pi0-5`, `hil-serl` | [read](scripts/robot-rl/real-world-rl/pi-star-0-6.md) |  |
+| 2022 | [DayDreamer: World Models for Physical Robot Learning](https://arxiv.org/abs/2206.14176) <br>`daydreamer` | CoRL 2022 | Dreamer learns quadruped walking on hardware in ~1 hour, no simulator. | `dreamer` | [read](scripts/robot-rl/real-world-rl/daydreamer.md) | [film](animations/robot-rl/real-world-rl/daydreamer/film.py) |
+| 2024 | [Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning](https://arxiv.org/abs/2410.21845) <br>`hil-serl` | Science Robotics 2025 | Human corrections + RL reach near-perfect success on precise contact-rich tasks in 1-2.5 hours. | `serl` | [read](scripts/robot-rl/real-world-rl/hil-serl.md) | [film](animations/robot-rl/real-world-rl/hil-serl/film.py) |
+| 2024 | [SERL: A Software Suite for Sample-Efficient Robotic Reinforcement Learning](https://arxiv.org/abs/2401.16013) <br>`serl` | ICRA 2024 | Packaged recipe for real-world manipulation RL in under an hour per task. | `sac` | [read](scripts/robot-rl/real-world-rl/serl.md) | [film](animations/robot-rl/real-world-rl/serl/film.py) |
+| 2025 | [π*0.6: a VLA That Learns From Experience](https://arxiv.org/abs/2511.14759) <br>`pi-star-0-6` | RSS 2026 | RECAP: advantage-conditioned RL from autonomous rollouts and corrections improves a VLA's throughput on real tasks. | `pi0-5`, `hil-serl` | [read](scripts/robot-rl/real-world-rl/pi-star-0-6.md) | [film](animations/robot-rl/real-world-rl/pi-star-0-6/film.py) |
 
 ### Reward design & goal relabelling
 
@@ -162,8 +162,8 @@ _Where the reward comes from._
 
 | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
 |---|---|---|---|---|---|---|
-| 2017 | [Hindsight Experience Replay](https://arxiv.org/abs/1707.01495) <br>`her` | NeurIPS 2017 | Relabel failures as successes for the goal you actually reached. | `ddpg` | [read](scripts/robot-rl/reward-design/her.md) |  |
-| 2023 | [Eureka: Human-Level Reward Design via Coding Large Language Models](https://arxiv.org/abs/2310.12931) <br>`eureka` | ICLR 2024 | GPT-4 writes and evolves reward functions that beat expert-written ones. | `legged-gym`, `code-as-policies` | [read](scripts/robot-rl/reward-design/eureka.md) |  |
+| 2017 | [Hindsight Experience Replay](https://arxiv.org/abs/1707.01495) <br>`her` | NeurIPS 2017 | Relabel failures as successes for the goal you actually reached. | `ddpg` | [read](scripts/robot-rl/reward-design/her.md) | [film](animations/robot-rl/reward-design/her/film.py) |
+| 2023 | [Eureka: Human-Level Reward Design via Coding Large Language Models](https://arxiv.org/abs/2310.12931) <br>`eureka` | ICLR 2024 | GPT-4 writes and evolves reward functions that beat expert-written ones. | `legged-gym`, `code-as-policies` | [read](scripts/robot-rl/reward-design/eureka.md) | [film](animations/robot-rl/reward-design/eureka/film.py) |
 
 <a id="tinyml"></a>
 ## TinyML

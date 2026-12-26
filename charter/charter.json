@@ -924,6 +924,7 @@
       "why_it_matters": "Push down Q on out-of-distribution actions so offline policies don't exploit extrapolation errors.",
       "viz_idea": "True Q vs learned Q curve; CQL lowering the curve outside the data support.",
       "script": "scripts/robot-rl/offline-rl/cql.md",
+      "film": "animations/robot-rl/offline-rl/cql/film.py",
       "scene": null
     },
     {
@@ -944,6 +945,7 @@
       "why_it_matters": "RL as conditional sequence modelling over (return-to-go, state, action) tokens.",
       "viz_idea": "Token stream R, s, a, R, s, a with causal attention arcs.",
       "script": "scripts/robot-rl/offline-rl/decision-transformer.md",
+      "film": "animations/robot-rl/offline-rl/decision-transformer/film.py",
       "scene": null
     },
     {
@@ -966,6 +968,7 @@
       "why_it_matters": "Never queries unseen actions: expectile regression on in-sample values.",
       "viz_idea": "Expectile tau sliding from mean toward max of a value distribution.",
       "script": "scripts/robot-rl/offline-rl/iql.md",
+      "film": "animations/robot-rl/offline-rl/iql/film.py",
       "scene": null
     },
     {
@@ -988,6 +991,7 @@
       "why_it_matters": "Dreamer learns quadruped walking on hardware in ~1 hour, no simulator.",
       "viz_idea": "Clock ticking alongside a real-robot reward curve rising.",
       "script": "scripts/robot-rl/real-world-rl/daydreamer.md",
+      "film": "animations/robot-rl/real-world-rl/daydreamer/film.py",
       "scene": null
     },
     {
@@ -1010,6 +1014,7 @@
       "why_it_matters": "Human corrections + RL reach near-perfect success on precise contact-rich tasks in 1-2.5 hours.",
       "viz_idea": "Interventions as spikes on a timeline, success-rate curve converging to 100%.",
       "script": "scripts/robot-rl/real-world-rl/hil-serl.md",
+      "film": "animations/robot-rl/real-world-rl/hil-serl/film.py",
       "scene": null
     },
     {
@@ -1034,6 +1039,7 @@
       "why_it_matters": "RECAP: advantage-conditioned RL from autonomous rollouts and corrections improves a VLA's throughput on real tasks.",
       "viz_idea": "Rollouts labelled by an advantage value, policy conditioned on 'good' token.",
       "script": "scripts/robot-rl/real-world-rl/pi-star-0-6.md",
+      "film": "animations/robot-rl/real-world-rl/pi-star-0-6/film.py",
       "scene": null
     },
     {
@@ -1056,6 +1062,7 @@
       "why_it_matters": "Packaged recipe for real-world manipulation RL in under an hour per task.",
       "viz_idea": "Actor and learner processes exchanging transitions over a replay buffer.",
       "script": "scripts/robot-rl/real-world-rl/serl.md",
+      "film": "animations/robot-rl/real-world-rl/serl/film.py",
       "scene": null
     },
     {
@@ -1080,6 +1087,7 @@
       "why_it_matters": "GPT-4 writes and evolves reward functions that beat expert-written ones.",
       "viz_idea": "Reward code mutating across generations, fitness bars climbing.",
       "script": "scripts/robot-rl/reward-design/eureka.md",
+      "film": "animations/robot-rl/reward-design/eureka/film.py",
       "scene": null
     },
     {
@@ -1102,6 +1110,7 @@
       "why_it_matters": "Relabel failures as successes for the goal you actually reached.",
       "viz_idea": "A missed target sliding to where the puck landed, turning a fail into a success.",
       "script": "scripts/robot-rl/reward-design/her.md",
+      "film": "animations/robot-rl/reward-design/her/film.py",
       "scene": null
     },
     {
@@ -1123,6 +1132,7 @@
       "why_it_matters": "Brought DQN-style off-policy learning to continuous action spaces.",
       "viz_idea": "Critic Q-surface with the actor's action climbing its gradient.",
       "script": "scripts/robot-rl/rl-algorithms/ddpg.md",
+      "film": "animations/robot-rl/rl-algorithms/ddpg/film.py",
       "scene": null
     },
     {
@@ -1145,6 +1155,7 @@
       "why_it_matters": "Clipped surrogate objective: TRPO's stability with first-order simplicity; default for sim-to-real locomotion.",
       "viz_idea": "The clipped objective plotted vs ratio r, for positive and negative advantage.",
       "script": "scripts/robot-rl/rl-algorithms/ppo.md",
+      "film": "animations/robot-rl/rl-algorithms/ppo/film.py",
       "scene": null
     },
     {
@@ -1168,6 +1179,7 @@
       "why_it_matters": "580k real grasp attempts across a robot farm; Q-learning with CEM action selection.",
       "viz_idea": "Cross-entropy method sampling actions, refitting a Gaussian, converging on the best grasp.",
       "script": "scripts/robot-rl/rl-algorithms/qt-opt.md",
+      "film": "animations/robot-rl/rl-algorithms/qt-opt/film.py",
       "scene": null
     },
     {
@@ -1190,6 +1202,7 @@
       "why_it_matters": "Entropy-regularized off-policy actor-critic: sample-efficient and robust, the real-robot RL workhorse.",
       "viz_idea": "Policy distribution widening/narrowing as temperature alpha changes.",
       "script": "scripts/robot-rl/rl-algorithms/sac.md",
+      "film": "animations/robot-rl/rl-algorithms/sac/film.py",
       "scene": null
     },
     {
@@ -1210,6 +1223,7 @@
       "why_it_matters": "Monotonic-improvement policy updates via a KL trust region.",
       "viz_idea": "Policy step constrained inside a KL ball on a surrogate-objective landscape.",
       "script": "scripts/robot-rl/rl-algorithms/trpo.md",
+      "film": "animations/robot-rl/rl-algorithms/trpo/film.py",
       "scene": null
     },
     {
@@ -1232,6 +1246,7 @@
       "why_it_matters": "Learned actuator network closed the sim-to-real gap for ANYmal locomotion.",
       "viz_idea": "Sim box with a learned actuator MLP plugged between policy and rigid-body physics.",
       "script": "scripts/robot-rl/sim-to-real/anymal-hwangbo.md",
+      "film": "animations/robot-rl/sim-to-real/anymal-hwangbo/film.py",
       "scene": null
     },
     {
@@ -1256,6 +1271,7 @@
       "why_it_matters": "Sim-only PPO with heavy randomization reorients a block on a real Shadow hand.",
       "viz_idea": "Distribution of physics parameters widening; policy staying robust across it.",
       "script": "scripts/robot-rl/sim-to-real/dactyl.md",
+      "film": "animations/robot-rl/sim-to-real/dactyl/film.py",
       "scene": null
     },
     {
@@ -1275,6 +1291,7 @@
       "why_it_matters": "Randomize rendering enough and reality looks like just another variation.",
       "viz_idea": "A scene re-texturing wildly each frame, with the real photo sliding in as one more sample.",
       "script": "scripts/robot-rl/sim-to-real/domain-randomization.md",
+      "film": "animations/robot-rl/sim-to-real/domain-randomization/film.py",
       "scene": null
     },
     {
@@ -1298,6 +1315,7 @@
       "why_it_matters": "Privileged teacher -> proprioceptive student distillation for blind robust locomotion.",
       "viz_idea": "Teacher with terrain map distilling into a student that only feels joint history.",
       "script": "scripts/robot-rl/sim-to-real/lee-terrain-2020.md",
+      "film": "animations/robot-rl/sim-to-real/lee-terrain-2020/film.py",
       "scene": null
     },
     {
@@ -1321,6 +1339,7 @@
       "why_it_matters": "Thousands of GPU-parallel robots learn to walk in minutes; game-inspired terrain curriculum.",
       "viz_idea": "Grid of 4096 tiny robots, terrain difficulty rising per-robot as they succeed.",
       "script": "scripts/robot-rl/sim-to-real/legged-gym.md",
+      "film": "animations/robot-rl/sim-to-real/legged-gym/film.py",
       "scene": null
     },
     {
@@ -1344,6 +1363,7 @@
       "why_it_matters": "Online estimate of environment extrinsics from history lets the policy adapt in fractions of a second.",
       "viz_idea": "Latent extrinsics vector updating in real time as the floor changes.",
       "script": "scripts/robot-rl/sim-to-real/rma.md",
+      "film": "animations/robot-rl/sim-to-real/rma/film.py",
       "scene": null
     },
     {
@@ -1366,6 +1386,7 @@
       "why_it_matters": "Automatic Domain Randomization grows the randomization range as the policy improves.",
       "viz_idea": "Parameter ranges expanding outward like rings whenever performance crosses a threshold.",
       "script": "scripts/robot-rl/sim-to-real/rubiks-cube.md",
+      "film": "animations/robot-rl/sim-to-real/rubiks-cube/film.py",
       "scene": null
     },
     {
@@ -1389,6 +1410,7 @@
       "why_it_matters": "First autonomous system to beat human world champions in a real physical sport. DOI: 10.1038/s41586-023-06419-4",
       "viz_idea": "Race track with the RL drone's trajectory vs the human champion's, lap times ticking.",
       "script": "scripts/robot-rl/sim-to-real/swift-drone-racing.md",
+      "film": "animations/robot-rl/sim-to-real/swift-drone-racing/film.py",
       "scene": null
     },
     {

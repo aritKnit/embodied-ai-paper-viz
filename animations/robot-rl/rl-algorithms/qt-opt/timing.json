@@ -1,0 +1,212 @@
+{
+ "1": [
+  {
+   "text": "A robot arm reaches into a bin. The classical pipeline looks once, computes a grasp pose, moves there, closes the fingers, and lifts.",
+   "seconds": 8.448,
+   "key": "490d788f1c6e"
+  },
+  {
+   "text": "Now a block is wedged between two others. The fingers won't fit. There is no good grasp in this picture. There is only a good plan: push the neighbours aside first, and then grasp.",
+   "seconds": 11.029,
+   "key": "71b8b6c2263f"
+  },
+  {
+   "text": "A system that predicts the success of a single grasp can't express that. Pushing isn't a grasp. It has no success rate of its own. It's only valuable because of what becomes possible afterwards.",
+   "seconds": 11.968,
+   "key": "66b964cb6bef"
+  },
+  {
+   "text": "Valuable because of what comes later. That's a sentence about reinforcement learning. So let's treat grasping as a sequence of decisions, look again after every move, and see what it takes to learn that on real hardware.",
+   "seconds": 13.205,
+   "key": "29dc319db24d"
+  }
+ ],
+ "2": [
+  {
+   "text": "The state is what the robot sees. One colour camera, looking over its shoulder: four hundred and seventy-two pixels square. Plus two numbers: is the gripper open, and how high is it.",
+   "seconds": 11.179,
+   "key": "68f057fec69c"
+  },
+  {
+   "text": "The action is one move. A displacement in three dimensions, a rotation about the vertical axis, a command to open or close the gripper, and one more choice: stop, I'm done. At most twenty moves.",
+   "seconds": 12.651,
+   "key": "c3206671a6ec"
+  },
+  {
+   "text": "The reward is almost nothing. One, if an object is in the gripper at the end. Otherwise zero. And how does the robot know? It drops the object back, and compares the images before and after. No human labels. So the robots can practise day and night.",
+   "seconds": 15.744,
+   "key": "97da6620bcef"
+  },
+  {
+   "text": "Those two small numbers matter more than you'd expect. With the image alone, success was fifty-three percent. Add the gripper's status and its height, and it's seventy.",
+   "seconds": 9.685,
+   "key": "777dbd32005c"
+  }
+ ],
+ "3": [
+  {
+   "text": "We need the action with the highest Q. DDPG trained a second network to find it. But we saw what that actor becomes: a specialist in finding the critic's errors. And two networks that chase each other are hard to keep stable, especially at this scale.",
+   "seconds": 15.915,
+   "key": "86a2ad99ea1d"
+  },
+  {
+   "text": "So what's the alternative? Search. At the moment you need an action, sample some, ask Q, and keep the best. The policy is not a network at all. It's a procedure, run on the critic.",
+   "seconds": 11.477,
+   "key": "5a0dd5bd7d41"
+  },
+  {
+   "text": "There's a second advantage. Q can have several peaks. Grasp the left handle, or the right one. A search handles that. It doesn't need to average, and it doesn't need to represent the shape of the peaks in advance.",
+   "seconds": 12.331,
+   "key": "0ede710b5d0f"
+  },
+  {
+   "text": "The price is paid at run time. So the search has to be cheap.",
+   "seconds": 3.499,
+   "key": "4cb178608160"
+  }
+ ],
+ "4": [
+  {
+   "text": "The search is called the cross-entropy method, and it's three lines. Draw sixty-four random actions from a Gaussian. Score them with Q, and keep the best six. Fit a new Gaussian to those six. Repeat once. Take the mean.",
+   "seconds": 13.696,
+   "key": "94ab1a946e90"
+  },
+  {
+   "text": "Here's a run on a made-up Q with one input and two peaks: the higher at zero point six, the lower at minus zero point five. The first Gaussian is centred on zero, and wide. The best six land on both hills. So their mean is zero point three five, between them, and still wide. Not good yet. The second round, though, finds the taller hill, and all six are there. Mean: zero point six two.",
+   "seconds": 22.997,
+   "key": "a633aa938a25"
+  },
+  {
+   "text": "In two thousand repetitions it ended near the taller peak ninety-seven percent of the time. The others stopped somewhere worse. It's a heuristic.",
+   "seconds": 8.619,
+   "key": "0fbc6442383b"
+  },
+  {
+   "text": "Is it better than just trying a hundred and twenty-eight random actions? In one dimension, no. Random is fine there. In six dimensions, on a smooth bump, random reaches sixty-nine percent of the peak, and this reaches ninety-four. The advantage appears with dimension, and a grasp has several.",
+   "seconds": 17.984,
+   "key": "056970f87a70"
+  }
+ ],
+ "5": [
+  {
+   "text": "Now train Q. The label for a transition is the reward, plus the discounted value of the next state. And that value again needs a maximum over actions. So the search runs inside the training as well, for every label.",
+   "seconds": 13.995,
+   "key": "34a275495fff"
+  },
+  {
+   "text": "The output of the network goes through a sigmoid. It's between zero and one, and you can read it almost as a probability of success. So instead of squared error, they use cross-entropy, as in a classifier.",
+   "seconds": 12.757,
+   "key": "e3902d8b8f58"
+  },
+  {
+   "text": "For stability they keep two older copies of the network. One is a slow average of the weights. The other is a version from about six thousand steps ago. Choose the action with the first, and take the lower of the two opinions about it. It's the same medicine as in SAC. Believe the pessimist. In their ablation, this change alone moved success from sixty-three to eighty-one percent.",
+   "seconds": 22.891,
+   "key": "67bc2b03c312"
+  },
+  {
+   "text": "There's no policy gradient here, and no log probability. The policy's only parameters are the critic's.",
+   "seconds": 6.464,
+   "key": "77cd9d0b2738"
+  }
+ ],
+ "6": [
+  {
+   "text": "The reward says one for success. It says nothing about hurrying. The discount factor does, a little: at zero point nine, a success at step ten is worth about zero point three nine.",
+   "seconds": 11.499,
+   "key": "dd75a51690ab"
+  },
+  {
+   "text": "The authors tried a stronger hint. Subtract zero point zero five for each step before the end. Let's compute what that does. A grasp that ends at step five is worth zero point four eight. At step ten: zero point zero eight. At step twelve, slightly less than nothing. So a robot that isn't close to success has a reason to stop.",
+   "seconds": 21.291,
+   "key": "b2f27013f883"
+  },
+  {
+   "text": "The effect in their test: fifty-three percent without the penalty, sixty-three with it. And a lower discount, which sounds like the same hint, gave twenty-eight.",
+   "seconds": 8.875,
+   "key": "7a9156567da9"
+  },
+  {
+   "text": "Why such a difference? A low discount shrinks everything that lies in the future, including the benefit of a push that pays off five steps later. The penalty charges for time, but leaves distant success visible. That's our reading. The paper reports the numbers.",
+   "seconds": 16.235,
+   "key": "e02be2b9bd94"
+  }
+ ],
+ "7": [
+  {
+   "text": "Now the data. Seven arms practised for about eight hundred robot-hours, spread over four months. Five hundred and eighty thousand grasp attempts.",
+   "seconds": 9.131,
+   "key": "d8a6ff57b9ba"
+  },
+  {
+   "text": "At the start, the learned policy is useless, and useless policies collect useless data. So they began with a script. Pick a random place, go down, close, lift. It succeeds fifteen to thirty percent of the time. When the learned policy reached about fifty, it took over, with some random actions mixed in.",
+   "seconds": 18.56,
+   "key": "9113a4eada49"
+  },
+  {
+   "text": "That mix matters. In a simulated test with the same amount of data, scripted grasps alone gave twenty percent. Exploration by the learned policy alone gave thirty-seven. Half and half: eighty-six. The critic has to see success, and it also has to see what failure looks like around it.",
+   "seconds": 18.219,
+   "key": "20ea0dd03417"
+  },
+  {
+   "text": "And all of it stays useful, because the method is off-policy. That's the entire reason this experiment was possible.",
+   "seconds": 7.104,
+   "key": "7b2b25b16353"
+  }
+ ],
+ "8": [
+  {
+   "text": "Four terabytes of images don't fit on one machine. And computing labels, with a search inside each one, is more expensive than the gradient step itself. So they split the work.",
+   "seconds": 10.688,
+   "key": "e153c711e501"
+  },
+  {
+   "text": "Some machines hold the replay memory. About a thousand others do nothing but compute labels: load a transition, run the search, write down the target. Ten GPUs read labelled examples and take gradient steps, about forty per second. The robots receive new weights every ten minutes.",
+   "seconds": 18.496,
+   "key": "47136917de26"
+  },
+  {
+   "text": "Everything is asynchronous. Labels are computed with slightly old weights. For an on-policy method that would be a bug. Here it's just another slow target network.",
+   "seconds": 9.792,
+   "key": "2dc3b53dcfb7"
+  },
+  {
+   "text": "The network itself is small. One point two million parameters. The image goes through seven convolutions, then the action is added in, then nine more. So for one image, the first part runs once, and only the rest is repeated for each of the candidate actions. That's what makes the search affordable.",
+   "seconds": 18.731,
+   "key": "fb1b6615480b"
+  }
+ ],
+ "9": [
+  {
+   "text": "The test uses objects that weren't in training. From the stored data alone, the policy succeeds eighty-seven percent of the time. After twenty-eight thousand more attempts of its own, ninety-six. The previous system, which was trained to predict single grasps on even more data, gets seventy-eight.",
+   "seconds": 17.984,
+   "key": "6920e7e74c3c"
+  },
+  {
+   "text": "The step from eighty-seven to ninety-six is worth a pause. It took only five percent more data. But this data came from the policy's own mistakes. It landed exactly where the critic was too optimistic.",
+   "seconds": 12.672,
+   "key": "2260ebcb776b"
+  },
+  {
+   "text": "And the behaviour we asked for at the beginning appeared. It pushes blocks apart, to get a finger in. It grasps again after a slip. When somebody knocks the object out of the gripper, it goes after it. Nobody rewarded any of these.",
+   "seconds": 13.973,
+   "key": "ae4c6ff3387d"
+  }
+ ],
+ "10": [
+  {
+   "text": "Let's be careful. This is one skill, learned with a dedicated laboratory. It assumes one image tells you everything, so it has no memory, and it struggles when something is hidden. In heavy clutter it can repeat the same failing grasp.",
+   "seconds": 14.528,
+   "key": "09f3ed2a6808"
+  },
+  {
+   "text": "And nobody can tell this policy what to pick up. It takes whatever is easiest. For a useful robot, \"grasp something\" has to become \"bring me the sponge\". The same group went that way next, with language, demonstrations and transformers, and arrived at R T one.",
+   "seconds": 16.448,
+   "key": "f8d5d57d5bc2"
+  },
+  {
+   "text": "Two things to keep. If your critic is good, you may not need an actor at all: search is a policy. And when an experiment costs four months, choose the algorithm that never throws anything away.",
+   "seconds": 11.136,
+   "key": "c95a439436c9"
+  }
+ ]
+}

@@ -24,7 +24,9 @@ from charter_lib import ROOT, load_papers
 
 SAY = {  # spelled for the voice only; subtitles keep the script's text
     "DDIM": "D D I M", "DDPM": "D D P M", "PPO": "P P O", "RTX 3080": "R T X thirty eighty",
-    "log pi": "log pie", "Pi-zero": "Pie zero",
+    "log pi": "log pie", "Pi-zero": "Pie zero", "TRPO": "T R P O", "DDPG": "D D P G", "KL": "K L", "CQL": "C Q L",
+    "IQL": "I Q L", "LSTM": "L S T M", "SAC": "sack", "DAgger": "dagger", "ANYmal": "animal", "GPUs": "G P Us",
+    "GPU": "G P U", "GPT": "G P T", "RMA": "R M A", "A1.": "A one.", "ACER": "acer",
 }
 
 
@@ -80,7 +82,7 @@ def main() -> None:
             import soundfile
             spoken = text
             for k, v in SAY.items():
-                spoken = spoken.replace(k, v)
+                spoken = re.sub(rf"(?<!\w){re.escape(k)}(?!\w)", v, spoken)
             samples, rate = voice.create(spoken, voice=a.voice, speed=a.speed, lang="en-us")
             soundfile.write(wav, samples, rate)
             timing[str(sec)].append({"text": text, "seconds": round(len(samples) / rate, 3), "key": key})

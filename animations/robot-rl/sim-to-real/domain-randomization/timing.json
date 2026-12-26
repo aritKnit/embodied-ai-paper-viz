@@ -1,0 +1,190 @@
+{
+ "1": [
+  {
+   "text": "You want a robot to find a cube on a table. From one colour image, in centimetres.",
+   "seconds": 4.949,
+   "key": "5a224db093f9"
+  },
+  {
+   "text": "Real training data is painful. Place the cube, measure it with a ruler, take a picture. Repeat fifty thousand times.",
+   "seconds": 7.296,
+   "key": "5c85f1725485"
+  },
+  {
+   "text": "A simulator does it in an afternoon, and the labels are exact, because you put the cube there yourself. So you render the pictures, train a network, and it's accurate to a few millimetres. On rendered pictures. Then you point it at a real camera, and it fails.",
+   "seconds": 15.04,
+   "key": "3d7c1ac76705"
+  },
+  {
+   "text": "That difference has a name: the reality gap. It isn't that the network is bad. It learned something true about the simulator, that isn't true about the world. What exactly did it learn?",
+   "seconds": 10.155,
+   "key": "8e54f74fafd6"
+  }
+ ],
+ "2": [
+  {
+   "text": "The obvious way: better simulation. Measure the lamp. Scan the wood of the table. Model the lens. Every detail brings the picture closer to the photograph.",
+   "seconds": 9.963,
+   "key": "502fb6254b1c"
+  },
+  {
+   "text": "It works a little, and it never ends. The next table has different wood. Tomorrow the sun is out. You're chasing one particular reality.",
+   "seconds": 7.979,
+   "key": "0e0d79cc3586"
+  },
+  {
+   "text": "The second way: collect some real pictures after all, and adapt. That can work too. But then we're back at the ruler, for every new scene.",
+   "seconds": 8.021,
+   "key": "5fac0b1b8244"
+  },
+  {
+   "text": "This paper goes the opposite way. Make the simulation less realistic. Give the table a green checkerboard. Make the floor purple. Move the lights, move the camera, throw in random objects. Every picture is absurd, and no two are alike. If the network can find the cube in all of those, then a real photograph is just one more strange picture.",
+   "seconds": 21.227,
+   "key": "fc9ee6390af4"
+  }
+ ],
+ "3": [
+  {
+   "text": "Let's see the mechanism, in the smallest example. We want to predict y from two inputs.",
+   "seconds": 5.184,
+   "key": "7f762c699a9b"
+  },
+  {
+   "text": "The first is an honest cue. The cube's outline, say. It's y plus some noise, with a standard deviation of zero point three. The second is an accident of the simulator. The shadow is always painted in the same way, so it gives away y perfectly.",
+   "seconds": 15.744,
+   "key": "7117f759e62c"
+  },
+  {
+   "text": "Least squares doesn't care about honesty. It takes the best predictor. All the weight goes to the shadow, and none to the outline. Zero error in simulation. In the real world, the shadow has nothing to do with y, and the error is one point four. Worse than always guessing the average.",
+   "seconds": 17.621,
+   "key": "2bcf61e6f6e8"
+  },
+  {
+   "text": "Now randomise the shadow during training. It carries no information any more. So its weight goes to zero, and the outline gets it. The error is now zero point two nine, in simulation and in reality.",
+   "seconds": 13.141,
+   "key": "7a3a8c1fa631"
+  },
+  {
+   "text": "We haven't taught the network what's real. We've taken away what it could cheat with.",
+   "seconds": 4.053,
+   "key": "6c6191583c61"
+  }
+ ],
+ "4": [
+  {
+   "text": "Write it down. There's a vector of simulator settings, call it xi: textures, lights, camera pose. Normally you fix xi, and minimise the error over positions of the cube. Now you minimise the average error, over positions and over settings.",
+   "seconds": 16.597,
+   "key": "036237c89536"
+  },
+  {
+   "text": "What's the best network for that? It has to work for all settings at once. Anything that depends on the setting is noise to it. So the average pushes towards features that survive every change. Edges, corners, shape.",
+   "seconds": 13.333,
+   "key": "e2f732b0afa5"
+  },
+  {
+   "text": "And there's an honest assumption in there. Reality must be in the range, or near it. The real world has a setting xi as well, one that we don't know. If it lies far outside everything we've sampled, there's no promise at all.",
+   "seconds": 14.016,
+   "key": "2d3ea1c70989"
+  },
+  {
+   "text": "So this trades one difficult question for an easier one. Not: what is the real friction, the real light? Only: between which bounds does it lie?",
+   "seconds": 8.811,
+   "key": "7b902ceef208"
+  }
+ ],
+ "5": [
+  {
+   "text": "Now concretely. The table, the floor, the background and the robot each get a random texture: one colour, a gradient between two, or a checkerboard. Up to ten random objects lie around as distraction. The lamps change in number, place and shine. And there's some noise on the image.",
+   "seconds": 18.176,
+   "key": "6407821dd847"
+  },
+  {
+   "text": "The camera moves too, but only a little. A box of ten by five by ten centimetres around its measured place, a tenth of a radian of tilt, and five percent in the field of view.",
+   "seconds": 11.093,
+   "key": "4ee0739814e8"
+  },
+  {
+   "text": "Notice the difference. Textures are randomised wildly, because we want the network to ignore them. The camera only within its real uncertainty, because the network needs it. A tenth of a radian, at a distance of one metre, already moves the image by ten centimetres. If the camera could be anywhere, one picture couldn't tell you where the cube is.",
+   "seconds": 20.288,
+   "key": "3bd3aa9926ba"
+  },
+  {
+   "text": "That's the art here. Randomise what doesn't matter, generously. Randomise what matters, only as far as you don't know it.",
+   "seconds": 6.997,
+   "key": "43697c72a7bc"
+  }
+ ],
+ "6": [
+  {
+   "text": "The network is a standard one, V G G sixteen, slightly shortened at the end. An image of two hundred and twenty-four pixels goes in, and three numbers come out: x, y and z. Squared error, Adam. There's one detector for each object.",
+   "seconds": 15.317,
+   "key": "2a23ec6aa3dd"
+  },
+  {
+   "text": "No policy, no reward, and no reinforcement learning. In the vocabulary of our foundations video: it's a regression. And since each picture has one right answer, squared error is fine here. Nothing to average over.",
+   "seconds": 13.717,
+   "key": "b5c71af1618f"
+  },
+  {
+   "text": "One detail is worth knowing. With the usual learning rate, the network got stuck at predicting the centre of the table, every time. That's the best constant answer. It's the average that we know so well. With a learning rate ten times smaller, it escaped. If your regression predicts the mean of your labels, that's not a small error. It's a network that isn't looking at the image yet.",
+   "seconds": 21.717,
+   "key": "0d225c435a1a"
+  }
+ ],
+ "7": [
+  {
+   "text": "They photographed four hundred and eighty real scenes, and measured the error. On average, about one and a half centimetres. That's worse than in simulation, but enough to grasp many things.",
+   "seconds": 10.795,
+   "key": "3fc37beb5e10"
+  },
+  {
+   "text": "Then they removed one ingredient at a time, and this is the useful part. Leave out the distracting objects during training, and then put some on the real table. The error goes from one point eight to seven point two centimetres. By far the largest effect. Fix the camera: from one point three to two centimetres. Leave out the image noise: practically nothing.",
+   "seconds": 21.461,
+   "key": "795aedf19798"
+  },
+  {
+   "text": "And the number of textures. Under a thousand different ones, it degrades clearly. With a fixed number of images, variety is what counts. A thousand images with a thousand textures were as good as ten thousand images with a thousand textures.",
+   "seconds": 14.805,
+   "key": "afb5e774d843"
+  },
+  {
+   "text": "So the lesson isn't \"randomise everything\". It's: find out what your network could cheat with, and randomise that.",
+   "seconds": 6.613,
+   "key": "998a1839ecb5"
+  }
+ ],
+ "8": [
+  {
+   "text": "Finally the test that counts. The detector sits on a real robot. It sends the position to an ordinary motion planner, and the gripper closes there. In cluttered scenes, thirty-eight of forty attempts succeed. With a can of meat, between food items that the detector had never seen, nine out of ten.",
+   "seconds": 18.539,
+   "key": "cb3000e01451"
+  },
+  {
+   "text": "Look at how the work is divided. The learned part does what's hard to programme: find the thing in the picture. The classical part does what's well understood: move there. And the interface between them is three numbers.",
+   "seconds": 12.8,
+   "key": "457f39f0e343"
+  },
+  {
+   "text": "One and a half centimetres is fine for a gripper that opens ten centimetres wide. It isn't fine for inserting a plug. So always ask about your tolerance first, and then whether simulation gets you there.",
+   "seconds": 11.925,
+   "key": "b0be51880842"
+  }
+ ],
+ "9": [
+  {
+   "text": "Nothing is free. A network that has to work in every world can't be the best in any one. In simulation it could have used the exact light. It has given that up. The wider the range, the harder the problem, the more data you need, and the more cautious the answer.",
+   "seconds": 15.381,
+   "key": "d09a385ac926"
+  },
+  {
+   "text": "For perception, the price is small. For control, it's larger. A controller that must walk on ice and on rubber with the same behaviour walks timidly on both. That was the beginning of R M A, and there the repair was to let the robot find out which world it's in.",
+   "seconds": 16.576,
+   "key": "8305eccf113e"
+  },
+  {
+   "text": "And who sets the ranges? Here, a person, by judgement. The hand that turned a cube took this method from pictures to physics. And a year later, an algorithm widened the ranges by itself.",
+   "seconds": 11.861,
+   "key": "be986a11ec48"
+  }
+ ]
+}
