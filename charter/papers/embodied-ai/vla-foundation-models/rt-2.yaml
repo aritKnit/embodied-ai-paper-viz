@@ -16,4 +16,5 @@ builds_on:
 - palm-e
 why_it_matters: 'Coined ''VLA'': co-fine-tunes a web-scale VLM to emit robot actions as text tokens.'
 viz_idea: Action vector -> integers -> string tokens, appended to the VLM vocabulary.
+script: scripts/embodied-ai/vla-foundation-models/rt-2.md
 scene: animations/embodied-ai/vla-foundation-models/rt-2/scene.py

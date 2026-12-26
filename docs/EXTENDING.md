@@ -26,6 +26,7 @@ Or copy any YAML file and edit it. Fields:
 | `builds_on` | no | ids of earlier papers; drives the lineage graph, may cross domains |
 | `why_it_matters` | yes | one sentence |
 | `viz_idea` | no | the visual hook for a future scene |
+| `script` | no | path to the approved script, see `scripts/README.md` |
 | `scene` | no | path to `scene.py`, filled in when an animation exists |
 
 ## Add a cluster or a whole new branch
@@ -38,6 +39,10 @@ Or copy any YAML file and edit it. Fields:
 
 To move a paper between clusters, change `cluster:` and move the file; the
 validator tells you if they disagree.
+
+## Add a script
+
+Write the script before the scene, following [`scripts/README.md`](../scripts/README.md), and set `script:` in the paper's YAML.
 
 ## Add a scene
 

@@ -63,14 +63,15 @@ def render_md(papers: list[dict], tax: dict) -> str:
             if not ps:
                 out += ["_No papers yet._", ""]
                 continue
-            out += ["| Year | Paper | Venue | Why it matters | Builds on | Scene |",
-                    "|---|---|---|---|---|---|"]
+            out += ["| Year | Paper | Venue | Why it matters | Builds on | Script | Scene |",
+                    "|---|---|---|---|---|---|---|"]
             for p in ps:
                 link = f"[{p['title']}]({p['url']})" if p.get("url") else p["title"]
                 builds = ", ".join(f"`{b}`" for b in p.get("builds_on") or [])
+                script = f"[read]({p['script']})" if p.get("script") else ""
                 scene = f"[▶]({p['scene']})" if p.get("scene") else ""
                 out.append(f"| {p['year']} | {link} <br>`{p['id']}` | {p.get('venue', '')} | "
-                           f"{p['why_it_matters']} | {builds} | {scene} |")
+                           f"{p['why_it_matters']} | {builds} | {script} | {scene} |")
             out.append("")
 
     out += ['<a id="lineage-graph"></a>', "## Lineage graph", "",

@@ -47,9 +47,10 @@ def validate(papers: list[dict], tax: dict) -> list[str]:
             errors.append(f"{rel}: unknown cluster '{clu}' in domain '{dom}'")
         if p["_path"].parent != PAPERS / str(dom) / str(clu):
             errors.append(f"{rel}: file should live in charter/papers/{dom}/{clu}/")
-        scene = p.get("scene")
-        if scene and not (ROOT / scene).exists():
-            errors.append(f"{rel}: scene '{scene}' does not exist")
+        for field in ("script", "scene"):
+            target = p.get(field)
+            if target and not (ROOT / target).exists():
+                errors.append(f"{rel}: {field} '{target}' does not exist")
     for p in papers:
         for b in p.get("builds_on") or []:
             if b not in ids:

@@ -7,6 +7,7 @@ research-notebook style.
 - **Charter:** [`CHARTER.md`](CHARTER.md) (generated tables per domain and cluster, lineage graph, timeline)
 - **Data:** one YAML file per paper in `charter/papers/<domain>/<cluster>/<id>.yaml`
 - **Taxonomy:** [`charter/taxonomy.yaml`](charter/taxonomy.yaml) declares domains and clusters
+- **Scripts:** `scripts/<domain>/<cluster>/<paper-id>.md`, written and approved before each animation ([guide](scripts/README.md))
 - **Animations:** `animations/<domain>/<cluster>/<paper-id>/scene.py`
 - **Machine-readable export:** `charter/charter.json`
 

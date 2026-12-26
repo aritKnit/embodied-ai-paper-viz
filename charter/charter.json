@@ -137,6 +137,7 @@
       "builds_on": [],
       "why_it_matters": "Treats action generation as conditional denoising, capturing multimodal demos gracefully.",
       "viz_idea": "A 2D push-T: noisy trajectories denoising into one of two valid modes (go left / go right).",
+      "script": "scripts/embodied-ai/imitation-learning/diffusion-policy.md",
       "scene": "animations/embodied-ai/imitation-learning/diffusion-policy/scene.py"
     },
     {
@@ -674,6 +675,7 @@
       ],
       "why_it_matters": "Coined 'VLA': co-fine-tunes a web-scale VLM to emit robot actions as text tokens.",
       "viz_idea": "Action vector -> integers -> string tokens, appended to the VLM vocabulary.",
+      "script": "scripts/embodied-ai/vla-foundation-models/rt-2.md",
       "scene": "animations/embodied-ai/vla-foundation-models/rt-2/scene.py"
     },
     {
@@ -1286,6 +1288,7 @@
       ],
       "why_it_matters": "Online estimate of environment extrinsics from history lets the policy adapt in fractions of a second.",
       "viz_idea": "Latent extrinsics vector updating in real time as the floor changes.",
+      "script": "scripts/robot-rl/sim-to-real/rma.md",
       "scene": null
     },
     {
@@ -1517,6 +1520,7 @@
       ],
       "why_it_matters": "TinyNAS + TinyEngine co-design: first ImageNet >70% top-1 on an off-the-shelf MCU.",
       "viz_idea": "Two gears (NAS and engine) meshing; memory bar fitting under a 320 KB SRAM line.",
+      "script": "scripts/tinyml/efficient-architectures/mcunet.md",
       "scene": null
     },
     {

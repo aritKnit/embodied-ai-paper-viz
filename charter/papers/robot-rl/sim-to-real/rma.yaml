@@ -16,4 +16,5 @@ builds_on:
 why_it_matters: Online estimate of environment extrinsics from history lets the policy adapt in fractions
   of a second.
 viz_idea: Latent extrinsics vector updating in real time as the floor changes.
+script: scripts/robot-rl/sim-to-real/rma.md
 scene: null

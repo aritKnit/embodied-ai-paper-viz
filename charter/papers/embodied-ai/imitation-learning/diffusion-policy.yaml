@@ -14,4 +14,5 @@ tags:
 builds_on: []
 why_it_matters: Treats action generation as conditional denoising, capturing multimodal demos gracefully.
 viz_idea: 'A 2D push-T: noisy trajectories denoising into one of two valid modes (go left / go right).'
+script: scripts/embodied-ai/imitation-learning/diffusion-policy.md
 scene: animations/embodied-ai/imitation-learning/diffusion-policy/scene.py
