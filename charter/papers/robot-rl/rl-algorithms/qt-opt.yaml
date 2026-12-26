@@ -15,4 +15,5 @@ builds_on:
 - ddpg
 why_it_matters: 580k real grasp attempts across a robot farm; Q-learning with CEM action selection.
 viz_idea: Cross-entropy method sampling actions, refitting a Gaussian, converging on the best grasp.
+script: scripts/robot-rl/rl-algorithms/qt-opt.md
 scene: null

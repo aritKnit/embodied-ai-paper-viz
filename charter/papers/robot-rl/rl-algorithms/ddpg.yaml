@@ -14,4 +14,5 @@ tags:
 builds_on: []
 why_it_matters: Brought DQN-style off-policy learning to continuous action spaces.
 viz_idea: Critic Q-surface with the actor's action climbing its gradient.
+script: scripts/robot-rl/rl-algorithms/ddpg.md
 scene: null

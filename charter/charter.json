@@ -1078,6 +1078,7 @@
       "builds_on": [],
       "why_it_matters": "Brought DQN-style off-policy learning to continuous action spaces.",
       "viz_idea": "Critic Q-surface with the actor's action climbing its gradient.",
+      "script": "scripts/robot-rl/rl-algorithms/ddpg.md",
       "scene": null
     },
     {
@@ -1099,6 +1100,7 @@
       ],
       "why_it_matters": "Clipped surrogate objective: TRPO's stability with first-order simplicity; default for sim-to-real locomotion.",
       "viz_idea": "The clipped objective plotted vs ratio r, for positive and negative advantage.",
+      "script": "scripts/robot-rl/rl-algorithms/ppo.md",
       "scene": null
     },
     {
@@ -1121,6 +1123,7 @@
       ],
       "why_it_matters": "580k real grasp attempts across a robot farm; Q-learning with CEM action selection.",
       "viz_idea": "Cross-entropy method sampling actions, refitting a Gaussian, converging on the best grasp.",
+      "script": "scripts/robot-rl/rl-algorithms/qt-opt.md",
       "scene": null
     },
     {
@@ -1142,6 +1145,7 @@
       ],
       "why_it_matters": "Entropy-regularized off-policy actor-critic: sample-efficient and robust, the real-robot RL workhorse.",
       "viz_idea": "Policy distribution widening/narrowing as temperature alpha changes.",
+      "script": "scripts/robot-rl/rl-algorithms/sac.md",
       "scene": null
     },
     {
@@ -1161,6 +1165,7 @@
       "builds_on": [],
       "why_it_matters": "Monotonic-improvement policy updates via a KL trust region.",
       "viz_idea": "Policy step constrained inside a KL ball on a surrogate-objective landscape.",
+      "script": "scripts/robot-rl/rl-algorithms/trpo.md",
       "scene": null
     },
     {

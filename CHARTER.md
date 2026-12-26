@@ -114,11 +114,11 @@ _The policy-gradient and actor-critic workhorses used across robotics._
 
 | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
 |---|---|---|---|---|---|---|
-| 2015 | [Continuous Control with Deep Reinforcement Learning (DDPG)](https://arxiv.org/abs/1509.02971) <br>`ddpg` | ICLR 2016 | Brought DQN-style off-policy learning to continuous action spaces. |  |  |  |
-| 2015 | [Trust Region Policy Optimization](https://arxiv.org/abs/1502.05477) <br>`trpo` | ICML 2015 | Monotonic-improvement policy updates via a KL trust region. |  |  |  |
-| 2017 | [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347) <br>`ppo` | arXiv | Clipped surrogate objective: TRPO's stability with first-order simplicity; default for sim-to-real locomotion. | `trpo` |  |  |
-| 2018 | [QT-Opt: Scalable Deep RL for Vision-Based Robotic Manipulation](https://arxiv.org/abs/1806.10293) <br>`qt-opt` | CoRL 2018 | 580k real grasp attempts across a robot farm; Q-learning with CEM action selection. | `ddpg` |  |  |
-| 2018 | [Soft Actor-Critic: Off-Policy Maximum Entropy Deep RL with a Stochastic Actor](https://arxiv.org/abs/1801.01290) <br>`sac` | ICML 2018 | Entropy-regularized off-policy actor-critic: sample-efficient and robust, the real-robot RL workhorse. | `ddpg` |  |  |
+| 2015 | [Continuous Control with Deep Reinforcement Learning (DDPG)](https://arxiv.org/abs/1509.02971) <br>`ddpg` | ICLR 2016 | Brought DQN-style off-policy learning to continuous action spaces. |  | [read](scripts/robot-rl/rl-algorithms/ddpg.md) |  |
+| 2015 | [Trust Region Policy Optimization](https://arxiv.org/abs/1502.05477) <br>`trpo` | ICML 2015 | Monotonic-improvement policy updates via a KL trust region. |  | [read](scripts/robot-rl/rl-algorithms/trpo.md) |  |
+| 2017 | [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347) <br>`ppo` | arXiv | Clipped surrogate objective: TRPO's stability with first-order simplicity; default for sim-to-real locomotion. | `trpo` | [read](scripts/robot-rl/rl-algorithms/ppo.md) |  |
+| 2018 | [QT-Opt: Scalable Deep RL for Vision-Based Robotic Manipulation](https://arxiv.org/abs/1806.10293) <br>`qt-opt` | CoRL 2018 | 580k real grasp attempts across a robot farm; Q-learning with CEM action selection. | `ddpg` | [read](scripts/robot-rl/rl-algorithms/qt-opt.md) |  |
+| 2018 | [Soft Actor-Critic: Off-Policy Maximum Entropy Deep RL with a Stochastic Actor](https://arxiv.org/abs/1801.01290) <br>`sac` | ICML 2018 | Entropy-regularized off-policy actor-critic: sample-efficient and robust, the real-robot RL workhorse. | `ddpg` | [read](scripts/robot-rl/rl-algorithms/sac.md) |  |
 
 ### Sim-to-real & massively parallel training
 
