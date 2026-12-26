@@ -81,11 +81,11 @@ _Simulation platforms and benchmarks for embodied agents._
 
 | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
 |---|---|---|---|---|---|---|
-| 2017 | [AI2-THOR: An Interactive 3D Environment for Visual AI](https://arxiv.org/abs/1712.05474) <br>`ai2-thor` | arXiv | Interactive household simulator that underlies many embodied benchmarks. |  |  |  |
-| 2018 | [Vision-and-Language Navigation: Interpreting Visually-Grounded Navigation Instructions in Real Environments](https://arxiv.org/abs/1711.07280) <br>`vln-r2r` | CVPR 2018 | Introduced the Room-to-Room benchmark and the VLN task. |  |  |  |
-| 2019 | [DD-PPO: Learning Near-Perfect PointGoal Navigators from 2.5 Billion Frames](https://arxiv.org/abs/1911.00357) <br>`dd-ppo` | ICLR 2020 | Decentralized distributed PPO reached near-perfect PointNav after 2.5B frames. | `habitat`, `ppo` |  |  |
-| 2019 | [Habitat: A Platform for Embodied AI Research](https://arxiv.org/abs/1904.01201) <br>`habitat` | ICCV 2019 | Thousands-of-FPS photorealistic simulator that made large-scale embodied RL practical. | `ai2-thor` |  |  |
-| 2020 | [ALFRED: A Benchmark for Interpreting Grounded Instructions for Everyday Tasks](https://arxiv.org/abs/1912.01734) <br>`alfred` | CVPR 2020 | Long-horizon household instruction-following benchmark in AI2-THOR. | `ai2-thor` |  |  |
+| 2017 | [AI2-THOR: An Interactive 3D Environment for Visual AI](https://arxiv.org/abs/1712.05474) <br>`ai2-thor` | arXiv | Interactive household simulator that underlies many embodied benchmarks. |  | [read](scripts/embodied-ai/navigation-and-simulators/ai2-thor.md) |  |
+| 2018 | [Vision-and-Language Navigation: Interpreting Visually-Grounded Navigation Instructions in Real Environments](https://arxiv.org/abs/1711.07280) <br>`vln-r2r` | CVPR 2018 | Introduced the Room-to-Room benchmark and the VLN task. |  | [read](scripts/embodied-ai/navigation-and-simulators/vln-r2r.md) |  |
+| 2019 | [DD-PPO: Learning Near-Perfect PointGoal Navigators from 2.5 Billion Frames](https://arxiv.org/abs/1911.00357) <br>`dd-ppo` | ICLR 2020 | Decentralized distributed PPO reached near-perfect PointNav after 2.5B frames. | `habitat`, `ppo` | [read](scripts/embodied-ai/navigation-and-simulators/dd-ppo.md) |  |
+| 2019 | [Habitat: A Platform for Embodied AI Research](https://arxiv.org/abs/1904.01201) <br>`habitat` | ICCV 2019 | Thousands-of-FPS photorealistic simulator that made large-scale embodied RL practical. | `ai2-thor` | [read](scripts/embodied-ai/navigation-and-simulators/habitat.md) |  |
+| 2020 | [ALFRED: A Benchmark for Interpreting Grounded Instructions for Everyday Tasks](https://arxiv.org/abs/1912.01734) <br>`alfred` | CVPR 2020 | Long-horizon household instruction-following benchmark in AI2-THOR. | `ai2-thor` | [read](scripts/embodied-ai/navigation-and-simulators/alfred.md) |  |
 
 ### World models & world-action models
 

@@ -15,4 +15,5 @@ builds_on:
 - ai2-thor
 why_it_matters: Long-horizon household instruction-following benchmark in AI2-THOR.
 viz_idea: Goal decomposed into a timeline of sub-goals with state changes.
+script: scripts/embodied-ai/navigation-and-simulators/alfred.md
 scene: null

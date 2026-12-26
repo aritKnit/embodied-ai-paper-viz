@@ -14,4 +14,5 @@ tags:
 builds_on: []
 why_it_matters: Introduced the Room-to-Room benchmark and the VLN task.
 viz_idea: Navigation graph over a house with instruction words lighting up as nodes are visited.
+script: scripts/embodied-ai/navigation-and-simulators/vln-r2r.md
 scene: null

@@ -357,6 +357,7 @@
       "builds_on": [],
       "why_it_matters": "Interactive household simulator that underlies many embodied benchmarks.",
       "viz_idea": "Room assembling from object meshes, each with state toggles (open/closed, on/off).",
+      "script": "scripts/embodied-ai/navigation-and-simulators/ai2-thor.md",
       "scene": null
     },
     {
@@ -379,6 +380,7 @@
       ],
       "why_it_matters": "Long-horizon household instruction-following benchmark in AI2-THOR.",
       "viz_idea": "Goal decomposed into a timeline of sub-goals with state changes.",
+      "script": "scripts/embodied-ai/navigation-and-simulators/alfred.md",
       "scene": null
     },
     {
@@ -401,6 +403,7 @@
       ],
       "why_it_matters": "Decentralized distributed PPO reached near-perfect PointNav after 2.5B frames.",
       "viz_idea": "Success-rate curve vs frames on a log axis climbing toward 100%.",
+      "script": "scripts/embodied-ai/navigation-and-simulators/dd-ppo.md",
       "scene": null
     },
     {
@@ -423,6 +426,7 @@
       ],
       "why_it_matters": "Thousands-of-FPS photorealistic simulator that made large-scale embodied RL practical.",
       "viz_idea": "FPS counter racing upward as many agents render in parallel.",
+      "script": "scripts/embodied-ai/navigation-and-simulators/habitat.md",
       "scene": null
     },
     {
@@ -442,6 +446,7 @@
       "builds_on": [],
       "why_it_matters": "Introduced the Room-to-Room benchmark and the VLN task.",
       "viz_idea": "Navigation graph over a house with instruction words lighting up as nodes are visited.",
+      "script": "scripts/embodied-ai/navigation-and-simulators/vln-r2r.md",
       "scene": null
     },
     {

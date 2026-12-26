@@ -15,4 +15,5 @@ builds_on:
 - ai2-thor
 why_it_matters: Thousands-of-FPS photorealistic simulator that made large-scale embodied RL practical.
 viz_idea: FPS counter racing upward as many agents render in parallel.
+script: scripts/embodied-ai/navigation-and-simulators/habitat.md
 scene: null
