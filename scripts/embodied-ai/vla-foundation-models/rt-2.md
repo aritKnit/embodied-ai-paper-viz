@@ -3,7 +3,7 @@
 **Paper:** Brohan et al., CoRL 2023, [arXiv:2307.15818](https://arxiv.org/abs/2307.15818)
 **The question:** a web-trained model knows what a banana is. How do you get that knowledge all the way into motor commands?
 **By the end you can:** decode an RT-2 action string by hand, and say precisely what web data did and did not buy.
-**Assumed:** transformers, cross-entropy, end-effector control. **Built here:** action tokens, co-fine-tuning, constrained decoding.
+**Assumed:** transformers, cross-entropy, end-effector control. **Built here:** action tokens, the cloning objective, co-fine-tuning, constrained decoding. Watch [Policies and the one gradient](../../foundations/policy-math.md) first.
 
 Lines starting with `>` are narration, spoken word for word.
 
@@ -63,7 +63,27 @@ Lines starting with `>` are narration, spoken word for word.
 
 **Source:** Sec. 3.2. The loss comparison is our reading of standard cross-entropy.
 
-## 5. Don't let it forget
+## 5. The policy, written down
+
+> Let's write the policy properly. The state is the image and the instruction. The action is eight tokens. The probability of the whole action is a product: the first token, then the second given the first, and so on.
+>
+> Training maximises the log probability of what the demonstrator did. The product becomes a sum, and that sum is exactly the language model's cross-entropy loss. So next-token prediction on robot data is behaviour cloning. The paper says so directly.
+>
+> What does the gradient look like? For one token, the network produces a score for each symbol, and the softmax turns scores into probabilities. The gradient with respect to the scores is wonderfully simple: predicted probability, minus one for the right answer, minus zero for the others. Push up the bin the expert used. Push down everything else, in proportion to how much you believed in it.
+>
+> Put a scale on it. A policy that knows nothing spreads its belief evenly over two hundred and fifty-six bins. Its loss is the log of two hundred and fifty-six: five point five five per token. Eight tokens, forty-four point four. If your training starts near that number, your labels are wired correctly. If it starts much higher, something's wrong.
+>
+> Notice what's missing. No reward, no advantage, no exploration. RT-2 is not reinforcement learning. But unlike the diffusion policy, it can tell you log pi for any action, exactly. That's the quantity policy-gradient methods need, so this kind of model can be fine-tuned with them later.
+
+**On screen:** the chain of eight slots, each with its softmax. The expert's bin gets an upward arrow and the rest get small downward arrows, sized by p − y. A loss gauge starts at 44.4.
+
+```math
+\pi_\theta(a\mid o,\ell)=\prod_{i=1}^{8}p_\theta(b_i\mid o,\ell,b_{<i}),\qquad \mathcal L=-\sum_{i=1}^{8}\log p_\theta(b_i\mid o,\ell,b_{<i}),\qquad \frac{\partial\mathcal L_i}{\partial z_{i,j}}=p_{i,j}-\mathbb 1[j=b_i]
+```
+
+**Source:** objective App. E. The uniform-loss figure is ours. It assumes probability only over the 256 action tokens.
+
+## 6. Don't let it forget
 
 > Now fine-tune the model on robot data. There's a danger. Train long enough on kitchen demonstrations, and the model can drift away from the very knowledge we wanted.
 >
@@ -79,7 +99,7 @@ Lines starting with `>` are narration, spoken word for word.
 
 **Source:** Sec. 3.2, App. B, Table 6.
 
-## 6. The price is time
+## 7. The price is time
 
 > Now the part that matters when this meets a real control loop.
 >
@@ -93,7 +113,7 @@ Lines starting with `>` are narration, spoken word for word.
 
 **Source:** Sec. 3.3. The hand speed is ours, for scale.
 
-## 7. What the web bought, and what it didn't
+## 8. What the web bought, and what it didn't
 
 > The authors ran about six thousand evaluation trials. On tasks seen in training, RT-2 scores ninety-one percent, and the older RT-1 scores ninety-two. No gain at all.
 >
@@ -109,7 +129,7 @@ Lines starting with `>` are narration, spoken word for word.
 
 **Source:** Tables 4 and 5, Sec. 5, App. G.
 
-## 8. Thinking out loud, and what came next
+## 9. Thinking out loud, and what came next
 
 > One last experiment. They add a short plan before the action. The instruction is, I'm hungry. The model writes: plan, pick rxbar chocolate. And then it writes the numbers. Reasoning and motor control, in one stream of text. These results are examples, not a measured score, so treat them as a hint.
 >
@@ -120,6 +140,69 @@ Lines starting with `>` are narration, spoken word for word.
 **On screen:** the text stream types out as one line: instruction, plan, action string. It then forks into two thumbnails, OpenVLA and π0.
 
 **Source:** Sec. 4.4.
+
+## Maths sheet
+
+**M1. Encode and decode one dimension** with range [lo, hi] and w = (hi − lo)/256:
+
+```math
+b=\text{clip}\big(\lfloor (a-lo)/w\rfloor,\,0,\,255\big),\qquad \hat a=lo+(b+\tfrac12)\,w,\qquad |a-\hat a|\le \tfrac{w}{2}
+```
+
+For ±50 mm: w = 0.3906 mm and the worst error is 0.1953 mm. The paper only says "256 bins, uniform". The floor-and-centre convention is our choice.
+
+**M2. Softmax gradient.** Lᵢ = −z_b + log Σⱼ e^{zⱼ}, so ∂Lᵢ/∂zⱼ = pⱼ − 𝟙[j = b].
+
+**M3. Two modes.** If the expert uses bins L and R half the time each, cross-entropy is minimised by p_L = p_R = ½. Squared error is minimised by the mean, which is neither. Taking the argmax or sampling both give a valid action here.
+
+**M4. Constrained decoding.** With V_act the set of legal tokens:
+
+```math
+\tilde p_j=\frac{e^{z_j}\,\mathbb 1[j\in V_{act}]}{\sum_{m\in V_{act}}e^{z_m}}
+```
+
+In code, set the illegal logits to −∞ before the softmax.
+
+**M5. Co-fine-tuning objective.** With robot share ρ: L = ρ·E_robot[L] + (1 − ρ)·E_web[L], where ρ ≈ 0.5 (PaLI-X) or ≈ 0.66 (PaLM-E). In practice this is done by sampling the batch in that ratio.
+
+## Build sheet
+
+A 55B model isn't a home project. The useful build is the **action tokeniser, loss, mixing and constrained decoder** around a small open VLM.
+
+| Setting | Value | From |
+|---|---|---|
+| Prompt | `Q: what action should the robot take to [task instruction]? A:` | Sec. 3.2 |
+| Target | 8 tokens: terminate, Δpos ×3, Δrot ×3, gripper | Sec. 3.2 |
+| Learning rate, batch, steps | 55B: 1e-3, 2048, 80K. 5B: 1e-3, 2048, 270K. 12B: 4e-4, 512, 1M | App. E |
+| Robot share | about 50% (PaLI-X), about 66% (PaLM-E) | App. B |
+| Action ranges, decoding temperature, optimiser, schedule | **not stated in the paper**: choose ranges from the data (e.g. 1st–99th percentile) | n/a |
+
+```python
+def encode(a, lo, hi):                       # a: [B, 7] continuous dims
+    b = floor((a - lo) / (hi - lo) * 256)
+    return clip(b, 0, 255).long()
+
+def batch(rho):                              # co-fine-tuning
+    return robot_examples(int(rho * B)) + web_examples(B - int(rho * B))
+
+def loss(model, ex):                         # same loss for both kinds of example
+    logits = model(ex.image, ex.prompt, ex.target[:-1])
+    return cross_entropy(logits, ex.target)  # only over target positions, never the prompt
+
+def act(model, image, instruction):
+    toks = []
+    for i in range(8):
+        z = model.next_logits(image, prompt(instruction), toks)
+        z[~action_token_mask] = -inf
+        toks.append(argmax(z))
+    return decode(toks)
+```
+
+**Tests for the future code**
+1. Encode then decode 100,000 random actions. No error may exceed w/2.
+2. At random initialisation, loss over the 256 action tokens is near 5.545 per token.
+3. Two-mode toy: train on ±1 with equal counts. Cross-entropy puts about half the mass on each. An MSE head outputs 0.
+4. With the mask on, no prompt can ever produce a non-action token.
 
 ## Check yourself
 1. Decode `1 128 91 241 5 101 127` (the paper's other example). Which slot is missing, and which axis moves most?

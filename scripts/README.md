@@ -21,15 +21,27 @@ paper itself introduces.
 6. **Evidence with its conditions**, including what the numbers don't show.
 7. **The limit**, which sets up the next paper.
 
+At least two scenes carry the maths in narration, with the equation on screen: the
+objective, the policy (what distribution, what is sampled, is log π available?)
+and the gradient. If a paper has no policy, say so.
+
+After the scenes come two reference sections, written so that code can be built from them:
+
+- **Maths sheet:** numbered results (M1, M2 ...) in the form you would implement, not only the form in the paper.
+- **Build sheet:** shapes, every hyperparameter with its source, pseudocode, and tests with expected numbers. Anything the paper doesn't state is marked **not stated in the paper**.
+
+Shared RL maths lives in [`foundations/policy-math.md`](foundations/policy-math.md). Link to it instead of repeating it.
+
 Each scene has narration (lines starting with `>`), an **On screen** direction,
 and a **Source** line. End with three "Check yourself" questions.
 
 ## Rules
 
-- Aim for 1,100–1,700 narration words, about 8–12 minutes at 140 words a minute.
+- Aim for 1,400–2,000 narration words, about 10–14 minutes at 140 words a minute.
 - Every number from the paper gets a section, table or figure reference.
-- Our own toy examples are labelled as ours.
+- Our own toy examples are labelled as ours, and checked by running them.
 - If the paper contradicts itself, say so or leave the number out.
+- Write display equations in ```` ```math ```` blocks, which GitHub renders reliably.
 - Every visual must carry the argument. If the narration works without it, redesign it.
 
 `python tools/script_stats.py` prints word counts and estimated runtimes.

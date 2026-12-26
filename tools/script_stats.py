@@ -11,7 +11,7 @@ def narration_words(text: str) -> int:
 
 
 def main() -> None:
-    for path in sorted((ROOT / "scripts").glob("*/*/*.md")):
+    for path in sorted((ROOT / "scripts").glob("*/**/*.md")):
         words = narration_words(path.read_text())
         scenes = path.read_text().count("**On screen:**")
         print(f"{path.stem:<24} {scenes:>2} scenes  {words:>5} words  ~{words / WPM:.1f} min")
