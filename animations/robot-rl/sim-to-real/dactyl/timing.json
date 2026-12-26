@@ -1,0 +1,195 @@
+{
+ "1": [
+  {
+   "text": "Take a die in one hand, and turn it so that the six faces up. Don't use the other hand. Watch what your fingers do. One pushes, two hold, one lets go and reaches around. The contacts change several times a second.",
+   "seconds": 13.333,
+   "key": "e98c91777fc3"
+  },
+  {
+   "text": "For a robot hand, that's one of the worst problems in control. Twenty-four joints, moved by twenty tendon actuators. If you plan with a model, you must decide at each moment which finger touches where. The number of combinations explodes. And the model must know the friction, which nobody can measure at a fingertip.",
+   "seconds": 19.051,
+   "key": "2c17ee6fa653"
+  },
+  {
+   "text": "So learn it. But a real hand breaks after a few hours, and learning needs years. So learn it in simulation. And there, friction, tendons and soft fingertips are simulated badly.",
+   "seconds": 11.349,
+   "key": "913d66d026a8"
+  },
+  {
+   "text": "That's our starting position. The simulator is wrong, we know it, and we have no other choice.",
+   "seconds": 5.291,
+   "key": "61d5232cc095"
+  }
+ ],
+ "2": [
+  {
+   "text": "The first idea is to make the simulator right. They do that as far as it goes. They record a few minutes of movement, and tune two hundred and sixty-four parameters, until the simulated hand follows the real one.",
+   "seconds": 12.715,
+   "key": "fb647fc05cd4"
+  },
+  {
+   "text": "Then train a policy in this one, carefully calibrated simulator. In there, it's excellent. On the real hand, on average, it manages about one rotation before it drops the cube. The median is zero.",
+   "seconds": 13.12,
+   "key": "8702e2c67e09"
+  },
+  {
+   "text": "What has gone wrong? The policy is an optimiser. It finds the best behaviour for this simulator, down to the last detail. If the simulated friction is slightly too high, it'll hold the cube a little too loosely, because in there, that's enough. It balances on the edge of the model. And reality is on the other side of that edge.",
+   "seconds": 19.797,
+   "key": "da76906e1858"
+  },
+  {
+   "text": "We've seen this in pictures. A network takes whatever predicts best, even if it's an accident of the simulator. Here the accident is a physical one.",
+   "seconds": 9.003,
+   "key": "88a4653870b6"
+  }
+ ],
+ "3": [
+  {
+   "text": "So the same medicine. Before each episode, roll the dice, and build another world. The cube is up to five percent larger or smaller. Masses vary by half. Friction by thirty percent. Joint damping by a factor of three, up or down. Even gravity gets a push.",
+   "seconds": 16.576,
+   "key": "1bf7e0b4cda1"
+  },
+  {
+   "text": "Then the things that the simulator can't do at all. The real motors have play in their gears: so they build a crude model of it. The real position sensors lose a marker now and then: so freeze it for a second. Actions sometimes arrive one step late. And random little forces tug at the cube, for everything they've forgotten.",
+   "seconds": 18.944,
+   "key": "1206f6ae6622"
+  },
+  {
+   "text": "None of these is accurate. They don't have to be. The policy must learn to live with not knowing.",
+   "seconds": 5.205,
+   "key": "fc535754be31"
+  },
+  {
+   "text": "Which of them matter? Leave out the physical variation: on the real hand, three and a half rotations instead of nineteen. Leave out the unmodelled effects: also three and a half. Without observation noise, fifteen. So in this case, the forces matter more than the sensors.",
+   "seconds": 16.064,
+   "key": "062662e2c424"
+  }
+ ],
+ "4": [
+  {
+   "text": "On the real hand we can track the fingertips and the cube. The joint angles are measured too, but those sensors are noisy, and hard to simulate faithfully. So the policy doesn't use them. It sees five fingertip positions, the position of the cube, and the rotation that's still missing.",
+   "seconds": 17.237,
+   "key": "9c183ab434c4"
+  },
+  {
+   "text": "But during training we're in a simulator, and we know everything. Velocities, all joint angles, all exactly. Not to use this would be a waste. But if the policy used it, it couldn't run on the real hand.",
+   "seconds": 12.16,
+   "key": "2180398e6660"
+  },
+  {
+   "text": "Now remember who needs what. In actor-critic learning, there are two networks. The actor chooses the action. The critic only says how good the situation is, and it exists only during training. So give the critic everything. It becomes a better judge, its advantages become less noisy, and the actor never sees a number that it won't have later.",
+   "seconds": 20.8,
+   "key": "91072a7dcd18"
+  },
+  {
+   "text": "This is called asymmetric actor-critic. It costs nothing, and you should use it whenever you train in simulation.",
+   "seconds": 6.677,
+   "key": "46ca948bb951"
+  }
+ ],
+ "5": [
+  {
+   "text": "Let's build the policy. The inputs go through one layer of a thousand and twenty-four units, and then an LSTM with five hundred and twelve. The output: a target angle for each of the twenty actuators, relative to the current one.",
+   "seconds": 14.464,
+   "key": "2edc3979b3ad"
+  },
+  {
+   "text": "Not a Gaussian this time. Each coordinate is cut into eleven bins, and the network outputs a probability for each bin. So there are twenty small lotteries, with eleven tickets each. Two hundred and twenty numbers. If you wanted one lottery over all combinations, you'd need eleven to the twenty. The price of the shortcut: given the state, the joints are drawn independently.",
+   "seconds": 22.251,
+   "key": "6e8e0686e8d3"
+  },
+  {
+   "text": "Why bins? A Gaussian has one peak. Bins can have two: push left or push right, but nothing in between. We know that problem. The authors report that bins were easier to train.",
+   "seconds": 11.008,
+   "key": "10cd4f4256b1"
+  },
+  {
+   "text": "The log probability is simply the sum of twenty logarithms. That's all PPO needs. The clip is zero point two, as always.",
+   "seconds": 8.384,
+   "key": "d56ab3170472"
+  }
+ ],
+ "6": [
+  {
+   "text": "The reward is short. At each step: the angle to the goal before, minus the angle to the goal after. So turning towards it pays, and turning away costs the same amount. Five points extra when a goal is reached. Minus twenty for dropping the cube.",
+   "seconds": 15.232,
+   "key": "2452470ebe43"
+  },
+  {
+   "text": "Why the difference, and not simply the angle itself? Add up the differences over a whole movement. Everything in the middle cancels. What remains is the angle at the start, minus the angle at the end. So however the hand wobbles on its way, it can't collect more than the distance it really covered. You can't earn points by turning back and forth.",
+   "seconds": 20.416,
+   "key": "d0973f7fe876"
+  },
+  {
+   "text": "When a goal is reached, a new one appears, up to fifty times. So dropping doesn't only cost twenty. It costs all the goals that were still to come. With a discount of zero point nine nine eight, and steps of eighty milliseconds, the hand looks about forty seconds ahead. So it learns to hold on.",
+   "seconds": 17.515,
+   "key": "ac188a630b2d"
+  }
+ ],
+ "7": [
+  {
+   "text": "Now the most interesting experiment. Replace the LSTM by an ordinary network, with no memory. The real hand goes from about nineteen successes to fewer than five.",
+   "seconds": 11.349,
+   "key": "ad2269360c75"
+  },
+  {
+   "text": "Why does it need the past? The position of the fingers and the cube should be enough to choose a movement. In one fixed world, it would be. But in training, each episode has a different one. Is this cube heavy, or light? Is it slippery? You can't see that in one frame. You can see it in how the cube reacted to the last push.",
+   "seconds": 18.539,
+   "key": "0b65ea6dbfe0"
+  },
+  {
+   "text": "So the network has a reason to remember: it identifies the system, while acting. The authors checked. After five seconds, they read the internal state of the memory, and asked: is this cube larger or smaller than average? In eighty percent of the cases, the answer was in there.",
+   "seconds": 17.088,
+   "key": "1b2416e6ddab"
+  },
+  {
+   "text": "Nobody asked for that. If you randomise the world, and give the policy a memory, adaptation emerges. R M A later built the same thing on purpose, with a separate module.",
+   "seconds": 11.093,
+   "key": "2728f1bda075"
+  }
+ ],
+ "8": [
+  {
+   "text": "All of this randomisation has a price, and here it is in hours. In one fixed world, the policy needs about three years of simulated experience. With everything randomised, about a hundred years. Thirty times more.",
+   "seconds": 13.568,
+   "key": "ed73e04d2e7d"
+  },
+  {
+   "text": "They get through it in fifty hours. More than six thousand processor cores simulate, and eight graphics cards learn. That's two years of experience in every hour.",
+   "seconds": 9.557,
+   "key": "55f008ec464a"
+  },
+  {
+   "text": "With the vision version, there's one more network. Three cameras look at the hand, and it estimates the position and rotation of the cube. It's trained on a million rendered images, randomised as in the last video. On real images it's off by about five degrees and nine millimetres. Good enough: fifteen successes on average, against nineteen with the expensive motion tracking.",
+   "seconds": 22.656,
+   "key": "144c75d5a74b"
+  },
+  {
+   "text": "Then the policy runs on the real hand, twelve times a second. No fine-tuning.",
+   "seconds": 4.885,
+   "key": "9fa9ecb0da62"
+  }
+ ],
+ "9": [
+  {
+   "text": "The movements look familiar. The hand uses a tip pinch, a tripod grip, it walks its fingers around the cube, and it lets gravity do some of the work. There are names for all of these in the literature on human hands. No human ever demonstrated them. It also prefers the little finger for fine work, probably because that one has an extra joint in this robot.",
+   "seconds": 20.949,
+   "key": "5a6dbee10051"
+  },
+  {
+   "text": "And the numbers, soberly. In simulation, the median is fifty successes, and that's the cap. On the real hand it's thirteen. The mean is nineteen, with a spread just as large. So some trials were brilliant, and others ended at once. An eight-sided prism managed only five.",
+   "seconds": 17.237,
+   "key": "951af2234d67"
+  },
+  {
+   "text": "The gap is still there. It got smaller, from zero to thirteen.",
+   "seconds": 3.819,
+   "key": "a0c9bf5522de"
+  },
+  {
+   "text": "What to take with you: if you can't make the model right, make it uncertain. Give the critic everything, and the actor only what's real. And give the policy a memory, so that it can find out which world it has landed in.",
+   "seconds": 12.053,
+   "key": "c6ccf98d534e"
+  }
+ ]
+}

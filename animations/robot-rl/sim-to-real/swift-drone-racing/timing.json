@@ -1,0 +1,190 @@
+{
+ "1": [
+  {
+   "text": "A hall, thirty metres on each side. Seven square gates. The drone has to fly through them in order, for three laps, as fast as possible. A race takes place next to it at the same time: another drone, flown by a human world champion with video goggles.",
+   "seconds": 16.085,
+   "key": "6466df57dc67"
+  },
+  {
+   "text": "The pilots are extraordinary. They've been training for years. They feel the limit of the motors, and they fly with only a few centimetres to spare.",
+   "seconds": 8.512,
+   "key": "d23d0fd50015"
+  },
+  {
+   "text": "The machine has its own camera, and a computer of the size of a credit card. Everything runs on board. No external tracking system that tells it where it is.",
+   "seconds": 9.664,
+   "key": "654b53af4bbe"
+  },
+  {
+   "text": "And that's the hard version of the problem. Drones that fly perfectly with external cameras have existed for a long time. When the drone has to see for itself, at the limit, it all becomes uncertain. The image blurs, and the position estimate drifts.",
+   "seconds": 15.68,
+   "key": "d2187ab45c2a"
+  }
+ ],
+ "2": [
+  {
+   "text": "The classical approach has two parts. First, compute the fastest trajectory that the physics allows. That's an optimisation, you do it in advance. Then a controller follows this trajectory as precisely as possible.",
+   "seconds": 13.739,
+   "key": "d7049f8ec64a"
+  },
+  {
+   "text": "On paper, that's optimal. And that's the trouble. The fastest trajectory uses the full thrust, everywhere. So there's nothing left for corrections. If a gust pushes the drone off, it would have to accelerate harder to get back. It's already at the maximum.",
+   "seconds": 15.296,
+   "key": "0145d08cceff"
+  },
+  {
+   "text": "In the paper's simulations, that method is excellent as long as the model is right. Add realistic aerodynamics, or a noisy position estimate, and it doesn't complete a single lap.",
+   "seconds": 11.627,
+   "key": "a45e4f6cb721"
+  },
+  {
+   "text": "A path is an answer to the question: what do I do if everything goes to plan? In a race, nothing does. We need an answer for each state. A policy.",
+   "seconds": 9.173,
+   "key": "dd64516efb2a"
+  }
+ ],
+ "3": [
+  {
+   "text": "So learn a policy, in simulation. Its input is thirty-one numbers. Position, velocity and orientation: fifteen. Where are the four corners of the next gate, relative to me: twelve. And the last command: four.",
+   "seconds": 13.909,
+   "key": "af69fce83817"
+  },
+  {
+   "text": "The output is four numbers. Total thrust, and three turning rates. The same that a human pilot controls with two sticks. A fast inner loop on the flight controller does the rest.",
+   "seconds": 10.795,
+   "key": "4d18e5afb65f"
+  },
+  {
+   "text": "The network is tiny. Two layers of a hundred and twenty-eight units. It answers in eight milliseconds.",
+   "seconds": 5.845,
+   "key": "408f5849fe98"
+  },
+  {
+   "text": "The reward: the distance to the next gate before, minus the distance after. We know this pattern from the hand. The sum telescopes: you get paid for the distance covered, and only once. And because later rewards are discounted, sooner is better. So nobody has to write down \"fast\". Speed follows from the discount.",
+   "seconds": 18.709,
+   "key": "7f962f86d3d4"
+  }
+ ],
+ "4": [
+  {
+   "text": "There's a second term in the reward, and it's the clever one. It pays for keeping the next gate in the centre of the image.",
+   "seconds": 6.72,
+   "key": "08fbe4553914"
+  },
+  {
+   "text": "Why? The camera is fixed to the drone. If you turn away to fly a tighter curve, you no longer see the gate. But the gate is what the drone uses to correct its position. The flight itself decides how well you know where you are.",
+   "seconds": 13.611,
+   "key": "528a2c3baad6"
+  },
+  {
+   "text": "In estimation theory, you'd call this active perception. The controller influences the information that it gets. Usually, state estimation and control are separate boxes. Here, one term in the reward connects them.",
+   "seconds": 13.589,
+   "key": "79a9459c90f0"
+  },
+  {
+   "text": "The formula is flat in the middle. An angle error of a few degrees costs practically nothing. With the fourth power, it drops steeply only near the edge of the image. So: look roughly over there, but fly as you like.",
+   "seconds": 13.205,
+   "key": "3dc120879d33"
+  }
+ ],
+ "5": [
+  {
+   "text": "On the drone itself, two sources come together. A tracking camera delivers position and velocity, a hundred times a second. It's smooth, but it drifts. After a few laps, it's off.",
+   "seconds": 11.072,
+   "key": "18c17c90f39a"
+  },
+  {
+   "text": "Next to it, a small neural network looks for the corners of the gates in the image. It takes forty milliseconds. You know where the gates are on the map. So four corners in the image give you your own position. That's noisy, but it doesn't drift.",
+   "seconds": 13.803,
+   "key": "70dfed3710e0"
+  },
+  {
+   "text": "A Kalman filter puts the two together. Its state isn't the drone's position, it's the drift. The error of the first source. That changes slowly, so the filter can average over many gate sightings.",
+   "seconds": 11.819,
+   "key": "420a3a840d59"
+  },
+  {
+   "text": "If you've worked with visual odometry, you'll recognise it. It's a loop closure with a very small map. Seven gates.",
+   "seconds": 6.869,
+   "key": "55adad4fbe1f"
+  }
+ ],
+ "6": [
+  {
+   "text": "Now the actual contribution. The policy, trained in simulation, flies in reality, but not at the limit. The air behaves differently at high speed, and the position estimate has its own peculiar errors.",
+   "seconds": 13.397,
+   "key": "504abb85adb6"
+  },
+  {
+   "text": "Domain randomisation would be the obvious answer. Make everything uncertain. But we know its price: caution. A careful drone loses.",
+   "seconds": 8.491,
+   "key": "9a171c926b07"
+  },
+  {
+   "text": "So they do what the ANYmal team did with the motors. They measure. Fly three times in the real hall, about fifty seconds in total, while a precise external system records the truth. Then compare: what did the simulator predict, and what happened? They don't learn the whole physics. They only learn the difference.",
+   "seconds": 18.091,
+   "key": "4c07b29f7dd1"
+  },
+  {
+   "text": "For the forces, they use nearest neighbours. In this state, with this command, the acceleration was off by so much in the five most similar cases. Take the average. For the position estimate, they use Gaussian processes. That gives not only a mean error, but also a spread, and you can draw different plausible errors from it.",
+   "seconds": 19.712,
+   "key": "24fd80e3c982"
+  }
+ ],
+ "7": [
+  {
+   "text": "The residuals go into the simulator. Then the policy trains on, for a fifth of the original time. Only the weights of the policy change, and the simulator is now a bit more like this hall, with this drone.",
+   "seconds": 12.565,
+   "key": "e31ef44170ae"
+  },
+  {
+   "text": "The entire training is modest. PPO, with a hundred drones in parallel, a hundred million steps, fifty minutes on one good desktop computer. The policy is a Gaussian over four numbers, and during the race it flies the mean.",
+   "seconds": 14.549,
+   "key": "e4d57140ce81"
+  },
+  {
+   "text": "How often do you have to repeat it? They tried a second round: fly, measure, fine-tune. The lap time changed by two hundredths of a second. So once is enough.",
+   "seconds": 9.664,
+   "key": "6c4eea82a153"
+  },
+  {
+   "text": "That says something about where the reality gap lies. It isn't infinitely complicated. With fifty seconds of data, you can measure most of it, if you already have the rest of the physics.",
+   "seconds": 10.517,
+   "key": "1131639fc245"
+  }
+ ],
+ "8": [
+  {
+   "text": "Three champions, a week of training each on this track. Then head-to-head races. Five out of nine against the first, four of seven against the second, six of nine against the third. Fifteen wins out of twenty-five. And the fastest race of all was flown by the machine, by half a second.",
+   "seconds": 17.408,
+   "key": "7e7a187e7d2a"
+  },
+  {
+   "text": "Where does it win? Partly at the start. It reacts about a hundred and twenty milliseconds earlier. And in general: from the image to the command, it takes forty milliseconds, and a human two hundred and twenty. At fifteen metres per second, that's sixty centimetres against more than three metres of flight.",
+   "seconds": 17.877,
+   "key": "d36ae7cf4e00"
+  },
+  {
+   "text": "But it's a close result. The ten defeats: four times a collision with the opponent, four times with a gate, and twice it was simply slower. The drone doesn't see the other one. It doesn't know that it's in a race at all.",
+   "seconds": 12.779,
+   "key": "483abcdba600"
+  }
+ ],
+ "9": [
+  {
+   "text": "What it can't do says a lot as well. The pilots crash, and fly on, if the drone still holds together. Swift was never trained for that. If somebody switches on a bright light in the hall, the gate detector fails, because it knows only this appearance. For another track, you'd have to train again. A human flies it a few times.",
+   "seconds": 19.2,
+   "key": "15fbbf2d0679"
+  },
+  {
+   "text": "So it's superhuman in a very narrow sense. In one hall, with known gates, in the same light.",
+   "seconds": 5.397,
+   "key": "a43f06fa908a"
+  },
+  {
+   "text": "The method is what stays. Look at the row of solutions in this cluster. Randomise if you don't know. Learn a component if you know which one is wrong. And if almost everything is right, measure what's left over, and add it.",
+   "seconds": 12.843,
+   "key": "fe57b49aea39"
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "1": [
+  {
+   "text": "You change one weight in the reward. Then you wait until tomorrow to see whether it was a good idea. Next change, next day. After a month, you've had thirty ideas checked.",
+   "seconds": 10.069,
+   "key": "564ddbf68ba2"
+  },
+  {
+   "text": "Where does the time go? Into the simulation. The physics runs on the processor, a few dozen robots at a time. The network runs on the graphics card. And between the two, data is copied back and forth, at every step.",
+   "seconds": 13.376,
+   "key": "61843d9a03b1"
+  },
+  {
+   "text": "What if everything lived on the graphics card? The physics, the observations, the network, the learning. No copying. Then you don't simulate thirty robots, but thousands.",
+   "seconds": 9.941,
+   "key": "34ab36391c76"
+  },
+  {
+   "text": "This paper does that, and gets a robot to walk on rough ground in twenty minutes. On flat ground, in under four. But the interesting part isn't the speed. It's what they had to change in the algorithm.",
+   "seconds": 12.053,
+   "key": "3c129b4b5afa"
+  }
+ ],
+ "2": [
+  {
+   "text": "The learner needs a batch. Say, a hundred thousand steps. You can get that from ten robots that each walk ten thousand steps. Or from four thousand robots with twenty-four steps each. The same number.",
+   "seconds": 12.117,
+   "key": "048ba05532ee"
+  },
+  {
+   "text": "The second is much faster, because the robots run at the same time. So as many robots as possible, and as few steps as possible?",
+   "seconds": 8.235,
+   "key": "699b9a62a3b4"
+  },
+  {
+   "text": "There's a limit. Twenty-four steps are half a second. That's less than one stride. How is a robot to find out within half a second that a movement was good? By the critic. It estimates what comes after, and the rest is cut off there.",
+   "seconds": 13.675,
+   "key": "a456b5b38463"
+  },
+  {
+   "text": "Let's calculate. The advantage estimator weighs the future by gamma times lambda at each step: zero point nine four. After twenty-four steps, twenty-three percent of the weight is still left. So they're cutting off something that isn't quite negligible. With fewer than about twenty-five steps, the authors see training begin to suffer.",
+   "seconds": 19.712,
+   "key": "2211a091f784"
+  }
+ ],
+ "3": [
+  {
+   "text": "Each episode ends after twenty seconds, even if the robot is still walking happily. You have to start afresh now and then. That's a time limit.",
+   "seconds": 8.512,
+   "key": "9995d9488ef5"
+  },
+  {
+   "text": "Now the critic learns. In the last step before the limit, what's the value of this state? If you treat it like a fall, the answer is: nothing comes after this. Value almost zero.",
+   "seconds": 10.325,
+   "key": "78ee6fb6a967"
+  },
+  {
+   "text": "But the robot was walking perfectly. If it gets one point per step, with a discount of zero point nine nine, this state is worth a hundred. An instant before, in the same posture, the critic said a hundred. Now it's told: one. The robot's observation doesn't contain the clock, so it can't know why.",
+   "seconds": 18.603,
+   "key": "6f7d8964cac5"
+  },
+  {
+   "text": "For the learner, that looks like a random punishment for walking well. And with thousands of robots, resets happen all the time. The repair is one line. If the end is a time-out, add the critic's own estimate for the final state. If it's a fall, don't. The authors measure ten to twenty percent more reward.",
+   "seconds": 18.219,
+   "key": "316624333b37"
+  }
+ ],
+ "4": [
+  {
+   "text": "Now the terrain. We've seen two clever curricula: exams at the boundary, and a particle filter. With thousands of robots, there's a much simpler way.",
+   "seconds": 8.939,
+   "key": "6fe25977b4c0"
+  },
+  {
+   "text": "Build one large map. Slopes, rubble, obstacles, stairs. In one direction, it gets harder: steps from five centimetres up to twenty. And put the robots on it, everyone at the beginning.",
+   "seconds": 11.712,
+   "key": "e5100c3afc9a"
+  },
+  {
+   "text": "The rule is that of a video game. Whoever makes it out of their square moves up one level. Whoever covers less than half of the required distance moves down. Whoever completes the last level is sent back to a random one.",
+   "seconds": 12.971,
+   "key": "59c77775202e"
+  },
+  {
+   "text": "That's all. Nobody computes a probability. The thousands of robots themselves are the distribution. If you look at the map during training, you see how good the policy is: it's where the crowd is standing. The last rule matters too. Without it, everyone would be at the top, and would forget how to walk on easy ground.",
+   "seconds": 18.773,
+   "key": "4385c2b1f87d"
+  }
+ ],
+ "5": [
+  {
+   "text": "The policy sees the body's velocity, the direction of gravity, twelve joint angles and speeds, its last action, the command, and this time also the ground: a hundred and eight height measurements around the robot. It outputs twelve joint targets, fifty times a second. A Gaussian, as usual.",
+   "seconds": 18.283,
+   "key": "797828aab381"
+  },
+  {
+   "text": "The reward has nine terms. The main one asks: how close is my velocity to the commanded one? e to the minus error squared over a quarter. If you're exact, you get the full point. If you're half a metre per second off, thirty-seven percent.",
+   "seconds": 14.443,
+   "key": "c790a3c8267e"
+  },
+  {
+   "text": "The others are small. Don't bounce. Don't use much torque. Don't change the action abruptly. And one is a bit unusual: a reward for long steps. Without it, the robots shuffle along with tiny ones.",
+   "seconds": 12.587,
+   "key": "e04af1288ecb"
+  },
+  {
+   "text": "You see, the reward is still handwork. But now you know after twenty minutes whether a term helps. That changes the way one works. It's no longer theory, it's trying things out.",
+   "seconds": 10.347,
+   "key": "da7d1ebb5a53"
+  }
+ ],
+ "6": [
+  {
+   "text": "The learning rule is ordinary PPO. Clip zero point two. Five passes over the data, in four large pieces of twenty-four thousand samples each. Large pieces, because the robots all do similar things at the same time.",
+   "seconds": 15.04,
+   "key": "af53b5a48f4f"
+  },
+  {
+   "text": "There's one trick with the step size. After each update, measure the KL divergence between the old and the new policy. Is it more than twice the target? Then make the learning rate smaller. Less than half? Make it larger. The target is zero point zero one. That's the same number as the budget in TRPO.",
+   "seconds": 19.392,
+   "key": "5ad875d4cc3b"
+  },
+  {
+   "text": "So here all the ideas come together again. The clip limits each sample. The thermostat keeps the overall change in behaviour constant. And nobody needs to know the right learning rate.",
+   "seconds": 11.243,
+   "key": "9a5d2f89acfd"
+  },
+  {
+   "text": "Count the whole run. Fifteen hundred updates of ninety-eight thousand steps. A hundred and forty-seven million steps. At fifty per second, that's thirty-four days of walking, in twenty minutes.",
+   "seconds": 11.477,
+   "key": "72bda0374660"
+  }
+ ],
+ "7": [
+  {
+   "text": "Then more must be better. Twenty thousand robots? They measured it. Keep the batch size fixed, and use more and more robots. Each one then walks fewer steps. The time per update falls. But beyond a certain point, the result gets worse, because the snippets are too short.",
+   "seconds": 15.787,
+   "key": "4814ea655250"
+  },
+  {
+   "text": "The other direction isn't good either. A few robots with long recordings: slow, and all the data looks alike.",
+   "seconds": 6.763,
+   "key": "7bd91ba9077a"
+  },
+  {
+   "text": "The best range is between two and four thousand robots, with a batch of one or two hundred thousand. That's a useful rule of thumb, and it fits on one graphics card: four thousand robots need nine gigabytes at most.",
+   "seconds": 13.483,
+   "key": "0120961265c7"
+  },
+  {
+   "text": "So even when data costs nothing, there's an optimum. The learner isn't short of samples any more. It's short of variety, and of patience.",
+   "seconds": 8.128,
+   "key": "a1f919a0e868"
+  }
+ ],
+ "8": [
+  {
+   "text": "In simulation, the policy climbs stairs with steps of twenty centimetres almost without fail. For slopes, twenty-five degrees is the end.",
+   "seconds": 8.853,
+   "key": "96e845776e71"
+  },
+  {
+   "text": "For the real robot, some things are added that we know: noise on all measurements, random friction, a push every ten seconds, and the learned motor model from the ANYmal paper. The heights come from a map that the robot builds with a laser scanner.",
+   "seconds": 14.805,
+   "key": "b086afd8f584"
+  },
+  {
+   "text": "It works. ANYmal climbs stairs with a policy that took twenty minutes. But with some caution. They lowered the maximum speed to zero point six metres per second. The weak point is the map: it's sometimes wrong, and the policy trusts it. In simulation, the heights were noisy, but never entirely false.",
+   "seconds": 18.773,
+   "key": "eb631d41ef51"
+  },
+  {
+   "text": "And the authors are honest about their goal. They didn't want the most robust controller. They wanted a fast one. The robustness of the last paper, with its teacher and its student, could be combined with it. Others have done that since.",
+   "seconds": 13.611,
+   "key": "f7a032bd7283"
+  }
+ ],
+ "9": [
+  {
+   "text": "The code was published, and that may be the most important result. Most of the walking robots you've seen in videos since then began in a relative of this program.",
+   "seconds": 9.621,
+   "key": "74e8b036b478"
+  },
+  {
+   "text": "When something becomes a hundred times faster, it doesn't only get faster. You use it differently. You try rewards like you try out parameters. Eureka, which lets a language model write sixteen rewards at a time, isn't possible without this.",
+   "seconds": 14.507,
+   "key": "b7ee608a4655"
+  },
+  {
+   "text": "And it's a good test for the ideas in this series. PPO throws its data away. We called that wasteful. Here you see why nobody minds. When the world runs inside the graphics card, simplicity wins against thrift. On a real robot, it's the other way round. That's where we're going next.",
+   "seconds": 17.856,
+   "key": "2010d3be871c"
+  }
+ ]
+}

@@ -68,7 +68,7 @@ class S03(F):
         with self.beat(1):
             fr, c = code("def compute_reward(object_rot, goal_rot):", "    err = rot_dist(cube_quat, target)", "    return exp(-20 * err)", size=30, at=(0, -.4), buff=.35)
             self.show(fr, c, t=.5)
-            err = tx("NameError", 36, RED, (5.2, 1.3))
+            err = tx("NameError", 36, RED, (0, -2.1))
             self.cue("The code doesn't run", c[1].animate.set_color(RED), FadeIn(err))
         with self.beat(2):
             self.cue("Paste in the source", FadeIn(box("environment source code", (4.4, 2), 4.6, 1.1, GREEN, 32)))

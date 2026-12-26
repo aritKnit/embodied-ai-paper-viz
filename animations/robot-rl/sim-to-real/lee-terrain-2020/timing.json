@@ -1,0 +1,190 @@
+{
+ "1": [
+  {
+   "text": "A forest path. Wet leaves, roots, loose stones, and somewhere under the snow a ditch. A robot with laser scanners sees a surface, but the surface lies. Grass looks like an obstacle, and snow looks like a floor.",
+   "seconds": 13.227,
+   "key": "6fb1914288de"
+  },
+  {
+   "text": "A person can walk there at night. You put your foot down, it's lower than expected, and you adapt. You feel the ground.",
+   "seconds": 6.613,
+   "key": "1afa5e57fbc6"
+  },
+  {
+   "text": "This paper takes that seriously. ANYmal gets no camera and no laser. Only what the body feels: joint angles, joint speeds, the tilt. The question is how much ground can be crossed with that.",
+   "seconds": 12.267,
+   "key": "93d09ad74639"
+  },
+  {
+   "text": "And there's a second restriction. Mud and snow can't be simulated fast enough. So training only has hard, rigid ground. If it works in the snow later, it's because the robot learned something more general than snow.",
+   "seconds": 13.184,
+   "key": "eeb7e17ac26e"
+  }
+ ],
+ "2": [
+  {
+   "text": "We have everything ready, you might think. Take the learning method from the last video. Give the policy two seconds of history from the joints, so that it can work out the terrain. Put it on difficult ground, and train.",
+   "seconds": 12.501,
+   "key": "d656fc420f76"
+  },
+  {
+   "text": "The authors did this. The policy fails to learn to walk.",
+   "seconds": 3.307,
+   "key": "c26ff5ef0c49"
+  },
+  {
+   "text": "Think about what it has to do. It has to learn how to walk on stairs. And it has to learn to recognise from joint movements that these are stairs. Two hard problems at once, and only one signal: a number that says how well it went. If it stumbles, was the movement wrong, or the recognition? The reward doesn't say.",
+   "seconds": 18.816,
+   "key": "be47bfb8cd05"
+  },
+  {
+   "text": "So the learning signal is too thin. Can we separate the two problems?",
+   "seconds": 3.755,
+   "key": "54d75b0bdc73"
+  }
+ ],
+ "3": [
+  {
+   "text": "Yes. In simulation, we know the ground. So first train a teacher that's allowed to cheat. It gets the height of the terrain around each foot, the friction, the contact forces, and whoever is pushing. With that, recognition is solved, and only the walking remains. The reinforcement learning works, in about half a day.",
+   "seconds": 18.901,
+   "key": "6de7325f8ea3"
+  },
+  {
+   "text": "Then a student. It only gets what the real robot has: two seconds of its own joint history. But it doesn't learn from rewards. It learns from the teacher. In each situation, the teacher says: I would do this. That's no longer a single number at the end. It's sixteen numbers, at every step. Ordinary regression.",
+   "seconds": 18.944,
+   "key": "2ef84226bb50"
+  },
+  {
+   "text": "You know this from R M A. That paper came a year later, and it's built on the same idea. There the student estimates a small code and keeps the policy. Here the whole policy is learned again.",
+   "seconds": 11.84,
+   "key": "8322fa01a17e"
+  }
+ ],
+ "4": [
+  {
+   "text": "Let's write the loss. The student should choose the same action as the teacher. And it should think the same. The teacher compresses what it knows about the ground into a small vector. The student has to produce the same vector from its history. So: two squared errors, added.",
+   "seconds": 15.765,
+   "key": "0e91dfc220b7"
+  },
+  {
+   "text": "Why the second one? Because it says which information is worth looking for. Without it, the student only gets to know the action. The authors tried that: it's worse on steps.",
+   "seconds": 10.283,
+   "key": "ca94a0cd02f8"
+  },
+  {
+   "text": "But remember what squared error does. The student can't always know. In the first moment after a step, the ground could be stairs, or a stone. The teacher knows, and the student only sees a stumble. The best answer in the sense of the loss is the average. For a small correction of the foot, an average is acceptable. It's a careful movement for an uncertain situation.",
+   "seconds": 21.995,
+   "key": "6ccb441703cc"
+  },
+  {
+   "text": "And who drives while the data is collected? The student. The teacher sits next to it and comments. Otherwise the student would only ever see the teacher's neat footsteps, and never its own mistakes.",
+   "seconds": 11.435,
+   "key": "3bcdf7073169"
+  }
+ ],
+ "5": [
+  {
+   "text": "How does the student read its history? A hundred snapshots, one every fiftieth of a second. Two seconds. That goes through a temporal convolution. Small filters slide along the time axis, and layer by layer they look further apart.",
+   "seconds": 14.528,
+   "key": "26030b2c24e8"
+  },
+  {
+   "text": "Why not a recurrent network, like the hand had? The convolution was several times faster to train, with similar results. And it has a fixed window, so you know exactly how far it can remember. Two seconds. What lies further back is gone.",
+   "seconds": 14.507,
+   "key": "05841cecea83"
+  },
+  {
+   "text": "How much history do you need? They vary it. With a single snapshot, the robot is clearly worse at steps. The longer the memory, the higher the step it manages. And if you push it with fifty newtons from the side, the one with two seconds of memory drifts a third less.",
+   "seconds": 15.744,
+   "key": "5ec8c5ba873d"
+  },
+  {
+   "text": "One more look inside. When a foot gets caught on the edge of a step, the robot lifts it higher the next time: from thirteen centimetres on flat ground to over twenty. Nobody programmed that reflex.",
+   "seconds": 12.288,
+   "key": "e3e2006a6705"
+  }
+ ],
+ "6": [
+  {
+   "text": "The output isn't joint angles this time. There's a simple clockwork that already knows how to walk on the spot. Each leg has a phase, that goes round like the hand of a clock. On the first half, the foot is on the ground. On the second, it swings up by twenty centimetres.",
+   "seconds": 16.256,
+   "key": "f4742e366fa5"
+  },
+  {
+   "text": "The policy adjusts this clockwork. For each leg, how fast the clock runs. And three numbers: how far the foot should deviate from the standard path. Four legs, four numbers: sixteen.",
+   "seconds": 11.499,
+   "key": "83d11b4cb899"
+  },
+  {
+   "text": "So if the policy outputs zero, the robot marches on the spot. That's a wonderful starting point for learning. It doesn't have to invent stepping. It only has to correct it.",
+   "seconds": 10.368,
+   "key": "2381d60f3509"
+  },
+  {
+   "text": "The learning rule is our old friend. A Gaussian over sixteen numbers, T R P O with a limit on the KL, and an advantage. The student is pure regression. For it there's no log probability, and no reward.",
+   "seconds": 13.419,
+   "key": "d54c28411aec"
+  }
+ ],
+ "7": [
+  {
+   "text": "Now the ground. Hills, steps and stairs, generated from a few numbers: roughness, step width, step height. Which numbers do you train on?",
+   "seconds": 8.512,
+   "key": "b445fb1c1fa8"
+  },
+  {
+   "text": "We've learned the principle from the cube. Neither too easy, nor too hard. Here it's made precise. For each terrain, estimate how often the robot gets across, that is: how often it's faster than twenty centimetres per second. If it's between fifty and ninety percent of the time, then this terrain is worth training on.",
+   "seconds": 18.731,
+   "key": "5a6eb444570b"
+  },
+  {
+   "text": "And how do you find such terrains, while the policy keeps changing? With something that you know from localisation: a particle filter. Each particle is one terrain. Its weight is how often it falls in the useful band. Draw again in proportion to the weights. Let the parameters wander a little. Repeat.",
+   "seconds": 18.432,
+   "key": "ef82f4c25881"
+  },
+  {
+   "text": "The cloud of terrains then follows the ability of the robot. It climbs from low steps to high ones. The state being tracked isn't a position. It's the edge of what the robot can do.",
+   "seconds": 11.371,
+   "key": "8295146a0976"
+  }
+ ],
+ "8": [
+  {
+   "text": "Then outside. Moss, mud, snow, rubble, a stream. No adaptation. On moss, it's more than twice as fast as the previous controller: forty-five against twenty centimetres per second. In mud, thirty-four against twenty. And it uses less energy per metre.",
+   "seconds": 16.939,
+   "key": "6d51b060037d"
+  },
+  {
+   "text": "They load ten kilograms on its back, almost a quarter of its own weight. That was never in training. It still climbs steps of thirteen centimetres. The old controller doesn't climb any with that load.",
+   "seconds": 11.691,
+   "key": "b3271e56f7a1"
+  },
+  {
+   "text": "And then the hard test: a robotics competition in an unfinished power plant. Two robots, four missions of an hour each, in the dark, with rubble and stairs. The number of falls because of the locomotion: zero.",
+   "seconds": 13.291,
+   "key": "2b4641a470b9"
+  },
+  {
+   "text": "All of this with a simulator that only knows hard ground. Mud isn't in there. But mud feels like a foot that sinks and slips, and there were many reasons for that in training.",
+   "seconds": 10.24,
+   "key": "8cc89ad296f1"
+  }
+ ],
+ "9": [
+  {
+   "text": "The robot can't see. It has to touch a step before it knows about it. For a step of fifteen centimetres, that's fine. For a cliff, it's not. The authors say so themselves: this controller doesn't recognise a drop. And it walks carefully everywhere, because it always has to reckon with surprises.",
+   "seconds": 17.941,
+   "key": "d9b7ea3eea0f"
+  },
+  {
+   "text": "The same group later joined the two: seeing where possible, and feeling when the eyes are lying.",
+   "seconds": 5.056,
+   "key": "11ee34d36cd8"
+  },
+  {
+   "text": "The lesson is about learning in general. If a problem is too hard for reinforcement learning, first ask what you could give away for free in training. Solve that easier problem. And then turn what you gave away into a lesson.",
+   "seconds": 13.163,
+   "key": "146599992666"
+  }
+ ]
+}

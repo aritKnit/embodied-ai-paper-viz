@@ -1,0 +1,259 @@
+{
+ "1": [
+  {
+   "text": "A small quadruped is walking. The controller sends a target angle to a knee joint. The knee moves. All is well.",
+   "seconds": 6.805,
+   "key": "9995289305b9"
+  },
+  {
+   "text": "Now put a heavy bag on its back. Or pour oil on the floor. The controller sends the same command, and something different happens. The leg sags, or the foot slides.",
+   "seconds": 9.941,
+   "key": "8cd31d9345bf"
+  },
+  {
+   "text": "The robot in this paper is a Unitree A1. It has joint encoders, a body orientation estimate, and contact switches in the feet. It has no camera in the loop, no friction sensor, and no scale. The thing that changed is precisely the thing it can't measure.",
+   "seconds": 16.021,
+   "key": "e9eaeeca2dca"
+  },
+  {
+   "text": "If you've worked on state estimation, this is familiar. There's a hidden variable, and we only see its consequences. What would you try first?",
+   "seconds": 7.979,
+   "key": "b4faaaaeb760"
+  }
+ ],
+ "2": [
+  {
+   "text": "Attempt one. Train a single policy in simulation across many worlds, with random friction, payload, and motor strength. Don't tell the policy which world it's in. It must find behaviour that survives all of them.",
+   "seconds": 13.525,
+   "key": "dc14b2e2e480"
+  },
+  {
+   "text": "This is domain randomisation, and it does work, up to a point. But think about what we've asked for. One reaction, for ice and for rubber. The policy has to compromise. It tends to become cautious everywhere, because somewhere, caution was needed.",
+   "seconds": 15.189,
+   "key": "c724629bc9f7"
+  },
+  {
+   "text": "In the paper's simulated tests, this robust policy succeeds sixty-two point four percent of the time. So hiding the world from the policy costs something. The policy should know where it is.",
+   "seconds": 12.011,
+   "key": "bd2f352b3af4"
+  }
+ ],
+ "3": [
+  {
+   "text": "Attempt two. Estimate the physics. Watch the recent motion, regress the friction, the mass and the motor strength, and give those numbers to the policy. This is system identification, and it sounds clearly right.",
+   "seconds": 12.971,
+   "key": "a60c63e32fb4"
+  },
+  {
+   "text": "It scores fifty-six point five. Worse than not knowing.",
+   "seconds": 3.157,
+   "key": "4630dcd3184b"
+  },
+  {
+   "text": "The paper says that estimating these numbers explicitly is difficult, and also unnecessary. Here's a toy version that shows how both can be true. One mass, pushed by one motor. The acceleration is the motor strength, times the command, divided by the mass. Now double the strength and double the mass. The acceleration is identical. Every trajectory is identical. No estimator, however clever, can separate those two worlds from motion alone.",
+   "seconds": 26.517,
+   "key": "a7d4287818a4"
+  },
+  {
+   "text": "But look closer. Does the controller need to separate them? If the two worlds respond identically to every command, then the right command is identical as well. All we need is the ratio.",
+   "seconds": 11.541,
+   "key": "a68b5f7cbe2b"
+  },
+  {
+   "text": "So we were asking a question that is both unanswerable and unnecessary. Don't estimate the physics. Estimate what the physics does to your control.",
+   "seconds": 8.789,
+   "key": "9b6b47d4528c"
+  }
+ ],
+ "4": [
+  {
+   "text": "Let's make that precise, because it's a test you can run on any estimation problem.",
+   "seconds": 4.608,
+   "key": "8dd803c2d4a9"
+  },
+  {
+   "text": "Differentiate the motion with respect to each unknown. For strength, k, the derivative is u over m. For mass, m, it's minus k u over m squared. Now stack those two columns over time.",
+   "seconds": 12.544,
+   "key": "70d3de04c2cf"
+  },
+  {
+   "text": "At every instant, the second column is the first, multiplied by minus k over m. The same factor, for every input you could choose. The columns are parallel. The matrix has rank one, with two unknowns.",
+   "seconds": 13.184,
+   "key": "6bab50891d55"
+  },
+  {
+   "text": "So there's a direction in parameter space that the data can't see. Scale k and m by the same factor, and nothing changes. More data won't help, and neither will a cleverer input. The only thing you can recover is the ratio.",
+   "seconds": 14.101,
+   "key": "fd0d2790dc66"
+  },
+  {
+   "text": "In filter language: the pair is unobservable, and the ratio is observable. A learned encoder is free to keep the ratio, and drop the rest.",
+   "seconds": 8.597,
+   "key": "a9927a5cd88b"
+  }
+ ],
+ "5": [
+  {
+   "text": "How do we find that useful quantity without designing it by hand? Let the policy learn it.",
+   "seconds": 5.163,
+   "key": "269d6cd598ff"
+  },
+  {
+   "text": "In simulation, we know everything. Collect the hidden facts into a vector, e: payload and where it sits, the strength of twelve motors, friction, local terrain height. Seventeen numbers. Pass it through a small encoder that squeezes it to eight. The paper calls these eight numbers the extrinsics, z.",
+   "seconds": 18.368,
+   "key": "440299395242"
+  },
+  {
+   "text": "The policy receives z, along with its own state and its previous action, and outputs twelve target joint positions. Encoder and policy are trained together, by reinforcement learning. Nobody tells z what to mean. It keeps whatever helps the robot earn reward, and it's free to merge anything that doesn't need to be separate, like our mass and motor strength.",
+   "seconds": 21.568,
+   "key": "276a72711872"
+  },
+  {
+   "text": "The reward asks for forward speed, capped at zero point three five metres per second, and subtracts penalties for energy, impact, slipping, and jerky motion. There's a trap here. With the full penalties from the start, the robot learns that the cheapest thing to do is stand still. So the penalties begin small, and grow on a schedule.",
+   "seconds": 20.267,
+   "key": "f67cd33d3e20"
+  },
+  {
+   "text": "Training takes one point two billion simulated steps, about a day on one desktop GPU. If each step is one tick of a hundred-hertz policy, that's roughly a hundred and thirty-nine days of walking.",
+   "seconds": 12.715,
+   "key": "e1939d1c6021"
+  },
+  {
+   "text": "There's one problem. On the real robot, nobody can give us e. So we have no z.",
+   "seconds": 4.971,
+   "key": "6c8abcc43bb1"
+  }
+ ],
+ "6": [
+  {
+   "text": "We said \"trained by reinforcement learning\". Let's open that box, because this is the part you'd have to code.",
+   "seconds": 6.4,
+   "key": "99c973808fe2"
+  },
+  {
+   "text": "The policy is a Gaussian. Its input is fifty numbers: thirty for the state, twelve for the previous action, eight for z. Two hidden layers of a hundred and twenty-eight, then twelve means, one target angle per joint. It's a tiny network: about twenty-five thousand parameters.",
+   "seconds": 17.472,
+   "key": "81bee8b67ca3"
+  },
+  {
+   "text": "The reward is a weighted sum of ten terms. Take forward speed. It's worth twenty times the speed, capped at zero point three five. So the most it can ever pay is seven per step. Everything else subtracts: sideways motion, energy, impact, jerk, slipping.",
+   "seconds": 16.533,
+   "key": "b15f672539ba"
+  },
+  {
+   "text": "The learning rule is PPO, with a clip of zero point two. Each iteration collects eighty thousand steps, computes advantages, and reuses the batch for four passes of four minibatches. That's sixteen gradient steps, then the data is thrown away. Fifteen thousand iterations of eighty thousand steps: there's the one point two billion.",
+   "seconds": 20.885,
+   "key": "82cd5e01b0e6"
+  },
+  {
+   "text": "Here's the elegant part. The encoder has no loss of its own. The policy gradient flows into the policy, through its z input, and back into the encoder. So z is shaped only by the question: what about this world would have changed my action?",
+   "seconds": 15.147,
+   "key": "326aede73aaf"
+  },
+  {
+   "text": "And the penalty schedule is one line. The multiplier starts at zero point zero three, and each iteration it's raised to the power zero point nine nine seven. After five hundred iterations, it's near a half. After two thousand, it's almost one.",
+   "seconds": 15.509,
+   "key": "d9857fa523d1"
+  }
+ ],
+ "7": [
+  {
+   "text": "What does the robot have? Its own recent history: what it commanded, and what actually happened.",
+   "seconds": 5.312,
+   "key": "72f421361b12"
+  },
+  {
+   "text": "Think about how a joint is driven. The torque is a gain times the position error, minus a damping term. On the hardware, the gain is fifty-five. So if a knee is a tenth of a radian from its target, that's five and a half newton-metres before damping. If the leg now moves less than usual, something is resisting. If it moves more, something gave way.",
+   "seconds": 21.291,
+   "key": "cd9ab32021e7"
+  },
+  {
+   "text": "The gap between expected and actual motion is a measurement of the world. The robot is its own probe.",
+   "seconds": 6.165,
+   "key": "f0fd28639315"
+  },
+  {
+   "text": "So train a second network, the adaptation module. It takes the last fifty steps of states and actions, half a second of experience, and predicts z. In simulation we know the true z, so this is plain regression with squared error. No reward, and no exploration.",
+   "seconds": 16.683,
+   "key": "db2e418b300b"
+  },
+  {
+   "text": "If you like filters, think of it as a learned observer over a sliding window. A Kalman filter would need a model of how friction affects motion. Here, the simulator supplies examples instead.",
+   "seconds": 12.181,
+   "key": "7f6071b11625"
+  }
+ ],
+ "8": [
+  {
+   "text": "Where should the training histories come from? The natural choice is to let the good policy walk with the true z, and record it.",
+   "seconds": 6.869,
+   "key": "86b7e311e260"
+  },
+  {
+   "text": "That would fail. Those recordings contain only good walking. But early on, the adaptation module's guesses are poor, so the robot will wobble, and enter states no expert recording contains. The module would be least reliable exactly when it's needed most.",
+   "seconds": 16.171,
+   "key": "b76c3a2efb35"
+  },
+  {
+   "text": "So they let the module drive. Use its own imperfect estimate, collect whatever happens, label it with the true z from the simulator, and train on that. Then repeat. Its mistakes generate the very data needed to correct them. If you've met the DAgger algorithm, this is the same idea.",
+   "seconds": 17.835,
+   "key": "43751584197c"
+  }
+ ],
+ "9": [
+  {
+   "text": "Now deployment, and this part is worth stealing for other systems.",
+   "seconds": 3.755,
+   "key": "c127fd68aba1"
+  },
+  {
+   "text": "The policy runs at a hundred hertz. The adaptation module is heavier, and runs at ten. They're not synchronised. The policy simply reads the most recent z available, and never waits.",
+   "seconds": 11.904,
+   "key": "5bd7aab86e3b"
+  },
+  {
+   "text": "Is it safe to use an old estimate? Count it. A new z arrives every hundred milliseconds, so the policy may reuse the same one for ten steps. But it still receives fresh joint states at every one of those steps. Fast feedback handles balance. The slow estimate describes the surface and the load, which usually don't change every ten milliseconds.",
+   "seconds": 20.757,
+   "key": "413324e73cba"
+  },
+  {
+   "text": "So put the latency where the signal is slow. You'll recognise this split if you've ever run a heavy estimator next to a fast controller. And everything here runs on the robot's own computer.",
+   "seconds": 11.861,
+   "key": "8a2148e709ea"
+  }
+ ],
+ "10": [
+  {
+   "text": "In simulation, the adaptive policy succeeds seventy-three point five percent of the time. The expert, which is handed the true z, gets seventy-six point two. So estimating z from history costs less than three points. The robust policy was at sixty-two point four. Remove the adaptation module, and it falls to fifty-two point one.",
+   "seconds": 21.056,
+   "key": "60275082a8ac"
+  },
+  {
+   "text": "On the real robot, my favourite test is the oil. They pour it on a plastic sheet, and wrap the feet in plastic. As the robot starts to slip, two components of the estimated z shift. The gait is disturbed, then recovers its rhythm. It succeeds in ninety percent of trials.",
+   "seconds": 17.515,
+   "key": "7a27eb495921"
+  },
+  {
+   "text": "It also carried twelve kilograms, about its own weight, although training stopped at six. Outdoors, it walked through sand, mud and tall vegetation without a failure. On stairs, going down a hiking trail, it managed seventy percent. It had never seen stairs in simulation.",
+   "seconds": 17.109,
+   "key": "8ed0a6fc616b"
+  }
+ ],
+ "11": [
+  {
+   "text": "The method has a clear boundary. The robot learns about the ground by stepping on it. The evidence arrives after the contact. For a slippery floor, that's fine: slip a little, then adapt. For a missing stair, the first piece of evidence may be the fall.",
+   "seconds": 15.061,
+   "key": "fd1935e0ceeb"
+  },
+  {
+   "text": "The authors say it plainly. Reliable walking will also need vision, so that the robot can know before it steps.",
+   "seconds": 6.912,
+   "key": "ff0182188a7e"
+  },
+  {
+   "text": "Two ideas are worth carrying away. Train with information you won't have later, then learn to reconstruct it from what you will have. And when a quantity can't be identified, check whether you needed it, or only its effect.",
+   "seconds": 13.184,
+   "key": "c3aefe4a0b9b"
+  }
+ ]
+}

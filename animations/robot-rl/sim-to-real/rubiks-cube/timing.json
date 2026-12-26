@@ -1,0 +1,195 @@
+{
+ "1": [
+  {
+   "text": "A robot hand is supposed to solve a Rubik's cube. With one hand.",
+   "seconds": 3.883,
+   "key": "1c8a6201af38"
+  },
+  {
+   "text": "First, a misunderstanding to clear up. Finding the solution isn't the problem. An old and well-known algorithm computes the moves. Turn this face, turn that one, about twenty moves for a badly scrambled cube. The robot gets the list.",
+   "seconds": 15.168,
+   "key": "cf2e2a6d43b4"
+  },
+  {
+   "text": "The problem is carrying it out. One hand has to hold the cube, and at the same time turn one of its faces by ninety degrees, without dropping it. Then flip the whole cube, so that the next face is on top. For the test scramble, that makes twenty-six turns and seventeen flips. Forty-three manoeuvres.",
+   "seconds": 18.048,
+   "key": "eab3ec9f5f68"
+  },
+  {
+   "text": "And they multiply. If each one succeeds ninety-eight times out of a hundred, the whole sequence succeeds in forty-two percent of attempts. That's how reliable each single movement needs to be. The last hand, with the simple block, managed thirteen in a row, in a typical trial.",
+   "seconds": 16.747,
+   "key": "c0c3096924e7"
+  }
+ ],
+ "2": [
+  {
+   "text": "We know the recipe from the first hand. Randomise the simulator. But how much?",
+   "seconds": 4.672,
+   "key": "218ad88b1b6a"
+  },
+  {
+   "text": "Too little, and the policy depends on details that aren't true. Too much, and there's nothing to learn. Imagine a beginner whose cube weighs a random amount, with random friction and random delays. It drops everything, always. No attempt looks better than any other, so there's no signal.",
+   "seconds": 16.768,
+   "key": "1fba46bf4239"
+  },
+  {
+   "text": "So in the first project, people set the ranges by hand, tried them on the robot, and set them again. For months. And with a cube that has faces of its own, there are many more parameters.",
+   "seconds": 11.221,
+   "key": "6244a7b6c1b3"
+  },
+  {
+   "text": "And there's something deeper. The right range isn't a number. It depends on how good the policy is today. What is hopeless in the first week is boring in the tenth. We don't need a better range. We need one that grows.",
+   "seconds": 12.459,
+   "key": "fb6d4e57d093"
+  }
+ ],
+ "3": [
+  {
+   "text": "So start with no randomisation at all. One world, the calibrated one. Each parameter has a lower and an upper limit, and at the beginning they coincide.",
+   "seconds": 9.365,
+   "key": "bbf06c3b5268"
+  },
+  {
+   "text": "The policy trains in the middle. But now and then, you give an exam. Take one parameter, and set it exactly to its current limit. The heaviest cube so far, for example. Everything else stays random within its range. And count the successes.",
+   "seconds": 14.613,
+   "key": "5bc827fd45fa"
+  },
+  {
+   "text": "When enough exams for this limit have been collected, take the average. Is it high? Then this weight is mastered. Push the limit outwards by a small step. Is it low? Then it was too much, and the limit comes back.",
+   "seconds": 12.523,
+   "key": "1d23b9499106"
+  },
+  {
+   "text": "That's all. Each limit moves by itself, both ways, driven by performance. It's called automatic domain randomisation, or A D R. Nobody sets the ranges any more. You only say what counts as good enough.",
+   "seconds": 13.312,
+   "key": "1d980407ad0d"
+  }
+ ],
+ "4": [
+  {
+   "text": "How large is this training world now? They measure it with entropy. For a uniform range, that's simply the logarithm of its width. Average that over all parameters. The unit is nats per dimension.",
+   "seconds": 12.181,
+   "key": "396eca5d5e03"
+  },
+  {
+   "text": "Negative numbers sound strange here, but they're only widths smaller than one. Compare two of their experiments for the cube. The ranges set by hand: minus zero point five seven. The largest automatic version: plus zero point four eight. Take the exponential of the difference: a factor of two point nine. On average, each single parameter has a range almost three times as wide.",
+   "seconds": 23.253,
+   "key": "6d39876d1459"
+  },
+  {
+   "text": "And there are many parameters. The volume of worlds is the product. With only ten of them, that's already a factor of thirty-five thousand.",
+   "seconds": 7.659,
+   "key": "691db096381d"
+  },
+  {
+   "text": "So this number is a kind of odometer. And we can ask the decisive question: does the real hand get better, when this number rises?",
+   "seconds": 7.68,
+   "key": "71bc8a996165"
+  }
+ ],
+ "5": [
+  {
+   "text": "First, the old task: turn the simple block. In simulation, everything looks good, almost independently of the range. Forty successes, forty-five, forty-seven.",
+   "seconds": 10.581,
+   "key": "c36325856e59"
+  },
+  {
+   "text": "On the real hand, it's different. The ranges set by hand, on the new robot: fewer than three successes. The small automatic one: one and a half. Medium: three. Large: thirteen. Extra large: sixteen. And the largest: thirty-two.",
+   "seconds": 15.381,
+   "key": "394b75069f2f"
+  },
+  {
+   "text": "Look at both curves together. In simulation, you hardly see a difference between the last three. On the robot, it's a factor of more than two. If you'd judged by the simulator, you'd have stopped much too early.",
+   "seconds": 12.267,
+   "key": "ea23d2fc2528"
+  },
+  {
+   "text": "That's an uncomfortable sentence for anyone who works in simulation. Your simulator can't tell you when you've trained enough. At least not in the world it was calibrated to.",
+   "seconds": 9.835,
+   "key": "9d8daa246292"
+  }
+ ],
+ "6": [
+  {
+   "text": "Inside, it's like the first hand, but larger. A layer of two thousand and forty-eight units, then an LSTM with a thousand and twenty-four. The output: eleven bins for each of the twenty joints. PPO, with a critic that sees more than the actor.",
+   "seconds": 16.107,
+   "key": "d8497bc8d7fb"
+  },
+  {
+   "text": "The reward has the same three parts. Progress towards the current goal. Plus five when it's reached. Minus twenty for dropping it. Only now, a goal is sometimes a flip of the cube, and sometimes a quarter turn of its top face.",
+   "seconds": 14.08,
+   "key": "624f8f18b4ac"
+  },
+  {
+   "text": "The scale is hard to grasp. Sixty-four graphics cards and about thirty thousand processor cores, for months. Thirteen thousand years of simulated experience. A human being learns this in an afternoon. But a human being brings a lifetime of hand movements along.",
+   "seconds": 16.405,
+   "key": "5577d44ae63a"
+  },
+  {
+   "text": "And when they wanted to enlarge the network during those months, they didn't start again. They let the new network imitate the old one, and then went on.",
+   "seconds": 8.299,
+   "key": "891b26ea2dbd"
+  }
+ ],
+ "7": [
+  {
+   "text": "Now the scientific core. The policy's weights are frozen on the robot. Nothing is being trained. And yet it behaves as if it were learning.",
+   "seconds": 8.235,
+   "key": "ea9bf7482857"
+  },
+  {
+   "text": "The test in simulation: let it flip the cube, again and again, and time it. The first flip takes five to six seconds. After some more, four. It gets faster, within one attempt. Now secretly change the physics, in the middle. It slows down, and then recovers. Wipe its memory: the same thing. Slow down, and recover.",
+   "seconds": 19.627,
+   "key": "8febf4dde713"
+  },
+  {
+   "text": "So the knowledge sits in the memory, not in the weights. The authors looked inside, as with the first hand. From the hidden state, a small network can read whether the cube is larger than average, with more than eighty percent accuracy for some of the properties. And the wider the training world was, the more accurately it can be read.",
+   "seconds": 18.923,
+   "key": "b7ecb993dbf6"
+  },
+  {
+   "text": "Why would that emerge? Because the network can't memorise. If it has seen too many worlds to store them all, the only thing that works is a general procedure: try, observe, adapt. They call it emergent meta-learning.",
+   "seconds": 12.779,
+   "key": "27cb07b62720"
+  }
+ ],
+ "8": [
+  {
+   "text": "And the cube itself? The best policy solves half of a hard scramble in sixty percent of the attempts. The complete one in twenty percent. That's ten attempts each, so read \"two out of ten\".",
+   "seconds": 11.499,
+   "key": "93553e03d581"
+  },
+  {
+   "text": "The fine print belongs here. In this version, the cube has sensors inside, that report the angles of its faces. If the cameras have to read those as well, it's twenty percent for the half, and zero for the whole. The three cameras then only have to find the position and orientation of the cube.",
+   "seconds": 18.048,
+   "key": "f4d3d7f64db3"
+  },
+  {
+   "text": "The other tests are more famous. They put a rubber glove on the hand. They tied two fingers together. They threw a blanket over it. They poked it with a plush giraffe. None of this was ever in training. The hand gets clumsier, and carries on.",
+   "seconds": 14.187,
+   "key": "d9698bab2dd1"
+  },
+  {
+   "text": "That isn't measured, it's shown. But it fits the story: for this policy, a glove is just one more strange world.",
+   "seconds": 6.891,
+   "key": "7559ad9c6d5b"
+  }
+ ],
+ "9": [
+  {
+   "text": "Two things stay open. One is the compute. Few laboratories can simulate thirteen thousand years. The other is how the difficulty was measured: with a success count that they knew how to define. For tidying up a kitchen, that's harder.",
+   "seconds": 14.421,
+   "key": "b76e5645b7fd"
+  },
+  {
+   "text": "But the principle is everywhere now. The robot dogs climb stairs whose steps grow as the robot improves. It's the same idea, with a few lines of code, and one graphics card. That's the next two videos.",
+   "seconds": 12.309,
+   "key": "3a36c13f61c1"
+  },
+  {
+   "text": "The sentence to keep: don't ask how hard the training should be. Ask how good the student is, and stay one step ahead.",
+   "seconds": 6.528,
+   "key": "d14e33a85de7"
+  }
+ ]
+}

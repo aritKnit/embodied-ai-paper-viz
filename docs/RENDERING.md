@@ -90,6 +90,7 @@ python tools/build_film.py diffusion-policy -q d      # quick draft, low frame r
 python tools/build_film.py diffusion-policy           # 480p check
 python tools/build_film.py diffusion-policy -q h      # 1080p30
 python tools/build_film.py diffusion-policy -s 4 6    # only sections 4 and 6
+python tools/build_film.py diffusion-policy -q h -s 4 --join   # redo section 4 of a finished film
 ```
 
 Output: `media/films/<id>-<height>p.mp4`, with subtitles inside and as `.srt`.

@@ -3,6 +3,7 @@
     python tools/build_film.py diffusion-policy            # 480p, quick check
     python tools/build_film.py diffusion-policy -q h       # 1080p
     python tools/build_film.py diffusion-policy -s 4 6     # only some sections
+    python tools/build_film.py diffusion-policy -s 4 --join   # redo section 4 of a finished film
 
 Output: media/films/<id>-<height>p.mp4 and a matching .srt file.
 """
@@ -55,13 +56,14 @@ def main() -> int:
     ap.add_argument("paper")
     ap.add_argument("-q", "--quality", default="l", choices=list(QUALITY))
     ap.add_argument("-s", "--sections", nargs="*", type=int)
+    ap.add_argument("--join", action="store_true", help="with -s: join them with the sections rendered earlier")
     ap.add_argument("-j", "--jobs", type=int, default=4)
     a = ap.parse_args()
 
     paper = next(p for p in load_papers() if p["id"] == a.paper)
     film = ROOT / "animations" / paper["domain"] / paper["cluster"] / a.paper / "film.py"
     names = re.findall(r"^class (S\d+)\(", film.read_text(encoding="utf-8"), re.M)
-    if a.sections:
+    if a.sections and not a.join:
         names = [n for n in names if int(n[1:]) in a.sections]
     size, fps = QUALITY[a.quality]
     work = ROOT / "media" / "sections" / f"{a.paper}-{a.quality}"
@@ -69,6 +71,9 @@ def main() -> int:
 
     def render(name: str):
         media = work / name   # one folder each, so parallel renders cannot collide
+        old = list(media.rglob(f"{name}.mp4"))
+        if a.join and a.sections and int(name[1:]) not in a.sections and old:
+            return max(old, key=lambda p: p.stat().st_mtime)
         cmd = [sys.executable, "-m", "manim", "render", "-r", size, "--fps", str(fps), "--media_dir", str(media),
                "--progress_bar", "none", "-o", f"{name}.mp4", str(film), name]
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
@@ -81,7 +86,7 @@ def main() -> int:
         clips = list(pool.map(render, names))
     if None in clips:
         return 1
-    if a.sections:
+    if a.sections and not a.join:
         print(*clips, sep="\n")
         return 0
 
