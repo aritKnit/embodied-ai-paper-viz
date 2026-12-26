@@ -15,4 +15,5 @@ builds_on: []
 why_it_matters: Action Chunking with Transformers + a ~$20k teleop rig made fine bimanual skills learnable
   from 50 demos.
 viz_idea: Overlapping action chunks blending via temporal ensembling.
+script: scripts/embodied-ai/imitation-learning/act-aloha.md
 scene: null

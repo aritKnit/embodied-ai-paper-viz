@@ -98,6 +98,7 @@
       "builds_on": [],
       "why_it_matters": "Action Chunking with Transformers + a ~$20k teleop rig made fine bimanual skills learnable from 50 demos.",
       "viz_idea": "Overlapping action chunks blending via temporal ensembling.",
+      "script": "scripts/embodied-ai/imitation-learning/act-aloha.md",
       "scene": null
     },
     {
@@ -117,6 +118,7 @@
       "builds_on": [],
       "why_it_matters": "Large-scale language/video-conditioned BC that generalizes zero-shot to unseen tasks.",
       "viz_idea": "Embedding space where instruction and video embeddings of the same task cluster together.",
+      "script": "scripts/embodied-ai/imitation-learning/bc-z.md",
       "scene": null
     },
     {
@@ -160,6 +162,7 @@
       ],
       "why_it_matters": "Adds a mobile base and shows co-training with static ALOHA data boosts success.",
       "viz_idea": "Base velocity + two arms as one whole-body action vector.",
+      "script": "scripts/embodied-ai/imitation-learning/mobile-aloha.md",
       "scene": null
     },
     {
@@ -181,6 +184,7 @@
       ],
       "why_it_matters": "Hand-held GoPro grippers collect robot-ready demos anywhere, no robot needed.",
       "viz_idea": "Fisheye camera frame + SLAM trajectory traced in 3D, then replayed by an arm.",
+      "script": "scripts/embodied-ai/imitation-learning/umi.md",
       "scene": null
     },
     {
@@ -200,6 +204,7 @@
       "builds_on": [],
       "why_it_matters": "First to train a CNN mapping raw pixels to motor torques on a real robot.",
       "viz_idea": "Pixels -> spatial-softmax keypoints -> torques; keypoints tracking objects as the arm moves.",
+      "script": "scripts/embodied-ai/imitation-learning/visuomotor-e2e.md",
       "scene": null
     },
     {

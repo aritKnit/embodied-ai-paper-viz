@@ -55,12 +55,12 @@ _Learning manipulation from demonstrations, and the hardware to collect them._
 
 | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
 |---|---|---|---|---|---|---|
-| 2015 | [End-to-End Training of Deep Visuomotor Policies](https://arxiv.org/abs/1504.00702) <br>`visuomotor-e2e` | JMLR 2016 | First to train a CNN mapping raw pixels to motor torques on a real robot. |  |  |  |
-| 2022 | [BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning](https://arxiv.org/abs/2202.02005) <br>`bc-z` | CoRL 2021 | Large-scale language/video-conditioned BC that generalizes zero-shot to unseen tasks. |  |  |  |
-| 2023 | [Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ACT / ALOHA)](https://arxiv.org/abs/2304.13705) <br>`act-aloha` | RSS 2023 | Action Chunking with Transformers + a ~$20k teleop rig made fine bimanual skills learnable from 50 demos. |  |  |  |
+| 2015 | [End-to-End Training of Deep Visuomotor Policies](https://arxiv.org/abs/1504.00702) <br>`visuomotor-e2e` | JMLR 2016 | First to train a CNN mapping raw pixels to motor torques on a real robot. |  | [read](scripts/embodied-ai/imitation-learning/visuomotor-e2e.md) |  |
+| 2022 | [BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning](https://arxiv.org/abs/2202.02005) <br>`bc-z` | CoRL 2021 | Large-scale language/video-conditioned BC that generalizes zero-shot to unseen tasks. |  | [read](scripts/embodied-ai/imitation-learning/bc-z.md) |  |
+| 2023 | [Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ACT / ALOHA)](https://arxiv.org/abs/2304.13705) <br>`act-aloha` | RSS 2023 | Action Chunking with Transformers + a ~$20k teleop rig made fine bimanual skills learnable from 50 demos. |  | [read](scripts/embodied-ai/imitation-learning/act-aloha.md) |  |
 | 2023 | [Diffusion Policy: Visuomotor Policy Learning via Action Diffusion](https://arxiv.org/abs/2303.04137) <br>`diffusion-policy` | RSS 2023 | Treats action generation as conditional denoising, capturing multimodal demos gracefully. |  | [read](scripts/embodied-ai/imitation-learning/diffusion-policy.md) | [film](animations/embodied-ai/imitation-learning/diffusion-policy/film.py) · [scene](animations/embodied-ai/imitation-learning/diffusion-policy/scene.py) |
-| 2024 | [Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation](https://arxiv.org/abs/2401.02117) <br>`mobile-aloha` | CoRL 2024 | Adds a mobile base and shows co-training with static ALOHA data boosts success. | `act-aloha` |  |  |
-| 2024 | [Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots](https://arxiv.org/abs/2402.10329) <br>`umi` | RSS 2024 | Hand-held GoPro grippers collect robot-ready demos anywhere, no robot needed. | `diffusion-policy` |  |  |
+| 2024 | [Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation](https://arxiv.org/abs/2401.02117) <br>`mobile-aloha` | CoRL 2024 | Adds a mobile base and shows co-training with static ALOHA data boosts success. | `act-aloha` | [read](scripts/embodied-ai/imitation-learning/mobile-aloha.md) |  |
+| 2024 | [Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots](https://arxiv.org/abs/2402.10329) <br>`umi` | RSS 2024 | Hand-held GoPro grippers collect robot-ready demos anywhere, no robot needed. | `diffusion-policy` | [read](scripts/embodied-ai/imitation-learning/umi.md) |  |
 
 ### LLM planning & grounding
 

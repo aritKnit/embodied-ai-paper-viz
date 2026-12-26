@@ -13,4 +13,5 @@ tags:
 builds_on: []
 why_it_matters: Large-scale language/video-conditioned BC that generalizes zero-shot to unseen tasks.
 viz_idea: Embedding space where instruction and video embeddings of the same task cluster together.
+script: scripts/embodied-ai/imitation-learning/bc-z.md
 scene: null

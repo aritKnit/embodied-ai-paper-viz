@@ -14,4 +14,5 @@ builds_on:
 - diffusion-policy
 why_it_matters: Hand-held GoPro grippers collect robot-ready demos anywhere, no robot needed.
 viz_idea: Fisheye camera frame + SLAM trajectory traced in 3D, then replayed by an arm.
+script: scripts/embodied-ai/imitation-learning/umi.md
 scene: null
