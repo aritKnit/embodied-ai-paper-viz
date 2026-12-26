@@ -75,7 +75,7 @@ Lines starting with `>` are narration, spoken word for word.
 x_\tau=\tau\,\epsilon+(1-\tau)\,A,\quad u=\epsilon-A,\qquad \mathcal L=\big\|v_\theta(x_\tau,\tau,o)-(\epsilon-A)\big\|^2,\qquad x_{\tau-0.1}=x_\tau-0.1\,v_\theta
 ```
 
-**Source:** Sec. 3.1 (expert at 0.75 width, about 100M of 450M parameters; chunk of 50; 10 steps), ablations. The direction of τ is written in a consistent form here: τ = 1 is noise, τ = 0 the action. The paper's formula for x_τ has the roles of τ the other way round in our extraction; check the released code.
+**Source:** Sec. 3.1 (expert at 0.75 width, about 100M of 450M parameters; chunk of 50; 10 steps), ablations. The direction of τ is written in a consistent form here: τ = 1 is noise, τ = 0 the action. The paper prints x_τ = τA + (1 − τ)ε together with the target ε − A. With that x_τ, the derivative would be A − ε, so one of the two has a flipped sign or a flipped τ; check the released code.
 
 ## 5. The robot freezes
 
@@ -105,7 +105,7 @@ x_\tau=\tau\,\epsilon+(1-\tau)\,A,\quad u=\epsilon-A,\qquad \mathcal L=\big\|v_\
 >
 > When does it have to ask? Before the queue's empty. If thinking takes three hundred milliseconds, and an action lasts thirty-three, then it uses up nine actions while waiting. So ask at the latest when there are nine left. Nine out of fifty: eighteen percent.
 >
-> They take seventy. So they ask very early. That means that it often gets a fresh plan. When the new plan arrives, it overlaps with the old one. The overlapping steps are combined.
+> Their example takes seventy. That means asking very early. That means that it often gets a fresh plan. When the new plan arrives, it overlaps with the old one. The overlapping steps are combined.
 >
 > You know this from kitchens: you put the next pot on before the first one's empty.
 
@@ -115,11 +115,11 @@ x_\tau=\tau\,\epsilon+(1-\tau)\,A,\quad u=\epsilon-A,\qquad \mathcal L=\big\|v_\
 g\ \ge\ \frac{\mathbb E[\ell]/\Delta t}{n}:\qquad \frac{0.3/0.033}{50}\approx0.18
 ```
 
-**Source:** Sec. 3.3 (threshold g on the remaining queue, Δt = 33 ms, g = 0.7 used). The 300 ms are ours. A filter ignores new pictures that hardly differ from the last ones, unless the queue is empty.
+**Source:** Sec. 3.3 (threshold g on the remaining queue, Δt = 33 ms, g = 0.7 is the paper's example; the value in the real runs isn't stated). The 300 ms are ours. A filter ignores new pictures that hardly differ from the last ones, unless the queue is empty.
 
 ## 7. What does it bring?
 
-> The success hardly differs: seventy-three with the new way, seventy-eight with the old. With this number of attempts, that's hardly distinguishable.
+> The success hardly differs: seventy-three with the new way, seventy-eight with the old. The paper doesn't say how many attempts are behind that, so don't read too much into five points.
 >
 > But the time! Per task, nine point seven seconds instead of thirteen point seven five. In one minute, nineteen cubes instead of nine.
 >
@@ -129,7 +129,7 @@ g\ \ge\ \frac{\mathbb E[\ell]/\Delta t}{n}:\qquad \frac{0.3/0.033}{50}\approx0.1
 
 **On screen:** two robots next to each other, with a clock. The left one freezes again and again. The counters: 9 and 19 cubes.
 
-**Source:** Sec. 4 (asynchronous against synchronous: 73.3 against 78.3%; 9.7 against 13.75 s; 19 against 9 cubes).
+**Source:** Sec. 4 (asynchronous against synchronous: 73.3 against 78.3%, with partial credit for grasping and placing; 9.7 against 13.75 s; 19 against 9 cubes).
 
 ## 8. How good is it, honestly?
 
@@ -190,7 +190,7 @@ g\ \ge\ \frac{\mathbb E[\ell]/\Delta t}{n}:\qquad \frac{0.3/0.033}{50}\approx0.1
 | Actions | chunk 50, 10 steps of flow matching | Secs. 3.1, 4 |
 | Training | 200,000 steps, batch 256, AdamW (0.9, 0.95), 1e-4 → 2.5e-6 cosine, warm-up 100 | Sec. 4 |
 | Computing | about 30,000 GPU hours for the project; the model itself can be trained on one GPU | Sec. 4 |
-| Queue | Δt = 33 ms, g = 0.7 | Secs. 3.3, 4 |
+| Queue | Δt = 33 ms, g = 0.7 as an example; how overlapping steps are combined: **not stated** | Sec. 3.3 |
 
 ```python
 def loss(model, o, A):

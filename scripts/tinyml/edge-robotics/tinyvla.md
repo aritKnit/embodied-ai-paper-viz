@@ -97,7 +97,7 @@ W'=W+BA,\quad B\in\mathbb R^{d\times r},A\in\mathbb R^{r\times d}:\qquad \frac{2
 
 ## 6. Does it work?
 
-> Five tasks with a real arm. Open a drawer, stack cubes, close a lid. A hundred demonstrations each, and twenty attempts.
+> Five tasks with a real arm. Close a drawer, stack cubes, open a box, stand a mug up, put a tennis ball away. A hundred demonstrations each, and twenty attempts.
 >
 > The large version: ninety-four percent. OpenVLA: sixty-eight. The diffusion policy without a language model: thirty-five.
 >
@@ -109,11 +109,11 @@ W'=W+BA,\quad B\in\mathbb R^{d\times r},A\in\mathbb R^{r\times d}:\qquad \frac{2
 
 **On screen:** the staircase of sizes: 23 → 77 → 94, next to it OpenVLA with 68. Then the same head with three different mouths: 0, 13, 94.
 
-**Source:** Table 2 (averages over five tasks), Table on the policy heads (about 13 for ACT). That a simple regression head falls to 0 is surprisingly drastic; look at the authors' setup before you generalise it.
+**Source:** Table 2 (averages over five tasks), Table V (MLP 0 on all five tasks; ACT 8 to 23, about 13 on average). That a simple regression head falls to 0 is surprisingly drastic; look at the authors' setup before you generalise it.
 
 ## 7. Out of the comfort zone
 
-> Then they change things. Move the camera by thirty degrees. TinyVLA still succeeds in twelve of sixteen attempts, OpenVLA in three. In the other cases as well, it's clearly ahead.
+> Then they change things. Turn the camera by up to thirty degrees. On one task, TinyVLA still succeeds in twelve of sixteen attempts, OpenVLA in three. In the other cases as well, it's clearly ahead.
 >
 > New background, new lamp, distracting things on the table: both hold up well.
 >
@@ -182,7 +182,7 @@ W'=W+BA,\quad B\in\mathbb R^{d\times r},A\in\mathbb R^{r\times d}:\qquad \frac{2
 | Condition | pooled features + joint positions, 3-layer MLP | Sec. 3.2 |
 | Action | position, rotation, gripper: 7 numbers | Sec. 3 |
 | Data | 100 demonstrations per task | Sec. 4 |
-| LoRA rank, learning rate, length of the chunk | **not in our extraction** | n/a |
+| LoRA rank, learning rate, length of the chunk | **not stated in the paper** | n/a |
 
 ```python
 class TinyVLA(nn.Module):

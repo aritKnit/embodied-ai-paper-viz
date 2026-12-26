@@ -59,7 +59,7 @@ Lines starting with `>` are narration, spoken word for word.
 p_k=(1-\alpha)\,p_{k-1}+\alpha\,c_k,\quad\alpha=0.7:\ \ 0\to0.7\to0.91,\qquad v=v_{max}(1-p_k),\ \ v=0\ \text{if }p_k>0.7
 ```
 
-**Source:** Sec. 3.1, Sec. 5 (α = 0.7, threshold 0.7). The linear dependence of speed is that of DroNet; the sequence is ours.
+**Source:** Sec. 3.1, Sec. 5 (α = 0.7, threshold 0.7). This paper only says that the probability modulates the speed; the linear form is that of the original DroNet; the sequence is ours.
 
 ## 4. How many pictures per second do you need?
 
@@ -79,7 +79,7 @@ p_k=(1-\alpha)\,p_{k-1}+\alpha\,c_k,\quad\alpha=0.7:\ \ 0\to0.7\to0.91,\qquad v=
 d_{\text{stop}}=v\Big(t_{\text{recognise}}+\frac{n_{\text{filter}}}{f}+t_{\text{net}}\Big)+d_{\text{brake}},\qquad 4\cdot\frac26+0.7\approx2.0\ \text{m}
 ```
 
-**Source:** Sec. 5.3 (about 4 m/s, 4 m of free space, braking distance about 0.7 m; 5 Hz fails, 10 Hz is enough). The breakdown is ours.
+**Source:** Sec. 5.3 (about 4 m/s, 4 m of free space, braking distance about 0.7 m; 5 Hz fails, 10 Hz is enough; more isn't always better, 20 Hz did better than 25). The breakdown is ours.
 
 ## 5. Nine cores instead of one fast one
 
@@ -145,7 +145,7 @@ t_{\text{tile}}=\max(t_{\text{compute}},\,t_{\text{transfer}})\quad\text{instead
 >
 > That's the same gap as from the simulator into reality. Only here, it lies between two cameras.
 >
-> And the experiment with the wall was evaluated on recordings, not in free flight. The policy itself can do two things: follow a lane, and stop. It's got no goal. It doesn't fly around the obstacle in order to get to the kitchen. For that, it'd need more than two numbers.
+> And the experiment with the wall was evaluated on recordings. They do show the drone flying by itself, in a video, but without a count of successes. The policy itself can do two things: follow a lane, and stop. It's got no goal. It doesn't fly around the obstacle in order to get to the kitchen. For that, it'd need more than two numbers.
 
 **On screen:** the same scene twice: sharp, and grey with noise. Beneath it, 97.7% and 89.1%. Then the drone stands in front of a chair: "stopped". A thought bubble: "and now?"
 

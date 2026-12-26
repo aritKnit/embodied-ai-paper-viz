@@ -123,7 +123,7 @@ W=s\bar W\ \Rightarrow\ G_{\bar W}=\frac{\partial\mathcal L}{\partial\bar W}=s\,
 
 **On screen:** the chip with a camera and two buttons. Pictures come in one after the other, the display gets more certain. Then the waterfall from 303 MB to 141 KB.
 
-**Source:** Sec. 3, Table 5, Figs. 1, 9 (STM32F746; 89.1% against 88.7%; 141 KB in this paper, 149 KB in the later survey by the same group; 23 to 25 times faster than a full update with TF-Lite Micro kernels).
+**Source:** Sec. 3, Table 5, Figs. 1, 9 (STM32F746; 89.1% against 88.7%; 141 KB in this paper, 149 KB in the later survey by the same group; 23 to 25 times faster than a full update with TF-Lite Micro kernels, whose time is projected because it doesn't fit).
 
 ## 8. A policy that goes on learning
 
@@ -165,7 +165,7 @@ W=s\bar W\ \Rightarrow\ G_{\bar W}=\frac{\partial\mathcal L}{\partial\bar W}=s\,
 
 **M2. Why Adam nearly heals it.** m/√v is invariant to scaling the gradient; the step is then independent of s, but it still has to be compared with the size of W̄.
 
-**M3. Rounding small steps.** If |ηG̃| < 0.5, an int8 weight wouldn't move at all. So you need the update in a finer format, or accumulated. Check in the authors' code how it's done; **not in our extraction**.
+**M3. Rounding small steps.** If |ηG̃| < 0.5, an int8 weight wouldn't move at all. So you need the update in a finer format, or accumulated. The paper accumulates gradients for VWW (without it: 86.6 instead of 89.1%), but doesn't say how smaller steps are rounded: **not stated in the paper**.
 
 **M4. Knapsack.** Additive contributions are an approximation. Memory isn't additive (a maximum over time).
 
@@ -179,10 +179,11 @@ W=s\bar W\ \Rightarrow\ G_{\bar W}=\frac{\partial\mathcal L}{\partial\bar W}=s\,
 |---|---|---|
 | Chip | STM32F746, 320 KB RAM, 1 MB flash | Sec. 3 |
 | Networks | MobileNetV2 (0.35), ProxylessNAS (0.3), MCUNet (23M operations, 0.48M parameters) | Sec. 3 |
-| Batch | 1, without momentum on the chip | check Sec. 3 |
+| Batch, optimiser | 1; SGD with QAS, no momentum, no weight decay; gradient accumulation for VWW | Sec. 3 |
+| Epochs | 50 (VWW: 10), cosine with warm-up | Sec. 3 |
 | Ratios | 0, 1/8, 1/4, 1/2, 1 | Sec. 2.2 |
 | Search | evolutionary, offline | Sec. 2.2 |
-| Learning rate | **not in our extraction** | n/a |
+| Learning rate | tuned per run, **no number stated in the paper** | Sec. 3 |
 
 ```python
 def qas_step(net, lr):                                   # after backward on the int graph
