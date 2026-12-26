@@ -16,4 +16,5 @@ builds_on:
 why_it_matters: Co-training on heterogeneous data lets a VLA clean up entirely unseen homes.
 viz_idea: 'Hierarchy: high-level subtask text decoded, then low-level flow actions, in an unseen kitchen
   map.'
+script: scripts/embodied-ai/vla-foundation-models/pi0-5.md
 scene: null

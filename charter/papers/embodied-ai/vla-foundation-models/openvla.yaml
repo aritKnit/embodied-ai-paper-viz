@@ -16,4 +16,5 @@ builds_on:
 - open-x-embodiment
 why_it_matters: 7B open VLA (Llama 2 + DINOv2/SigLIP) that beat the 55B RT-2-X with 7x fewer parameters.
 viz_idea: Two vision encoders fusing, projected into Llama, size comparison bars vs RT-2-X.
+script: scripts/embodied-ai/vla-foundation-models/openvla.md
 scene: null

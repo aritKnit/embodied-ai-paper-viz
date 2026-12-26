@@ -16,4 +16,5 @@ builds_on:
 why_it_matters: Dual-system (System 2 VLM + System 1 diffusion transformer) humanoid foundation model
   trained on a data pyramid of real, synthetic and human video.
 viz_idea: Data pyramid (web video / sim / real) feeding a slow-thinking and fast-acting pair of modules.
+script: scripts/embodied-ai/vla-foundation-models/gr00t-n1.md
 scene: null

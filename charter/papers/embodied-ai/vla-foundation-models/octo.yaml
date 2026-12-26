@@ -17,4 +17,5 @@ builds_on:
 why_it_matters: Open transformer policy with a diffusion action head, designed for fast fine-tuning to
   new robots.
 viz_idea: 'Modular token blocks: tasks, observations, readout tokens feeding a diffusion head.'
+script: scripts/embodied-ai/vla-foundation-models/octo.md
 scene: null

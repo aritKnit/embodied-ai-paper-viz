@@ -16,4 +16,5 @@ builds_on:
 - diffusion-policy
 why_it_matters: Adds a flow-matching action expert to a VLM for 50 Hz continuous, dexterous control.
 viz_idea: Noise vectors flowing along a learned velocity field into a smooth action chunk.
+script: scripts/embodied-ai/vla-foundation-models/pi0.md
 scene: null

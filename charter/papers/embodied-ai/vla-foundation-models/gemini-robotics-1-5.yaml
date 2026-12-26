@@ -17,4 +17,5 @@ builds_on:
 why_it_matters: VLA that 'thinks before acting' and transfers motions across embodiments.
 viz_idea: Interleaved thought bubbles and action segments on a timeline, one policy driving three different
   robots.
+script: scripts/embodied-ai/vla-foundation-models/gemini-robotics-1-5.md
 scene: null

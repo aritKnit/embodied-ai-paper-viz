@@ -458,6 +458,7 @@
       ],
       "why_it_matters": "VLA that 'thinks before acting' and transfers motions across embodiments.",
       "viz_idea": "Interleaved thought bubbles and action segments on a timeline, one policy driving three different robots.",
+      "script": "scripts/embodied-ai/vla-foundation-models/gemini-robotics-1-5.md",
       "scene": null
     },
     {
@@ -479,6 +480,7 @@
       ],
       "why_it_matters": "Builds a VLA and an embodied-reasoning model (ER) on Gemini 2.0.",
       "viz_idea": "3D pointing and grasp prediction overlaid on a scene, then actions streaming out.",
+      "script": "scripts/embodied-ai/vla-foundation-models/gemini-robotics.md",
       "scene": null
     },
     {
@@ -501,6 +503,7 @@
       ],
       "why_it_matters": "Dual-system (System 2 VLM + System 1 diffusion transformer) humanoid foundation model trained on a data pyramid of real, synthetic and human video.",
       "viz_idea": "Data pyramid (web video / sim / real) feeding a slow-thinking and fast-acting pair of modules.",
+      "script": "scripts/embodied-ai/vla-foundation-models/gr00t-n1.md",
       "scene": null
     },
     {
@@ -524,6 +527,7 @@
       ],
       "why_it_matters": "Open transformer policy with a diffusion action head, designed for fast fine-tuning to new robots.",
       "viz_idea": "Modular token blocks: tasks, observations, readout tokens feeding a diffusion head.",
+      "script": "scripts/embodied-ai/vla-foundation-models/octo.md",
       "scene": null
     },
     {
@@ -546,6 +550,7 @@
       ],
       "why_it_matters": "Pooled 1M+ trajectories from 22 robot types and showed positive transfer across embodiments.",
       "viz_idea": "22 robot silhouettes pouring data streams into a single shared policy.",
+      "script": "scripts/embodied-ai/vla-foundation-models/open-x-embodiment.md",
       "scene": null
     },
     {
@@ -569,6 +574,7 @@
       ],
       "why_it_matters": "7B open VLA (Llama 2 + DINOv2/SigLIP) that beat the 55B RT-2-X with 7x fewer parameters.",
       "viz_idea": "Two vision encoders fusing, projected into Llama, size comparison bars vs RT-2-X.",
+      "script": "scripts/embodied-ai/vla-foundation-models/openvla.md",
       "scene": null
     },
     {
@@ -591,6 +597,7 @@
       ],
       "why_it_matters": "Co-training on heterogeneous data lets a VLA clean up entirely unseen homes.",
       "viz_idea": "Hierarchy: high-level subtask text decoded, then low-level flow actions, in an unseen kitchen map.",
+      "script": "scripts/embodied-ai/vla-foundation-models/pi0-5.md",
       "scene": null
     },
     {
@@ -613,6 +620,7 @@
       ],
       "why_it_matters": "Next π generation, framed around steerability and emergent capabilities.",
       "viz_idea": "Same scene, different steering prompts, diverging action trajectories.",
+      "script": "scripts/embodied-ai/vla-foundation-models/pi0-7.md",
       "scene": null
     },
     {
@@ -636,6 +644,7 @@
       ],
       "why_it_matters": "Adds a flow-matching action expert to a VLM for 50 Hz continuous, dexterous control.",
       "viz_idea": "Noise vectors flowing along a learned velocity field into a smooth action chunk.",
+      "script": "scripts/embodied-ai/vla-foundation-models/pi0.md",
       "scene": null
     },
     {
@@ -658,6 +667,7 @@
       ],
       "why_it_matters": "Showed a single transformer trained on 130k real demos generalizes across 700+ tasks.",
       "viz_idea": "Image + instruction flow through FiLM-EfficientNet into TokenLearner tokens, out come discretized action bins.",
+      "script": "scripts/embodied-ai/vla-foundation-models/rt-1.md",
       "scene": null
     },
     {
