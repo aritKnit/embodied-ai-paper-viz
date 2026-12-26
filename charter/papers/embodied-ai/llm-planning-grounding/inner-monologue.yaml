@@ -15,4 +15,5 @@ builds_on:
 why_it_matters: Closes the loop by feeding success detection and scene descriptions back into the LLM's
   prompt.
 viz_idea: Scrolling dialogue transcript between planner, robot and environment feedback.
+script: scripts/embodied-ai/llm-planning-grounding/inner-monologue.md
 scene: null

@@ -15,4 +15,5 @@ builds_on: []
 why_it_matters: Scores LLM-proposed skills by a learned value function so plans stay physically feasible.
 viz_idea: 'Two bar charts multiplying: LLM ''say'' probability x robot ''can'' value, the argmax skill
   lighting up.'
+script: scripts/embodied-ai/llm-planning-grounding/saycan.md
 scene: null

@@ -15,4 +15,5 @@ builds_on:
 - code-as-policies
 why_it_matters: LLM-written code composes 3D affordance/avoidance voxel maps that a motion planner follows.
 viz_idea: 3D voxel heatmaps summing (attract - avoid) and a trajectory sliding down the gradient.
+script: scripts/embodied-ai/llm-planning-grounding/voxposer.md
 scene: null

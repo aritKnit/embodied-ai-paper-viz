@@ -15,4 +15,5 @@ builds_on:
 - code-as-policies
 why_it_matters: GPT-4 agent in Minecraft that grows a reusable skill library through an automatic curriculum.
 viz_idea: Skill library graph growing node by node as the tech tree unlocks.
+script: scripts/embodied-ai/llm-planning-grounding/voyager.md
 scene: null

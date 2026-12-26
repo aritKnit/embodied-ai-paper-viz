@@ -68,12 +68,12 @@ _Using language models as planners, coders and reasoners for robots._
 
 | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
 |---|---|---|---|---|---|---|
-| 2022 | [Code as Policies: Language Model Programs for Embodied Control](https://arxiv.org/abs/2209.07753) <br>`code-as-policies` | ICRA 2023 | LLMs write Python policy code that calls perception and control APIs. | `saycan` |  |  |
-| 2022 | [Inner Monologue: Embodied Reasoning through Planning with Language Models](https://arxiv.org/abs/2207.05608) <br>`inner-monologue` | CoRL 2022 | Closes the loop by feeding success detection and scene descriptions back into the LLM's prompt. | `saycan` |  |  |
-| 2022 | [Do As I Can, Not As I Say: Grounding Language in Robotic Affordances](https://arxiv.org/abs/2204.01691) <br>`saycan` | CoRL 2022 | Scores LLM-proposed skills by a learned value function so plans stay physically feasible. |  |  |  |
-| 2023 | [PaLM-E: An Embodied Multimodal Language Model](https://arxiv.org/abs/2303.03378) <br>`palm-e` | ICML 2023 | Injects continuous sensor embeddings directly into an LLM's token stream for embodied reasoning. | `saycan` |  |  |
-| 2023 | [VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models](https://arxiv.org/abs/2307.05973) <br>`voxposer` | CoRL 2023 | LLM-written code composes 3D affordance/avoidance voxel maps that a motion planner follows. | `code-as-policies` |  |  |
-| 2023 | [Voyager: An Open-Ended Embodied Agent with Large Language Models](https://arxiv.org/abs/2305.16291) <br>`voyager` | TMLR 2024 | GPT-4 agent in Minecraft that grows a reusable skill library through an automatic curriculum. | `code-as-policies` |  |  |
+| 2022 | [Code as Policies: Language Model Programs for Embodied Control](https://arxiv.org/abs/2209.07753) <br>`code-as-policies` | ICRA 2023 | LLMs write Python policy code that calls perception and control APIs. | `saycan` | [read](scripts/embodied-ai/llm-planning-grounding/code-as-policies.md) |  |
+| 2022 | [Inner Monologue: Embodied Reasoning through Planning with Language Models](https://arxiv.org/abs/2207.05608) <br>`inner-monologue` | CoRL 2022 | Closes the loop by feeding success detection and scene descriptions back into the LLM's prompt. | `saycan` | [read](scripts/embodied-ai/llm-planning-grounding/inner-monologue.md) |  |
+| 2022 | [Do As I Can, Not As I Say: Grounding Language in Robotic Affordances](https://arxiv.org/abs/2204.01691) <br>`saycan` | CoRL 2022 | Scores LLM-proposed skills by a learned value function so plans stay physically feasible. |  | [read](scripts/embodied-ai/llm-planning-grounding/saycan.md) |  |
+| 2023 | [PaLM-E: An Embodied Multimodal Language Model](https://arxiv.org/abs/2303.03378) <br>`palm-e` | ICML 2023 | Injects continuous sensor embeddings directly into an LLM's token stream for embodied reasoning. | `saycan` | [read](scripts/embodied-ai/llm-planning-grounding/palm-e.md) |  |
+| 2023 | [VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models](https://arxiv.org/abs/2307.05973) <br>`voxposer` | CoRL 2023 | LLM-written code composes 3D affordance/avoidance voxel maps that a motion planner follows. | `code-as-policies` | [read](scripts/embodied-ai/llm-planning-grounding/voxposer.md) |  |
+| 2023 | [Voyager: An Open-Ended Embodied Agent with Large Language Models](https://arxiv.org/abs/2305.16291) <br>`voyager` | TMLR 2024 | GPT-4 agent in Minecraft that grows a reusable skill library through an automatic curriculum. | `code-as-policies` | [read](scripts/embodied-ai/llm-planning-grounding/voyager.md) |  |
 
 ### Embodied navigation & simulators
 

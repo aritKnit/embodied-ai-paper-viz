@@ -15,4 +15,5 @@ builds_on:
 why_it_matters: Injects continuous sensor embeddings directly into an LLM's token stream for embodied
   reasoning.
 viz_idea: Sensor vectors morphing into word-like tokens interleaved inside a sentence.
+script: scripts/embodied-ai/llm-planning-grounding/palm-e.md
 scene: null

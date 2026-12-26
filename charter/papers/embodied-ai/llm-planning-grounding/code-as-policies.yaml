@@ -14,4 +14,5 @@ builds_on:
 - saycan
 why_it_matters: LLMs write Python policy code that calls perception and control APIs.
 viz_idea: Instruction typing out, code lines appearing, each line triggering a motion.
+script: scripts/embodied-ai/llm-planning-grounding/code-as-policies.md
 scene: null

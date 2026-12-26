@@ -226,6 +226,7 @@
       ],
       "why_it_matters": "LLMs write Python policy code that calls perception and control APIs.",
       "viz_idea": "Instruction typing out, code lines appearing, each line triggering a motion.",
+      "script": "scripts/embodied-ai/llm-planning-grounding/code-as-policies.md",
       "scene": null
     },
     {
@@ -247,6 +248,7 @@
       ],
       "why_it_matters": "Closes the loop by feeding success detection and scene descriptions back into the LLM's prompt.",
       "viz_idea": "Scrolling dialogue transcript between planner, robot and environment feedback.",
+      "script": "scripts/embodied-ai/llm-planning-grounding/inner-monologue.md",
       "scene": null
     },
     {
@@ -268,6 +270,7 @@
       ],
       "why_it_matters": "Injects continuous sensor embeddings directly into an LLM's token stream for embodied reasoning.",
       "viz_idea": "Sensor vectors morphing into word-like tokens interleaved inside a sentence.",
+      "script": "scripts/embodied-ai/llm-planning-grounding/palm-e.md",
       "scene": null
     },
     {
@@ -288,6 +291,7 @@
       "builds_on": [],
       "why_it_matters": "Scores LLM-proposed skills by a learned value function so plans stay physically feasible.",
       "viz_idea": "Two bar charts multiplying: LLM 'say' probability x robot 'can' value, the argmax skill lighting up.",
+      "script": "scripts/embodied-ai/llm-planning-grounding/saycan.md",
       "scene": null
     },
     {
@@ -310,6 +314,7 @@
       ],
       "why_it_matters": "LLM-written code composes 3D affordance/avoidance voxel maps that a motion planner follows.",
       "viz_idea": "3D voxel heatmaps summing (attract - avoid) and a trajectory sliding down the gradient.",
+      "script": "scripts/embodied-ai/llm-planning-grounding/voxposer.md",
       "scene": null
     },
     {
@@ -332,6 +337,7 @@
       ],
       "why_it_matters": "GPT-4 agent in Minecraft that grows a reusable skill library through an automatic curriculum.",
       "viz_idea": "Skill library graph growing node by node as the tech tree unlocks.",
+      "script": "scripts/embodied-ai/llm-planning-grounding/voyager.md",
       "scene": null
     },
     {
