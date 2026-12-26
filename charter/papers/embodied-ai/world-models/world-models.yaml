@@ -15,4 +15,5 @@ builds_on: []
 why_it_matters: 'V-M-C: compress with a VAE, predict with an MDN-RNN, act with a tiny controller, even
   inside the dream.'
 viz_idea: Three boxes V, M, C; then the agent training inside its own hallucinated rollouts.
+script: scripts/embodied-ai/world-models/world-models.md
 scene: null

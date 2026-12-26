@@ -16,4 +16,5 @@ builds_on:
 why_it_matters: Predict in representation space, not pixels; a small action-conditioned head enables zero-shot
   robot planning.
 viz_idea: Masked video patches predicted in embedding space; MPC rollouts in latent space.
+script: scripts/embodied-ai/world-models/v-jepa-2.md
 scene: null

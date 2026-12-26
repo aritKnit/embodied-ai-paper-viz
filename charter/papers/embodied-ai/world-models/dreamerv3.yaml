@@ -16,4 +16,5 @@ builds_on:
 why_it_matters: One fixed set of hyperparameters across 150+ tasks; first to collect Minecraft diamonds
   from scratch.
 viz_idea: symlog transform squashing a wide-range reward axis.
+script: scripts/embodied-ai/world-models/dreamerv3.md
 scene: null

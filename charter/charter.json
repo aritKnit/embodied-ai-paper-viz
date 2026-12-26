@@ -713,6 +713,7 @@
       ],
       "why_it_matters": "Fine-tunes a pretrained video world model into a policy that also plans.",
       "viz_idea": "Video latents and action latents denoised jointly.",
+      "script": "scripts/embodied-ai/world-models/cosmos-policy.md",
       "scene": null
     },
     {
@@ -734,6 +735,7 @@
       ],
       "why_it_matters": "Learns behaviours by backpropagating value gradients through imagined latent trajectories.",
       "viz_idea": "Latent state tree branching into imagined futures with value gradients flowing back.",
+      "script": "scripts/embodied-ai/world-models/dreamer.md",
       "scene": null
     },
     {
@@ -756,6 +758,7 @@
       ],
       "why_it_matters": "One fixed set of hyperparameters across 150+ tasks; first to collect Minecraft diamonds from scratch.",
       "viz_idea": "symlog transform squashing a wide-range reward axis.",
+      "script": "scripts/embodied-ai/world-models/dreamerv3.md",
       "scene": null
     },
     {
@@ -777,6 +780,7 @@
       ],
       "why_it_matters": "Claims world-action models generalize zero-shot as policies.",
       "viz_idea": "World model imagination and action stream sharing one backbone.",
+      "script": "scripts/embodied-ai/world-models/dreamzero.md",
       "scene": null
     },
     {
@@ -798,6 +802,7 @@
       ],
       "why_it_matters": "Learns a latent action space from unlabelled video, yielding playable worlds.",
       "viz_idea": "Unlabelled frame pairs -> VQ latent action codebook of 8 buttons.",
+      "script": "scripts/embodied-ai/world-models/genie.md",
       "scene": null
     },
     {
@@ -819,6 +824,7 @@
       ],
       "why_it_matters": "Action-conditioned video model used as a learned simulator to train policies.",
       "viz_idea": "Action arrows conditioning a stack of predicted frames.",
+      "script": "scripts/embodied-ai/world-models/unisim.md",
       "scene": null
     },
     {
@@ -841,6 +847,7 @@
       ],
       "why_it_matters": "Predict in representation space, not pixels; a small action-conditioned head enables zero-shot robot planning.",
       "viz_idea": "Masked video patches predicted in embedding space; MPC rollouts in latent space.",
+      "script": "scripts/embodied-ai/world-models/v-jepa-2.md",
       "scene": null
     },
     {
@@ -862,6 +869,7 @@
       ],
       "why_it_matters": "Argues video generation pretraining can directly serve as a policy backbone.",
       "viz_idea": "Generated future frames with an action decoder reading off them.",
+      "script": "scripts/embodied-ai/world-models/video-generators-robot-policies.md",
       "scene": null
     },
     {
@@ -882,6 +890,7 @@
       "builds_on": [],
       "why_it_matters": "V-M-C: compress with a VAE, predict with an MDN-RNN, act with a tiny controller, even inside the dream.",
       "viz_idea": "Three boxes V, M, C; then the agent training inside its own hallucinated rollouts.",
+      "script": "scripts/embodied-ai/world-models/world-models.md",
       "scene": null
     },
     {

@@ -14,4 +14,5 @@ builds_on:
 - world-models
 why_it_matters: Action-conditioned video model used as a learned simulator to train policies.
 viz_idea: Action arrows conditioning a stack of predicted frames.
+script: scripts/embodied-ai/world-models/unisim.md
 scene: null

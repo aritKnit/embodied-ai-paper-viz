@@ -14,4 +14,5 @@ builds_on:
 - world-models
 why_it_matters: Learns behaviours by backpropagating value gradients through imagined latent trajectories.
 viz_idea: Latent state tree branching into imagined futures with value gradients flowing back.
+script: scripts/embodied-ai/world-models/dreamer.md
 scene: null

@@ -14,4 +14,5 @@ builds_on:
 - cosmos-policy
 why_it_matters: Claims world-action models generalize zero-shot as policies.
 viz_idea: World model imagination and action stream sharing one backbone.
+script: scripts/embodied-ai/world-models/dreamzero.md
 scene: null
