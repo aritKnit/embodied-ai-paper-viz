@@ -1,0 +1,200 @@
+{
+ "1": [
+  {
+   "text": "A large robot model has seen thousands of hours of demonstrations. It can fold laundry, build boxes, make coffee. Seven times out of ten.",
+   "seconds": 9.365,
+   "key": "42dbdff5032f"
+  },
+  {
+   "text": "Then it runs for a day in a café. It makes a hundred mistakes. In the evening, it's exactly as good as in the morning. It will make the same mistakes tomorrow.",
+   "seconds": 9.387,
+   "key": "7f219c0fd742"
+  },
+  {
+   "text": "The usual answer is: more demonstrations. But a person who demonstrates never gets into the situations that the robot gets itself into. And the model can never become faster than the people that it imitates.",
+   "seconds": 12.949,
+   "key": "1c1969cf6e95"
+  },
+  {
+   "text": "We know what's missing. Reinforcement learning, from its own experience. We've seen it work wonderfully in this cluster, with small networks. So why not simply take PPO?",
+   "seconds": 10.411,
+   "key": "01cb457a090c"
+  }
+ ],
+ "2": [
+  {
+   "text": "PPO needs the probability of an action. Under the new policy, divided by the old one. But this model produces its actions with flow matching. It starts with noise, and transforms it step by step into a movement. You can sample from it. The probability of a given movement is very expensive to compute. We had this in the Diffusion Policy film: an X in the table.",
+   "seconds": 22.891,
+   "key": "820f420359fb"
+  },
+  {
+   "text": "There are approximations. The authors tried one. To keep it stable, they had to allow it only tiny steps, and then hardly anything happened.",
+   "seconds": 8.469,
+   "key": "7c746893087d"
+  },
+  {
+   "text": "Second attempt: weighted imitation, as in I Q L. Copy good actions loudly and bad ones quietly. That works with any model. But with it, most of the data has almost no weight. You've collected it with a lot of effort, and then you ignore it. And the result was slow. It learned careful movements.",
+   "seconds": 18.667,
+   "key": "b19e0065344d"
+  },
+  {
+   "text": "So we need something that uses all of the data, the bad as well, and doesn't need a probability.",
+   "seconds": 5.397,
+   "key": "3ada9b7cb1ba"
+  }
+ ],
+ "3": [
+  {
+   "text": "Here's the idea. Don't leave out the bad actions. Label them. During training, the model gets one more line of text as input. \"Advantage: positive\", or \"Advantage: negative\".",
+   "seconds": 11.541,
+   "key": "74afa4c4718e"
+  },
+  {
+   "text": "Then it learns two things. What does it look like when somebody does this well? And what does it look like when somebody does it badly? Both from ordinary imitation, with the ordinary loss. When it's running, you always write: positive.",
+   "seconds": 13.696,
+   "key": "d0515a7ee4a7"
+  },
+  {
+   "text": "You know the idea. It's Decision Transformer. There, we asked for a desired total return. And we saw the weakness: a high return may just have been luck.",
+   "seconds": 9.621,
+   "key": "dc1fa408a70c"
+  },
+  {
+   "text": "Here the label is different. It isn't about the whole attempt. It's about the advantage: was this particular second better than what usually happens from this situation? That's a much fairer question. A brilliant move in an attempt that failed later still gets \"positive\".",
+   "seconds": 15.765,
+   "key": "8f6c5c79adcc"
+  }
+ ],
+ "4": [
+  {
+   "text": "For this, you need a judge. A value function that watches the camera images, and says how far along you are.",
+   "seconds": 6.571,
+   "key": "7357b667687a"
+  },
+  {
+   "text": "The reward is as simple as possible. Minus one for each step, until it's done. Zero at the end, if it worked. A large penalty, if it didn't. So the value is: minus the time that's still needed. Scaled so that it lies between minus one and zero.",
+   "seconds": 15.851,
+   "key": "263dd3426f2e"
+  },
+  {
+   "text": "The judge doesn't output a number, but a distribution. Two hundred and one little boxes between minus one and zero. Why? Think of a t-shirt that's just slipping. Either it's all right and takes ten more seconds, or it fails. One number would have to say: something in between. The boxes can say: either this or that. That's our old topic, two possible outcomes, and no average in the training target.",
+   "seconds": 22.955,
+   "key": "617e9c1f3285"
+  },
+  {
+   "text": "It's trained as a classifier. For each image, we know how the attempt ended. Put a cross in the right box. Cross-entropy. The judge itself is a vision-language model with six hundred and seventy million parameters.",
+   "seconds": 13.163,
+   "key": "09ad2931bed0"
+  }
+ ],
+ "5": [
+  {
+   "text": "Now compute the advantage of one second. That's fifty steps, at fifty hertz.",
+   "seconds": 4.608,
+   "key": "c00ea2c55b11"
+  },
+  {
+   "text": "Say the longest allowed episode is ten minutes. Thirty thousand steps. After scaling, each step costs one thirty-thousandth. So one second costs zero point zero zero one seven.",
+   "seconds": 11.989,
+   "key": "2089009a9751"
+  },
+  {
+   "text": "If the value rises in this second by exactly that amount, then the advantage is zero. The robot needed a second, and came a second closer. Average. If it came two seconds closer, the advantage is plus zero point zero zero one seven. If it fumbled, and the value stays the same, it's minus zero point zero zero one seven.",
+   "seconds": 21.269,
+   "key": "3a13ddd0b683"
+  },
+  {
+   "text": "So the advantage measures time gained. That explains something in the results. The robot doesn't only get more reliable. It also gets faster, because every wasted second carries the label \"negative\".",
+   "seconds": 12.373,
+   "key": "4993d4da018a"
+  },
+  {
+   "text": "Then a threshold. At the start, about thirty percent of the data counts as positive. Later about forty. Corrections by a person always count as positive.",
+   "seconds": 9.984,
+   "key": "f6d8cd61354a"
+  }
+ ],
+ "6": [
+  {
+   "text": "Does this really make the policy better, or does it only sound like it? Use Bayes' rule.",
+   "seconds": 4.821,
+   "key": "c97257018b69"
+  },
+  {
+   "text": "The model learns: the distribution of actions, given \"positive\". That's the old policy, times the probability that this action gets a \"positive\". So actions that are often better than average become more likely. It's a step in the right direction, without ever having calculated a gradient of the reward.",
+   "seconds": 18.368,
+   "key": "956984c22252"
+  },
+  {
+   "text": "An example. In a situation there are two ways to grasp. The policy takes the first in eighty percent of cases. But the second is better more often. Under \"positive\", it's fifty-fifty.",
+   "seconds": 11.755,
+   "key": "2d067caaa8b4"
+  },
+  {
+   "text": "You can turn that up. Take the ratio of the two distributions, and raise it to a power, for example two. Then the good grasp is at eighty percent. In image generation, that's called classifier-free guidance. There, you use it to make the picture match the text more closely. Here, you use it to make the movement better. But only moderately. If you push too hard, you end up at the edge of what's in the data, and the movements become jerky.",
+   "seconds": 24.235,
+   "key": "29256a1128a5"
+  }
+ ],
+ "7": [
+  {
+   "text": "What does that look like for a flow model? There's no division of probabilities. But there's a direction. For each noisy action, the network outputs a velocity: that way to the clean movement.",
+   "seconds": 11.285,
+   "key": "4d7e93ae65b8"
+  },
+  {
+   "text": "During training, the extra word is left out in thirty percent of cases. So one and the same network can do both: with the word, and without it. When it's running, you ask it twice. The difference between the two answers is the direction \"better\". Add it, a bit more strongly than normal.",
+   "seconds": 16.917,
+   "key": "cbe41e8c3b4a"
+  },
+  {
+   "text": "The training loss is the one from the Diffusion Policy film and from pi zero. Mix action and noise, predict the difference, squared error. The only thing that changed is one more line of text in the input.",
+   "seconds": 12.672,
+   "key": "22eb152c2fb6"
+  },
+  {
+   "text": "That's the elegance of it. All the reinforcement learning sits in the data preparation. The training loop of the big model stays as it was.",
+   "seconds": 8.363,
+   "key": "649d637975db"
+  }
+ ],
+ "8": [
+  {
+   "text": "First, the general model is trained in this way on all the demonstrations. Then a task. Let it run, a few hundred attempts, sometimes with corrections by a person. Label successes and failures. Retrain the judge. Compute the advantages. Retrain the policy. Once, twice.",
+   "seconds": 17.771,
+   "key": "a88ed6c2eff1"
+  },
+  {
+   "text": "The numbers: for the hardest laundry and for the espresso, the throughput more than doubles. That's successes per hour. The error rate about halves. More than ninety percent success for all tasks, except for the mixed laundry. The espresso robot ran for thirteen hours in one go.",
+   "seconds": 16.768,
+   "key": "4374535685a3"
+  },
+  {
+   "text": "And one targeted test. There was one t-shirt with a stubborn mistake: the collar on the wrong side. Two rounds with six hundred attempts each, and it was right in ninety-seven percent of cases.",
+   "seconds": 11.563,
+   "key": "60cb7c364f0f"
+  },
+  {
+   "text": "Compare the two ways of learning. The corrections show how to get out of a mess. They don't make it faster, because the person isn't faster. The speed comes from its own experience, with the advantage as the judge.",
+   "seconds": 12.139,
+   "key": "05d1f56b7c8f"
+  }
+ ],
+ "9": [
+  {
+   "text": "It isn't independent yet. People press the button for success or failure. People tidy up. People correct. And the robot hardly explores: it varies what it can already do. It won't invent a completely new way of folding.",
+   "seconds": 14.315,
+   "key": "da942835405f"
+  },
+  {
+   "text": "The judge has a limit, too. It estimates how the previous policy performed, on average, over whole attempts. It doesn't stitch, as I Q L does. If no attempt was ever good in the second half, it doesn't know that it's possible.",
+   "seconds": 13.76,
+   "key": "29b6c2f9ea10"
+  },
+  {
+   "text": "But look at how the series comes together here. The flow model from imitation. The advantage from the foundations. The conditioning from the sequence models. The correcting hand from the last video. Not one of these was new. That they fit together in a model with billions of parameters, that's the step.",
+   "seconds": 17.536,
+   "key": "8b834b447ad3"
+  }
+ ]
+}

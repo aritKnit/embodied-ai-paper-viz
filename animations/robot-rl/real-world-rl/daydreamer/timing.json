@@ -1,0 +1,195 @@
+{
+ "1": [
+  {
+   "text": "A robot dog lies on its back on the floor. Its legs are in the air. It has never moved before. There's no simulator, nobody shows it anything, and nobody helps it up.",
+   "seconds": 10.603,
+   "key": "2e274596107f"
+  },
+  {
+   "text": "An hour later, it's walking.",
+   "seconds": 1.685,
+   "key": "b8eb88dbe575"
+  },
+  {
+   "text": "Compare that with what we've seen. The walking robots in simulation needed a hundred and forty-seven million steps. This one gets twenty steps per second. In an hour, that's seventy-two thousand. Two thousand times fewer.",
+   "seconds": 13.845,
+   "key": "6035eca5348e"
+  },
+  {
+   "text": "So either this robot is incredibly talented. Or it's practising somewhere we can't see.",
+   "seconds": 5.077,
+   "key": "c87952e45a97"
+  }
+ ],
+ "2": [
+  {
+   "text": "What can you learn from one second on the robot? PPO takes a gradient from it, and throws it away. Soft actor-critic keeps it, and looks at it again and again. That's better. But it always asks the same question: how good was this action, that I really took?",
+   "seconds": 15.445,
+   "key": "037eddfe3f53"
+  },
+  {
+   "text": "There's more in there. This second also shows how the world works. When I push this leg down, the body rises. That's true for many other plans as well, not only the one that I happened to try.",
+   "seconds": 11.371,
+   "key": "994b0d539a12"
+  },
+  {
+   "text": "So use the data to learn a model of the world. And then practise in the model. Try a thousand movements there, that you never carried out. You don't need the robot for that, just a graphics card.",
+   "seconds": 11.307,
+   "key": "5a931a1d0678"
+  },
+  {
+   "text": "The idea is old. The danger is just as old. A model is never quite right. And a policy that practises inside it will find exactly the places where it's wrong.",
+   "seconds": 10.368,
+   "key": "30deba53d8b5"
+  }
+ ],
+ "3": [
+  {
+   "text": "What should the model predict? The obvious choice is the next camera image. But that's expensive, and most of it is irrelevant. The pattern on the wallpaper doesn't matter for walking. And if you feed predicted images back in, the errors pile up from step to step.",
+   "seconds": 15.851,
+   "key": "04fa0751d16b"
+  },
+  {
+   "text": "So compress. An encoder turns the sensors into a small state. In this paper, it's a recurrent memory, plus thirty-two little dice with thirty-two faces each. The dynamics network predicts the next state from this state and the action. Not the picture. Only the code.",
+   "seconds": 16.683,
+   "key": "3bf3fac694af"
+  },
+  {
+   "text": "A decoder is there as well, and it has to reconstruct the sensors from the code. That forces the code to contain what matters. But it's only needed for learning. When the robot imagines, nobody draws any pictures.",
+   "seconds": 13.099,
+   "key": "61100e932376"
+  },
+  {
+   "text": "And a reward network says how much reward there is in each state. Now you can run forward: state, action, next state, reward. All in a compact space, for thousands of sequences at the same time.",
+   "seconds": 12.395,
+   "key": "db9b87c71dc0"
+  }
+ ],
+ "4": [
+  {
+   "text": "Now the policy practises. Take a real state from the memory. From there, let the policy act in the model, for fifteen steps. In parallel, from sixteen thousand starting points. That's two hundred and forty thousand imagined steps, for a single update. More than three hours of robot time.",
+   "seconds": 17.557,
+   "key": "95eac1d0d16d"
+  },
+  {
+   "text": "Why only fifteen steps? Because the model gets less exact, the further you go. At twenty steps per second, that's less than a second. How is the robot supposed to learn something long-term from that?",
+   "seconds": 11.883,
+   "key": "8e728456add3"
+  },
+  {
+   "text": "With a critic, as always. It estimates what comes after the fifteen steps. The model covers the near future, and the critic covers the rest. Each does what it does well.",
+   "seconds": 10.069,
+   "key": "4e849ca90205"
+  },
+  {
+   "text": "And one more thing is different now. The model is a network. We can differentiate through it. In the foundations video, we said: you can't differentiate through the floor. But through an imagined floor, you can.",
+   "seconds": 12.267,
+   "key": "1ef8d239ed89"
+  }
+ ],
+ "5": [
+  {
+   "text": "How good is an imagined state? You can trust the critic immediately, after one step. Or sum up all the imagined rewards, and only ask the critic at the end. The first relies on the critic, the second on the model. As with the advantage in the foundations video, we mix the two.",
+   "seconds": 16.917,
+   "key": "a106fdad0974"
+  },
+  {
+   "text": "Do it once. Three steps. Reward zero, zero, one. The critic says for the next states: zero point five, zero point six, zero point eight. Both dials are at zero point nine five.",
+   "seconds": 12.48,
+   "key": "22e65866f8ec"
+  },
+  {
+   "text": "From the back. The last step: one, plus zero point nine five times zero point eight. One point seven six. The middle one: a small part of the critic's zero point six, and a large part of the one point seven six. That gives one point six two. The first: one point four eight.",
+   "seconds": 18.709,
+   "key": "6d90e41e36f1"
+  },
+  {
+   "text": "So the first state is told: you're worth one and a half, although nothing happens there. The critic learns this number. And the policy is changed so that the number grows.",
+   "seconds": 9.173,
+   "key": "a6ca640e5451"
+  }
+ ],
+ "6": [
+  {
+   "text": "On a real robot, there's a problem that doesn't exist in simulation. The world doesn't wait. If the network computes for a second between two steps, the robot falls over.",
+   "seconds": 10.24,
+   "key": "01572dba9497"
+  },
+  {
+   "text": "So they separate acting from learning. One thread lives on the robot. It reads the sensors, updates the state, and asks the policy. Twenty times a second, always on time. The other thread lives on the graphics card. It draws recordings from the memory, and improves the model, the critic and the policy, without a break. From time to time, the first one gets new weights.",
+   "seconds": 21.717,
+   "key": "38ebec9682d8"
+  },
+  {
+   "text": "That has a side effect. In normal papers, there's a setting: how many learning steps per robot step? Here it disappears. The learner simply does as many as it can.",
+   "seconds": 9.963,
+   "key": "e7bfc00f4ac7"
+  },
+  {
+   "text": "This is an architecture that you can copy, whatever the algorithm. We'll see it in the next two papers, too.",
+   "seconds": 6.144,
+   "key": "21275a47608b"
+  }
+ ],
+ "7": [
+  {
+   "text": "Back to the dog. Its reward is built in stages. First: is your back up? Only when that's almost achieved do the hips count, then the shoulders, then the knees. And only at the end, the speed. That way, each stage prepares the next.",
+   "seconds": 14.336,
+   "key": "0d99826b4604"
+  },
+  {
+   "text": "After five minutes, it rolls over, and lands on its feet. After twenty, it stands. After an hour, it walks at the desired speed. The gait isn't beautiful, it's more of a hop. But it's its own.",
+   "seconds": 12.011,
+   "key": "f12066f38971"
+  },
+  {
+   "text": "Then they push it with a pole. At first, it falls. Within ten minutes, it's learned to hold its ground, or to roll and get up quickly. It hasn't been switched over to some other mode. It simply goes on learning.",
+   "seconds": 12.075,
+   "key": "d4bca183be2d"
+  },
+  {
+   "text": "Soft actor-critic, on the same robot, with the same time: it learns to roll over. It doesn't learn to stand up.",
+   "seconds": 6.528,
+   "key": "a4c6fa1a93a7"
+  }
+ ],
+ "8": [
+  {
+   "text": "The same program, with the same settings, on three other robots. One arm sorts balls from one bin into another. Only a camera, and a reward that says: grasped, or dropped. After eight hours, two and a half objects a minute. That's close to a human with a joystick. The comparison methods that learn without a model get stuck: they pick the ball up, and drop it into the same bin again.",
+   "seconds": 22.485,
+   "key": "d7834a4f6ac9"
+  },
+  {
+   "text": "Another arm moves a soft toy. Three point one per minute, as fast as the person. And a small ball-shaped robot finds its way to a point, just from the camera image. There, a model-free method does equally well. The world model isn't always necessary.",
+   "seconds": 16.192,
+   "key": "958bb542cb1c"
+  },
+  {
+   "text": "One observation is nice. In the morning, the sun came up, and the light changed. The performance collapsed. After five hours of continued learning, it was better than before. It's reassuring, because it recovers. And it isn't, because a sunrise was enough.",
+   "seconds": 15.403,
+   "key": "a0ff02bef44b"
+  }
+ ],
+ "9": [
+  {
+   "text": "So what's the catch? The model has to be learned from scratch, for each robot and each task. And if it's wrong, the policy practises nonsense. That's why it's constantly compared with real data.",
+   "seconds": 11.776,
+   "key": "e32420c4622e"
+  },
+  {
+   "text": "And the first hour isn't gentle. The robot throws itself around. For an arm next to people, that isn't acceptable. The authors mention wear, and that somebody had to intervene now and then.",
+   "seconds": 11.499,
+   "key": "60e57969206d"
+  },
+  {
+   "text": "The next two papers go in a different direction. They leave out the model, and let a person help instead. A few demonstrations, and now and then a corrective hand.",
+   "seconds": 9.344,
+   "key": "825a85392122"
+  },
+  {
+   "text": "The thought to keep: experience is expensive, imagination is cheap. As long as you check your imagination against reality, again and again.",
+   "seconds": 8.853,
+   "key": "4f45bb1b7fde"
+  }
+ ]
+}

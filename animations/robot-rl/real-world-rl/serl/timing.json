@@ -1,0 +1,200 @@
+{
+ "1": [
+  {
+   "text": "A robot has to push a connector into a circuit board. The pins fit with a fraction of a millimetre to spare.",
+   "seconds": 6.315,
+   "key": "9df8cdc29132"
+  },
+  {
+   "text": "You try imitation. A person guides the arm a hundred times, and the network copies them. It gets close. But in the last millimetre, it doesn't work. A small error, the pin sits on the edge, and in the demonstrations, nobody was ever in that position. The network doesn't know what to do.",
+   "seconds": 17.6,
+   "key": "e597f789a876"
+  },
+  {
+   "text": "For the last millimetre, you need the robot's own experience. Touch, slip, correct. That's reinforcement learning. And everyone knows: on a real robot, that takes forever.",
+   "seconds": 10.261,
+   "key": "3a94f50d3d91"
+  },
+  {
+   "text": "In this paper, it takes twenty minutes. A hundred successes in a hundred attempts. And the algorithm is almost entirely one that we already know. What's new is that everything around it is done properly.",
+   "seconds": 12.331,
+   "key": "235a4cb18a5a"
+  }
+ ],
+ "2": [
+  {
+   "text": "The core is soft actor-critic. A critic that learns from everything that's stored. A policy that climbs up it, and stays random as long as possible.",
+   "seconds": 9.323,
+   "key": "816064693321"
+  },
+  {
+   "text": "From scratch, it would take ages. So give it a start: twenty demonstrations. But how? You could simply put them in the memory. Then after half an hour, they've drowned among thousands of the robot's own clumsy attempts.",
+   "seconds": 13.483,
+   "key": "c50ec2eee020"
+  },
+  {
+   "text": "The trick is simple. Two memories. Demonstrations in one, own experience in the other. And each batch takes exactly half from each. So the critic sees a success in every single batch, from the first minute on.",
+   "seconds": 12.907,
+   "key": "eed287c916fa"
+  },
+  {
+   "text": "And two more things. Do many learning steps for each step on the robot, because the robot's time is what's expensive. And put a layer normalisation in the critic. Why that? It limits how large its output can get for unfamiliar inputs. That stops the fantasies that we know from offline learning, without explicit pessimism.",
+   "seconds": 19.755,
+   "key": "3f835b390758"
+  }
+ ],
+ "3": [
+  {
+   "text": "On a real robot, no simulator tells you the reward. How does the robot know that the plug is in?",
+   "seconds": 5.803,
+   "key": "46784bc9bc12"
+  },
+  {
+   "text": "You could write a rule. But rules on camera images are fragile. So train a classifier. Show it a few pictures of success, and a few of failure. It outputs a probability. The reward is its logarithm.",
+   "seconds": 12.672,
+   "key": "5cef381058c5"
+  },
+  {
+   "text": "Look at what that means. If it's certain of success, the reward is zero. If it's fifty percent sure, minus zero point seven. If it's one percent sure, minus four point six. So the robot is rewarded for convincing the classifier.",
+   "seconds": 14.656,
+   "key": "130fd1053ced"
+  },
+  {
+   "text": "And it'll do that by any means. It'll find poses that look like success, but aren't. That's an old acquaintance: the optimiser that finds errors. The repair: collect what the policy does, label it as failure, and train the classifier again. Now it has to be convinced honestly.",
+   "seconds": 17.152,
+   "key": "12dbf10a77df"
+  }
+ ],
+ "4": [
+  {
+   "text": "After each attempt, somebody has to put everything back to the start. In simulation that's one line of code. In the lab, it's a student.",
+   "seconds": 8.192,
+   "key": "b0bfbf932dff"
+  },
+  {
+   "text": "For the plug, the robot can do it itself: pull it out, move to a random place, start again. But if it's supposed to move an object from one bin to another, the object is in the wrong bin afterwards.",
+   "seconds": 11.84,
+   "key": "e515da222b03"
+  },
+  {
+   "text": "The answer: learn the way back, too. Two policies, each with its own critic and its own reward. One brings the object over. The other brings it back. The end of one is the beginning of the other. The robot can practise all night, with nobody there.",
+   "seconds": 15.083,
+   "key": "27605ee57645"
+  },
+  {
+   "text": "In the end, you get two skills for the price of one and a bit. The whole thing took an hour and three quarters, for both together.",
+   "seconds": 7.168,
+   "key": "aa81edf3ddee"
+  }
+ ],
+ "5": [
+  {
+   "text": "Now the part that's missing in most papers, and that decides here whether the robot survives.",
+   "seconds": 5.205,
+   "key": "602e81bc1835"
+  },
+  {
+   "text": "The policy says ten times a second where the hand should go. Below it, a controller runs a thousand times a second. It behaves like a spring and a damper between the actual position and the target. That's impedance control. If the hand meets resistance, it yields.",
+   "seconds": 16.448,
+   "key": "864b1753b67f"
+  },
+  {
+   "text": "But look closely. The force is stiffness times distance. If an untrained policy sets the target ten centimetres inside the table, the spring pulls with full force. At a stiffness of a thousand newtons per metre, that's a hundred newtons.",
+   "seconds": 14.656,
+   "key": "2afa4182b167"
+  },
+  {
+   "text": "The obvious remedy would be a soft spring. But then it's imprecise, and the pin doesn't go in. The better remedy: keep the spring stiff, and limit the distance. The target may never be more than, say, one centimetre away from the hand. Then the spring never pulls with more than ten newtons. In free space, that doesn't disturb, because the target simply moves ahead of the hand.",
+   "seconds": 21.611,
+   "key": "93d811e4af0d"
+  }
+ ],
+ "6": [
+  {
+   "text": "And then a question of coordinates, which looks boring and isn't.",
+   "seconds": 3.392,
+   "key": "b6aec785108d"
+  },
+  {
+   "text": "If the robot sees its position in the coordinates of its base, it learns: at forty-three centimetres, press. If you move the board by five centimetres, it's helpless.",
+   "seconds": 9.92,
+   "key": "a61c55cb2627"
+  },
+  {
+   "text": "So start each attempt from a random position, and state everything relative to it. And the action: a small movement, in the coordinate system of the hand itself. Forward is where the fingers point.",
+   "seconds": 12.203,
+   "key": "0d95fb02411e"
+  },
+  {
+   "text": "Then what matters is only the relationship between hand and target, and that's what the wrist cameras show. If the board is moved, it all looks the same to the policy. The symmetry is built into the coordinates, instead of learned from data.",
+   "seconds": 14.379,
+   "key": "7c28429de20e"
+  },
+  {
+   "text": "That's worth remembering. Before you collect more data, ask whether the choice of coordinates can save you half of it.",
+   "seconds": 6.272,
+   "key": "9957def2c0fc"
+  }
+ ],
+ "7": [
+  {
+   "text": "The policy itself is modest. One or two wrist cameras, through a small, pretrained image network. A bit of information about the pose. Then two layers, and out comes a Gaussian over six numbers: three for translation, three for rotation. Squashed, as in soft actor-critic.",
+   "seconds": 17.621,
+   "key": "950b164e2f26"
+  },
+  {
+   "text": "The gradient is the known one. Sample an action with fixed noise, ask the critic, go uphill, and stay random enough.",
+   "seconds": 6.997,
+   "key": "13da3d1cb5a9"
+  },
+  {
+   "text": "Learning and acting run in separate processes, as with the robot dog. The arm keeps its ten hertz, whatever the graphics card is doing.",
+   "seconds": 8.512,
+   "key": "68659238f510"
+  },
+  {
+   "text": "And that's the entire system: learner, reward, reset, controller, coordinates. No single part is spectacular. But leave one out, and the twenty minutes turn into a week, or into a broken gripper.",
+   "seconds": 12.224,
+   "key": "a7d4d8091840"
+  }
+ ],
+ "8": [
+  {
+   "text": "Three tasks. Insert the connector: twenty minutes. Press a cable into a clip: thirty-one minutes. Move an object between bins, there and back: an hour and three quarters. In each case, a hundred out of a hundred.",
+   "seconds": 13.376,
+   "key": "32d72bf56925"
+  },
+  {
+   "text": "How certain is that? If you see a hundred successes in a hundred attempts, then with ninety-five percent confidence, the true rate is above ninety-seven percent. That's good. It isn't \"always\".",
+   "seconds": 11.477,
+   "key": "b4ad2ddd63d6"
+  },
+  {
+   "text": "The imitation, with five times as many demonstrations, manages about a tenth of that for the connector. And the learned policy is faster than the people who showed it: up to three times. Imitation can't do that. Whoever copies never gets faster than the original.",
+   "seconds": 16.277,
+   "key": "05bef4290b26"
+  },
+  {
+   "text": "Another university set up the system from the instructions, with its own part. Set-up under three hours, training nineteen minutes, a hundred out of a hundred. For robotics, that's perhaps the most impressive number in the paper.",
+   "seconds": 13.632,
+   "key": "230adb1d6ba4"
+  }
+ ],
+ "9": [
+  {
+   "text": "These are short tasks. A few seconds, one arm, a clear end. If the task takes a minute and has ten steps, then the reward at the end is far away, and random attempts don't get there.",
+   "seconds": 11.349,
+   "key": "307547400bd8"
+  },
+  {
+   "text": "The demonstrations help at the start, but then the person is out of the picture. If the robot gets stuck in the same mistake, nobody tells it.",
+   "seconds": 8.341,
+   "key": "b777ed31372c"
+  },
+  {
+   "text": "So what if the person stays? Not for the whole time. But to take over for a moment, when it's getting nowhere. That's the next paper, by the same group, and it gets much further with it.",
+   "seconds": 10.219,
+   "key": "7a2f8a8836c1"
+  }
+ ]
+}
