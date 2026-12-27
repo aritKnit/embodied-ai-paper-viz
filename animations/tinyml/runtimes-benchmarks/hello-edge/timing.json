@@ -1,0 +1,205 @@
+{
+ "1": [
+  {
+   "text": "\"Hey\", you say, and a device wakes up. That's so ordinary that you no longer wonder about it. But think about it for a moment. In order to hear the word, it must have been listening all the time. All day. All night.",
+   "seconds": 12.885,
+   "key": "f3f39822a0a7"
+  },
+  {
+   "text": "You can't send everything to the cloud. Because of the battery, because of the connection, and above all, because nobody wants that. So there's a small chip that does nothing but listen. For one word, or for ten.",
+   "seconds": 12.075,
+   "key": "f38784b8ee23"
+  },
+  {
+   "text": "It has perhaps a hundred kilobytes of memory. It's got to decide ten times a second. And for the most part, the right answer is: nothing. That wasn't for me.",
+   "seconds": 9.728,
+   "key": "d03e4044e594"
+  },
+  {
+   "text": "The question sounds simple. Which network do you put on it? In twenty seventeen, there were a dozen proposals. Every one of them had been tested on different data, and with a different size. You couldn't compare them.",
+   "seconds": 12.181,
+   "key": "2b45c443e83b"
+  }
+ ],
+ "2": [
+  {
+   "text": "First, the preparation. One second of sound is sixteen thousand numbers. Too much, and too fidgety.",
+   "seconds": 6.315,
+   "key": "db4d3a35fefa"
+  },
+  {
+   "text": "So cut the second into small pieces, forty milliseconds each. And move on by twenty milliseconds, so that they overlap. How many pieces fit into it? A thousand minus forty, divided by twenty, plus one. Forty-nine.",
+   "seconds": 13.611,
+   "key": "dc2fb42a8f51"
+  },
+  {
+   "text": "For each piece, work out which pitches are in it. And condense that, following the way a human ear hears, into ten numbers. They're called M F C C.",
+   "seconds": 9.493,
+   "key": "6965360a95b0"
+  },
+  {
+   "text": "So a second becomes a small table. Forty-nine by ten. Four hundred and ninety numbers. And a table of numbers is what we've been calling a picture all along. The time runs downwards, the pitch to the right. A word is a pattern in it. From here on, you can use all the tools for images.",
+   "seconds": 17.515,
+   "key": "715532161198"
+  }
+ ],
+ "3": [
+  {
+   "text": "And now the thing for which I like this paper. They don't begin with the network. They begin with the budget.",
+   "seconds": 5.653,
+   "key": "6822977748f3"
+  },
+  {
+   "text": "Three classes of chips. Small: eighty kilobytes, and six million operations per answer. Medium: two hundred, and twenty million. Large: five hundred, and eighty million.",
+   "seconds": 10.837,
+   "key": "ece42dc482ff"
+  },
+  {
+   "text": "Where do these numbers come from? From a simple calculation. A small chip can do so and so many operations a second. The answer has to come ten times a second. So divide. And leave something over for the sound.",
+   "seconds": 12.907,
+   "key": "1a48b4af268c"
+  },
+  {
+   "text": "Then the competition. Every kind of network may present its best version for each class. Not the one from its own paper. The best that they can find within the budget.",
+   "seconds": 9.643,
+   "key": "1b5267503fef"
+  },
+  {
+   "text": "So the question isn't: who's better? It's: who's better, if everybody's allowed to pay the same? That's a completely different question. And in most papers, it isn't even asked.",
+   "seconds": 10.048,
+   "key": "d62ce143ce26"
+  }
+ ],
+ "4": [
+  {
+   "text": "Who's competing? The plain fully connected network. It takes the four hundred and ninety numbers, and links everything with everything. It doesn't know that neighbours belong together.",
+   "seconds": 10.283,
+   "key": "39b23b757118"
+  },
+  {
+   "text": "The convolutional network. It looks for small patterns, no matter when they come. Whether you say the word a little earlier or later doesn't matter to it.",
+   "seconds": 8.512,
+   "key": "72325acbea1c"
+  },
+  {
+   "text": "The recurrent network. It listens from front to back, and has a memory. That suits speech.",
+   "seconds": 5.013,
+   "key": "b8a0b5f45c37"
+  },
+  {
+   "text": "A mixture of the two. First local patterns, then memory.",
+   "seconds": 3.371,
+   "key": "5b08bc781dec"
+  },
+  {
+   "text": "And finally, one that nobody had yet used for this. The depthwise separable convolution, from MobileNet. First look, then mix. It came from image recognition, and had been published a few months before.",
+   "seconds": 12.565,
+   "key": "65e7fe126db6"
+  }
+ ],
+ "5": [
+  {
+   "text": "In the small class. Fully connected: eighty-four point six percent. Convolution: ninety-one point six. Recurrent: about ninety-three. Mixed: ninety-four. The separable one: ninety-four point four. With less than half of the permitted memory.",
+   "seconds": 15.723,
+   "key": "9a935199ca8f"
+  },
+  {
+   "text": "In the large class: the separable one's at ninety-five point four. The best of the others is just under half a point behind.",
+   "seconds": 7.317,
+   "key": "b96d16d9fbdf"
+  },
+  {
+   "text": "Look at the fully connected one. It gets six times more memory, and improves by two points. The kind of network's more important than its size. With convolution, you give it knowledge for free: patterns can be moved. The other one has to learn that for each position, separately. And it doesn't have enough memory for that.",
+   "seconds": 18.645,
+   "key": "961c770b2f74"
+  },
+  {
+   "text": "That's one of the deepest sentences in our field, by the way. If you have little capacity, then you have to build the knowledge in. If you have an infinite amount, you can let it be learned.",
+   "seconds": 10.176,
+   "key": "ea8ef36b36e5"
+  }
+ ],
+ "6": [
+  {
+   "text": "The weights and the intermediate results then get eight bits instead of thirty-two. You know this from the integer quantisation film. And what does it cost in accuracy?",
+   "seconds": 9.579,
+   "key": "2f37a4bb9b46"
+  },
+  {
+   "text": "Nothing. In some cases, it even gets a touch better. The fully connected one goes from eighty-six point seven to eighty-seven point six.",
+   "seconds": 8.704,
+   "key": "56bedf5d7060"
+  },
+  {
+   "text": "How can something become better by being rounded? Rounding is a small disturbance. And a small disturbance can work like regularisation: the network was a little too attached to its training data. Don't rely on it, though. This is a side effect, not a method.",
+   "seconds": 15.787,
+   "key": "4e0d84e7cc6f"
+  },
+  {
+   "text": "And four times less memory means: in the same class, there's room for a network four times as large. So the eight bits aren't just a detail for the end. They're part of the budget right from the beginning.",
+   "seconds": 11.84,
+   "key": "4911ba1670e4"
+  }
+ ],
+ "7": [
+  {
+   "text": "Then they put one of these on a real board. A Cortex M seven. The time for one answer, including the preparation of the sound: about twelve milliseconds. Ten times a second. So the chip works for an eighth of the time. For the rest, it can sleep.",
+   "seconds": 15.317,
+   "key": "74536985213c"
+  },
+  {
+   "text": "The memory: about seventy kilobytes. Sixty-six of them weights, one for the intermediate results, two for the sound.",
+   "seconds": 6.677,
+   "key": "08f57ce5da69"
+  },
+  {
+   "text": "But read closely. What's running there isn't the winner. It's the fully connected network. The simplest one, for which the routines were ready.",
+   "seconds": 8.235,
+   "key": "64e077e73274"
+  },
+  {
+   "text": "That isn't a criticism. It's a typical gap. What's best on paper, and what runs on the board, aren't the same at first. Somebody has to write the fast routines for the winner as well. The authors come from Arm. And the next video's about exactly this toolbox.",
+   "seconds": 15.915,
+   "key": "aa5dbac2b6c4"
+  }
+ ],
+ "8": [
+  {
+   "text": "One more thing that you'll recognise from robotics. The network answers ten times a second. Each time for the last second. So for a single word, it hears it several times over, in different positions.",
+   "seconds": 12.096,
+   "key": "7a2deb1edadd"
+  },
+  {
+   "text": "If you believe each individual answer, the device flickers. \"Yes\", \"nothing\", \"yes\". So the last few answers are averaged. Only when the average's high enough is the light switched on.",
+   "seconds": 11.179,
+   "key": "314e8076aa2c"
+  },
+  {
+   "text": "That's a filter. The longer it is, the calmer, and the slower. You've got exactly the same trade-off with every policy that sees noisy sensor data: reaction time against certainty.",
+   "seconds": 11.392,
+   "key": "3855c631bcdc"
+  },
+  {
+   "text": "And the two kinds of mistake don't cost the same. If it doesn't hear you, you say it again. If it wakes up during the night by itself, you unplug it. So the threshold isn't a question of machine learning. It's a question of what a mistake costs.",
+   "seconds": 13.76,
+   "key": "d1dd0e73ee3e"
+  }
+ ],
+ "9": [
+  {
+   "text": "The numbers have been surpassed. The network's still there. The small separable one is the reference for speech in the MLPerf benchmark for tiny devices to this day.",
+   "seconds": 9.877,
+   "key": "f660907abfd4"
+  },
+  {
+   "text": "But the method's more important. Fix the task. Fix the data. Fix the budget. And then give everybody a fair chance.",
+   "seconds": 7.381,
+   "key": "970cdf2ed8f1"
+  },
+  {
+   "text": "When you compare two networks the next time, for a drone or a gripper, start with the table with three rows. How much memory? How many operations? How often per second? Fill it in before you've opened a single paper. It's astonishing how many candidates have disappeared by then.",
+   "seconds": 16.469,
+   "key": "5651ca5c90b6"
+  }
+ ]
+}

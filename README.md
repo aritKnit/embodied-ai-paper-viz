@@ -11,6 +11,10 @@ research-notebook style.
 - **Animations:** `animations/<domain>/<cluster>/<paper-id>/`, with `film.py` (full narrated film) or `scene.py` (short silent scene)
 - **Machine-readable export:** `charter/charter.json`
 
+**Status:** all 80 papers have a script and a narrated film. Viewing order is the `No.` column in
+[`CHARTER.md`](CHARTER.md): R01 to R22 (robot RL), E01 to E37 (embodied AI), T01 to T21 (TinyML).
+Rendered films are in `videos/`; `make film PAPER=<id> QUALITY=h` renders one again.
+
 ## Layout
 
 ```

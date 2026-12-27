@@ -1,0 +1,210 @@
+{
+ "1": [
+  {
+   "text": "A neural network is multiplication and addition. Again and again. So write a loop: fetch a weight. Fetch an input. Multiply. Add. Next one.",
+   "seconds": 9.408,
+   "key": "eb3812797f74"
+  },
+  {
+   "text": "Look at what the chip does there. Fetching. Fetching. One single multiplication. Then: move the pointer, move the other pointer, increase the counter, check whether we've finished, jump back.",
+   "seconds": 11.712,
+   "key": "26abb999781f"
+  },
+  {
+   "text": "Of eight steps, one is the one that we want. The rest is administration. And that's how it is if you write convolutions simply, in three lines of C.",
+   "seconds": 9.237,
+   "key": "7365d8d3336c"
+  },
+  {
+   "text": "This paper doesn't change the network. Not a single weight, not a single layer. It only writes down the same calculation differently. In the end, it's four and a half times faster. And uses almost five times less energy.",
+   "seconds": 13.653,
+   "key": "68a8398e9a5f"
+  }
+ ],
+ "2": [
+  {
+   "text": "The processor has an instruction with a wonderful name. S M L A D. It takes two registers with thirty-two bits each. And regards each as two numbers of sixteen. It multiplies the upper two, multiplies the lower two, and adds both to a sum. In one single step.",
+   "seconds": 17.344,
+   "key": "477d5cf81822"
+  },
+  {
+   "text": "So two multiplications at once. The name for it is SIMD: one instruction, several data.",
+   "seconds": 5.717,
+   "key": "d390f67799c0"
+  },
+  {
+   "text": "But our numbers have eight bits. For them, there's no such instruction on this chip. So they have to be widened first, from eight to sixteen. There's an instruction for that as well, which takes four small numbers, and turns two of them into two large ones.",
+   "seconds": 14.464,
+   "key": "b182b68f0808"
+  },
+  {
+   "text": "An example. Two weights: three and minus two. Two inputs: ten and four. The instruction delivers thirty minus eight. Twenty-two. One step.",
+   "seconds": 9.045,
+   "key": "fd23d4a3e2c5"
+  },
+  {
+   "text": "Now the game is: how do we get the numbers into the registers in such a way that this instruction always has something to do?",
+   "seconds": 6.869,
+   "key": "257d168cf030"
+  }
+ ],
+ "3": [
+  {
+   "text": "The next waste: fetching. A processor like this has sixteen registers. That's its entire desk. Everything else is in the drawer, and opening the drawer costs time.",
+   "seconds": 9.92,
+   "key": "ebe54ab9d6d0"
+  },
+  {
+   "text": "If you calculate one output after the other, you fetch each input again for each output. A thousand times the same drawer.",
+   "seconds": 7.424,
+   "key": "00cf77a33e93"
+  },
+  {
+   "text": "So calculate four outputs at once. Two rows of weights, two columns of inputs. Two by two. Each fetched number's used twice, before it leaves the desk.",
+   "seconds": 9.621,
+   "key": "738b2d213b73"
+  },
+  {
+   "text": "Why not four by four? Then everything would be used four times. But count: the inputs, the weights, four or even sixteen running sums, the pointers, the counter. The desk's full. Two by two is what fits.",
+   "seconds": 12.864,
+   "key": "25cf781d0d00"
+  },
+  {
+   "text": "That's a small example of a big thought. The best algorithm depends on the size of your desk.",
+   "seconds": 5.376,
+   "key": "c7643bd8f7e4"
+  }
+ ],
+ "4": [
+  {
+   "text": "A convolution slides over a picture. The numbers that it needs are scattered in memory: three from this row, three from the next, three from the one after that. A matrix multiplication would like them neatly in a row.",
+   "seconds": 12.907,
+   "key": "a9ffbec56244"
+  },
+  {
+   "text": "There's an old trick for that. Copy each window into a column. Then the whole convolution's one large matrix multiplication. It's called im2col.",
+   "seconds": 9.621,
+   "key": "92d2d5c923f1"
+  },
+  {
+   "text": "The snag: neighbouring windows overlap. With three by three, each pixel gets copied up to nine times. The picture becomes nine times as large. On a chip where every kilobyte counts, that's madness.",
+   "seconds": 12.757,
+   "key": "49814ed6f326"
+  },
+  {
+   "text": "So do it in part. Only ever prepare two windows. Calculate with those. Then overwrite them with the next two. Because the calculating core only needs two columns at a time anyway.",
+   "seconds": 11.477,
+   "key": "2212e8ed579d"
+  },
+  {
+   "text": "For the test network, it makes the difference between a hundred and thirty-three and three hundred and thirty-two kilobytes. And at the same speed.",
+   "seconds": 7.808,
+   "key": "28c50c0c872d"
+  }
+ ],
+ "5": [
+  {
+   "text": "A picture has height, width, and channels. The memory's only a long row. So who's next to whom?",
+   "seconds": 5.632,
+   "key": "93011eae19a1"
+  },
+  {
+   "text": "On graphics cards, it's usual to store channel by channel. First the entire red picture, then the green one. Here, they compare the two, and take the other order. For each pixel, all the channels next to each other.",
+   "seconds": 13.205,
+   "key": "2231fbfc450d"
+  },
+  {
+   "text": "The calculation takes the same time in both cases. But the preparing of the columns becomes much faster. Because a window consists of short strips that belong together, and those can be copied as a whole block. The more channels, the better.",
+   "seconds": 14.485,
+   "key": "2f0157922980"
+  },
+  {
+   "text": "And for one-by-one convolutions, it's ideal: a pixel with all its channels already is a finished column. You remember: in MobileNet, that's ninety-five percent of the work.",
+   "seconds": 10.837,
+   "key": "73cf907f5648"
+  }
+ ],
+ "6": [
+  {
+   "text": "My favourite detail. ReLU: if the number's negative, make it zero. An \"if\" for each number. And a processor hates \"ifs\", because it never knows how to go on.",
+   "seconds": 9.813,
+   "key": "960ccd65c2c0"
+  },
+  {
+   "text": "Now look at how a negative number's stored. Eight bits, and the first one says: minus. So take this one bit. If it's one, make a mask of eight zeros from it. If it's zero, eight ones. Then AND it with the number. Negative numbers disappear, positive ones stay.",
+   "seconds": 16.619,
+   "key": "8208bacfebaa"
+  },
+  {
+   "text": "And as you're working with a thirty-two-bit register anyway, you do it with four numbers at once. No \"if\" anywhere. Just a few bit operations.",
+   "seconds": 8.512,
+   "key": "69446767742c"
+  },
+  {
+   "text": "That's about four times faster than the loop. And it's nice to look at, because it shows: a nonlinearity isn't something mystical. Here, it's a mask.",
+   "seconds": 8.939,
+   "key": "a1620ed20448"
+  }
+ ],
+ "7": [
+  {
+   "text": "A small network for tiny colour pictures, with ten classes. Before: four hundred and fifty-six milliseconds. After: ninety-nine. Ten pictures a second instead of two.",
+   "seconds": 11.072,
+   "key": "abcb82aa9458"
+  },
+  {
+   "text": "And look at where the time is. Ninety-seven percent in the convolutions. Pooling and ReLU practically don't show up any more. So if you want to go on optimising, you know where.",
+   "seconds": 10.709,
+   "key": "988d28f9a550"
+  },
+  {
+   "text": "Let's calculate how good that is. A hundred and twenty-four million multiplications a second, with an additional addition each. The chip has two hundred and sixteen million clock ticks. So there's a bit more than half a multiplication per tick. The instruction could do two.",
+   "seconds": 16.213,
+   "key": "50cd72651327"
+  },
+  {
+   "text": "So where's the rest? In the fetching, widening, storing, scaling. We've pushed the administration back. It hasn't gone.",
+   "seconds": 7.147,
+   "key": "35c0e18da62b"
+  }
+ ],
+ "8": [
+  {
+   "text": "Now you understand the riddle from the MicroNets video. A layer with a hundred and thirty-eight channels was slower than one with a hundred and forty. The kernels take channels in pairs, or fours. If there's something left over, a slow extra loop has to do the rest.",
+   "seconds": 16.085,
+   "key": "cd4de8b11417"
+  },
+  {
+   "text": "And you understand why depthwise convolutions are slower per operation. A pixel with all its channels lies next to each other. But depthwise wants a single channel, over several pixels. So exactly the scattered crumbs again.",
+   "seconds": 14.165,
+   "key": "2b9e5c0c4b38"
+  },
+  {
+   "text": "So if you design a network for such a chip, a few rules of thumb. Channel counts divisible by four. A lot of one-by-one. ReLU instead of anything fancy. And only ever judge the speed on the chip itself.",
+   "seconds": 13.461,
+   "key": "85728d453ab8"
+  },
+  {
+   "text": "The kernel and the network are two halves of the same thing. MCUNet later took that literally, and had both designed together.",
+   "seconds": 7.253,
+   "key": "364375fda211"
+  }
+ ],
+ "9": [
+  {
+   "text": "There's no new idea about intelligence in this paper. No one will put it on a poster. But four and a half times faster means: a drone that sees ten pictures a second instead of two. The difference between flying and falling.",
+   "seconds": 13.717,
+   "key": "a267633e09de"
+  },
+  {
+   "text": "Nearly every robot has such a layer, that nobody talks about. Somebody's counted registers there, so that you can write \"conv2d\" at the top.",
+   "seconds": 8.853,
+   "key": "814686cd601d"
+  },
+  {
+   "text": "The next paper builds the storey above. If you've got fast kernels for one chip, how do you get one and the same model onto a hundred different chips?",
+   "seconds": 8.555,
+   "key": "6ede46d51423"
+  }
+ ]
+}

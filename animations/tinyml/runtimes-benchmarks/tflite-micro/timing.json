@@ -1,0 +1,200 @@
+{
+ "1": [
+  {
+   "text": "On your laptop, there's an operating system. If a programme needs memory, it asks for it. If it wants to read a file, it opens it. If something's missing, it loads a library.",
+   "seconds": 10.816,
+   "key": "ac301eb86ca0"
+  },
+  {
+   "text": "On a microcontroller, there's nothing. No files. No operating system, often. If a programme asks for memory in the middle of its work, and there isn't any, then nobody gives an error message. The heart monitor simply stops.",
+   "seconds": 13.909,
+   "key": "4587510297c6"
+  },
+  {
+   "text": "And every manufacturer builds things differently. This chip has a special calculator, that one has two memories, a third one a completely different instruction set. There are thousands of types.",
+   "seconds": 11.52,
+   "key": "7aecb99f0779"
+  },
+  {
+   "text": "Now somebody has trained a model. It's supposed to run on all of them. Do you want to write a programme by hand for each one? In twenty nineteen, that's more or less what people did.",
+   "seconds": 10.24,
+   "key": "1cb1c87df33f"
+  }
+ ],
+ "2": [
+  {
+   "text": "There are two ways. You can translate the model. A tool generates a finished C programme from it, tailor-made. It's fast. But if you change the model, you have to generate anew, compile anew, test anew, and install all of it.",
+   "seconds": 13.632,
+   "key": "36060c363332"
+  },
+  {
+   "text": "Or you can have the model read. There's one small, fixed programme on the device, an interpreter. The model's just a file with a list: first do this, then that. If you change the model, you only swap the file.",
+   "seconds": 12.459,
+   "key": "fa28dff3ac19"
+  },
+  {
+   "text": "Interpreters have a bad reputation. They're supposed to be slow. Think of Python: for each small addition, it has to look up what's to be done.",
+   "seconds": 8.427,
+   "key": "f95a895a54b1"
+  },
+  {
+   "text": "But here, the individual steps are huge. \"Do this convolution.\" That's a million multiplications. Whether you spend another hundred steps before that looking up what to do makes no difference.",
+   "seconds": 11.179,
+   "key": "c1a48d82cbbc"
+  },
+  {
+   "text": "So they choose the interpreter. That's the central decision in the paper. And it can be checked with a number.",
+   "seconds": 5.845,
+   "key": "1fec52b5358d"
+  }
+ ],
+ "3": [
+  {
+   "text": "They measure it. Recognising a person in a picture, nineteen million clock ticks. The administration: less than zero point one percent.",
+   "seconds": 8.747,
+   "key": "c651349f83f9"
+  },
+  {
+   "text": "And a tiny model that listens for a single word. Only forty-five thousand ticks. There, the administration's three to four percent. You notice: the smaller the model, the more the look-up counts.",
+   "seconds": 11.904,
+   "key": "7a0e90dff7d9"
+  },
+  {
+   "text": "Remember the formula as a rule. The overhead's a fixed amount per step. If the steps are large, it disappears. If the steps are small, it eats you up. That's true for interpreters. For function calls, for meetings, for messages between two computers in a robot, too.",
+   "seconds": 16.384,
+   "key": "8819fe5c2811"
+  }
+ ],
+ "4": [
+  {
+   "text": "The large TensorFlow has over fourteen hundred kinds of operation. The version for phones, around a hundred and thirty. A single model perhaps needs five.",
+   "seconds": 9.557,
+   "key": "1ba2a055c85d"
+  },
+  {
+   "text": "If you packed all of them in, the flash would be full before the model gets there. But the interpreter doesn't know in advance what'll be in the file.",
+   "seconds": 7.872,
+   "key": "d6378f25808d"
+  },
+  {
+   "text": "The solution's a list. You, as the developer, write down: my device can do convolution, depthwise, average, softmax. Only these are linked in. They call it the operator resolver. If the model asks for something that isn't on the list, there's an error right at the start, not in the middle.",
+   "seconds": 17.557,
+   "key": "a2f244a254c7"
+  },
+  {
+   "text": "And this list's also the door for the chip manufacturers. In the place of the ordinary convolution, enter the fast one, from CMSIS, for example. The model doesn't notice. The rest of the programme doesn't either.",
+   "seconds": 12.843,
+   "key": "caa42c967a01"
+  }
+ ],
+ "5": [
+  {
+   "text": "Now the heart of it. Memory. The rule's strict: after the start, nobody asks for memory any more. Everything has to be settled beforehand.",
+   "seconds": 8.661,
+   "key": "682fd67c2b6e"
+  },
+  {
+   "text": "You give the interpreter one block. An arena. A hundred kilobytes, for example. It has to make do with that.",
+   "seconds": 6.293,
+   "key": "353b9c45cc76"
+  },
+  {
+   "text": "In it, there are two kinds of things. Some have to live as long as the programme does: tables, settings. Others only live for a short time: the intermediate results of a layer.",
+   "seconds": 10.837,
+   "key": "e05b3bd89510"
+  },
+  {
+   "text": "So they let two piles grow towards each other. The short-lived things from the left, the long-lived things from the right. In the middle, there's the free space. If they collide, the memory's too small. And you get to know that right at the start. Not after three weeks, in the field.",
+   "seconds": 15.851,
+   "key": "b4f6a5b0a86b"
+  },
+  {
+   "text": "That's worth more than it sounds. A programme that never asks for memory can't run out of it either.",
+   "seconds": 5.568,
+   "key": "b9b74113a9a5"
+  }
+ ],
+ "6": [
+  {
+   "text": "And for the short-lived ones, there's a riddle. Each intermediate result has a size and a lifetime. From the step in which it's created, to the last one in which it's needed. Two that don't live at the same time may use the same place.",
+   "seconds": 13.781,
+   "key": "b865a32b0c71"
+  },
+  {
+   "text": "Draw it as a rectangle. The width is the lifetime, the height the size. Now push the rectangles together so that nothing overlaps, and the pile stays as low as possible. That's Tetris.",
+   "seconds": 11.84,
+   "key": "a98ab61836a4"
+  },
+  {
+   "text": "The best solution's hard to find. So take a rule of thumb. Sort them by size. The largest first. Put each into the lowest gap that it fits into.",
+   "seconds": 9.067,
+   "key": "1040844bee54"
+  },
+  {
+   "text": "An example. Four results: fifty, forty, thirty and twenty kilobytes. One after the other, that'd be a hundred and forty. But the fifty only overlaps with the forty, and the forty with the thirty. So the thirty can go to where the fifty was before. And the twenty finds a place, too. In the end: ninety.",
+   "seconds": 18.304,
+   "key": "3a1bcaca58a6"
+  }
+ ],
+ "7": [
+  {
+   "text": "The interpreter itself: under two kilobytes of memory. The person model needs eighty-two in total. The word model: just under thirteen.",
+   "seconds": 8.384,
+   "key": "77af3f967e74"
+  },
+  {
+   "text": "And the speed? They take the simple kernels first, then the optimised ones. On an Arm chip, four times faster. On a signal processor for sound, almost eight times. The same model, the same file. Only a different tool in the box.",
+   "seconds": 14.357,
+   "key": "b8b6938eba6c"
+  },
+  {
+   "text": "That's the proof that the design works. A chip manufacturer can put all of their skill into a single operation. And every model in the world benefits from it, without anyone having to know.",
+   "seconds": 11.093,
+   "key": "2d7f5e8bbbdd"
+  }
+ ],
+ "8": [
+  {
+   "text": "No tool can do everything. The shapes have to be fixed in advance. A sentence of variable length? Not intended. Because otherwise, you couldn't plan the memory.",
+   "seconds": 9.493,
+   "key": "54d395b8161d"
+  },
+  {
+   "text": "A call blocks. While the network's calculating, that thread does nothing else. For a robot, that's a real question. If the picture takes two hundred milliseconds, and the motors want to be controlled every millisecond, then the control has to be able to interrupt. So put it into an interrupt, or onto a second core. Never into the same loop behind the network.",
+   "seconds": 21.056,
+   "key": "d18170d69403"
+  },
+  {
+   "text": "And the interpreter works through one step after the other, in the given order. Tricks such as patches, from MCUNet version two, don't fit in without further work. That's why the M I T group built its own engine, with generated code, and gained speed with it. The old argument, reading or translating, isn't over.",
+   "seconds": 19.243,
+   "key": "f8cedf8599b8"
+  }
+ ],
+ "9": [
+  {
+   "text": "Let me put the three ideas together. Because you can use them without ever touching this software.",
+   "seconds": 5.056,
+   "key": "d3e8c2cac7ea"
+  },
+  {
+   "text": "Separate what changes from what stays. The model's data, the reader's code. Then you can improve one without breaking the other.",
+   "seconds": 7.381,
+   "key": "e17af2a1c592"
+  },
+  {
+   "text": "Make the overhead countable. A fixed amount per step. And then make sure that the steps are large.",
+   "seconds": 5.44,
+   "key": "f5e8ae265e63"
+  },
+  {
+   "text": "And settle at the start what you can settle at the start. A robot that says in the first second \"I don't have enough memory\" is a good robot. One that says it on the stairs isn't.",
+   "seconds": 10.389,
+   "key": "c851b66dd6d8"
+  },
+  {
+   "text": "There's only one question left now. If everyone claims to be the fastest: who's right?",
+   "seconds": 4.971,
+   "key": "96b804dab653"
+  }
+ ]
+}

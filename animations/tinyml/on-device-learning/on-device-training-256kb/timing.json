@@ -1,0 +1,215 @@
+{
+ "1": [
+  {
+   "text": "Take a small network that recognises whether a person's in the picture. Answering: fits on the chip. Now have it learn, with the usual tool, PyTorch. Three hundred and three megabytes.",
+   "seconds": 11.541,
+   "key": "e71f4ef23e1d"
+  },
+  {
+   "text": "The chip has a quarter of one megabyte. We're more than a thousand times too large.",
+   "seconds": 4.587,
+   "key": "7fccec90bad2"
+  },
+  {
+   "text": "TinyTL has shown us the direction: watch out for the notes. That brings us a factor of ten. We need a hundred more.",
+   "seconds": 7.381,
+   "key": "d3594429d752"
+  },
+  {
+   "text": "There isn't a single trick that gives you this factor. In this paper, there are three, and they come from three different fields. One from numerics: how do you learn with whole numbers? One from optimisation: what's even worth learning? And one from compiler construction: who's wasting memory here?",
+   "seconds": 17.344,
+   "key": "83562bf4116a"
+  }
+ ],
+ "2": [
+  {
+   "text": "On the chip, the weights are whole numbers, with eight bits. So we have to learn with those. The gradient's calculated, and the whole numbers are moved.",
+   "seconds": 8.107,
+   "key": "9bdd539d135a"
+  },
+  {
+   "text": "They try it. With decimals: seventy-three percent, averaged over several tasks. With whole numbers: sixty-five. Eight points gone.",
+   "seconds": 8.277,
+   "key": "8e1cd503d69d"
+  },
+  {
+   "text": "You might say: well, coarse numbers. But that isn't it. Something else is wrong. Look at how large the step is, compared with the weight. With decimals, there's a certain ratio. With whole numbers, this ratio's completely different, by orders of magnitude.",
+   "seconds": 15.104,
+   "key": "b2033c79aa81"
+  },
+  {
+   "text": "Every weight wants to be moved by a sensible fraction of its size. But here, some don't move at all, and others jump.",
+   "seconds": 6.912,
+   "key": "23e607468442"
+  }
+ ],
+ "3": [
+  {
+   "text": "Why? Remember the ruler. The real weight equals the scale, times the whole number. An example. Real weight: zero point five. Scale: zero point zero one. Then the whole number is fifty.",
+   "seconds": 12.203,
+   "key": "ba2ed0c5f42c"
+  },
+  {
+   "text": "Now the gradient. If I raise the whole number by one, the real weight only rises by a hundredth. So the gradient for the whole number is a hundred times smaller than that for the real weight.",
+   "seconds": 11.392,
+   "key": "1bd030d0487d"
+  },
+  {
+   "text": "So: the weight became a hundred times larger. The gradient a hundred times smaller. Together, the ratio's off by ten thousand. One over scale, squared.",
+   "seconds": 10.027,
+   "key": "35121e9779fa"
+  },
+  {
+   "text": "And every layer has its own scale. So every layer's off by a different amount. There's no single learning rate that'd suit them all.",
+   "seconds": 7.147,
+   "key": "9a6ed868f9bc"
+  }
+ ],
+ "4": [
+  {
+   "text": "If you know the mistake that precisely, the repair's simple. Multiply the gradient by one over the scale squared. Done.",
+   "seconds": 7.061,
+   "key": "22450dc1622b"
+  },
+  {
+   "text": "They call it quantisation-aware scaling. It has no knob to turn. The scale's known, it's already in the network.",
+   "seconds": 6.549,
+   "key": "e48590337bf7"
+  },
+  {
+   "text": "And the result: seventy-three and a half percent. The same as with decimals. The eight points are back.",
+   "seconds": 5.845,
+   "key": "14ceba5f3fa2"
+  },
+  {
+   "text": "There would've been other ways. An optimiser like Adam keeps track of a suitable step size for each weight. That almost works as well: seventy-two. But it has to remember two extra numbers for each one. Three times the memory. Here, the scale does the same job for free.",
+   "seconds": 16.96,
+   "key": "813f8d282411"
+  },
+  {
+   "text": "I like this one a lot. A problem that looked like \"too few bits\" was in reality a problem of units. As if somebody had mixed up metres and centimetres.",
+   "seconds": 9.451,
+   "key": "d58a627142d0"
+  }
+ ],
+ "5": [
+  {
+   "text": "Now the notes. Everything can't be learned, the memory isn't enough. TinyTL said: only the biases, plus side roads. Here, they go through the network more thoroughly.",
+   "seconds": 10.368,
+   "key": "af3f662a37a0"
+  },
+  {
+   "text": "For each layer, they measure: what does it bring if I only learn this one, in addition to the last layer? How many points of accuracy? And what does it cost in memory? That gives a price list. This one brings a lot for little. That one brings almost nothing.",
+   "seconds": 14.336,
+   "key": "b9fee934cf26"
+  },
+  {
+   "text": "And weights don't have to be learned as a whole. You can take a quarter of the channels. An eighth. Half.",
+   "seconds": 5.461,
+   "key": "ec16503d3780"
+  },
+  {
+   "text": "Then they have to choose. Which selection brings the most points, without exceeding the budget? That's the knapsack problem. You have a rucksack, and things with a value and a weight. An evolutionary search finds a good filling, on a large computer, once, in advance. The chip only gets the finished packing list.",
+   "seconds": 18.048,
+   "key": "aa6a677a50eb"
+  }
+ ],
+ "6": [
+  {
+   "text": "And the third field. In PyTorch, the backward pass is planned while it's running. For that, there has to be a whole machinery on the device, with libraries, and Python. On a chip without an operating system, that's impossible.",
+   "seconds": 13.525,
+   "key": "2b63c350a10a"
+  },
+  {
+   "text": "So they move the planning forward. Everything's worked out on the big computer: the forward pass, the backward pass, the update. Then you've got a complete list of operations, a graph. And you can look at it at your leisure.",
+   "seconds": 12.608,
+   "key": "91481a801cad"
+  },
+  {
+   "text": "First, throw away. Layers that aren't learned don't need a gradient. And everything that was only calculated for those can go too. Then rearrange. If a layer's gradient's ready, use it immediately, and throw it away. Don't first collect all of them, and update at the end.",
+   "seconds": 16.363,
+   "key": "5aae3ef620d0"
+  },
+  {
+   "text": "Both together reduce the peak by a factor of twenty. And the network still calculates the same thing.",
+   "seconds": 5.76,
+   "key": "cf6a47e4cf9a"
+  }
+ ],
+ "7": [
+  {
+   "text": "Then the test on a real chip. Three hundred and twenty kilobytes of memory, one megabyte of flash. One picture after the other, batch size one.",
+   "seconds": 9.109,
+   "key": "07d4e18dff4b"
+  },
+  {
+   "text": "They call up the camera, show it a person, press a button: \"person\". An empty room: \"no person\". A step of learning each time.",
+   "seconds": 7.424,
+   "key": "a7e98c42e7fd"
+  },
+  {
+   "text": "The accuracy: eighty-nine percent on the standard task. The version from the cloud, with everything that goes with it, came to eighty-eight point seven.",
+   "seconds": 8.96,
+   "key": "e5448f7e9423"
+  },
+  {
+   "text": "And the memory: from three hundred and three megabytes to about a hundred and fifty kilobytes. Two thousand times less. Compared to a simple conversion with standard routines, it's over twenty times faster as well.",
+   "seconds": 12.885,
+   "key": "c71ef602cae8"
+  },
+  {
+   "text": "Two thousand times. Not through one brilliant thought, but through three decent ones, that don't get in each other's way.",
+   "seconds": 6.656,
+   "key": "578177993b74"
+  }
+ ],
+ "8": [
+  {
+   "text": "What does that mean for a robot? You know the adaptation from the R M A video. There, the policy was frozen, and a second network guessed what the ground was like. That was necessary, because you couldn't learn on the robot.",
+   "seconds": 13.291,
+   "key": "f3b1ce7c46a3"
+  },
+  {
+   "text": "Now you could. In principle. But let's take a look at what's missing.",
+   "seconds": 3.755,
+   "key": "0b21bf3d027b"
+  },
+  {
+   "text": "Here, there was a label with each picture. A button was pressed. A robot doesn't have that. It has a reward, perhaps, and it's delayed. With one example at a time, the gradient's very noisy. And if you learn from your own experience, you can also learn something bad. Then you've got a policy that gets worse in the field, and nobody notices.",
+   "seconds": 19.904,
+   "key": "b75eac90eae3"
+  },
+  {
+   "text": "So for a start, something more modest: learn what gives you a label for free. Predict the next sensor value. Adjust the model of the motors. The truth comes one moment later, by itself.",
+   "seconds": 11.477,
+   "key": "2fe08c2df72b"
+  }
+ ],
+ "9": [
+  {
+   "text": "Let's hold on to the recipe, rather than to the number.",
+   "seconds": 2.901,
+   "key": "10a361d4a2f6"
+  },
+  {
+   "text": "First: check your units. If something doesn't learn, look at the ratio of the step to the weight, layer by layer. That helps far beyond small chips.",
+   "seconds": 8.491,
+   "key": "c5843bf38f3e"
+  },
+  {
+   "text": "Second: not everything's equally important. Measure what a part contributes, and what it costs. Then pack your rucksack.",
+   "seconds": 6.805,
+   "key": "3a71f3cecc57"
+  },
+  {
+   "text": "Third: plan before you run. Anything that you know in advance doesn't have to be found out on the device.",
+   "seconds": 5.76,
+   "key": "9940bc4a9640"
+  },
+  {
+   "text": "And now, we've seen networks for small chips, and learning on small chips. The next cluster is about the unspectacular part, without which all this would stay on paper. Who actually multiplies the numbers? And how do you measure honestly, who does it best?",
+   "seconds": 14.827,
+   "key": "2e7213b64426"
+  }
+ ]
+}

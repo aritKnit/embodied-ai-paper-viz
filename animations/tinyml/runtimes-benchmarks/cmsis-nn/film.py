@@ -213,7 +213,7 @@ class S09(F):
 
     def construct(self):
         with self.beat(0):
-            self.show(drone((4.3, 1.9), .9))
+            self.show(drone((4.3, 1.9)))
             self.cue("ten pictures a second", FadeIn(tx("2 pictures a second: falling", 30, RED, (4.3, .5)), tx("10 pictures a second: flying", 30, GREEN, (4.3, -.1))))
         N = ["policy", "network", "runtime", "kernel", "chip"]
         fl = [VGroup(Rectangle(width=4.6, height=.95, color=DIM, stroke_width=4, fill_color=YELLOW if n == "kernel" else "#161b22", fill_opacity=.3 if n == "kernel" else 1).move_to([-3.2, 2.2 - 1.0 * i, 0]), tx(n, 34, YELLOW if n == "kernel" else INK, (-3.2, 2.2 - 1.0 * i))) for i, n in enumerate(N)]

@@ -1,0 +1,220 @@
+{
+ "1": [
+  {
+   "text": "There's a drone that weighs as much as a letter. Twenty-seven grams. Ten centimetres across. You can let it fly through your living room, and if it bumps into you, you laugh.",
+   "seconds": 10.176,
+   "key": "3447e8159155"
+  },
+  {
+   "text": "Its motors need seven watts. That leaves perhaps five percent for everything else. A quarter of a watt. For the control, for the radio, and, if possible, for thinking.",
+   "seconds": 10.304,
+   "key": "17b4515ebb43"
+  },
+  {
+   "text": "The usual solution: don't think. Send the camera picture to a laptop, by radio. It calculates, and sends back \"left\". That works, as long as the laptop's nearby, and the radio connection isn't disturbed.",
+   "seconds": 13.056,
+   "key": "f99536ad40fd"
+  },
+  {
+   "text": "The dream's a different one. A thing the size of a dragonfly, that finds its way by itself. No radio. No external computer. In twenty eighteen, somebody did that, with a real deep network. For a few dozen milliwatts.",
+   "seconds": 13.973,
+   "key": "c7ff377038af"
+  }
+ ],
+ "2": [
+  {
+   "text": "What does the network have to know? Not much. There's no map, no goal, no 3D model. Two questions.",
+   "seconds": 6.123,
+   "key": "3efd44954b58"
+  },
+  {
+   "text": "One: how should I steer? A number between left and right. Two: am I about to bump into something? A probability between zero and one.",
+   "seconds": 8.277,
+   "key": "56d995f42189"
+  },
+  {
+   "text": "That's the network DroNet, from another group in Zürich. A small ResNet, with two outputs. It learned from the wrong vehicles, by the way. Steering from cars: the camera sees the road, the label's the steering angle. And collisions from a bicycle, that somebody rode up to obstacles again and again.",
+   "seconds": 18.069,
+   "key": "80096a932965"
+  },
+  {
+   "text": "No drone ever flew for this data. That's the charm. A street is a street, and \"something large is getting closer\" looks similar from a car, a bicycle, and a drone.",
+   "seconds": 9.813,
+   "key": "e85aaa073529"
+  }
+ ],
+ "3": [
+  {
+   "text": "Now, from the two numbers, a flight has to come about. That's the policy, and here, it's written by hand.",
+   "seconds": 5.824,
+   "key": "90036af51c5c"
+  },
+  {
+   "text": "Speed: the more likely a collision, the slower. At probability zero: full speed. Above a threshold, zero point seven, stand still.",
+   "seconds": 8.341,
+   "key": "b39c8e69865d"
+  },
+  {
+   "text": "Direction: the steering angle becomes a rotation about the vertical axis.",
+   "seconds": 4.48,
+   "key": "78bd7f99f6bf"
+  },
+  {
+   "text": "And because individual pictures sometimes make nonsense, both numbers are smoothed. New value equals thirty percent of the old one, plus seventy percent of the new measurement.",
+   "seconds": 10.261,
+   "key": "ac552e1970e2"
+  },
+  {
+   "text": "Let's do that. The road was clear, the probability's zero. Then a wall appears. The network says: one. After the first picture, the smoothed value's at zero point seven. Just not above the threshold. After the second one: zero point nine one. Stop.",
+   "seconds": 15.915,
+   "key": "d2db0ee7b803"
+  },
+  {
+   "text": "So the filter costs us one picture. In return, a single false alarm no longer stops the drone. It's the same trade as with the keyword from Hello Edge. Calm against speed.",
+   "seconds": 11.413,
+   "key": "8ec36cb6b07b"
+  }
+ ],
+ "4": [
+  {
+   "text": "And now the question that links everything. If you've got little power, then the network's slow. How slow may it be?",
+   "seconds": 6.4,
+   "key": "13469c212a46"
+  },
+  {
+   "text": "Calculate. The drone flies at four metres a second. At six pictures a second, it covers sixty-seven centimetres between two of them. At eighteen: twenty-two.",
+   "seconds": 10.091,
+   "key": "55ff94456a58"
+  },
+  {
+   "text": "A wall appears, four metres away. The filter needs two pictures. At six per second, that's a third of a second, or one point three metres. Then braking: seventy centimetres. Two metres. That's just about all right, if the network recognises the wall straight away. It doesn't always do that. From far away, a wall's just a grey patch.",
+   "seconds": 20.672,
+   "key": "3aad5452a5a4"
+  },
+  {
+   "text": "In their experiment, with recorded flights, five pictures a second weren't enough. Ten were.",
+   "seconds": 5.184,
+   "key": "db6c039dbab3"
+  },
+  {
+   "text": "So the frame rate isn't a mark for the chip. It's a safety distance. For any robot: distance to stop equals speed times reaction time, plus braking distance. Write down this equation before you choose a network.",
+   "seconds": 12.928,
+   "key": "53cafdb35e7f"
+  }
+ ],
+ "5": [
+  {
+   "text": "Which chip? You could take one fast core. Fast means: high clock rate. High clock rate means: high voltage. And the power rises with the square of the voltage, times the clock rate. So fast is disproportionately expensive.",
+   "seconds": 14.315,
+   "key": "83e439d98f3d"
+  },
+  {
+   "text": "So instead: eight slow ones, side by side. At a low voltage. For a network, that's no problem. Eight cores can work on eight strips of the picture. The ninth core's the boss. It takes care of the camera, and otherwise sleeps.",
+   "seconds": 14.4,
+   "key": "0b86f2483dd1"
+  },
+  {
+   "text": "The chip's called GAP eight. The calculations are done in whole numbers with sixteen bits. Four bits in front of the point, twelve behind it. The authors trained the network in such a way that it copes with that.",
+   "seconds": 12.565,
+   "key": "bb8899eef309"
+  },
+  {
+   "text": "Compare it with a fast single-core chip: both manage around two hundred and eighty million multiplications a second. The one with three hundred and forty-six milliwatts. The other with forty-five.",
+   "seconds": 12.331,
+   "key": "1807188433b4"
+  }
+ ],
+ "6": [
+  {
+   "text": "The network has over a megabyte of weights. The memory on the chip is half a megabyte. And the eight cores only have direct access to sixty-four kilobytes. Three drawers: a large slow one outside, a medium one, and a tiny fast one on the desk.",
+   "seconds": 15.595,
+   "key": "6d0d015e0a95"
+  },
+  {
+   "text": "The cores are only allowed to work with what's lying on the desk. So the work's cut up. A tile of the picture comes in, together with its filters, is calculated, goes out again. A tool works out in advance how large the tiles have to be.",
+   "seconds": 14.464,
+   "key": "8422a53324e6"
+  },
+  {
+   "text": "And so that nobody waits, there are two sets of tiles. While the cores are calculating the one, a messenger fetches the next. This messenger's its own small circuit, called D M A. It carries, while the others think.",
+   "seconds": 12.821,
+   "key": "e913795db6c1"
+  },
+  {
+   "text": "And the medium drawer's managed in such a way that short-lived and long-lived things grow from two sides. You know that from TensorFlow Lite Micro. Six hundred and sixty-five kilobytes would've been needed. This way, it's three hundred and seventy. It fits.",
+   "seconds": 15.403,
+   "key": "cb0651ef0eae"
+  }
+ ],
+ "7": [
+  {
+   "text": "Now the bill. In the economical setting: six pictures a second, forty-five milliwatts for the chip. With the camera and the memory: sixty-four. At full speed: eighteen pictures, two hundred and seventy-two.",
+   "seconds": 13.227,
+   "key": "ff59d8cb75ef"
+  },
+  {
+   "text": "Do the sums per picture. The slow one: seven and a half millijoules. The fast one: fifteen. Three times as fast costs twice as much energy per picture. Because of the voltage.",
+   "seconds": 11.669,
+   "key": "18841b1037a0"
+  },
+  {
+   "text": "And within the overall system? Between one and four percent of the power. The motors don't even notice it.",
+   "seconds": 5.824,
+   "key": "3e293656e108"
+  },
+  {
+   "text": "But look at the flight time. The original drone: four hundred and forty seconds. With the additional board, switched off: three hundred and fifty. Switched on: three hundred and forty. What costs flight time isn't the thinking. It's the five grams.",
+   "seconds": 14.315,
+   "key": "5375d6cebb5c"
+  },
+  {
+   "text": "That's a lesson only a real system can teach you. On a laptop, you optimise milliwatts. In the air, you optimise grams.",
+   "seconds": 7.573,
+   "key": "32ccdf91847e"
+  }
+ ],
+ "8": [
+  {
+   "text": "After all the cutting and rounding, does the network still know what it knew? On the original data, practically yes. Collisions are recognised with just under ninety-eight percent.",
+   "seconds": 10.517,
+   "key": "955b80f7f5e8"
+  },
+  {
+   "text": "But then there's the small camera. It sees grey, coarse, with noise. The network learned from much better ones. On its pictures, the hit rate falls to eighty-nine percent. Part of it they'd already won back, by adding pictures from this camera to the training.",
+   "seconds": 14.976,
+   "key": "2eb23ddf115e"
+  },
+  {
+   "text": "That's the same gap as from the simulator into reality. Only here, it lies between two cameras.",
+   "seconds": 6.016,
+   "key": "cb54af8cecf8"
+  },
+  {
+   "text": "And the experiment with the wall was evaluated on recordings. They do show the drone flying by itself, in a video, but without a count of successes. The policy itself can do two things: follow a lane, and stop. It's got no goal. It doesn't fly around the obstacle in order to get to the kitchen. For that, it'd need more than two numbers.",
+   "seconds": 20.501,
+   "key": "8b6d3b643b43"
+  }
+ ],
+ "9": [
+  {
+   "text": "Why does this film belong at the end of the domain? Because everything comes together here. Whole numbers. A plan for the memory. Tiles. Separable tasks. And for the first time, there's a body hanging on it.",
+   "seconds": 12.181,
+   "key": "eda4e90defe6"
+  },
+  {
+   "text": "And with a body, the question changes. No longer: how many percent? But: does it stop in time?",
+   "seconds": 5.739,
+   "key": "1dd1c0d3964f"
+  },
+  {
+   "text": "That's an equation in which everything appears. The network determines how early you recognise the wall. The chip determines how often you look. The filter determines how sure you want to be. The mass determines how quickly you stop. If you improve one of them, you may be more careless with another.",
+   "seconds": 17.344,
+   "key": "26aade627f74"
+  },
+  {
+   "text": "You could now ask: what if there weren't only two outputs? What if this network could understand sentences, and move a gripper? That's no longer possible with sixty-four kilobytes. But how small can it get? That's the last question in this series.",
+   "seconds": 13.781,
+   "key": "6e27ea1d4dad"
+  }
+ ]
+}

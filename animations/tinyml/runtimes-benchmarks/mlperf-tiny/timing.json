@@ -1,0 +1,200 @@
+{
+ "1": [
+  {
+   "text": "Company A says: our chip does a picture in ten milliseconds. Company B says: ours needs only one millijoule. A research group says: we've got ninety percent accuracy in fifty kilobytes.",
+   "seconds": 12.011,
+   "key": "9bf1f02adb9c"
+  },
+  {
+   "text": "Who's the best? You can't say. A used a small picture. B didn't count the camera. And the ninety percent were on a different data set.",
+   "seconds": 7.595,
+   "key": "1c9103c2007d"
+  },
+  {
+   "text": "None of them lied. Each of them measured what they were good at.",
+   "seconds": 3.264,
+   "key": "f394f8f77419"
+  },
+  {
+   "text": "It gets worse: with these tiny systems, everything's different at the same time. The chip, the software, the model, the number format. One uses a microwatt, the other a whole watt. That's a factor of a million.",
+   "seconds": 12.928,
+   "key": "a9b9e268be4b"
+  },
+  {
+   "text": "So more than fifty organisations, companies and universities, sat down at one table. Including those who compete with each other. And asked: what would a race look like that all of us accept?",
+   "seconds": 11.925,
+   "key": "8c8a859f08c8"
+  }
+ ],
+ "2": [
+  {
+   "text": "First: what's to be done? They choose four things that small devices really do.",
+   "seconds": 4.48,
+   "key": "a3482f48de20"
+  },
+  {
+   "text": "Recognise a word. Say, for a light switch. See whether there's a person in the picture. Sort a tiny picture into one of ten classes. And listen to a machine, and notice if it's about to break. For the last one, there are no examples of \"broken\". The network only knows what healthy sounds like.",
+   "seconds": 17.749,
+   "key": "13d561fa8cd1"
+  },
+  {
+   "text": "For each one, there's a data set. A model that serves as a reference. And a mark that you have to reach. Ninety percent for the words. Eighty for the person.",
+   "seconds": 9.131,
+   "key": "ea0d2b5f7f85"
+  },
+  {
+   "text": "This mark's important. Otherwise, you could simply take a network that guesses. It's extremely fast. So: first you have to show that you can do it. Only then does the clock count.",
+   "seconds": 11.093,
+   "key": "6d1463f1ed88"
+  }
+ ],
+ "3": [
+  {
+   "text": "Let's take a look at the fourth one, because it's different. How do you recognise something that you've never seen?",
+   "seconds": 5.653,
+   "key": "784ff8640e6f"
+  },
+  {
+   "text": "Take a network that has to press its input through a bottleneck, and then restore it. Six hundred and forty numbers go in. In the middle, there's only room for eight. And six hundred and forty should come out again.",
+   "seconds": 12.309,
+   "key": "42e8f53c09ee"
+  },
+  {
+   "text": "It's trained only with healthy machines. It learns the shortcuts for them: what does a healthy sound consist of?",
+   "seconds": 6.165,
+   "key": "71af18fda836"
+  },
+  {
+   "text": "Then there comes a strange sound. The network presses it through the bottleneck, but its shortcuts don't fit. What comes out is something healthy, that doesn't match what went in. The difference is large. And that's the alarm.",
+   "seconds": 12.885,
+   "key": "88ba545a2df3"
+  },
+  {
+   "text": "For a robot, that's a wonderful tool. You don't have to foresee everything that can break. You only have to know what normal looks like.",
+   "seconds": 7.531,
+   "key": "6b72ee0e41ab"
+  }
+ ],
+ "4": [
+  {
+   "text": "Now the rules. There's a dilemma. If everyone has to use exactly the same model, then you're comparing the hardware fairly. But the best idea might be a different model, that fits better. If you allow everything, you no longer know what the advantage came from.",
+   "seconds": 15.275,
+   "key": "085e66bd5b4e"
+  },
+  {
+   "text": "The solution: two races. In the closed one, you have to take the reference model. You may convert it to whole numbers, but not train it again. There, it's about chips and software.",
+   "seconds": 10.688,
+   "key": "7d367c60f76f"
+  },
+  {
+   "text": "In the open one, you may do anything. Another model, other data, other training. You only have to say what you did. There, it's about ideas.",
+   "seconds": 8.512,
+   "key": "d9c46d646fdb"
+  },
+  {
+   "text": "That's good advice for your own experiments. If you want to know whether your new network's better, then keep the chip. If you want to know whether the chip's better, keep the network. And if you change both, then be honest, and say so.",
+   "seconds": 12.352,
+   "key": "b64da58366c4"
+  }
+ ],
+ "5": [
+  {
+   "text": "How long does one answer take? Start the stopwatch, calculate, stop. But an answer takes maybe a millisecond. The stopwatch itself takes time.",
+   "seconds": 8.789,
+   "key": "1ac6ba1a1d5b"
+  },
+  {
+   "text": "So calculate many in a row, for at least ten seconds. Then divide. And do the whole thing five times.",
+   "seconds": 5.952,
+   "key": "6d770fd2250b"
+  },
+  {
+   "text": "And from the five, take the middle one. Not the average. Why? Suppose you measure: ninety-eight, a hundred and one, a hundred and two, a hundred and four, and once a hundred and thirty, because something got in the way. The average is a hundred and seven. No single good run was that slow. The middle one is a hundred and two. The outlier doesn't bother it.",
+   "seconds": 19.861,
+   "key": "5343dc63b8e6"
+  },
+  {
+   "text": "Small rule, big effect. Whenever a measurement can only be disturbed in one direction, upwards, take the median. Or the minimum. But say which.",
+   "seconds": 9.173,
+   "key": "1b6eba1d4e66"
+  }
+ ],
+ "6": [
+  {
+   "text": "With energy, it gets more delicate. A chip that needs a milliwatt. And now a cable goes to the computer, so that you can read the result. Current flows through the cable. You're measuring your own measuring.",
+   "seconds": 12.032,
+   "key": "f6016bba85e8"
+  },
+  {
+   "text": "So they put a second small board in between. It passes on the start signal, and separates the test device electrically from the computer. And an energy meter supplies the chip with current, and counts along.",
+   "seconds": 12.203,
+   "key": "40a7bc8b25c1"
+  },
+  {
+   "text": "The result's in microjoules per answer. Not in watts! A chip with a low power may take so long that it needs more in the end. You remember: energy is power times time.",
+   "seconds": 10.837,
+   "key": "19d39096c38f"
+  },
+  {
+   "text": "And there's something that they expressly don't measure. The sensor, and the preparation of the sound. They say that openly. For your device, it may well be that the microphone needs more than the network.",
+   "seconds": 11.584,
+   "key": "673108b7970e"
+  }
+ ],
+ "7": [
+  {
+   "text": "In June twenty twenty-one, the first results came. An ordinary Arm chip. One with the open instruction set, RISC-V. A Raspberry Pi. A special chip for neural networks. And one team that had poured the network into freely programmable hardware.",
+   "seconds": 15.808,
+   "key": "a0f77126df5d"
+  },
+  {
+   "text": "The spread's enormous, over several orders of magnitude. And that's precisely the message: \"TinyML\" isn't one class. It's a whole landscape.",
+   "seconds": 8.896,
+   "key": "fcddd04486cf"
+  },
+  {
+   "text": "And you find something else that a single company's brochure would never show you. A system that's in front with words may be in the middle with pictures. A special chip is brilliant at what it was built for. And with everything else, it isn't even taking part.",
+   "seconds": 14.165,
+   "key": "9f892df001b0"
+  },
+  {
+   "text": "Empty fields in a table are information, too.",
+   "seconds": 2.688,
+   "key": "b439fa12c9be"
+  }
+ ],
+ "8": [
+  {
+   "text": "Every yardstick bends what it measures. As soon as there's a prize for person recognition with ninety-six pixels, chips are built that can do precisely that. That needn't be bad. But you should know it.",
+   "seconds": 11.712,
+   "key": "8714a5b38d60"
+  },
+  {
+   "text": "And look at the size of the test. For the small pictures, two hundred are used for the accuracy check. With eighty-six and a half percent, the uncertainty from chance is a good two points. So if two systems are one point apart, that's nothing.",
+   "seconds": 14.123,
+   "key": "577b93abc666"
+  },
+  {
+   "text": "And what's missing for robots? All of these tasks are: one input, one answer. No loop. No worst case. For a control loop, not the median counts, but the slowest of a thousand answers. For it, there's still no accepted yardstick at this size. That'd be a nice project.",
+   "seconds": 16.725,
+   "key": "789ef632fbe3"
+  }
+ ],
+ "9": [
+  {
+   "text": "Take the recipe with you. It fits on one hand.",
+   "seconds": 2.752,
+   "key": "4fabc17e2a24"
+  },
+  {
+   "text": "Fix the task, and the mark that has to be reached. Say what's allowed. Measure for a long time, several times, and take the middle one. Measure at the place where it counts, and say what you've left out. And publish everything, so that somebody else can repeat it.",
+   "seconds": 14.848,
+   "key": "16caaa3dbd07"
+  },
+  {
+   "text": "That sounds like bureaucracy. In reality, it's a protection. Mainly against yourself. Because there's nobody you can fool as easily with a pretty number as the person who's been working on it for three months.",
+   "seconds": 12.117,
+   "key": "91d35d904d5e"
+  }
+ ]
+}

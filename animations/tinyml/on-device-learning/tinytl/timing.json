@@ -1,0 +1,210 @@
+{
+ "1": [
+  {
+   "text": "A doorbell recognises people. It was trained in a data centre, on millions of pictures. Now it hangs on your door. It's dark there, there's a hedge, and your neighbour always wears a hat.",
+   "seconds": 11.029,
+   "key": "4d0775cb0e4c"
+  },
+  {
+   "text": "It makes the same mistake every evening. And it'll do so for the next ten years. Because it doesn't learn. It only answers.",
+   "seconds": 7.061,
+   "key": "fd70cd076261"
+  },
+  {
+   "text": "You could send the pictures to the data centre. But then your front door's on somebody else's computer. It would be nicer if it learned on the spot. A few examples, a few adjustments, done.",
+   "seconds": 11.093,
+   "key": "1f26fe57cf64"
+  },
+  {
+   "text": "Then you try it, and the memory bursts. A network that easily fits when it's answering needs many times as much when it's learning. Why? It's the same network.",
+   "seconds": 9.301,
+   "key": "8b41700a4f9b"
+  }
+ ],
+ "2": [
+  {
+   "text": "When you calculate forwards, you can forget. Layer three needs the result of layer two. Once it's finished, layer two can go.",
+   "seconds": 7.189,
+   "key": "dc28c4df0ed8"
+  },
+  {
+   "text": "When you learn, you go back again afterwards. And on the way back, each layer asks: what was my input at that time? So everything has to be kept. All the intermediate results, from the first to the last layer. For every picture in the batch.",
+   "seconds": 13.931,
+   "key": "7ba72d068d83"
+  },
+  {
+   "text": "And here comes a surprise. People had been making networks with fewer and fewer parameters. MobileNetV2, in a wider version, has over four times fewer than a ResNet fifty. But its intermediate results? Only one point one times smaller.",
+   "seconds": 15.467,
+   "key": "100f19e50515"
+  },
+  {
+   "text": "So all the work on small networks hardly helps you with learning. They'd saved on the numbers. The memory's filled by the notes.",
+   "seconds": 7.061,
+   "key": "1cf79c901182"
+  }
+ ],
+ "3": [
+  {
+   "text": "Now the most important minute of this video. Let's take one layer. Output equals weight times input plus bias.",
+   "seconds": 6.805,
+   "key": "2ece95f89df9"
+  },
+  {
+   "text": "We want to know how the loss changes when we move the weight. The chain rule says: the signal that comes from behind, times the input. So we need the input. It has to have been stored.",
+   "seconds": 10.773,
+   "key": "957ae7c226df"
+  },
+  {
+   "text": "And if we move the bias? The chain rule says: the signal that comes from behind. Full stop. The input doesn't occur.",
+   "seconds": 6.891,
+   "key": "b08d39bfc182"
+  },
+  {
+   "text": "Look at it again. The bias is simply added on. How much it affects the result doesn't depend on what the input was. So you don't have to remember it.",
+   "seconds": 8.747,
+   "key": "8708bb16a88a"
+  },
+  {
+   "text": "A tiny example. Weight two, input three, bias one. Output: seven. Behind it, the signal says: minus zero point five. The gradient for the weight: minus zero point five times three. You need the three. The gradient for the bias: minus zero point five. Done.",
+   "seconds": 18.133,
+   "key": "fb982212fa1d"
+  }
+ ],
+ "4": [
+  {
+   "text": "The obvious plan: freeze all the weights. Only learn the biases. Then you hardly have to store anything.",
+   "seconds": 6.144,
+   "key": "63f4cc293b7e"
+  },
+  {
+   "text": "What about the ReLU in between? On the way back, it needs to know where it let something through. Yes or no. That's one bit per value, instead of thirty-two. Thirty-two times smaller. A sigmoid or a swish needs the entire value, though. So stay with ReLU.",
+   "seconds": 15.808,
+   "key": "1455a6cd6ced"
+  },
+  {
+   "text": "And does the network learn anything like that? Something, yes. More than if you only exchange the last layer. But a bias can only shift. It can say: \"in general, it's brighter here\". It can't say: \"from now on, look out for hats\". For that, you'd have to learn new combinations. And that's what weights are for.",
+   "seconds": 18.475,
+   "key": "e205cf25ab8f"
+  },
+  {
+   "text": "So we have something cheap that can do too little. And something expensive that can do everything. Is there anything in between?",
+   "seconds": 6.955,
+   "key": "e22868f576d5"
+  }
+ ],
+ "5": [
+  {
+   "text": "The idea: leave the main road frozen. And build a small side road next to it. One that may learn weights, but whose notes are tiny.",
+   "seconds": 8.064,
+   "key": "d6adda2cde06"
+  },
+  {
+   "text": "How do you make notes tiny? With two knobs. Halve the picture: a quarter of the points. And don't widen the channels. The main road of a MobileNet unfolds six times. The side road doesn't unfold at all.",
+   "seconds": 12.693,
+   "key": "7afc3b2d7b6a"
+  },
+  {
+   "text": "Multiply. Four times fewer points, a good six times fewer channels. Twenty-six times smaller notes.",
+   "seconds": 6.571,
+   "key": "fb67fd5f2d8d"
+  },
+  {
+   "text": "The side road then calculates its suggestion, on the small picture. It's enlarged again, and added to the result of the main road. \"What you say, plus a small correction.\"",
+   "seconds": 10.517,
+   "key": "410ce357fbdb"
+  },
+  {
+   "text": "At the beginning, that's a wonderful property. You've lost nothing. The old network's still there, complete. The side road only learns the difference.",
+   "seconds": 8.277,
+   "key": "96c414f69866"
+  }
+ ],
+ "6": [
+  {
+   "text": "Then there's still the batch. Eight pictures at once means eight times the notes. With one picture, you'd have an eighth.",
+   "seconds": 6.549,
+   "key": "c1645af4caaf"
+  },
+  {
+   "text": "But the usual normalisation in networks doesn't like that. Batch norm calculates averages over the batch. Over one single picture, that's nonsense.",
+   "seconds": 8.96,
+   "key": "a458bafe3b2d"
+  },
+  {
+   "text": "So they swap it. Group norm calculates the average within a picture, over groups of channels. It doesn't care how many pictures there are. With that, you can learn with a single one. About sixteen megabytes in total.",
+   "seconds": 13.099,
+   "key": "21711e5d1068"
+  },
+  {
+   "text": "That's a pattern that you should remember for robots, too. Data doesn't come in batches there. It comes one after the other. Whatever assumes a batch is a disturbance there.",
+   "seconds": 9.685,
+   "key": "dc5fb311af8c"
+  }
+ ],
+ "7": [
+  {
+   "text": "The bill at batch size eight. Learn everything: three hundred and ninety-one megabytes. Only the last layer: thirty-one. TinyTL, with side roads and biases: thirty-seven.",
+   "seconds": 11.371,
+   "key": "2d8642f3a6b0"
+  },
+  {
+   "text": "So for practically the same memory as with the last layer alone, you may adapt the entire network. And the difference is large. With cars: thirty-four points better. With aeroplane types: thirty and a half. With general pictures: about twelve.",
+   "seconds": 15.019,
+   "key": "0c8d5fb62cf2"
+  },
+  {
+   "text": "Why such a difference between tasks? For general pictures, the old features are good enough. A new last layer combines them. But whether a car's from this or that year depends on details that the old network never had to look at. There, the eyes themselves have to be adjusted.",
+   "seconds": 16.491,
+   "key": "9d824a291de7"
+  },
+  {
+   "text": "The small print: with a larger picture, it's sixty-five megabytes. And these numbers have been calculated, not measured on a device.",
+   "seconds": 7.787,
+   "key": "cb34008af5ae"
+  }
+ ],
+ "8": [
+  {
+   "text": "One more turn. If you can adapt the network on the device so cheaply, then why does everybody get the same one to start with?",
+   "seconds": 7.125,
+   "key": "1c430d4e9a6b"
+  },
+  {
+   "text": "They take a super-network that contains very many small ones. For each task, a small helper programme looks for the best sub-network. It tries out five hundred, learns to guess how good one is from them, and then continues with an evolutionary search.",
+   "seconds": 15.061,
+   "key": "c67009deaf7e"
+  },
+  {
+   "text": "With that, they match a much larger network that was trained completely: sixty-six megabytes instead of eight hundred and fifty. Almost thirteen times less.",
+   "seconds": 9.109,
+   "key": "8912bbdfe9cf"
+  },
+  {
+   "text": "But this search costs computing time, about as much as the training itself. So it's rather something for the moment before delivery. The side roads are for the time after it.",
+   "seconds": 10.133,
+   "key": "3fc2ee2da5d0"
+  }
+ ],
+ "9": [
+  {
+   "text": "What about our small chip? Thirty-seven megabytes are fine for a phone or a Raspberry Pi. The microcontroller has a quarter of one megabyte. We're still a hundred times too large.",
+   "seconds": 10.901,
+   "key": "637f73e7d3ae"
+  },
+  {
+   "text": "But the direction's right. This paper has changed the question. Not: which numbers do I want to change? But: which notes would I need for that?",
+   "seconds": 8.555,
+   "key": "d6f2f6a4e222"
+  },
+  {
+   "text": "The formula from section three is one of the most useful things that you can take away from this cluster. In every learning problem on a small device, ask yourself for each parameter: what would I have to remember in order to learn you?",
+   "seconds": 13.205,
+   "key": "22b90d95529c"
+  },
+  {
+   "text": "The next paper takes this question, and goes on until it fits. Two hundred and fifty-six kilobytes. Including the learning.",
+   "seconds": 7.211,
+   "key": "59efc4fdfdcc"
+  }
+ ]
+}

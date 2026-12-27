@@ -1,0 +1,195 @@
+{
+ "1": [
+  {
+   "text": "Your network says: zero point seven three times one point two. On your laptop, that's one instruction. On a small microcontroller, it may be a whole subroutine, because many of them have no part for decimal numbers. Dozens of steps, for a single multiplication.",
+   "seconds": 16.939,
+   "key": "76399300be54"
+  },
+  {
+   "text": "But they can multiply whole numbers. Fast, and some even several at once.",
+   "seconds": 4.288,
+   "key": "7f2021a13c32"
+  },
+  {
+   "text": "In the last paper, the weights were replaced by group numbers. That made the file small. But for calculating, you had to look up the real decimal number again. So nothing was gained in time.",
+   "seconds": 11.136,
+   "key": "315edd079b4b"
+  },
+  {
+   "text": "Now the goal's a different one. The entire calculation, from the pixel to the answer, only with whole numbers. No look-up, no decimal point anywhere. It sounds like a loss. In the end, it'll be faster, four times smaller, and almost as accurate.",
+   "seconds": 15.125,
+   "key": "43126911706a"
+  }
+ ],
+ "2": [
+  {
+   "text": "Let's take a layer whose outputs lie between minus one and plus three. We have eight bits. That's two hundred and fifty-six whole numbers, from zero to two hundred and fifty-five.",
+   "seconds": 10.581,
+   "key": "bcfc05ba6e25"
+  },
+  {
+   "text": "So put a ruler along it. The distance between two marks: four, divided by two hundred and fifty-five. About zero point zero one five seven. That's called the scale, S.",
+   "seconds": 11.285,
+   "key": "1fc04b0a6445"
+  },
+  {
+   "text": "And where's the real zero? At mark sixty-four. That's the zero point, Z.",
+   "seconds": 4.331,
+   "key": "b836aab348a8"
+  },
+  {
+   "text": "Then for each number: real value equals scale, times whole number minus zero point. Take one point zero. Divided by the scale, plus sixty-four: a hundred and twenty-seven point seven five. Rounded: a hundred and twenty-eight. Convert it back: one point zero zero four. So we're four thousandths off. Never more than half a mark, as long as we stay within the ruler.",
+   "seconds": 22.123,
+   "key": "b6ed12e701e8"
+  }
+ ],
+ "3": [
+  {
+   "text": "Did you notice that I put the zero exactly on a mark? Without rounding, it'd have been sixty-three point seven five. I moved it a little, to sixty-four. The entire ruler shifts by a quarter of a mark.",
+   "seconds": 12.288,
+   "key": "eef4bd52e534"
+  },
+  {
+   "text": "Why the effort? Because zero isn't just any number. At the edge of an image, it's filled up with zeros. A ReLU produces zeros en masse. If the real zero lay between two marks, each of these zeros would have a tiny error. Always in the same direction. Thousands of tiny errors in the same direction are a large one.",
+   "seconds": 20.117,
+   "key": "4369f2cb635a"
+  },
+  {
+   "text": "This is a rule that's valid far beyond this topic. Random errors largely cancel each other out. Systematic ones add up. So put the value that occurs most often exactly on a mark.",
+   "seconds": 11.648,
+   "key": "10c8d49b9ccf"
+  }
+ ],
+ "4": [
+  {
+   "text": "Now the heart of it. A layer multiplies weights by inputs, and adds up. Every one of these numbers now has its own ruler. Weights: scale S one. Inputs: S two. And the result's supposed to be on a third one: S three.",
+   "seconds": 14.613,
+   "key": "06ede3023982"
+  },
+  {
+   "text": "Insert it. S three, times result minus zero point. Equals S one times S two, times the sum over products of whole numbers. The scales are the same for all of them, so pull them out in front of the sum.",
+   "seconds": 13.589,
+   "key": "8a4a37fa6576"
+  },
+  {
+   "text": "And look: inside the sum, there are only whole numbers. That's where all the work is, millions of multiplications. Outside, there's a single decimal number: S one times S two, divided by S three. The authors call it M.",
+   "seconds": 13.995,
+   "key": "58de8e32790a"
+  },
+  {
+   "text": "So the decimal point's been driven back into a corner. One single awkward number per layer. And that one, we'll get now.",
+   "seconds": 6.869,
+   "key": "1ad5b794591a"
+  }
+ ],
+ "5": [
+  {
+   "text": "M is always between zero and one, in practice. An example: zero point zero zero two.",
+   "seconds": 6.272,
+   "key": "756733e8e898"
+  },
+  {
+   "text": "Any such number can be written as something between a half and one, divided by a power of two. Zero point zero zero two is zero point five one two, divided by two to the power of eight. Dividing by a power of two is about the cheapest thing for a chip: shift the bits to the right. Eight places. Done.",
+   "seconds": 18.923,
+   "key": "a047ade0439c"
+  },
+  {
+   "text": "And zero point five one two? Multiply it by two to the power of thirty-one, and round. One billion, ninety-nine million, and a bit. A whole number. Multiply by it, and then shift another thirty-one places to the right.",
+   "seconds": 13.909,
+   "key": "da74fc2e2177"
+  },
+  {
+   "text": "So: a multiplication of whole numbers, and a shift. Check it: the sum's twelve thousand three hundred and forty-five. Times M: twenty-four point six nine. With shifting: twenty-four point six nine. There's no longer a decimal point anywhere.",
+   "seconds": 15.659,
+   "key": "9a37c69f13ab"
+  }
+ ],
+ "6": [
+  {
+   "text": "Now the household. Weights and inputs have eight bits. Two of them multiplied: sixteen. Hundreds of them added up: that doesn't fit into sixteen. So the sum gets thirty-two bits. It's the big pot, into which everything's poured. At the end, it's scaled down with M, and cut back to eight.",
+   "seconds": 17.387,
+   "key": "9d9eee07cb26"
+  },
+  {
+   "text": "And the bias, the number that's added on at the end? It gets thirty-two bits, too. Why so generous? There are few of them. And its error would affect many outputs, in the same direction. Systematic, again.",
+   "seconds": 12.096,
+   "key": "7d12b112bd68"
+  },
+  {
+   "text": "With its scale, there's a nice trick: simply take S one times S two. Then it has the same unit as the pot, and you can throw it straight in, without converting.",
+   "seconds": 9.557,
+   "key": "d29172b38545"
+  },
+  {
+   "text": "And the ReLU? It practically disappears. If the output's ruler begins at zero, then everything negative's automatically cut off when it's cut to eight bits. The nonlinearity's a by-product of the clipping.",
+   "seconds": 12.395,
+   "key": "e8d9ad5fb096"
+  }
+ ],
+ "7": [
+  {
+   "text": "Take a finished, large network, round it: often, little happens. Take a small one: the accuracy can break down. Why the small one? It has no surplus. Every number matters. And in some layers, some channels have a hundred times larger weights than others. They all share the same ruler. The small ones are all rounded to almost nothing.",
+   "seconds": 19.648,
+   "key": "98c2fab235ee"
+  },
+  {
+   "text": "The solution: let the network feel the rounding while it's still learning. In the forward pass, round as you will later on the chip, and then convert straight back to decimal numbers. That's called fake quantisation. The network calculates with decimals, but only with those that lie on a mark.",
+   "seconds": 17.045,
+   "key": "d246e3e85efb"
+  },
+  {
+   "text": "And backwards? Rounding's a staircase. Its slope is zero nearly everywhere. No gradient gets through. So cheat: pretend that the rounding hadn't been there. Simply let the gradient through. That's called the straight-through estimator. It isn't correct. But it works, because the staircase does go up on average.",
+   "seconds": 18.432,
+   "key": "39a01620f26f"
+  },
+  {
+   "text": "The network then moves its weights to where the rounding does little harm.",
+   "seconds": 3.627,
+   "key": "6121c03da31f"
+  }
+ ],
+ "8": [
+  {
+   "text": "ResNet with fifty layers: from seventy-six point four to seventy-four point nine percent. One and a half points. For a file that's four times smaller.",
+   "seconds": 9.259,
+   "key": "5e8eba3c0387"
+  },
+  {
+   "text": "For MobileNet, they compare differently, and more fairly. Not: how much do I lose? But: what do I get in the same time? On the small cores of a phone, thirty-three milliseconds per image. There, the whole-number network's about ten points better than the one with decimals. Because it's faster, you can afford a larger one.",
+   "seconds": 18.816,
+   "key": "c7d13aa05ea9"
+  },
+  {
+   "text": "For finding objects, the time's cut by up to half, and the accuracy falls by less than two percent of its value.",
+   "seconds": 6.869,
+   "key": "7387eee068e1"
+  },
+  {
+   "text": "But look at the other phone in the paper. Its decimal unit is better optimised, and there, the advantage's smaller. So once again: it depends on the chip. On a microcontroller without a decimal unit, there's hardly a choice at all.",
+   "seconds": 14.08,
+   "key": "5c36db52e03f"
+  }
+ ],
+ "9": [
+  {
+   "text": "Is that all right for a policy? Take one whose output is a torque: two hundred and fifty-six steps between minus and plus forty newton metres. That's a third of a newton metre per step. For a leg, that's probably fine. For threading a needle, it isn't.",
+   "seconds": 15.573,
+   "key": "d78ef3feaa0e"
+  },
+  {
+   "text": "So a tip: leave the last layer at higher precision. It costs next to nothing.",
+   "seconds": 4.629,
+   "key": "5b692f2ef177"
+  },
+  {
+   "text": "And check the closed loop. In the test set, you see one percent less accuracy. In the loop, a small, systematic rounding error can turn into a drift, always in the same direction. The same thing as with the zero in section three.",
+   "seconds": 14.293,
+   "key": "79913b7935b5"
+  },
+  {
+   "text": "Fixed-point arithmetic is older than neural networks on chips. What this paper's done is to spell out every single step, until no decimal point was left. That's what engineering is, sometimes. A scheme like this one is at the bottom of the runtimes that come later in this series.",
+   "seconds": 17.557,
+   "key": "dc255374659e"
+  }
+ ]
+}

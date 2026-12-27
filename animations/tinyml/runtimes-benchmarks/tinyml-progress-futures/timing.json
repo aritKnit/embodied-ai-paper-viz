@@ -1,0 +1,210 @@
+{
+ "1": [
+  {
+   "text": "Put the devices of this world next to each other. A graphics card in a data centre: tens of gigabytes. A phone: several gigabytes. And then nothing for a long time. Then, a thousand times further down: a microcontroller, a quarter of a megabyte.",
+   "seconds": 15.872,
+   "key": "977d73f1dd2a"
+  },
+  {
+   "text": "There are phones by the billion. But there are many more of these small chips. In washing machines, in cars, in hearing aids, in every single joint of a robot.",
+   "seconds": 9.728,
+   "key": "3b950cc7b839"
+  },
+  {
+   "text": "And right up to the end of the twenty-tens, hardly anybody was putting deep networks there. Not because it was forbidden. Because everything we had was a hundred times too large.",
+   "seconds": 9.963,
+   "key": "80152a6214fa"
+  },
+  {
+   "text": "This paper's an overview. Written by the group that you know from MCUNet. So it's a map, drawn by somebody who lives in the country. Let's go over it, and see how the pieces belong together.",
+   "seconds": 11.691,
+   "key": "9bd862f006c2"
+  }
+ ],
+ "2": [
+  {
+   "text": "The first insight. \"Small\" isn't a property. It's at least two.",
+   "seconds": 3.584,
+   "key": "ddf0f1777988"
+  },
+  {
+   "text": "MobileNetV2, in a wide version, has over four times fewer parameters than ResNet fifty. And yet its memory peak while calculating is over twice as high.",
+   "seconds": 10.325,
+   "key": "f034375b6694"
+  },
+  {
+   "text": "For a long time, people had been shrinking the wrong thing. On a phone, that doesn't stand out, there's enough working memory. On a small chip, it's the first thing that kills you.",
+   "seconds": 9.728,
+   "key": "a6f8e09df4ca"
+  },
+  {
+   "text": "You've met this in several films. With SqueezeNet, where the parameters shrank and the images stayed. With MCUNet, where the search finally had the peak in view. With TinyTL, where it was the notes for learning.",
+   "seconds": 12.779,
+   "key": "a838056c3279"
+  },
+  {
+   "text": "If you take a single sentence from this domain, then take this one. Not the size of the knowledge is the bottleneck, but the size of the desk.",
+   "seconds": 8.192,
+   "key": "2f71a8160471"
+  }
+ ],
+ "3": [
+  {
+   "text": "There are four levers. The first one: build the network differently.",
+   "seconds": 3.584,
+   "key": "5847c783da64"
+  },
+  {
+   "text": "By hand, that went from the Fire module to separable convolutions, to the inverted block. Then by machine. But not as people imagine it: \"computer, find me the best network\". Rather, in two steps.",
+   "seconds": 12.395,
+   "key": "787beb1cb346"
+  },
+  {
+   "text": "First, choose the space. A hundred and eight combinations of resolution and width. In each of them, an unimaginable number of networks. For each space, look at a random sample: how much computing do the networks have that just fit into the memory? The space with the most is the best. Because more computing, at the same memory, usually means more accuracy.",
+   "seconds": 21.461,
+   "key": "edf49e7ad801"
+  },
+  {
+   "text": "Only then do you search inside it. That's like looking for a flat. First choose the district, then the street.",
+   "seconds": 5.888,
+   "key": "4b29bcf53fda"
+  }
+ ],
+ "4": [
+  {
+   "text": "The second lever: the software that works the network off.",
+   "seconds": 2.965,
+   "key": "f60969ad4cda"
+  },
+  {
+   "text": "A person detector, eighty-seven percent. With the general runtime: five hundred and eighty-seven milliseconds. With the engine tailor-made for it: twenty-seven. The same network. The same chip.",
+   "seconds": 12.267,
+   "key": "56c9e7512716"
+  },
+  {
+   "text": "Twenty-two times. That's more than many years of progress in hardware bring. And where does it come from? Generated code instead of an interpreter. Loops that are cut to fit exactly this network. And intermediate results that overwrite themselves, if a channel's no longer needed.",
+   "seconds": 16.811,
+   "key": "b11c7bfb622b"
+  },
+  {
+   "text": "But be careful with such numbers. Compared with the best commercial tool, it's one and a half times. The factor tells you just as much about the opponent as about the winner. So always ask: compared with whom?",
+   "seconds": 12.139,
+   "key": "859d00a200e1"
+  }
+ ],
+ "5": [
+  {
+   "text": "The third lever's the most elegant one for me. Change neither the network nor the arithmetic. Only the order.",
+   "seconds": 6.379,
+   "key": "a86846b7d409"
+  },
+  {
+   "text": "At the front, the pictures are large. So don't look at the entire picture at once, but patch by patch. Eight times less memory at the peak.",
+   "seconds": 8.064,
+   "key": "80a3af0ccf81"
+  },
+  {
+   "text": "And with depthwise convolutions, calculate one channel, and write it over the old one straight away. One and a half times less.",
+   "seconds": 7.467,
+   "key": "b3cc75e76e89"
+  },
+  {
+   "text": "And in learning, don't collect all the gradients first, but use each one immediately. Two to three times less.",
+   "seconds": 6.357,
+   "key": "e8903ede0926"
+  },
+  {
+   "text": "Three completely different places. The same thought each time. When was this number needed for the last time? After that moment, its place belongs to somebody else. If you ask yourself this question for every number in your programme, you'll be surprised.",
+   "seconds": 14.784,
+   "key": "e0643be05aef"
+  }
+ ],
+ "6": [
+  {
+   "text": "And the last one. For ten years, learning was reserved for the data centre. Learning needs about seven times as much memory as answering, even with the small networks.",
+   "seconds": 10.368,
+   "key": "78e4ff7dfbf0"
+  },
+  {
+   "text": "Then came the chain that you know. Only learn what's worthwhile. Repair the scales. Do the planning on the large computer. From three hundred and three megabytes to a hundred and forty-nine kilobytes.",
+   "seconds": 11.371,
+   "key": "bed91fd1dcaf"
+  },
+  {
+   "text": "Why's that more than a trick? Because it changes who owns the knowledge. A device that learns by itself doesn't have to send anything anywhere. It gets to know your voice, your corridor, your way of walking. And that stays with it.",
+   "seconds": 13.483,
+   "key": "c5d85682b28e"
+  },
+  {
+   "text": "For robots, I'd add: every gearbox wears out differently. A machine that can't learn is at its best on its first day.",
+   "seconds": 7.04,
+   "key": "6f971e728bb4"
+  }
+ ],
+ "7": [
+  {
+   "text": "Now put everything together. The gap was a factor of over a thousand, says the paper. How do you close something like that?",
+   "seconds": 6.869,
+   "key": "a5de3dae59f1"
+  },
+  {
+   "text": "Not with one idea. Nobody's ever found a trick that brings a thousand. But eight from the order. Four from whole numbers. A few from the network. Twenty from the engine.",
+   "seconds": 10.368,
+   "key": "5189adba31fc"
+  },
+  {
+   "text": "And the point is: they multiply. That's not a matter of course. It only works if they act at different places. Two methods that remove the same surplus don't multiply. The second finds nothing left.",
+   "seconds": 12.395,
+   "key": "0320403fb740"
+  },
+  {
+   "text": "So if you combine things, ask first: do they work on the same thing? Deep Compression asked that. This paper gives the answer on a large scale. You have to design the network, the engine and the learning together. Whoever only turns one lever quickly reaches a wall.",
+   "seconds": 15.765,
+   "key": "12c106a19c38"
+  }
+ ],
+ "8": [
+  {
+   "text": "What's still missing? The authors name a few directions. Nearly everything so far has been convolution. But the world has moved on to transformers. They have other bottlenecks. Other tricks are needed.",
+   "seconds": 12.053,
+   "key": "0ff0f6ce5cc7"
+  },
+  {
+   "text": "Learning on the device still needs somebody who says what's right. In real life, there's nobody pressing buttons. So: learning without labels.",
+   "seconds": 8.747,
+   "key": "6047852b0e2c"
+  },
+  {
+   "text": "And the tricks for the very small help the very large, too. A language model with a hundred billion parameters on a graphics card is in the same position as a small network on a small chip. Too large for its desk.",
+   "seconds": 12.864,
+   "key": "f4b06ea13259"
+  },
+  {
+   "text": "And from our point of view, there's an entire continent missing on this map. Hardly anything here moves. These systems see and hear. They don't act. What becomes of all these levers if the output's a torque, and the next picture depends on it? That's the last cluster.",
+   "seconds": 14.997,
+   "key": "3218d4f12884"
+  }
+ ],
+ "9": [
+  {
+   "text": "At the end of an overview, there's usually a summary. I'd rather give you a list of questions. They've come up in every single film in this domain.",
+   "seconds": 8.107,
+   "key": "4099c3b0cd08"
+  },
+  {
+   "text": "What's the real bottleneck: the shelf, the desk, the time, or the battery? Did you measure it, or do you believe it? When's each number needed for the last time? What could you decide beforehand, instead of on the device? And what do you compare yourself with?",
+   "seconds": 14.187,
+   "key": "818d6fbc97fd"
+  },
+  {
+   "text": "These aren't questions about small chips. They're questions about scarcity. And scarcity doesn't go away when the computers get larger. It only moves.",
+   "seconds": 8.811,
+   "key": "840666e3b158"
+  },
+  {
+   "text": "If you're building something and get stuck, go through these five. I'll bet that one of them hits.",
+   "seconds": 4.715,
+   "key": "ae6c53bf8cdf"
+  }
+ ]
+}

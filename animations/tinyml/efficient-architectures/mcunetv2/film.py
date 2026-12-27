@@ -224,7 +224,7 @@ class S08(F):
 
     def construct(self):
         with self.beat(0):
-            self.show(drone((-5, 1.6), .9))
+            self.show(drone((-5, 1.6)))
         S, c = 3.4, (.2, .9)
         with self.beat(1):
             pic = photo(c, S, S, [person((-.4, -.5), .7), person((.45, -.45), .7)])

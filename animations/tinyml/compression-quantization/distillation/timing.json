@@ -1,0 +1,205 @@
+{
+ "1": [
+  {
+   "text": "A caterpillar has one task: eat. A butterfly has another: fly. They're the same animal, but no one expects the same body to be good at both.",
+   "seconds": 9.259,
+   "key": "9397b159eb62"
+  },
+  {
+   "text": "With networks, we're strangely stubborn about this. For learning, you want something large. Lots of capacity, a whole ensemble perhaps, ten networks that vote. For the application, you want something small, on a phone, in a drone. But we train the small one in the same way as the large one: with the same data and the same labels.",
+   "seconds": 19.691,
+   "key": "27783878e615"
+  },
+  {
+   "text": "This paper says: let the caterpillar eat first. Take everything that it's learned, and pour it into a small body.",
+   "seconds": 6.315,
+   "key": "8e328da85b32"
+  },
+  {
+   "text": "The only question is: what do you pour? The weights don't fit. So what is the knowledge of a network, if it isn't its weights?",
+   "seconds": 6.848,
+   "key": "4a7c7d3132a1"
+  }
+ ],
+ "2": [
+  {
+   "text": "Show a trained network a two. It says: two, almost certainly. It might also say: three, with a millionth. Seven, with a billionth.",
+   "seconds": 7.701,
+   "key": "d532971df2e3"
+  },
+  {
+   "text": "You'd normally throw that away. The answer's two, done. But look at it. For this two, a three is a thousand times more likely than a seven. For another two, with a different stroke, it's the other way round. The network's telling you: this two looks a bit like a three. That one looks a bit like a seven.",
+   "seconds": 17.259,
+   "key": "2c7d209be4bb"
+  },
+  {
+   "text": "That isn't in any label. The label says: two, everything else equally wrong. As if a dog were just as unlike a cat as it is unlike a lorry.",
+   "seconds": 8.981,
+   "key": "f3144d15d772"
+  },
+  {
+   "text": "In the wrong answers, there's the similarity between things. Hinton has called it dark knowledge. It's there, but it's invisible, because the numbers are so tiny.",
+   "seconds": 9.451,
+   "key": "a6e146e043a6"
+  }
+ ],
+ "3": [
+  {
+   "text": "How do you make it visible? With temperature.",
+   "seconds": 2.304,
+   "key": "546ea28c19b2"
+  },
+  {
+   "text": "A network calculates raw scores first, logits. Ten for dog, six for cat, one for lorry. The softmax turns them into probabilities. Ninety-eight percent, one point eight, zero point zero one.",
+   "seconds": 13.099,
+   "key": "d2290be033bc"
+  },
+  {
+   "text": "Now divide the scores by a number T before that. With T equal to four, you get: sixty-eight, twenty-five, seven. Suddenly, you can see that a cat is closer to a dog than a lorry is. With T equal to twenty: forty-one, thirty-three, twenty-six. Now it's nearly washed out.",
+   "seconds": 17.387,
+   "key": "dd9ca8f9f8ae"
+  },
+  {
+   "text": "It's the same knowledge each time. The order never changes. Temperature only decides how loudly the quiet voices speak. You can measure that, as the entropy of the answer: zero point one three bits at T equal to one. One point one five at four.",
+   "seconds": 16.149,
+   "key": "b081aa124f0b"
+  }
+ ],
+ "4": [
+  {
+   "text": "Now the training. The student sees a picture. The teacher sees the same picture. Both calculate with the high temperature. The student's supposed to hit the teacher's distribution. Cross-entropy, as always, only that the target isn't a single class, but the whole soft distribution.",
+   "seconds": 17.387,
+   "key": "e5498c01fe67"
+  },
+  {
+   "text": "If you've got real labels, take them as well. A second cross-entropy, at the normal temperature. With clearly less weight.",
+   "seconds": 7.019,
+   "key": "57a96a2ccc86"
+  },
+  {
+   "text": "After the training, the temperature's turned back to one. In operation, the student's a perfectly normal, small network.",
+   "seconds": 6.805,
+   "key": "c6f5585e690c"
+  },
+  {
+   "text": "And then there's a T squared in the formula, that everyone copies, and hardly anyone explains. Let's do that now.",
+   "seconds": 6.528,
+   "key": "c5907c5372a4"
+  }
+ ],
+ "5": [
+  {
+   "text": "The gradient of a cross-entropy with a softmax is always the same: what I said, minus what I should have said. With temperature, there's a one over T in front, because the score's divided by T.",
+   "seconds": 11.84,
+   "key": "73df8504e79d"
+  },
+  {
+   "text": "Now make T large. Then all the exponents are small. And e to the power of a small number is about one plus the number. If you insert that, a second one over T drops out. The gradient becomes: student's score minus teacher's score, divided by the number of classes, and by T squared.",
+   "seconds": 17.963,
+   "key": "798ce4642208"
+  },
+  {
+   "text": "Two insights are in there. First: at a high temperature, the gradient gets smaller by T squared. If you didn't multiply by it, then the second part of the loss, with the labels, would suddenly be dominant. And each time you changed T, the balance would be upset.",
+   "seconds": 15.616,
+   "key": "a9588aaafe5a"
+  },
+  {
+   "text": "Second: in the limit, distillation's nothing but a squared error between the raw scores. So a method that others had already used is a special case. The temperature decides between the two. A low one says: get the top right. A high one says: get everything right, even the most absurd alternatives.",
+   "seconds": 18.091,
+   "key": "79d3ab728bdb"
+  }
+ ],
+ "6": [
+  {
+   "text": "Now the experiment that makes the paper famous. Digits. The large network makes sixty-seven mistakes in the test. A small one, trained normally: a hundred and forty-six. The small one with the teacher's soft answers: seventy-four.",
+   "seconds": 14.976,
+   "key": "bb9aaaa5950b"
+  },
+  {
+   "text": "Then they get nasty. They take all the threes out of the student's training. It's never seen a three. Not one.",
+   "seconds": 5.952,
+   "key": "c0d7c93b46ee"
+  },
+  {
+   "text": "In the test, it recognises ninety-eight point six percent of the threes.",
+   "seconds": 4.096,
+   "key": "0dcca8dba5e3"
+  },
+  {
+   "text": "How? Because the teacher spoke of threes the entire time. \"This two looks a bit like a three. This eight, too.\" From thousands of such side remarks, the student's put together what a three is. Like a child who's never seen a zebra, but has heard ten times: like a horse, with stripes.",
+   "seconds": 16.981,
+   "key": "df66cdf112a6"
+  },
+  {
+   "text": "They only had to correct one thing: it said \"three\" too rarely, because it thought threes were rare. One single number, the bias.",
+   "seconds": 7.232,
+   "key": "606553fc89c4"
+  }
+ ],
+ "7": [
+  {
+   "text": "With speech, on a system close to a real product. A network with eighty-five million parameters: fifty-eight point nine percent of the sound snippets correct. Ten of them, that vote: sixty-one point one. But ten times the cost, that's out of the question.",
+   "seconds": 15.488,
+   "key": "40c1991f4a03"
+  },
+  {
+   "text": "A single one that learns from the ten: sixty point eight. So over eighty percent of the gain has been preserved, in one body.",
+   "seconds": 7.552,
+   "key": "e74374c5d9d9"
+  },
+  {
+   "text": "And another experiment that's important for anyone with little data. Take only three percent of the recordings. With hard labels, the network learns by heart, and collapses to forty-four and a half. With soft ones: fifty-seven. Almost as much as with all the data.",
+   "seconds": 16.405,
+   "key": "7b7141a432cf"
+  },
+  {
+   "text": "A soft answer contains far more information than a hard one. A label's one number. A soft one says something about all of the classes. That's like the difference between \"wrong\" at the edge of a homework book and a sentence that explains why.",
+   "seconds": 14.272,
+   "key": "204e3ecf7812"
+  }
+ ],
+ "8": [
+  {
+   "text": "Now to our own field. A policy is a distribution over actions. So you can distil it as well.",
+   "seconds": 5.824,
+   "key": "1b31ba308808"
+  },
+  {
+   "text": "You've already seen that, more often than you'd think. The robot dog: a teacher that knows the ground, and a student that only feels its joints. The student learned the teacher's actions.",
+   "seconds": 10.859,
+   "key": "fdbef25474d7"
+  },
+  {
+   "text": "But with a policy, there's a trap. The student makes mistakes, and lands in situations that the teacher never visits. So you mustn't only collect data along the teacher's path. Let the student walk, and ask the teacher at every place: what would you do here? You know the name: DAgger.",
+   "seconds": 16.32,
+   "key": "68acf7e87e0b"
+  },
+  {
+   "text": "And there's a gain, too. A recorded demonstration says: go left. A teacher policy says: seventy percent left, thirty right, on no account straight on. In front of an obstacle, that's exactly the knowledge that you want to have.",
+   "seconds": 13.973,
+   "key": "e564f40d40d7"
+  }
+ ],
+ "9": [
+  {
+   "text": "Let's go back to the question. What's the knowledge of a network? Not its weights. They're only one way of writing it down.",
+   "seconds": 6.656,
+   "key": "daeb571c552e"
+  },
+  {
+   "text": "The paper suggests: the knowledge is the mapping. From an input to an entire distribution over answers. Whoever has the same mapping knows the same. No matter how large the head is.",
+   "seconds": 11.371,
+   "key": "5fe0d5f9c62f"
+  },
+  {
+   "text": "There are limits. A student that's too small can't hold everything. Then a medium temperature's better, so that it leaves out the unimportant bits. And the best T has to be found by trying. In the paper, it's something between one and twenty.",
+   "seconds": 14.656,
+   "key": "695b04a95b3b"
+  },
+  {
+   "text": "The main thought fits in one sentence: if you want to learn from somebody, then don't just ask for the solution. Ask what they almost would have said.",
+   "seconds": 8.384,
+   "key": "6fa7e67f3e33"
+  }
+ ]
+}

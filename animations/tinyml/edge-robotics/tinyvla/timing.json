@@ -1,0 +1,225 @@
+{
+ "1": [
+  {
+   "text": "OpenVLA was a breakthrough. A robot that understands a sentence, freely available. But look at what it brings with it. Seven billion parameters. Almost a million demonstrations. And three hundred milliseconds of thinking, for each single movement.",
+   "seconds": 15.211,
+   "key": "5c308e9c1fd8"
+  },
+  {
+   "text": "Three hundred milliseconds. After the last film, you know what that means. Three pictures a second. For a drone, that'd be the end. For an arm, it means jerky, careful, slow.",
+   "seconds": 10.752,
+   "key": "ed47bd2c28cd"
+  },
+  {
+   "text": "And who can afford it? Not a lab with one graphics card. Certainly not a robot with a battery.",
+   "seconds": 5.483,
+   "key": "e8689bfe6685"
+  },
+  {
+   "text": "So the question of this whole domain, one more time: what is it in there that's really needed? The understanding of language? The many robots? The size? Or is a large part of it only there, because the actions are being pressed through a strange little opening?",
+   "seconds": 14.805,
+   "key": "80c296eabb43"
+  }
+ ],
+ "2": [
+  {
+   "text": "You remember. R T two and OpenVLA speak their actions. Each movement's cut into seven numbers, and each number's a word. And the words come one after the other. Because that's how language models work.",
+   "seconds": 13.163,
+   "key": "f013c72e638c"
+  },
+  {
+   "text": "Seven words, that's seven times through the whole network. And the next one always has to wait for the previous one.",
+   "seconds": 6.528,
+   "key": "72582049b8e2"
+  },
+  {
+   "text": "That's as if you had to spell out every single movement of your hand. \"X: one hundred and twenty-eight. Y: ninety-one.\" Until you've finished, the cup's fallen down.",
+   "seconds": 9.536,
+   "key": "bade946a0e9f"
+  },
+  {
+   "text": "In addition, there's the rounding. Two hundred and fifty-six steps per axis. And if you wanted to plan sixteen steps in advance, that'd be a hundred and twelve words.",
+   "seconds": 9.493,
+   "key": "efb14858042a"
+  },
+  {
+   "text": "So the mouth's the bottleneck, not only the head. If you only shrink the head, you still spell. In the experiment: a version with one billion parameters, that speaks in words, still needs a hundred and forty milliseconds.",
+   "seconds": 12.843,
+   "key": "bf9cef5f99e6"
+  }
+ ],
+ "3": [
+  {
+   "text": "So: a small head, and a different mouth. As a mouth, they take what you've already seen in full length: a diffusion policy.",
+   "seconds": 7.211,
+   "key": "8cbfba9ffc5b"
+  },
+  {
+   "text": "The language model looks at the picture and reads the sentence. Once. What comes out isn't a word. It's a vector, a summary of the scene and of the task. \"There's a red cup at the left, and I'm supposed to put it onto the tray.\"",
+   "seconds": 13.184,
+   "key": "11f7449f2c26"
+  },
+  {
+   "text": "This vector then goes to a small network, that forms a movement out of noise. The whole movement at once, with decimal numbers.",
+   "seconds": 7.552,
+   "key": "f1de55eada49"
+  },
+  {
+   "text": "So the expensive part runs once. The part that runs repeatedly is tiny. You've seen this pattern with pi zero. There, the thing was large, too. Here, everything's small.",
+   "seconds": 10.816,
+   "key": "6883794fe455"
+  },
+  {
+   "text": "And together: fourteen milliseconds. Twenty times faster than OpenVLA.",
+   "seconds": 4.715,
+   "key": "ddc017766960"
+  }
+ ],
+ "4": [
+  {
+   "text": "Which head? They start with Pythia, a family of small language models. From seventy million up to one point four billion parameters. And they teach them to see. A picture encoder, a small bridge, and many question-answer pairs about pictures.",
+   "seconds": 15.019,
+   "key": "bf5702ac1e7f"
+  },
+  {
+   "text": "That gives three sizes. S, B and H: small, medium, large. The largest has one point three billion parameters, altogether. The robot gets to see it only afterwards.",
+   "seconds": 11.819,
+   "key": "71cfc1eaba90"
+  },
+  {
+   "text": "That's an order worth noting. First the world: what's a cup, what does \"left of\" mean? You can learn that from the internet, without a robot. And only at the end: how do I move?",
+   "seconds": 10.112,
+   "key": "d6b9da1fa0f7"
+  },
+  {
+   "text": "OpenVLA had an additional stage in between: a million demonstrations from other robots. TinyVLA leaves it out. Completely. It only gets the hundred demonstrations for its own task.",
+   "seconds": 12.715,
+   "key": "f2ef07e98724"
+  }
+ ],
+ "5": [
+  {
+   "text": "A hundred demonstrations and a billion parameters. If you let all of them learn, the model forgets what a cup is within an hour, and learns your hundred films by heart.",
+   "seconds": 9.643,
+   "key": "131edc0a3d68"
+  },
+  {
+   "text": "So freeze the head. And allow only small corrections. That's called LoRA. Instead of changing a large matrix, you add a product of two narrow ones.",
+   "seconds": 8.917,
+   "key": "75189ee75bca"
+  },
+  {
+   "text": "A calculation. A matrix with two thousand by two thousand: four million numbers. A correction of rank sixteen: two times two thousand times sixteen. Sixty-four thousand. One point six percent.",
+   "seconds": 13.376,
+   "key": "c8daa72e6fc2"
+  },
+  {
+   "text": "In total, five percent of the parameters of the head are trained. And the entire diffusion head, because that's new.",
+   "seconds": 6.357,
+   "key": "d9b62abd4f40"
+  },
+  {
+   "text": "Does the thought seem familiar to you? TinyTL: freeze the main road, learn a narrow side road. There, it was because of memory. Here, it's so that the knowledge survives. The same shape for two different reasons.",
+   "seconds": 13.184,
+   "key": "4eafaa99a4cc"
+  }
+ ],
+ "6": [
+  {
+   "text": "Five tasks with a real arm. Close a drawer, stack cubes, open a box, stand a mug up, put a tennis ball away. A hundred demonstrations each, and twenty attempts.",
+   "seconds": 10.325,
+   "key": "a7650480ffb4"
+  },
+  {
+   "text": "The large version: ninety-four percent. OpenVLA: sixty-eight. The diffusion policy without a language model: thirty-five.",
+   "seconds": 8.128,
+   "key": "7662102968b3"
+  },
+  {
+   "text": "And between the sizes? Small: twenty-three. Medium: seventy-seven. Large: ninety-four. That's a steep staircase. So size does matter! Only not the last factor of five.",
+   "seconds": 11.477,
+   "key": "dbaebc5b1f8a"
+  },
+  {
+   "text": "And now the most important experiment. They leave the head, and swap the mouth. A simple network, that guesses the average movement: zero percent. One like in ALOHA: thirteen. Diffusion: ninety-four.",
+   "seconds": 12.693,
+   "key": "1ab4cd3f5388"
+  },
+  {
+   "text": "That's an enormous difference for the last few layers. So it wasn't the head alone. A good head with a wrong mouth can do nothing.",
+   "seconds": 7.083,
+   "key": "f207b17fa7b5"
+  }
+ ],
+ "7": [
+  {
+   "text": "Then they change things. Turn the camera by up to thirty degrees. On one task, TinyVLA still succeeds in twelve of sixteen attempts, OpenVLA in three. In the other cases as well, it's clearly ahead.",
+   "seconds": 13.653,
+   "key": "f770f49744b8"
+  },
+  {
+   "text": "New background, new lamp, distracting things on the table: both hold up well.",
+   "seconds": 4.587,
+   "key": "216b137149cc"
+  },
+  {
+   "text": "And moving the object to a place that never occurred in training? There, OpenVLA's a touch better. No wonder. It's seen a million trajectories, all over the place. TinyVLA only a hundred. That's what the crossed-out stage would've been good for.",
+   "seconds": 15.296,
+   "key": "4835f212f224"
+  },
+  {
+   "text": "With two arms at the same time, the average over three tasks is just under half. OpenVLA: zero. But be fair: it had never been trained with two arms.",
+   "seconds": 10.453,
+   "key": "60b3fc004528"
+  },
+  {
+   "text": "So look at which kind of novelty is being tested. A new view, a new light, a new place, a new body. These are four different exams. Whoever's good at one can fail in another.",
+   "seconds": 10.496,
+   "key": "c42b8acc02f4"
+  }
+ ],
+ "8": [
+  {
+   "text": "Now let's be strict. We come from the world of kilobytes. One point three billion parameters, that's over a gigabyte, even with eight bits. The fourteen milliseconds were measured on a large workstation card.",
+   "seconds": 12.395,
+   "key": "91f193081199"
+  },
+  {
+   "text": "So on the scale of this domain, it isn't tiny. It's \"small\", compared to a giant. On a robot's onboard computer, it'd be a good deal slower. How much, the paper doesn't say.",
+   "seconds": 10.603,
+   "key": "71ac3fab24c6"
+  },
+  {
+   "text": "And it can do what it's been shown. A hundred demonstrations for each task. A new task that nobody's demonstrated is a different matter.",
+   "seconds": 8.0,
+   "key": "88d6d2188e56"
+  },
+  {
+   "text": "But the direction counts. From seven billion to one, and at the same time better on these tasks. That's the same story as with SqueezeNet. First, somebody shows that it works at all, with brute force. Then somebody asks what of it was necessary.",
+   "seconds": 15.04,
+   "key": "d05c10c3bfc6"
+  }
+ ],
+ "9": [
+  {
+   "text": "What do we take away from it? If something's too slow, don't look at the size first. Look at how often it runs. Seven times through the big network, or once?",
+   "seconds": 8.875,
+   "key": "04e138d47418"
+  },
+  {
+   "text": "Second: separate what you know from what you do. Knowing changes slowly, and may be frozen. Doing has to be learned anew for each body.",
+   "seconds": 7.808,
+   "key": "5f5ad3cb890e"
+  },
+  {
+   "text": "And third: the output format isn't a detail. It decides what can be said at all. Words for sentences. Trajectories for hands.",
+   "seconds": 8.085,
+   "key": "ad7276eab0cc"
+  },
+  {
+   "text": "There's one last paper in this series. It goes another step further: smaller still, trained only on data from hobbyists. On a robot that you can print yourself.",
+   "seconds": 9.685,
+   "key": "33bda3c0d506"
+  }
+ ]
+}
