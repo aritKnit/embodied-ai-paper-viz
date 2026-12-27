@@ -781,7 +781,8 @@
       "why_it_matters": "Fine-tunes a pretrained video world model into a policy that also plans.",
       "viz_idea": "Video latents and action latents denoised jointly.",
       "script": "scripts/embodied-ai/world-models/cosmos-policy.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/world-models/cosmos-policy/film.py"
     },
     {
       "id": "dreamer",
@@ -853,7 +854,8 @@
       "why_it_matters": "Claims world-action models generalize zero-shot as policies.",
       "viz_idea": "World model imagination and action stream sharing one backbone.",
       "script": "scripts/embodied-ai/world-models/dreamzero.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/world-models/dreamzero/film.py"
     },
     {
       "id": "genie",
@@ -925,7 +927,8 @@
       "why_it_matters": "Predict in representation space, not pixels; a small action-conditioned head enables zero-shot robot planning.",
       "viz_idea": "Masked video patches predicted in embedding space; MPC rollouts in latent space.",
       "script": "scripts/embodied-ai/world-models/v-jepa-2.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/world-models/v-jepa-2/film.py"
     },
     {
       "id": "video-generators-robot-policies",
@@ -948,7 +951,8 @@
       "why_it_matters": "Argues video generation pretraining can directly serve as a policy backbone.",
       "viz_idea": "Generated future frames with an action decoder reading off them.",
       "script": "scripts/embodied-ai/world-models/video-generators-robot-policies.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/world-models/video-generators-robot-policies/film.py"
     },
     {
       "id": "world-models",

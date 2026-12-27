@@ -17,3 +17,4 @@ why_it_matters: Fine-tunes a pretrained video world model into a policy that als
 viz_idea: Video latents and action latents denoised jointly.
 script: scripts/embodied-ai/world-models/cosmos-policy.md
 scene: null
+film: animations/embodied-ai/world-models/cosmos-policy/film.py

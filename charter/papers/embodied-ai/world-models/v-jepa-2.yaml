@@ -19,3 +19,4 @@ why_it_matters: Predict in representation space, not pixels; a small action-cond
 viz_idea: Masked video patches predicted in embedding space; MPC rollouts in latent space.
 script: scripts/embodied-ai/world-models/v-jepa-2.md
 scene: null
+film: animations/embodied-ai/world-models/v-jepa-2/film.py

@@ -1,0 +1,195 @@
+{
+ "1": [
+  {
+   "text": "A robot takes a crumpled shirt out of the dryer, puts it on the table, smooths it, folds it, and puts it on the pile. That takes several minutes, and thousands of small corrections. No shirt ever lies there in the same way twice.",
+   "seconds": 13.248,
+   "key": "0b95e7406dac"
+  },
+  {
+   "text": "OpenVLA understands \"fold the shirt\". But it makes six decisions per second, each spelled out in seven tokens. You can't smooth fabric like that.",
+   "seconds": 9.536,
+   "key": "2a5a15bf04bd"
+  },
+  {
+   "text": "ACT and Diffusion Policy move smoothly, at fifty hertz. But they don't understand any sentences, and learn each task from zero.",
+   "seconds": 8.363,
+   "key": "d85f10ecd93b"
+  },
+  {
+   "text": "So one has the head, the other has the hands. Pi zero sews them together. The question is where exactly to put the seam.",
+   "seconds": 7.147,
+   "key": "89e05dc11905"
+  }
+ ],
+ "2": [
+  {
+   "text": "Let's start with the hands. In diffusion, we took noise, and removed a bit of it in many small steps. The path was crooked, and the schedule was a science in itself.",
+   "seconds": 9.771,
+   "key": "d2913d8f560b"
+  },
+  {
+   "text": "Flow matching is simpler. Take a real action. Take a random point of noise. Draw a straight line between them. At time zero, you're at the noise. At time one, at the action. In between, a mixture.",
+   "seconds": 12.437,
+   "key": "0f59ebf63c08"
+  },
+  {
+   "text": "What's the speed on this line? Action minus noise. It's constant. And that's exactly what the network learns: you're here, at this time, in this situation. In which direction does it go, and how fast?",
+   "seconds": 12.373,
+   "key": "e3a9510774ed"
+  },
+  {
+   "text": "The loss is one line. Predicted velocity minus the real one, squared. No schedule, no square roots. If you've understood the film about Diffusion Policy, you'll be able to code this in ten minutes.",
+   "seconds": 12.224,
+   "key": "3c0f810f06be"
+  }
+ ],
+ "3": [
+  {
+   "text": "But hold on. Many threads pass through the same point. One leads to the left, one to the right. The network can only name one velocity. With squared error, it names the average. Isn't that the old mistake?",
+   "seconds": 12.736,
+   "key": "ac2ff3c4b945"
+  },
+  {
+   "text": "Let's do the calculation. Two possible actions, minus one and plus one. The noise lands at zero point three. In the beginning, the network has no idea where it's going. The average of the two goals is zero. So it drifts slowly towards the middle.",
+   "seconds": 15.616,
+   "key": "f990c41ae5a5"
+  },
+  {
+   "text": "But as time goes on, the point tells you more and more about which thread you're on. A bit to the right of the centre: then it's more likely the right one. The arrow turns. Watch the numbers: zero point three, zero point two one in the middle, and then zero point three seven, zero point five eight, one.",
+   "seconds": 18.176,
+   "key": "8d7f6c04b3e9"
+  },
+  {
+   "text": "It decides, although every single prediction was an average. The average is taken over directions, at this place, at this time. Not over the results. But if you take just one single large step, you land at zero. Precisely in the middle. So you need a few steps. Pi zero takes ten.",
+   "seconds": 17.387,
+   "key": "c2a27235891a"
+  }
+ ],
+ "4": [
+  {
+   "text": "Now the seam. The language model, PaliGemma, has about three billion parameters. If it had to be run ten times for each movement, it'd be too slow. And if you train it with noisy actions, you ruin what it knows.",
+   "seconds": 13.483,
+   "key": "3bacf093328d"
+  },
+  {
+   "text": "So there are two sets of weights. The large one for image and text. And a small one, three hundred million, for the actions. They're called experts. Each token is processed by its own expert.",
+   "seconds": 11.541,
+   "key": "020e4e9c9476"
+  },
+  {
+   "text": "But they meet in every layer, in the attention. The action tokens can look at everything that the language model is thinking at that level. Not just at the final result. At every layer. The other way round, it's forbidden: the language model doesn't see the actions.",
+   "seconds": 15.339,
+   "key": "b055b8754bdf"
+  },
+  {
+   "text": "That's a very tight seam. In Octo, the head got one vector at the end. Here, the hand reads along with the head's thoughts, from the first layer to the last.",
+   "seconds": 9.259,
+   "key": "4464cba6ba30"
+  }
+ ],
+ "5": [
+  {
+   "text": "The mask has three blocks. First, image and sentence. They see each other. Then the state of the robot. It sees the first block. Then the fifty noisy actions. They see everything, and also each other.",
+   "seconds": 12.736,
+   "key": "04d563013747"
+  },
+  {
+   "text": "Since nobody looks back at the actions, the first two blocks don't change at all while the actions are flowing. So compute them once, and keep their keys and values. The ten steps of the flow only go through the small expert.",
+   "seconds": 13.035,
+   "key": "c701198f61bd"
+  },
+  {
+   "text": "The clock: fourteen milliseconds for the images. Thirty-two for the large model. And all ten flow steps together: twenty-seven. In total, seventy-three milliseconds. And what comes out of it is a chunk of fifty steps, one second of movement.",
+   "seconds": 14.997,
+   "key": "da1a452e92b7"
+  },
+  {
+   "text": "Of these, it carries out half, and thinks again. That's why it can move at fifty hertz, although the large model only runs twice a second.",
+   "seconds": 8.043,
+   "key": "91d4707c6da0"
+  }
+ ],
+ "6": [
+  {
+   "text": "What kind of policy is it now? You give it noise, and it gives you a chunk. With different noise, a different one. So it's a real distribution, with several modes, in seven hundred dimensions or so.",
+   "seconds": 11.115,
+   "key": "ba80bab1581e"
+  },
+  {
+   "text": "But what's the probability of a given chunk? In principle, you can calculate it. You'd run the flow backwards, and add up how much it compresses space along the way. That's expensive, and it isn't done here. So in our table, there's an X again for the log probability.",
+   "seconds": 15.851,
+   "key": "82b08ec09e25"
+  },
+  {
+   "text": "It's trained by pure imitation. Nobody needs the probability for that. But as soon as you want it to learn from success and failure, this X is in the way. How to get past it was the subject of the video on pi star zero point six: with an additional word instead of a gradient.",
+   "seconds": 17.408,
+   "key": "64f79f807f0b"
+  },
+  {
+   "text": "One more detail in training. The times tau aren't chosen evenly. Early ones, with a lot of noise, are more frequent. Because that's where it's decided which movement it'll be. The rest is polishing.",
+   "seconds": 12.288,
+   "key": "5f02e540e8e9"
+  }
+ ],
+ "7": [
+  {
+   "text": "The data: more than ten thousand hours. Seven kinds of robot, sixty-eight tasks. Plus a bit of open data.",
+   "seconds": 6.741,
+   "key": "92d64c21307d"
+  },
+  {
+   "text": "Robots with different numbers of joints? Fill up with zeros to eighteen. That's all. Which arm it is, the network can see in the image. We know that from Open X.",
+   "seconds": 9.749,
+   "key": "721c4befc8d2"
+  },
+  {
+   "text": "And the imbalance? If folding laundry has a thousand times as much data as opening a box, then it'd see almost nothing else. If you weight all tasks equally, you repeat the small ones until they're memorised. So a compromise: the number to the power of zero point four three. A thousand times as much data gets about twenty times as much attention.",
+   "seconds": 21.589,
+   "key": "e9ac75f1c0d0"
+  },
+  {
+   "text": "Then the training has two stages. First broadly: everything, good and mediocre. Then for the hard tasks: a small, clean dataset, in which everybody uses the same strategy. The first teaches ability. The second teaches style. If you've ever trained a language model, you know this scheme.",
+   "seconds": 18.155,
+   "key": "478174a2cfd6"
+  }
+ ],
+ "8": [
+  {
+   "text": "Folding laundry, clearing tables, building boxes, packing eggs. On all of the long tasks, it reaches more than half of the possible points. No other method came close at that time.",
+   "seconds": 11.093,
+   "key": "842469627b93"
+  },
+  {
+   "text": "The more interesting question: what does the pretraining bring? They give all methods little data for new tasks. One hour, five hours, ten. With one hour, pi zero is clearly ahead for some of them. With five, others catch up on the easy ones. For the hard ones, the lead stays.",
+   "seconds": 16.704,
+   "key": "fef3672ac392"
+  },
+  {
+   "text": "And what does the language model bring? There's a small version without it. When it comes to following sentences, it's clearly worse. The hands are the same. The head is missing.",
+   "seconds": 9.984,
+   "key": "ed72017cf979"
+  },
+  {
+   "text": "For very long instructions, by the way, there's another language model on top of it, that turns \"clear the table\" into \"pick up the napkin\". So the hierarchy is still there. It's just moved up a floor.",
+   "seconds": 11.157,
+   "key": "3fc2b71007a6"
+  }
+ ],
+ "9": [
+  {
+   "text": "Not all of it is reliable. Nobody knows what the best mixture of data is. And it works in the rooms in which it was trained. In a strange kitchen, it's a different matter. That's the topic of pi zero point five.",
+   "seconds": 13.099,
+   "key": "ab1754b9eb71"
+  },
+  {
+   "text": "But the building plan has caught on. A large model that understands, and a small expert that flows. GR00T has it, and SmolVLA, and many more.",
+   "seconds": 9.301,
+   "key": "ae8a82a11124"
+  },
+  {
+   "text": "And if you remember one picture from this video, take the point at zero point three. It doesn't know where it's going. It follows an average. And yet, at the end, it's made a decision.",
+   "seconds": 10.624,
+   "key": "9e768c8e945d"
+  }
+ ]
+}

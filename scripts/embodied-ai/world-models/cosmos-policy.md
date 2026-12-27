@@ -93,7 +93,7 @@ p(a,s',V(s')\mid s)\qquad p(s',V(s')\mid s,a)\qquad p(V(s')\mid s,a,s')
 V(s_t)=\gamma^{\,T-t}\,R_T,\qquad R_T\in\{0,1\}
 ```
 
-**Source:** Secs. 4.2–4.3, App. A.4.2. The exact form of the discounting is our reading; check it before coding.
+**Source:** Secs. 4.2–4.3, App. A.4.2. The discounting is the sparse-reward case of the definition in Sec. 3; γ itself isn't given.
 
 ## 6. The best of eight
 

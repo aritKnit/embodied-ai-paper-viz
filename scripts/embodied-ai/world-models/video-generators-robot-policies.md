@@ -93,15 +93,15 @@ Lines starting with `>` are narration, spoken word for word.
 
 > And that's precisely what they do. Twenty-four kitchen tasks in simulation. The video model sees films of all twenty-four. The action head gets the actions for only twelve.
 >
-> Then the test on the other twelve. For those, no action was ever shown. An ordinary Diffusion Policy that was trained on the first half manages twenty-one percent on average. This method: forty-one.
+> Then the test on all twenty-four. For half of them, no action was ever shown. An ordinary Diffusion Policy, trained on the same twelve, manages twenty-one percent on average. This method: forty-one.
 >
-> So it's transferred. Not perfectly. If it had had the actions for everything, it'd be at sixty-three. But half of the way can be covered with films alone.
+> So it's transferred. Not perfectly. If it had had the actions for everything, it'd be at sixty-three. But a good part of the way can be covered with films alone.
 >
 > That's worth a lot of money. A film without actions can be recorded by anybody. A demonstration with a robot costs time, a robot and a trained person.
 
 **On screen:** 24 fields. All have a film symbol, only the first 12 have an action symbol. Then the bars 21, 41, 63.
 
-**Source:** Fig. 4, Table 6 (average row "half tasks"; check in the table whether the averages cover all 24 tasks or only the unseen ones, before animating).
+**Source:** Fig. 4, Table 6 (average rows: Video Policy 0.41 and Diffusion Policy 0.21 with actions for 12 tasks, 0.63 with actions for all; the averages run over all 24 tasks, so they include the 12 with actions).
 
 ## 7. How far must it look ahead?
 

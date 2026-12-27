@@ -17,3 +17,4 @@ why_it_matters: Argues video generation pretraining can directly serve as a poli
 viz_idea: Generated future frames with an action decoder reading off them.
 script: scripts/embodied-ai/world-models/video-generators-robot-policies.md
 scene: null
+film: animations/embodied-ai/world-models/video-generators-robot-policies/film.py
