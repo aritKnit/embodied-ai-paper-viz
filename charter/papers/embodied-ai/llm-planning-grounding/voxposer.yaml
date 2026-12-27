@@ -1,4 +1,5 @@
 id: voxposer
+number: E12
 title: 'VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models'
 year: 2023
 venue: CoRL 2023
@@ -17,3 +18,4 @@ why_it_matters: LLM-written code composes 3D affordance/avoidance voxel maps tha
 viz_idea: 3D voxel heatmaps summing (attract - avoid) and a trajectory sliding down the gradient.
 script: scripts/embodied-ai/llm-planning-grounding/voxposer.md
 scene: null
+film: animations/embodied-ai/llm-planning-grounding/voxposer/film.py

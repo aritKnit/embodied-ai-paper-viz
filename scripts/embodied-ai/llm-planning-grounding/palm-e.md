@@ -81,9 +81,9 @@ x_i=\begin{cases}\gamma(w_i)&\text{word: from the table}\\ \phi_j(O_j)_i&\text{s
 >
 > In a comparison with SayCan, which was given perfect value functions there: thirty-nine percent against eighty-three.
 
-**On screen:** the cake with a small slice of 8.9%. Then the bars 38.7 and 82.5.
+**On screen:** the cake with a small slice of 8.9%. Then the bars 30.6 and 74.1, and the bars 38.7 and 82.5.
 
-**Source:** Sec. 5, App. A, Table 6; Sec. 6.2, Table 1 (object-centric version). The web comparison must be checked against Table 1 / Table 7 before animating.
+**Source:** Sec. 5, App. A, Table 6; Sec. 6.2, Table 1 (object-centric version). Robot data only against the full mixture: 30.6 and 74.1 (Table 1, ViT-4B, first planning task).
 
 ## 6. The larger, the less it forgets
 

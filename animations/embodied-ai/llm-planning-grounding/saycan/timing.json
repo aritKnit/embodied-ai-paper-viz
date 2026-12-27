@@ -1,0 +1,195 @@
+{
+ "1": [
+  {
+   "text": "Ask a language model in twenty twenty-two. It answers: you could use a vacuum cleaner. Another one says: do you want me to find you a cleaner? A third one: I'm sorry, I didn't mean to spill it.",
+   "seconds": 11.2,
+   "key": "cde3959171ab"
+  },
+  {
+   "text": "None of that's wrong. As text. But there's a robot standing here, with an arm and a gripper. It has no vacuum cleaner. It can pick up a sponge, drive to a table, put things down.",
+   "seconds": 11.2,
+   "key": "d66846f00c8c"
+  },
+  {
+   "text": "The language model has read a million household tips. But it's never been in this kitchen. It doesn't know what body it has, and it doesn't know what's lying around.",
+   "seconds": 9.024,
+   "key": "cf29fcfea397"
+  },
+  {
+   "text": "The robot, on the other hand, knows exactly what it can do. But it doesn't understand the sentence. So we've got two halves of an intelligence, and they don't speak the same language.",
+   "seconds": 10.261,
+   "key": "90d65bdcf120"
+  }
+ ],
+ "2": [
+  {
+   "text": "The first idea: tell the language model to answer with something the robot can do. It'll comply, most of the time. And sometimes, it'll write \"wipe up with a cloth\", and there isn't a skill called that.",
+   "seconds": 11.691,
+   "key": "8649d09544a0"
+  },
+  {
+   "text": "The better idea: don't let it write at all. Let it grade.",
+   "seconds": 3.115,
+   "key": "a3b3b72532e3"
+  },
+  {
+   "text": "The robot has a fixed list of skills, each with a name. Five hundred and fifty-one of them. \"Pick up the sponge.\" \"Go to the table.\" \"Pick up the apple.\" For each name, ask the model: how probable would this sentence be as the next one?",
+   "seconds": 13.952,
+   "key": "ff3b0283047e"
+  },
+  {
+   "text": "A language model can do that. That's what it does all the time: assign a probability to every continuation. So you get five hundred and fifty-one numbers. The model can no longer say anything impossible. It can only distribute its votes among the possible.",
+   "seconds": 15.509,
+   "key": "b5778aa0e990"
+  }
+ ],
+ "3": [
+  {
+   "text": "So now the model says: \"pick up the sponge\", clearly. But the sponge is in the other room. The robot can only see a table with an apple. If it now executes \"pick up the sponge\", it grabs thin air.",
+   "seconds": 12.288,
+   "key": "188c904406df"
+  },
+  {
+   "text": "Who knows whether a skill is going to work here? We've had something for that, since the foundations. The value function.",
+   "seconds": 6.336,
+   "key": "938703265550"
+  },
+  {
+   "text": "Imagine the skill \"pick up the sponge\" was trained with reinforcement learning. One point, if it succeeds. Zero, otherwise. No discounting. Then what's the value of a state? The expected number of points. So: the probability of success from here.",
+   "seconds": 15.957,
+   "key": "6b86bb41ef54"
+  },
+  {
+   "text": "That's a wonderful coincidence. What the training produces anyway, as a by-product, is exactly the answer to the question: could I do this, right now? In psychology, that's called an affordance. The room offers the robot something.",
+   "seconds": 14.315,
+   "key": "729b943b7eaf"
+  }
+ ],
+ "4": [
+  {
+   "text": "Now multiply. How useful would the skill be, according to the language model? Times how likely is it to work, according to the value function?",
+   "seconds": 8.661,
+   "key": "341ee5858afa"
+  },
+  {
+   "text": "An example with four skills. The model says: pick up the sponge, forty-five percent. Put down the sponge, thirty. Look for the sponge, fifteen. Go to the table, ten. So picking it up is ahead.",
+   "seconds": 12.224,
+   "key": "95114d0957af"
+  },
+  {
+   "text": "But the value function says: there isn't a sponge here. Ten percent. Putting it down: you aren't holding anything. Ten percent. Looking for it: ninety. Driving works too: eighty.",
+   "seconds": 10.709,
+   "key": "edb732604e02"
+  },
+  {
+   "text": "The products: zero point zero four five. Zero point zero three. Zero point one three five. Zero point zero eight. So: look for the sponge. A sensible next step, and neither of the two would have come up with it alone. The language model wanted to grab straight away. The value function doesn't even know that anything's been spilled.",
+   "seconds": 21.397,
+   "key": "7e6a5203de8e"
+  }
+ ],
+ "5": [
+  {
+   "text": "Then execute that. And ask again. Only now, the text is longer. \"One: find a sponge.\" The language model sees what's already been done. \"Two:\" and it grades again. In the meantime, the robot's in front of the sponge, and the value function says: picking up is possible now.",
+   "seconds": 16.789,
+   "key": "cfb648554f37"
+  },
+  {
+   "text": "This goes on until the model gives the highest grade to a special skill. It's called \"done\".",
+   "seconds": 5.056,
+   "key": "930138234acd"
+  },
+  {
+   "text": "What sort of policy is this? On top, there's a choice from a list. You could normalise the products, and you'd have a distribution over skills, with a log probability. But it isn't trained. It comes from a finished language model and finished values. Beneath it, there are the skills, each one a small policy of its own, learned by imitation or with reinforcement.",
+   "seconds": 21.205,
+   "key": "9d450ae1d582"
+  },
+  {
+   "text": "And one important detail: the text says \"I would do\". It isn't checked. The model assumes that step one worked. Hold on to this thought. The next paper is about it.",
+   "seconds": 10.176,
+   "key": "453b2cabe37e"
+  }
+ ],
+ "6": [
+  {
+   "text": "A stumbling block for anyone who builds this. In theory, the value is a probability. In practice, it's the output of a network, with all its quirks. One skill never goes above zero point five, even if everything's perfect. Another is always above zero point eight.",
+   "seconds": 17.109,
+   "key": "a218510aa096"
+  },
+  {
+   "text": "If you multiply that by the language model, the optimistic skill always wins. So calibrate. For grasping, they set: everything above zero point five counts as one, everything below zero point two as zero. In between, a line. For driving, the value is calculated from the distance. For putting something down, it's just one.",
+   "seconds": 20.736,
+   "key": "b4bc4787e46f"
+  },
+  {
+   "text": "That isn't elegant. It's the kind of thing that's in the appendix, and decides whether it works.",
+   "seconds": 5.099,
+   "key": "9ae7693500c0"
+  },
+  {
+   "text": "And you know the reason from the video about C Q L. Values from different networks aren't on the same scale. Whoever multiplies them has to put them on one first.",
+   "seconds": 9.813,
+   "key": "bd9e1a03fe44"
+  }
+ ],
+ "7": [
+  {
+   "text": "The test: a hundred and one instructions. From simple, \"bring me an apple\", to roundabout, \"I've just done some sport, bring me something to recover\". In a mock-up of the kitchen: eighty-four percent of the plans are sensible. Seventy-four percent are actually carried out to the end.",
+   "seconds": 16.64,
+   "key": "4a662753f6f7"
+  },
+  {
+   "text": "Then the real office kitchen. The planning hardly suffers: eighty-one. The execution does: sixty. The language model doesn't mind the new room. The hands do.",
+   "seconds": 9.941,
+   "key": "5e24f5466c44"
+  },
+  {
+   "text": "And without the value function? Only sixty-seven percent sensible plans. If you let the model write freely, and look for the most similar skill: seventy-four. So the value function saves half of the plans that would otherwise go wrong.",
+   "seconds": 13.995,
+   "key": "60b08c594482"
+  },
+  {
+   "text": "And if you give the sentence directly to the learned hand, without a planner: zero. \"I've just done some sport\" isn't a movement.",
+   "seconds": 7.296,
+   "key": "17d459d9bb81"
+  }
+ ],
+ "8": [
+  {
+   "text": "They also sort the errors. Sixty-five percent are the language model's fault, thirty-five the value function's.",
+   "seconds": 6.613,
+   "key": "ae3684bc91f6"
+  },
+  {
+   "text": "With long tasks, the model often says \"done\" too early. With negations, it stumbles: \"bring me something that isn't an apple\". It reads apple, and brings an apple. The remedy there: let it write an explanation first, before it grades. \"The person wants something other than an apple.\" After that, it works better.",
+   "seconds": 18.347,
+   "key": "2941474eca01"
+  },
+  {
+   "text": "And a nice side effect of the construction. They exchange the language model for a better one, and the entire robot gets better. With an older one, seventy percent sensible plans. With the new one, eighty-four. No new demonstration, no new training for the hand.",
+   "seconds": 16.064,
+   "key": "566a4e3eb5fa"
+  },
+  {
+   "text": "That was an important insight at the time. Progress with language models arrives at the robot free of charge.",
+   "seconds": 6.507,
+   "key": "2ca0bba25b7b"
+  }
+ ],
+ "9": [
+  {
+   "text": "SayCan can't do more than its list. If there's no skill called \"wring out the sponge\", then it won't be wrung out. And each skill had to be collected and trained at great expense.",
+   "seconds": 10.176,
+   "key": "e885d81a86be"
+  },
+  {
+   "text": "And it's blind to its own failure. If the sponge slips out of its hand, the text still says: two, pick up the sponge. Done. Then it drives to the table with an empty hand, and wipes.",
+   "seconds": 11.328,
+   "key": "7beee77c1f75"
+  },
+  {
+   "text": "But the thought behind it has remained. There's a voice that says what would be good. And one that says what's possible. You need both. And if you multiply them, neither can overrule the other.",
+   "seconds": 10.795,
+   "key": "f17a99ab8860"
+  }
+ ]
+}

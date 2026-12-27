@@ -1,0 +1,195 @@
+{
+ "1": [
+  {
+   "text": "You've taught a robot a hundred tasks. Put the sponge in the bowl. Push the bottle over. Wipe the tray with the cloth. For each of them, there are a few hundred demonstrations.",
+   "seconds": 10.517,
+   "key": "3c01732aab3e"
+  },
+  {
+   "text": "Now somebody says: put the grape in the ceramic bowl. It's seen grapes. It's seen the bowl. But this combination, never.",
+   "seconds": 7.296,
+   "key": "d8ab0551ddfb"
+  },
+  {
+   "text": "For a classical system, that's a new task, and it needs new data. For a person, it isn't a task at all.",
+   "seconds": 6.251,
+   "key": "463badc4f9de"
+  },
+  {
+   "text": "Language models had shown at that time that something can come out of sheer quantity which nobody trained for. The question of this paper is whether that also happens with arms and grippers. The answer is a cautious yes. And the interesting part is how much of it was down to unglamorous details.",
+   "seconds": 17.6,
+   "key": "e684047d3336"
+  }
+ ],
+ "2": [
+  {
+   "text": "The learning itself is plain imitation. A person controls the arm with a virtual reality controller. The network gets the camera image, and predicts the person's movement. Difference, gradient, done.",
+   "seconds": 12.565,
+   "key": "6e933da186a5"
+  },
+  {
+   "text": "We know its weakness. The robot makes a small mistake, and ends up in a state that no demonstration shows. There, it makes a larger one. In the film about Diffusion Policy, we saw this compounding.",
+   "seconds": 12.437,
+   "key": "63273e0d2f8f"
+  },
+  {
+   "text": "The numbers are merciless. One episode here has more than a hundred decisions. If each one goes wrong only one time out of a hundred, then after a hundred steps, about a third of the episodes are still on track.",
+   "seconds": 12.587,
+   "key": "ef084717bc14"
+  },
+  {
+   "text": "So even before we get to a hundred tasks, we need something against this. And the answer isn't in the network. It's in the way the data is collected.",
+   "seconds": 8.661,
+   "key": "97ed08b436fc"
+  }
+ ],
+ "3": [
+  {
+   "text": "The data collection happens in two stages. First, eleven thousand pure demonstrations. A first policy is trained on them.",
+   "seconds": 8.128,
+   "key": "d9afc2e68f5a"
+  },
+  {
+   "text": "Then this policy drives. The person watches, with a switch in their hand. When it's about to go wrong, they take over, bring the arm back, and let go again. These corrections are precisely the missing data. How do you get out of a situation that you got yourself into?",
+   "seconds": 15.339,
+   "key": "7768b6fd5bd5"
+  },
+  {
+   "text": "Then retrain, and start again. Sixteen rounds, and another fourteen thousand seven hundred episodes.",
+   "seconds": 6.016,
+   "key": "5049710555b9"
+  },
+  {
+   "text": "Is it worth it? They compare fairly, with the same amount of data. All of it demonstrations: twenty-seven percent. Half demonstrations, half corrections: fifty-three. The same number of hours of human work, and twice as good.",
+   "seconds": 14.059,
+   "key": "5bc0613a16e2"
+  },
+  {
+   "text": "And there's a bonus. How often the person has to intervene tells you how good the policy is. You get the evaluation for free, while you're collecting.",
+   "seconds": 8.64,
+   "key": "8285439cc344"
+  }
+ ],
+ "4": [
+  {
+   "text": "One network for a hundred tasks. The same image: a table with a cup, a sponge and a bottle. What should it do? That depends on the instruction.",
+   "seconds": 8.811,
+   "key": "8f897a3a3313"
+  },
+  {
+   "text": "The instruction goes through a ready-made language model. Out comes a vector with five hundred and twelve numbers. Sentences with a similar meaning end up close together.",
+   "seconds": 10.155,
+   "key": "d201a4c59e9e"
+  },
+  {
+   "text": "How does this vector get into the eye? You could simply glue it on at the end. But then the image has already been processed, without knowing what matters. So put it in earlier. For each channel in the image network, the instruction yields two numbers: a factor and a shift.",
+   "seconds": 15.253,
+   "key": "2690fef6dac4"
+  },
+  {
+   "text": "A channel that reacts to blue sponges is turned up, if the task is about the sponge, and turned down if not. The instruction plays on the mixing desk of the eye. This is called FiLM, and we'll meet it again, in Diffusion Policy, and in R T one.",
+   "seconds": 15.253,
+   "key": "eb057dd4940d"
+  }
+ ],
+ "5": [
+  {
+   "text": "There's a second way to give an instruction. You do it yourself, in front of the camera. The robot watches the video, and does the same.",
+   "seconds": 7.36,
+   "key": "a0022b807e6b"
+  },
+  {
+   "text": "For this, they train a second encoder, from videos to the same space with five hundred and twelve dimensions. The video of a person who wipes the table should end up where the sentence \"wipe the table\" is. The training signal: the angle between the two vectors. If they point in the same direction, the error is zero.",
+   "seconds": 18.688,
+   "key": "5b7974f538d1"
+  },
+  {
+   "text": "A nice idea. Videos of people are cheap, five to seven times faster to record than with the robot. In all, eighteen thousand of them.",
+   "seconds": 8.555,
+   "key": "7c8035b02e98"
+  },
+  {
+   "text": "But let's say straight away how it turned out. For known tasks, it works partly. For new ones, hardly at all: four percent. The encoder learned to recognise the hundred tasks. It didn't learn the space in between. Language already brought this order along, from billions of sentences.",
+   "seconds": 17.152,
+   "key": "421f26e7085b"
+  }
+ ],
+ "6": [
+  {
+   "text": "Now a detail that decides everything. What's the target for the network? The obvious one: the movement up to the next time step. A tenth of a second.",
+   "seconds": 9.152,
+   "key": "de7b39f7fa06"
+  },
+  {
+   "text": "In a tenth of a second, a person who's teleoperating often hardly moves. A millimetre, with a tremor. So most of the targets are almost zero, plus noise. The network learns: stay where you are.",
+   "seconds": 12.117,
+   "key": "060712771b37"
+  },
+  {
+   "text": "Instead, look further ahead. Go forward in the recording until something has clearly happened. The arm has moved by a certain amount, or the gripper has. This difference is the target.",
+   "seconds": 10.88,
+   "key": "4df0eef89b91"
+  },
+  {
+   "text": "Try it without: three percent success instead of fifty-two. The same network, the same data, just a different definition of the word \"action\". If you ever clone a policy yourself, and the robot stands there trembling, think of this number.",
+   "seconds": 14.251,
+   "key": "164aa695a2ac"
+  }
+ ],
+ "7": [
+  {
+   "text": "The output: three numbers for the position, three for the rotation, one for the gripper. In addition, the network always predicts the next ten steps. Only the first is carried out. The rest is there so that it learns to plan ahead a little. Chunking, but only as an exercise.",
+   "seconds": 16.981,
+   "key": "72b4069f33bd"
+  },
+  {
+   "text": "The error for position and rotation is a mixture of squared and absolute. Small errors squared, large ones linear. So a single strange demonstration can't bend everything.",
+   "seconds": 11.157,
+   "key": "711ffc239c44"
+  },
+  {
+   "text": "Is that a policy as a distribution? No. For each image, there's exactly one answer. Statistically, it's a distribution with a fixed spread around the output. No log probability with a meaning of its own, and no way to express two options.",
+   "seconds": 15.275,
+   "key": "74d8d5062b21"
+  },
+  {
+   "text": "They tried the mixture version, with several Gaussians. It wasn't better for them. The next papers are going to solve this quite differently: with discrete tokens, or with diffusion.",
+   "seconds": 10.176,
+   "key": "182cc9158fd6"
+  }
+ ],
+ "8": [
+  {
+   "text": "So, does it work? Twenty-nine new tasks that weren't in the training. With a sentence as the instruction, twenty-four of them succeeded at least sometimes. Averaged over all of them: thirty-two percent, in the harder scenes, with several other objects around.",
+   "seconds": 15.339,
+   "key": "730963d71214"
+  },
+  {
+   "text": "You often read forty-four percent. That's the average over the twenty-four that worked at all. Both numbers are in the paper. When you quote it, say which one.",
+   "seconds": 9.173,
+   "key": "78cd7e009e8d"
+  },
+  {
+   "text": "The most instructive comparison is another. Take one task, and a thousand demonstrations for it alone. Success: five percent. The same task in the network that has learned all of them: fifty-two. The other tasks help. Approaching, grasping, lifting, that's similar everywhere. The data for \"sponge\" also teaches something about \"bottle\".",
+   "seconds": 20.651,
+   "key": "6b0800ffe219"
+  }
+ ],
+ "9": [
+  {
+   "text": "What goes wrong when it goes wrong? Rarely the understanding. The robot goes to the right object. Then it grasps a centimetre too far to the side. So the language arrives, but the hand is clumsy.",
+   "seconds": 11.819,
+   "key": "519472a1f88f"
+  },
+  {
+   "text": "That's an important hint for everything that follows. There are two different problems. Understanding what's meant: that gets better with more tasks, and with larger models. And the precision of the movement: that gets better with better data, a higher rate, and a better representation of actions.",
+   "seconds": 16.683,
+   "key": "0441d7b19aa3"
+  },
+  {
+   "text": "The two branches of this series follow exactly this fork. R T one and its successors scale up the understanding. ALOHA works on the last millimetre.",
+   "seconds": 9.557,
+   "key": "348ba12fccc7"
+  }
+ ]
+}

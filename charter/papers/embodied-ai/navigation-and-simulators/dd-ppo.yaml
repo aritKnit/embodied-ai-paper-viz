@@ -1,4 +1,5 @@
 id: dd-ppo
+number: E26
 title: 'DD-PPO: Learning Near-Perfect PointGoal Navigators from 2.5 Billion Frames'
 year: 2019
 venue: ICLR 2020

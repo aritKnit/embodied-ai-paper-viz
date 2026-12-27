@@ -1,4 +1,5 @@
 id: alfred
+number: E28
 title: 'ALFRED: A Benchmark for Interpreting Grounded Instructions for Everyday Tasks'
 year: 2020
 venue: CVPR 2020

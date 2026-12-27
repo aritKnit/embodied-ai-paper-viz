@@ -1,4 +1,5 @@
 id: palm-e
+number: E10
 title: 'PaLM-E: An Embodied Multimodal Language Model'
 year: 2023
 venue: ICML 2023
@@ -17,3 +18,4 @@ why_it_matters: Injects continuous sensor embeddings directly into an LLM's toke
 viz_idea: Sensor vectors morphing into word-like tokens interleaved inside a sentence.
 script: scripts/embodied-ai/llm-planning-grounding/palm-e.md
 scene: null
+film: animations/embodied-ai/llm-planning-grounding/palm-e/film.py

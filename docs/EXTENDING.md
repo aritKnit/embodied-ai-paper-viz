@@ -28,6 +28,7 @@ Or copy any YAML file and edit it. Fields:
 | `viz_idea` | no | the visual hook for a future scene |
 | `script` | no | path to the approved script, see `scripts/README.md` |
 | `scene` | no | path to `scene.py`, a short silent scene |
+| `number` | no | viewing order in the domain, such as `E05`; it also starts the film's file name |
 | `film` | no | path to `film.py`, the full narrated film |
 
 ## Add a cluster or a whole new branch

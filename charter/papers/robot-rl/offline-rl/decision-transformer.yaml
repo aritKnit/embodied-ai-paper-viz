@@ -1,4 +1,5 @@
 id: decision-transformer
+number: R10
 title: 'Decision Transformer: Reinforcement Learning via Sequence Modeling'
 year: 2021
 venue: NeurIPS 2021

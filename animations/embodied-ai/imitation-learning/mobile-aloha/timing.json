@@ -1,0 +1,200 @@
+{
+ "1": [
+  {
+   "text": "A robot with two arms at a table can slot batteries. But what do people want help with? Frying shrimp. Putting a heavy pot into a cupboard. Calling the lift. Pushing chairs up to the table.",
+   "seconds": 11.52,
+   "key": "01ad11c6c713"
+  },
+  {
+   "text": "None of that happens at one spot. And it isn't the case that you first drive, and then grasp. To open a cupboard with two doors, you take hold of both handles, and drive backwards. The wheels do the work. The arms are the hooks.",
+   "seconds": 13.461,
+   "key": "8245a716d6f6"
+  },
+  {
+   "text": "So it needs one policy for the whole body. Two arms with their grippers: fourteen numbers. The base: forward speed and turning speed. Sixteen in all.",
+   "seconds": 9.301,
+   "key": "f0ada8fcaa12"
+  },
+  {
+   "text": "And who's supposed to demonstrate that? The person has both hands full with the arms. They'd need a third one for the joystick.",
+   "seconds": 6.891,
+   "key": "9d2bbae2f5ba"
+  }
+ ],
+ "2": [
+  {
+   "text": "The solution is wonderfully simple. The person is tied to the robot at the waist. If you walk, you push the robot along with your body. The wheels turn freely, and the encoders measure how fast. Those are the recorded speeds.",
+   "seconds": 13.867,
+   "key": "686691c2481d"
+  },
+  {
+   "text": "So the hands are free for the two small arms, and you steer with your hips. When the robot bumps into something, you feel it.",
+   "seconds": 6.763,
+   "key": "917bd829c3f1"
+  },
+  {
+   "text": "New users needed only a few attempts. After five, they were about forty to fifty percent faster than at the start, and close to the experts.",
+   "seconds": 8.597,
+   "key": "50d1a0b9cf21"
+  },
+  {
+   "text": "The whole thing costs thirty-two thousand dollars, including battery and computer. It weighs seventy-five kilograms, and drives about as fast as a person walks. Comparable robots cost several times as much. The design is public.",
+   "seconds": 14.635,
+   "key": "f76934621930"
+  }
+ ],
+ "3": [
+  {
+   "text": "Now train ACT on it. Fifty demonstrations of wiping up spilled wine. Success: fifty percent. Calling the lift: zero. Pushing in the chairs, all five of them: zero.",
+   "seconds": 11.541,
+   "key": "ca798f4597c3"
+  },
+  {
+   "text": "Why is it so much harder than at the table? There, the robot stood still. The cameras always saw the same scene from the same angle. Now, the base stops a bit differently each time. Five centimetres here, three degrees there. For the arms, everything's in a different place each time.",
+   "seconds": 16.96,
+   "key": "621ad6bfcdce"
+  },
+  {
+   "text": "You could collect five hundred demonstrations. But each one takes a minute or more, with a person tied to a robot.",
+   "seconds": 6.592,
+   "key": "bca180ce8fc9"
+  },
+  {
+   "text": "There's something in the archive, though. Eight hundred and twenty-five demonstrations from the old, stationary ALOHA. Zip bags, tape, a coffee machine. Different tasks, a black table, no base. Could that help?",
+   "seconds": 12.907,
+   "key": "4bdafce89ec9"
+  }
+ ],
+ "4": [
+  {
+   "text": "The idea is called co-training. In every batch, half of the examples come from the new task, and half from the archive. The same network, the same loss, simply added.",
+   "seconds": 10.325,
+   "key": "50131d10ad71"
+  },
+  {
+   "text": "For that, the two have to fit together. The archive knows no base. So its two values are filled with zero: the robot is standing still. The archive has a fourth camera. It's left out.",
+   "seconds": 11.157,
+   "key": "37e19f7f0aaf"
+  },
+  {
+   "text": "And the scale? Actions are usually normalised with their mean and their spread. Whose? They take those of the new task only. If you mixed the statistics, then the many zeros would shrink the spread of the base, and all its values would be blown up. A detail, but the kind that costs you a week.",
+   "seconds": 17.237,
+   "key": "8c13eed0b03a"
+  },
+  {
+   "text": "Then train. The archive says nothing about lifts. It only says: this is what it looks like when a gripper approaches an object, and closes at the right moment.",
+   "seconds": 9.323,
+   "key": "fa5f07b28799"
+  }
+ ],
+ "5": [
+  {
+   "text": "The wine: from fifty to ninety-five percent. The lift: from zero to ninety-five. The chairs: from zero to eighty. Rinsing the pan: zero to eighty.",
+   "seconds": 9.643,
+   "key": "d838bd778d02"
+  },
+  {
+   "text": "Where do these zeros come from? Many of the tasks are chains. For the lift, you have to press the button, drive in, turn round. If the first link holds in only a few percent of cases, the chain doesn't hold at all. The button is two centimetres wide. That's precision, and precision is what's in the archive.",
+   "seconds": 18.581,
+   "key": "83f254a7ea20"
+  },
+  {
+   "text": "And it doesn't always help. The cupboard: eighty-five with, eighty-five without. The high five: the same. Where the arms don't have to do anything fine, the archive has nothing to offer.",
+   "seconds": 11.072,
+   "key": "39041eee79b8"
+  },
+  {
+   "text": "So the archive doesn't teach the task. It teaches the hand.",
+   "seconds": 3.413,
+   "key": "b2f701ed7ee1"
+  }
+ ],
+ "6": [
+  {
+   "text": "You could also do it differently. First train on the archive, then continue on the new task. That's how it's done with images: pretraining, then fine-tuning.",
+   "seconds": 9.323,
+   "key": "3d8a93a1e17a"
+  },
+  {
+   "text": "They tried that. Forty percent for the wine. Worse than without the archive at all, fifty. Mixed: ninety-five.",
+   "seconds": 6.315,
+   "key": "134b14778f7e"
+  },
+  {
+   "text": "Why? In fine-tuning, nothing reminds the network of the old data. After a few thousand steps on fifty demonstrations, it's forgotten. It only remembers these fifty, and learns them by heart.",
+   "seconds": 12.395,
+   "key": "8aae101bcad2"
+  },
+  {
+   "text": "When you mix, the archive stays there until the end. It works like a brake against memorising. Statisticians would say: a regulariser. Half of each gradient says: don't forget that you also have to be good over there.",
+   "seconds": 13.568,
+   "key": "c98465165abb"
+  },
+  {
+   "text": "The proportion is uncritical, by the way. Thirty percent, fifty, seventy: ninety-five, ninety-five, ninety. That's good news, because it means you don't have to tune it.",
+   "seconds": 10.091,
+   "key": "d0d0526d6cfa"
+  }
+ ],
+ "7": [
+  {
+   "text": "Now a control problem. Arms and base don't respond equally fast. When you send a joint target, the arm follows almost immediately. When you send a speed to the base, it takes a while. Seventy-five kilograms need to get going.",
+   "seconds": 14.379,
+   "key": "a18e1cfd0ca9"
+  },
+  {
+   "text": "With chunks, there's a neat trick. The policy delivers, say, forty-five steps in advance. Suppose the base lags by d steps. Then send it, right now, the command that's meant for in d steps. The arms still get the current one.",
+   "seconds": 13.803,
+   "key": "4bfb6f7dd0f0"
+  },
+  {
+   "text": "So you're shifting two columns of the prediction against each other. At the end, the arms are missing d entries, so you use only the first k minus d. That's all.",
+   "seconds": 10.048,
+   "key": "d37ceb2efb15"
+  },
+  {
+   "text": "If you've ever compensated for latency in a control loop: that's a prediction of the delay, except that no model is needed. The chunk already contains the future.",
+   "seconds": 9.813,
+   "key": "c477d3f42a21"
+  }
+ ],
+ "8": [
+  {
+   "text": "They don't only try ACT. Diffusion Policy as well, and a method that looks up the nearest neighbours. For all of them, chunks are necessary, and for almost all, the archive helps.",
+   "seconds": 10.944,
+   "key": "9ef620b5dbdd"
+  },
+  {
+   "text": "For the wine: ACT ninety-five, Diffusion Policy sixty-five. Why? Probably because of the amount of data. Diffusion Policy usually had more than two hundred demonstrations, and here there are fifty. For the simple chairs, both achieve a hundred.",
+   "seconds": 16.107,
+   "key": "fce78684d23b"
+  },
+  {
+   "text": "So don't conclude that one is better than the other. With little data, the simpler model wins. With more, it's often the other way round.",
+   "seconds": 7.744,
+   "key": "b89c2c320843"
+  },
+  {
+   "text": "And what kind of policy is it now? Unchanged. A chunk of sixteen numbers times forty-five steps, L one error, deterministic, without a log probability. Nothing in the learning rule is new. New is what it's fed with.",
+   "seconds": 13.717,
+   "key": "2ac3418a34f8"
+  }
+ ],
+ "9": [
+  {
+   "text": "The robot can't adjust its height. It can't reach a low oven. It's wide, and doesn't fit through every kitchen. For each task, there's a separate network.",
+   "seconds": 9.195,
+   "key": "53b0ca2f36a1"
+  },
+  {
+   "text": "But the finding is bigger than the robot. Data from another robot, in another room, for another task, is worth something. Even if you do nothing cleverer than fill in zeros and mix.",
+   "seconds": 10.944,
+   "key": "6461127e5199"
+  },
+  {
+   "text": "If that works with eight hundred demonstrations from the same laboratory, what happens with a million, from twenty laboratories? That's the question of Open X-Embodiment. We'll come to that in the next cluster.",
+   "seconds": 12.352,
+   "key": "ea0e2042320c"
+  }
+ ]
+}

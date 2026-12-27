@@ -27,6 +27,8 @@ SAY = {  # spelled for the voice only; subtitles keep the script's text
     "log pi": "log pie", "Pi-zero": "Pie zero", "TRPO": "T R P O", "DDPG": "D D P G", "KL": "K L", "CQL": "C Q L",
     "IQL": "I Q L", "LSTM": "L S T M", "SAC": "sack", "DAgger": "dagger", "ANYmal": "animal", "GPUs": "G P Us",
     "GPU": "G P U", "GPT": "G P T", "RMA": "R M A", "A1.": "A one.", "ACER": "acer",
+    "OpenVLA": "Open V L A", "SmolVLA": "small V L A", "PaLM": "palm", "PaLI": "pally", "GR00T": "groot",
+    "LoRA": "lora", "FiLM": "film", "UR5": "U R five", "NVIDIA": "en vidia", "CLIPort": "clip port",
 }
 
 

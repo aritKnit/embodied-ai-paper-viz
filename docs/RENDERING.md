@@ -93,4 +93,4 @@ python tools/build_film.py diffusion-policy -s 4 6    # only sections 4 and 6
 python tools/build_film.py diffusion-policy -q h -s 4 --join   # redo section 4 of a finished film
 ```
 
-Output: `media/films/<id>-<height>p.mp4`, with subtitles inside and as `.srt`.
+Output: `media/films/<number>-<id>-<height>p.mp4`, with subtitles inside and as `.srt`.

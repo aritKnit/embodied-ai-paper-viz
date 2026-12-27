@@ -1,4 +1,5 @@
 id: domain-randomization
+number: R11
 title: Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World
 year: 2017
 venue: IROS 2017

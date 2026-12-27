@@ -1,0 +1,200 @@
+{
+ "1": [
+  {
+   "text": "Screw a cap onto a bottle. Classically, two teams build this. The vision team writes a program that finds the bottle, in centimetres. The control team writes a program that moves the hand to a given place.",
+   "seconds": 12.629,
+   "key": "10f50a5df3db"
+  },
+  {
+   "text": "Each does its work well. The vision team is proud of an average error of just over a centimetre. But a cap that's off by a centimetre doesn't go on.",
+   "seconds": 8.939,
+   "key": "6b1feef351a4"
+  },
+  {
+   "text": "Which errors matter? If the bottle is estimated too far to the left, it fails. If it's estimated too high, the hand just pushes down a bit further, and it still works. The control team knows that. The vision team doesn't. It treats every direction the same.",
+   "seconds": 15.445,
+   "key": "8176bb0a9b70"
+  },
+  {
+   "text": "So the idea in twenty fifteen: one network. Camera image in, motor torques out. Then the vision part learns what it needs to see, for this particular movement.",
+   "seconds": 10.091,
+   "key": "f2170aab727e"
+  }
+ ],
+ "2": [
+  {
+   "text": "The network has ninety-two thousand parameters. Small by today's standards. How do you train it?",
+   "seconds": 5.653,
+   "key": "9bf06dedd348"
+  },
+  {
+   "text": "With the policy gradient, you'd have to try around at random with the whole network. One attempt takes five seconds. You'd need hundreds of thousands. The robot would be broken before that.",
+   "seconds": 11.221,
+   "key": "5e7fcbf0b578"
+  },
+  {
+   "text": "On the other hand: if somebody told us the right torque for every image, it'd be easy. Then it would be ordinary supervised learning. So where do we get someone who knows the right torques?",
+   "seconds": 10.88,
+   "key": "9d250d64bda2"
+  },
+  {
+   "text": "Look at one single position of the bottle. Always the same place. For that, you don't need a camera at all. You need a movement that works right here. That's a small problem, with few unknowns, and there's an old method for it. So solve it separately for several positions. And let the network learn from all these specialists.",
+   "seconds": 18.475,
+   "key": "b66f70f4954d"
+  }
+ ],
+ "3": [
+  {
+   "text": "Such a specialist is a linear controller. At each moment: torque equals a matrix times state, plus an offset, plus a bit of noise. At twenty hertz and five seconds, that's a hundred moments, and a hundred matrices.",
+   "seconds": 13.269,
+   "key": "0c1c572a0c89"
+  },
+  {
+   "text": "You know how to compute it, if the dynamics are known and linear, and the cost is quadratic. That's L Q R. From the back to the front: how expensive is it from here on? Then choose the torque that minimises that.",
+   "seconds": 13.013,
+   "key": "69fea1250548"
+  },
+  {
+   "text": "But we don't know the dynamics. The cap jams, the hanger slips. So measure them. Run the specialist a few times, and at each moment, fit a line through the data: next state, as a function of state and torque.",
+   "seconds": 12.245,
+   "key": "98ec6646563b"
+  },
+  {
+   "text": "The state has dozens of dimensions, and we only have a handful of attempts. That's too few for a regression. The trick: a prior. Pool all moments and all earlier attempts, and learn roughly what this robot's dynamics look like. Then the few new points only need to correct it. That makes the difference between hundreds of attempts and five or so.",
+   "seconds": 20.651,
+   "key": "a5d89d2bedf5"
+  }
+ ],
+ "4": [
+  {
+   "text": "A line through data is only right where the data is. L Q R doesn't know that. It'd happily compute an enormous torque, because the line says so.",
+   "seconds": 9.003,
+   "key": "e15d587547b2"
+  },
+  {
+   "text": "You already know the medicine. A limit on how far the new controller may move away from the old one, measured with the KL divergence. In twenty fifteen, the same group used it here and in TRPO.",
+   "seconds": 12.651,
+   "key": "829474f07bb0"
+  },
+  {
+   "text": "And here it fits in beautifully. A limit on the KL means: every deviation from the old controller costs something extra. The logarithm of a Gaussian is quadratic. So this extra cost is quadratic, too. And L Q R can take quadratic costs. The constraint simply disappears into the cost function.",
+   "seconds": 19.605,
+   "key": "73d4d8215c07"
+  },
+  {
+   "text": "A price tag decides how expensive a deviation is. If the new controller has moved too far, raise the price, and calculate again. That takes milliseconds.",
+   "seconds": 9.941,
+   "key": "d11b4a5ac94f"
+  }
+ ],
+ "5": [
+  {
+   "text": "Now the specialists know what to do, and the network copies them. But there's a snag. The specialists see the true state: the exact position of the bottle. The network only sees an image.",
+   "seconds": 11.477,
+   "key": "58bad6741dca"
+  },
+  {
+   "text": "A specialist may do something that can't be recognised in the image. Then the network can't follow it, and squared error makes it do something in between. We had that with the blind walker, too.",
+   "seconds": 11.157,
+   "key": "0f624d772a28"
+  },
+  {
+   "text": "So it goes both ways. The network should become like the specialists. And the specialists should become like the network. They get an extra cost for everything the network can't imitate.",
+   "seconds": 10.453,
+   "key": "e84e99ab74d2"
+  },
+  {
+   "text": "The two converge step by step. The specialist improves the movement. The network copies it. Wherever they disagree, the price for disagreement goes up. In the end, both do the same, and the specialists can go home. In optimisation, this is called the alternating direction method of multipliers. Two solvers, one shared constraint, and a price between them.",
+   "seconds": 21.909,
+   "key": "696683137d44"
+  }
+ ],
+ "6": [
+  {
+   "text": "Now the eye of the network. Three convolutional layers. At the end, there are thirty-two maps, each with a hundred and nine by a hundred and nine pixels. Each map lights up where it sees its feature. One maybe at the edge of the cap, another at the fingertip.",
+   "seconds": 15.339,
+   "key": "fd5da8f6acad"
+  },
+  {
+   "text": "What does the arm need from it? Not the brightness. The place. So convert each map into one coordinate. First a softmax over all the pixels: the brightest gets most of the weight. Then the weighted average of the pixel positions.",
+   "seconds": 14.016,
+   "key": "63e24623e8f5"
+  },
+  {
+   "text": "A small example in one dimension. Five pixels, at minus one, minus a half, zero, a half, and one. Activations zero, zero, four, three, zero. The softmax gives seventy percent to the middle one, twenty-six to its neighbour. The expected position: zero point one two. Between two pixels. So it's more precise than the grid.",
+   "seconds": 20.843,
+   "key": "933369125094"
+  },
+  {
+   "text": "Thirty-two maps become sixty-four numbers. Nothing else gets through. And there's no pooling before it, because that would blur the places.",
+   "seconds": 7.893,
+   "key": "595a64c50cba"
+  }
+ ],
+ "7": [
+  {
+   "text": "After that come two small layers with forty units each. Together with the joint angles, they give seven torques. Twenty times a second.",
+   "seconds": 8.043,
+   "key": "e842b4d399c3"
+  },
+  {
+   "text": "Formally, the policy is a Gaussian. The network delivers the mean. The spread is the same for all images, and it's computed directly from the spreads of the specialists.",
+   "seconds": 10.112,
+   "key": "291235fdabbe"
+  },
+  {
+   "text": "The training loss follows from that. The KL divergence between two Gaussians with a fixed spread is a squared distance, weighted. The weight comes from the specialist's certainty. Where it says \"this must be exact\", an error is expensive. Where it says \"doesn't matter\", it's cheap.",
+   "seconds": 16.853,
+   "key": "da4421fc724c"
+  },
+  {
+   "text": "That's a lovely detail. In the first section, we asked which errors matter. Here's the answer: the specialist's value function knows it, and passes it on to the eye.",
+   "seconds": 10.027,
+   "key": "097597a4b50e"
+  }
+ ],
+ "8": [
+  {
+   "text": "Four tasks on a real robot. Hang up a coat hanger. Put a block into a shape sorter. Get the claw of a toy hammer under a nail. Screw on a cap.",
+   "seconds": 9.003,
+   "key": "cf09500a9d0c"
+  },
+  {
+   "text": "The comparison is fair: the same eye, the same training. In one case, the vision part is trained to estimate the position, and then frozen. In the other, everything continues to be trained together.",
+   "seconds": 12.224,
+   "key": "1a76d5b4adb5"
+  },
+  {
+   "text": "The cap: fifty-eight percent separately, eighty-three together, at new positions. The shape sorter: eighty-three and ninety-two. The hanger: eighty-eight and a hundred. And if the control only gets the estimated position, the sorter fails completely.",
+   "seconds": 15.147,
+   "key": "4f2267fc1231"
+  },
+  {
+   "text": "The price: a hundred and fifty to three hundred attempts per task. About a quarter of an hour of robot movement, and three to four hours in total. For twenty fifteen, that was sensational.",
+   "seconds": 11.264,
+   "key": "be1c43b78299"
+  }
+ ],
+ "9": [
+  {
+   "text": "The specialists need the true state in training. In the experiment, the robot itself holds the bottle with its other arm, so its position is known. In a normal kitchen, that isn't available. That's why this training method has become rare.",
+   "seconds": 14.272,
+   "key": "bca3591886c5"
+  },
+  {
+   "text": "With strange objects in the picture, it gets noticeably worse. Each map can only point to one place. If there are two bottles, it points in between.",
+   "seconds": 8.832,
+   "key": "784931d05d42"
+  },
+  {
+   "text": "But the three ideas are alive. A network from pixels to movement: that's every model in the next videos. The spatial softmax: it sits in Diffusion Policy. And the privileged teacher, who knows more than the student: that's how robot dogs learn to walk.",
+   "seconds": 16.064,
+   "key": "5e5f4a3da78c"
+  },
+  {
+   "text": "The simplest replacement for the specialists turned out to be a different one. A human being. And that's where we're going next.",
+   "seconds": 6.827,
+   "key": "c1f68df6673d"
+  }
+ ]
+}

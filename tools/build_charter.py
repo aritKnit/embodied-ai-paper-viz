@@ -54,23 +54,24 @@ def render_md(papers: list[dict], tax: dict) -> str:
             out.append(f"  - {c['title']} ({n})")
     out += ["- [Lineage graph](#lineage-graph)", "- [Timeline](#timeline)", ""]
 
+    out += ["`No.` is the viewing order within a domain: each film only needs ideas from earlier numbers.", ""]
     for dk, d in tax.items():
         out += [f'<a id="{dk}"></a>', f"## {d['title']}", "", f"_{d['blurb']}_", ""]
         for ck, c in d["clusters"].items():
             ps = sorted((p for p in papers if p["domain"] == dk and p["cluster"] == ck),
-                        key=lambda x: (x["year"], x["id"]))
+                        key=lambda x: (x.get("number") or "~", x["year"], x["id"]))
             out += [f"### {c['title']}", "", f"_{c['blurb']}_", ""]
             if not ps:
                 out += ["_No papers yet._", ""]
                 continue
-            out += ["| Year | Paper | Venue | Why it matters | Builds on | Script | Scene |",
-                    "|---|---|---|---|---|---|---|"]
+            out += ["| No. | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |",
+                    "|---|---|---|---|---|---|---|---|"]
             for p in ps:
                 link = f"[{p['title']}]({p['url']})" if p.get("url") else p["title"]
                 builds = ", ".join(f"`{b}`" for b in p.get("builds_on") or [])
                 script = f"[read]({p['script']})" if p.get("script") else ""
                 scene = " · ".join(f"[{k}]({p[k]})" for k in ("film", "scene") if p.get(k))
-                out.append(f"| {p['year']} | {link} <br>`{p['id']}` | {p.get('venue', '')} | "
+                out.append(f"| {p.get('number', '')} | {p['year']} | {link} <br>`{p['id']}` | {p.get('venue', '')} | "
                            f"{p['why_it_matters']} | {builds} | {script} | {scene} |")
             out.append("")
 

@@ -26,6 +26,8 @@
 - [Lineage graph](#lineage-graph)
 - [Timeline](#timeline)
 
+`No.` is the viewing order within a domain: each film only needs ideas from earlier numbers.
+
 <a id="embodied-ai"></a>
 ## Embodied AI
 
@@ -35,73 +37,73 @@ _Agents that perceive, reason and act in physical or simulated worlds._
 
 _Large pretrained policies mapping pixels + language to actions._
 
-| Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
-|---|---|---|---|---|---|---|
-| 2022 | [RT-1: Robotics Transformer for Real-World Control at Scale](https://arxiv.org/abs/2212.06817) <br>`rt-1` | RSS 2023 | Showed a single transformer trained on 130k real demos generalizes across 700+ tasks. | `saycan` | [read](scripts/embodied-ai/vla-foundation-models/rt-1.md) |  |
-| 2023 | [Open X-Embodiment: Robotic Learning Datasets and RT-X Models](https://arxiv.org/abs/2310.08864) <br>`open-x-embodiment` | ICRA 2024 | Pooled 1M+ trajectories from 22 robot types and showed positive transfer across embodiments. | `rt-1`, `rt-2` | [read](scripts/embodied-ai/vla-foundation-models/open-x-embodiment.md) |  |
-| 2023 | [RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control](https://arxiv.org/abs/2307.15818) <br>`rt-2` | CoRL 2023 | Coined 'VLA': co-fine-tunes a web-scale VLM to emit robot actions as text tokens. | `rt-1`, `palm-e` | [read](scripts/embodied-ai/vla-foundation-models/rt-2.md) | [scene](animations/embodied-ai/vla-foundation-models/rt-2/scene.py) |
-| 2024 | [Octo: An Open-Source Generalist Robot Policy](https://arxiv.org/abs/2405.12213) <br>`octo` | RSS 2024 | Open transformer policy with a diffusion action head, designed for fast fine-tuning to new robots. | `open-x-embodiment`, `diffusion-policy` | [read](scripts/embodied-ai/vla-foundation-models/octo.md) |  |
-| 2024 | [OpenVLA: An Open-Source Vision-Language-Action Model](https://arxiv.org/abs/2406.09246) <br>`openvla` | CoRL 2024 | 7B open VLA (Llama 2 + DINOv2/SigLIP) that beat the 55B RT-2-X with 7x fewer parameters. | `rt-2`, `open-x-embodiment` | [read](scripts/embodied-ai/vla-foundation-models/openvla.md) |  |
-| 2024 | [π0: A Vision-Language-Action Flow Model for General Robot Control](https://arxiv.org/abs/2410.24164) <br>`pi0` | RSS 2025 | Adds a flow-matching action expert to a VLM for 50 Hz continuous, dexterous control. | `openvla`, `diffusion-policy` | [read](scripts/embodied-ai/vla-foundation-models/pi0.md) |  |
-| 2025 | [Gemini Robotics: Bringing AI into the Physical World](https://arxiv.org/abs/2503.20020) <br>`gemini-robotics` | arXiv | Builds a VLA and an embodied-reasoning model (ER) on Gemini 2.0. | `rt-2` | [read](scripts/embodied-ai/vla-foundation-models/gemini-robotics.md) |  |
-| 2025 | [Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer](https://arxiv.org/abs/2510.03342) <br>`gemini-robotics-1-5` | arXiv | VLA that 'thinks before acting' and transfers motions across embodiments. | `gemini-robotics` | [read](scripts/embodied-ai/vla-foundation-models/gemini-robotics-1-5.md) |  |
-| 2025 | [GR00T N1: An Open Foundation Model for Generalist Humanoid Robots](https://arxiv.org/abs/2503.14734) <br>`gr00t-n1` | arXiv | Dual-system (System 2 VLM + System 1 diffusion transformer) humanoid foundation model trained on a data pyramid of real, synthetic and human video. | `pi0` | [read](scripts/embodied-ai/vla-foundation-models/gr00t-n1.md) |  |
-| 2025 | [π0.5: a Vision-Language-Action Model with Open-World Generalization](https://arxiv.org/abs/2504.16054) <br>`pi0-5` | CoRL 2025 | Co-training on heterogeneous data lets a VLA clean up entirely unseen homes. | `pi0` | [read](scripts/embodied-ai/vla-foundation-models/pi0-5.md) |  |
-| 2026 | [π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities](https://arxiv.org/abs/2604.15483) <br>`pi0-7` | arXiv | Next π generation, framed around steerability and emergent capabilities. | `pi0-5`, `pi-star-0-6` | [read](scripts/embodied-ai/vla-foundation-models/pi0-7.md) |  |
+| No. | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
+|---|---|---|---|---|---|---|---|
+| E13 | 2022 | [RT-1: Robotics Transformer for Real-World Control at Scale](https://arxiv.org/abs/2212.06817) <br>`rt-1` | RSS 2023 | Showed a single transformer trained on 130k real demos generalizes across 700+ tasks. | `saycan` | [read](scripts/embodied-ai/vla-foundation-models/rt-1.md) |  |
+| E14 | 2023 | [RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control](https://arxiv.org/abs/2307.15818) <br>`rt-2` | CoRL 2023 | Coined 'VLA': co-fine-tunes a web-scale VLM to emit robot actions as text tokens. | `rt-1`, `palm-e` | [read](scripts/embodied-ai/vla-foundation-models/rt-2.md) | [scene](animations/embodied-ai/vla-foundation-models/rt-2/scene.py) |
+| E15 | 2023 | [Open X-Embodiment: Robotic Learning Datasets and RT-X Models](https://arxiv.org/abs/2310.08864) <br>`open-x-embodiment` | ICRA 2024 | Pooled 1M+ trajectories from 22 robot types and showed positive transfer across embodiments. | `rt-1`, `rt-2` | [read](scripts/embodied-ai/vla-foundation-models/open-x-embodiment.md) |  |
+| E16 | 2024 | [Octo: An Open-Source Generalist Robot Policy](https://arxiv.org/abs/2405.12213) <br>`octo` | RSS 2024 | Open transformer policy with a diffusion action head, designed for fast fine-tuning to new robots. | `open-x-embodiment`, `diffusion-policy` | [read](scripts/embodied-ai/vla-foundation-models/octo.md) |  |
+| E17 | 2024 | [OpenVLA: An Open-Source Vision-Language-Action Model](https://arxiv.org/abs/2406.09246) <br>`openvla` | CoRL 2024 | 7B open VLA (Llama 2 + DINOv2/SigLIP) that beat the 55B RT-2-X with 7x fewer parameters. | `rt-2`, `open-x-embodiment` | [read](scripts/embodied-ai/vla-foundation-models/openvla.md) |  |
+| E18 | 2024 | [π0: A Vision-Language-Action Flow Model for General Robot Control](https://arxiv.org/abs/2410.24164) <br>`pi0` | RSS 2025 | Adds a flow-matching action expert to a VLM for 50 Hz continuous, dexterous control. | `openvla`, `diffusion-policy` | [read](scripts/embodied-ai/vla-foundation-models/pi0.md) |  |
+| E19 | 2025 | [GR00T N1: An Open Foundation Model for Generalist Humanoid Robots](https://arxiv.org/abs/2503.14734) <br>`gr00t-n1` | arXiv | Dual-system (System 2 VLM + System 1 diffusion transformer) humanoid foundation model trained on a data pyramid of real, synthetic and human video. | `pi0` | [read](scripts/embodied-ai/vla-foundation-models/gr00t-n1.md) |  |
+| E20 | 2025 | [π0.5: a Vision-Language-Action Model with Open-World Generalization](https://arxiv.org/abs/2504.16054) <br>`pi0-5` | CoRL 2025 | Co-training on heterogeneous data lets a VLA clean up entirely unseen homes. | `pi0` | [read](scripts/embodied-ai/vla-foundation-models/pi0-5.md) |  |
+| E21 | 2025 | [Gemini Robotics: Bringing AI into the Physical World](https://arxiv.org/abs/2503.20020) <br>`gemini-robotics` | arXiv | Builds a VLA and an embodied-reasoning model (ER) on Gemini 2.0. | `rt-2` | [read](scripts/embodied-ai/vla-foundation-models/gemini-robotics.md) |  |
+| E22 | 2025 | [Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer](https://arxiv.org/abs/2510.03342) <br>`gemini-robotics-1-5` | arXiv | VLA that 'thinks before acting' and transfers motions across embodiments. | `gemini-robotics` | [read](scripts/embodied-ai/vla-foundation-models/gemini-robotics-1-5.md) |  |
+| E23 | 2026 | [π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities](https://arxiv.org/abs/2604.15483) <br>`pi0-7` | arXiv | Next π generation, framed around steerability and emergent capabilities. | `pi0-5`, `pi-star-0-6` | [read](scripts/embodied-ai/vla-foundation-models/pi0-7.md) |  |
 
 ### Imitation learning & visuomotor policies
 
 _Learning manipulation from demonstrations, and the hardware to collect them._
 
-| Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
-|---|---|---|---|---|---|---|
-| 2015 | [End-to-End Training of Deep Visuomotor Policies](https://arxiv.org/abs/1504.00702) <br>`visuomotor-e2e` | JMLR 2016 | First to train a CNN mapping raw pixels to motor torques on a real robot. |  | [read](scripts/embodied-ai/imitation-learning/visuomotor-e2e.md) |  |
-| 2022 | [BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning](https://arxiv.org/abs/2202.02005) <br>`bc-z` | CoRL 2021 | Large-scale language/video-conditioned BC that generalizes zero-shot to unseen tasks. |  | [read](scripts/embodied-ai/imitation-learning/bc-z.md) |  |
-| 2023 | [Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ACT / ALOHA)](https://arxiv.org/abs/2304.13705) <br>`act-aloha` | RSS 2023 | Action Chunking with Transformers + a ~$20k teleop rig made fine bimanual skills learnable from 50 demos. |  | [read](scripts/embodied-ai/imitation-learning/act-aloha.md) |  |
-| 2023 | [Diffusion Policy: Visuomotor Policy Learning via Action Diffusion](https://arxiv.org/abs/2303.04137) <br>`diffusion-policy` | RSS 2023 | Treats action generation as conditional denoising, capturing multimodal demos gracefully. |  | [read](scripts/embodied-ai/imitation-learning/diffusion-policy.md) | [film](animations/embodied-ai/imitation-learning/diffusion-policy/film.py) · [scene](animations/embodied-ai/imitation-learning/diffusion-policy/scene.py) |
-| 2024 | [Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation](https://arxiv.org/abs/2401.02117) <br>`mobile-aloha` | CoRL 2024 | Adds a mobile base and shows co-training with static ALOHA data boosts success. | `act-aloha` | [read](scripts/embodied-ai/imitation-learning/mobile-aloha.md) |  |
-| 2024 | [Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots](https://arxiv.org/abs/2402.10329) <br>`umi` | RSS 2024 | Hand-held GoPro grippers collect robot-ready demos anywhere, no robot needed. | `diffusion-policy` | [read](scripts/embodied-ai/imitation-learning/umi.md) |  |
+| No. | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
+|---|---|---|---|---|---|---|---|
+| E01 | 2015 | [End-to-End Training of Deep Visuomotor Policies](https://arxiv.org/abs/1504.00702) <br>`visuomotor-e2e` | JMLR 2016 | First to train a CNN mapping raw pixels to motor torques on a real robot. |  | [read](scripts/embodied-ai/imitation-learning/visuomotor-e2e.md) | [film](animations/embodied-ai/imitation-learning/visuomotor-e2e/film.py) |
+| E02 | 2022 | [BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning](https://arxiv.org/abs/2202.02005) <br>`bc-z` | CoRL 2021 | Large-scale language/video-conditioned BC that generalizes zero-shot to unseen tasks. |  | [read](scripts/embodied-ai/imitation-learning/bc-z.md) | [film](animations/embodied-ai/imitation-learning/bc-z/film.py) |
+| E03 | 2023 | [Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ACT / ALOHA)](https://arxiv.org/abs/2304.13705) <br>`act-aloha` | RSS 2023 | Action Chunking with Transformers + a ~$20k teleop rig made fine bimanual skills learnable from 50 demos. |  | [read](scripts/embodied-ai/imitation-learning/act-aloha.md) | [film](animations/embodied-ai/imitation-learning/act-aloha/film.py) |
+| E04 | 2023 | [Diffusion Policy: Visuomotor Policy Learning via Action Diffusion](https://arxiv.org/abs/2303.04137) <br>`diffusion-policy` | RSS 2023 | Treats action generation as conditional denoising, capturing multimodal demos gracefully. |  | [read](scripts/embodied-ai/imitation-learning/diffusion-policy.md) | [film](animations/embodied-ai/imitation-learning/diffusion-policy/film.py) · [scene](animations/embodied-ai/imitation-learning/diffusion-policy/scene.py) |
+| E05 | 2024 | [Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation](https://arxiv.org/abs/2401.02117) <br>`mobile-aloha` | CoRL 2024 | Adds a mobile base and shows co-training with static ALOHA data boosts success. | `act-aloha` | [read](scripts/embodied-ai/imitation-learning/mobile-aloha.md) | [film](animations/embodied-ai/imitation-learning/mobile-aloha/film.py) |
+| E06 | 2024 | [Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots](https://arxiv.org/abs/2402.10329) <br>`umi` | RSS 2024 | Hand-held GoPro grippers collect robot-ready demos anywhere, no robot needed. | `diffusion-policy` | [read](scripts/embodied-ai/imitation-learning/umi.md) | [film](animations/embodied-ai/imitation-learning/umi/film.py) |
 
 ### LLM planning & grounding
 
 _Using language models as planners, coders and reasoners for robots._
 
-| Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
-|---|---|---|---|---|---|---|
-| 2022 | [Code as Policies: Language Model Programs for Embodied Control](https://arxiv.org/abs/2209.07753) <br>`code-as-policies` | ICRA 2023 | LLMs write Python policy code that calls perception and control APIs. | `saycan` | [read](scripts/embodied-ai/llm-planning-grounding/code-as-policies.md) |  |
-| 2022 | [Inner Monologue: Embodied Reasoning through Planning with Language Models](https://arxiv.org/abs/2207.05608) <br>`inner-monologue` | CoRL 2022 | Closes the loop by feeding success detection and scene descriptions back into the LLM's prompt. | `saycan` | [read](scripts/embodied-ai/llm-planning-grounding/inner-monologue.md) |  |
-| 2022 | [Do As I Can, Not As I Say: Grounding Language in Robotic Affordances](https://arxiv.org/abs/2204.01691) <br>`saycan` | CoRL 2022 | Scores LLM-proposed skills by a learned value function so plans stay physically feasible. |  | [read](scripts/embodied-ai/llm-planning-grounding/saycan.md) |  |
-| 2023 | [PaLM-E: An Embodied Multimodal Language Model](https://arxiv.org/abs/2303.03378) <br>`palm-e` | ICML 2023 | Injects continuous sensor embeddings directly into an LLM's token stream for embodied reasoning. | `saycan` | [read](scripts/embodied-ai/llm-planning-grounding/palm-e.md) |  |
-| 2023 | [VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models](https://arxiv.org/abs/2307.05973) <br>`voxposer` | CoRL 2023 | LLM-written code composes 3D affordance/avoidance voxel maps that a motion planner follows. | `code-as-policies` | [read](scripts/embodied-ai/llm-planning-grounding/voxposer.md) |  |
-| 2023 | [Voyager: An Open-Ended Embodied Agent with Large Language Models](https://arxiv.org/abs/2305.16291) <br>`voyager` | TMLR 2024 | GPT-4 agent in Minecraft that grows a reusable skill library through an automatic curriculum. | `code-as-policies` | [read](scripts/embodied-ai/llm-planning-grounding/voyager.md) |  |
+| No. | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
+|---|---|---|---|---|---|---|---|
+| E07 | 2022 | [Do As I Can, Not As I Say: Grounding Language in Robotic Affordances](https://arxiv.org/abs/2204.01691) <br>`saycan` | CoRL 2022 | Scores LLM-proposed skills by a learned value function so plans stay physically feasible. |  | [read](scripts/embodied-ai/llm-planning-grounding/saycan.md) | [film](animations/embodied-ai/llm-planning-grounding/saycan/film.py) |
+| E08 | 2022 | [Inner Monologue: Embodied Reasoning through Planning with Language Models](https://arxiv.org/abs/2207.05608) <br>`inner-monologue` | CoRL 2022 | Closes the loop by feeding success detection and scene descriptions back into the LLM's prompt. | `saycan` | [read](scripts/embodied-ai/llm-planning-grounding/inner-monologue.md) | [film](animations/embodied-ai/llm-planning-grounding/inner-monologue/film.py) |
+| E09 | 2022 | [Code as Policies: Language Model Programs for Embodied Control](https://arxiv.org/abs/2209.07753) <br>`code-as-policies` | ICRA 2023 | LLMs write Python policy code that calls perception and control APIs. | `saycan` | [read](scripts/embodied-ai/llm-planning-grounding/code-as-policies.md) | [film](animations/embodied-ai/llm-planning-grounding/code-as-policies/film.py) |
+| E10 | 2023 | [PaLM-E: An Embodied Multimodal Language Model](https://arxiv.org/abs/2303.03378) <br>`palm-e` | ICML 2023 | Injects continuous sensor embeddings directly into an LLM's token stream for embodied reasoning. | `saycan` | [read](scripts/embodied-ai/llm-planning-grounding/palm-e.md) | [film](animations/embodied-ai/llm-planning-grounding/palm-e/film.py) |
+| E11 | 2023 | [Voyager: An Open-Ended Embodied Agent with Large Language Models](https://arxiv.org/abs/2305.16291) <br>`voyager` | TMLR 2024 | GPT-4 agent in Minecraft that grows a reusable skill library through an automatic curriculum. | `code-as-policies` | [read](scripts/embodied-ai/llm-planning-grounding/voyager.md) | [film](animations/embodied-ai/llm-planning-grounding/voyager/film.py) |
+| E12 | 2023 | [VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models](https://arxiv.org/abs/2307.05973) <br>`voxposer` | CoRL 2023 | LLM-written code composes 3D affordance/avoidance voxel maps that a motion planner follows. | `code-as-policies` | [read](scripts/embodied-ai/llm-planning-grounding/voxposer.md) | [film](animations/embodied-ai/llm-planning-grounding/voxposer/film.py) |
 
 ### Embodied navigation & simulators
 
 _Simulation platforms and benchmarks for embodied agents._
 
-| Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
-|---|---|---|---|---|---|---|
-| 2017 | [AI2-THOR: An Interactive 3D Environment for Visual AI](https://arxiv.org/abs/1712.05474) <br>`ai2-thor` | arXiv | Interactive household simulator that underlies many embodied benchmarks. |  | [read](scripts/embodied-ai/navigation-and-simulators/ai2-thor.md) |  |
-| 2018 | [Vision-and-Language Navigation: Interpreting Visually-Grounded Navigation Instructions in Real Environments](https://arxiv.org/abs/1711.07280) <br>`vln-r2r` | CVPR 2018 | Introduced the Room-to-Room benchmark and the VLN task. |  | [read](scripts/embodied-ai/navigation-and-simulators/vln-r2r.md) |  |
-| 2019 | [DD-PPO: Learning Near-Perfect PointGoal Navigators from 2.5 Billion Frames](https://arxiv.org/abs/1911.00357) <br>`dd-ppo` | ICLR 2020 | Decentralized distributed PPO reached near-perfect PointNav after 2.5B frames. | `habitat`, `ppo` | [read](scripts/embodied-ai/navigation-and-simulators/dd-ppo.md) |  |
-| 2019 | [Habitat: A Platform for Embodied AI Research](https://arxiv.org/abs/1904.01201) <br>`habitat` | ICCV 2019 | Thousands-of-FPS photorealistic simulator that made large-scale embodied RL practical. | `ai2-thor` | [read](scripts/embodied-ai/navigation-and-simulators/habitat.md) |  |
-| 2020 | [ALFRED: A Benchmark for Interpreting Grounded Instructions for Everyday Tasks](https://arxiv.org/abs/1912.01734) <br>`alfred` | CVPR 2020 | Long-horizon household instruction-following benchmark in AI2-THOR. | `ai2-thor` | [read](scripts/embodied-ai/navigation-and-simulators/alfred.md) |  |
+| No. | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
+|---|---|---|---|---|---|---|---|
+| E24 | 2017 | [AI2-THOR: An Interactive 3D Environment for Visual AI](https://arxiv.org/abs/1712.05474) <br>`ai2-thor` | arXiv | Interactive household simulator that underlies many embodied benchmarks. |  | [read](scripts/embodied-ai/navigation-and-simulators/ai2-thor.md) |  |
+| E25 | 2019 | [Habitat: A Platform for Embodied AI Research](https://arxiv.org/abs/1904.01201) <br>`habitat` | ICCV 2019 | Thousands-of-FPS photorealistic simulator that made large-scale embodied RL practical. | `ai2-thor` | [read](scripts/embodied-ai/navigation-and-simulators/habitat.md) |  |
+| E26 | 2019 | [DD-PPO: Learning Near-Perfect PointGoal Navigators from 2.5 Billion Frames](https://arxiv.org/abs/1911.00357) <br>`dd-ppo` | ICLR 2020 | Decentralized distributed PPO reached near-perfect PointNav after 2.5B frames. | `habitat`, `ppo` | [read](scripts/embodied-ai/navigation-and-simulators/dd-ppo.md) |  |
+| E27 | 2018 | [Vision-and-Language Navigation: Interpreting Visually-Grounded Navigation Instructions in Real Environments](https://arxiv.org/abs/1711.07280) <br>`vln-r2r` | CVPR 2018 | Introduced the Room-to-Room benchmark and the VLN task. |  | [read](scripts/embodied-ai/navigation-and-simulators/vln-r2r.md) |  |
+| E28 | 2020 | [ALFRED: A Benchmark for Interpreting Grounded Instructions for Everyday Tasks](https://arxiv.org/abs/1912.01734) <br>`alfred` | CVPR 2020 | Long-horizon household instruction-following benchmark in AI2-THOR. | `ai2-thor` | [read](scripts/embodied-ai/navigation-and-simulators/alfred.md) |  |
 
 ### World models & world-action models
 
 _Learning predictive models of the world and acting through them._
 
-| Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
-|---|---|---|---|---|---|---|
-| 2018 | [World Models](https://arxiv.org/abs/1803.10122) <br>`world-models` | NeurIPS 2018 | V-M-C: compress with a VAE, predict with an MDN-RNN, act with a tiny controller, even inside the dream. |  | [read](scripts/embodied-ai/world-models/world-models.md) |  |
-| 2019 | [Dream to Control: Learning Behaviors by Latent Imagination](https://arxiv.org/abs/1912.01603) <br>`dreamer` | ICLR 2020 | Learns behaviours by backpropagating value gradients through imagined latent trajectories. | `world-models` | [read](scripts/embodied-ai/world-models/dreamer.md) |  |
-| 2023 | [Mastering Diverse Domains through World Models (DreamerV3)](https://arxiv.org/abs/2301.04104) <br>`dreamerv3` | Nature 2025 | One fixed set of hyperparameters across 150+ tasks; first to collect Minecraft diamonds from scratch. | `dreamer` | [read](scripts/embodied-ai/world-models/dreamerv3.md) |  |
-| 2023 | [Learning Interactive Real-World Simulators (UniSim)](https://arxiv.org/abs/2310.06114) <br>`unisim` | ICLR 2024 | Action-conditioned video model used as a learned simulator to train policies. | `world-models` | [read](scripts/embodied-ai/world-models/unisim.md) |  |
-| 2024 | [Genie: Generative Interactive Environments](https://arxiv.org/abs/2402.15391) <br>`genie` | ICML 2024 | Learns a latent action space from unlabelled video, yielding playable worlds. | `world-models` | [read](scripts/embodied-ai/world-models/genie.md) |  |
-| 2025 | [V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning](https://arxiv.org/abs/2506.09985) <br>`v-jepa-2` | arXiv | Predict in representation space, not pixels; a small action-conditioned head enables zero-shot robot planning. | `world-models` | [read](scripts/embodied-ai/world-models/v-jepa-2.md) |  |
-| 2025 | [Video Generators are Robot Policies](https://arxiv.org/abs/2508.00795) <br>`video-generators-robot-policies` | arXiv | Argues video generation pretraining can directly serve as a policy backbone. | `unisim` | [read](scripts/embodied-ai/world-models/video-generators-robot-policies.md) |  |
-| 2026 | [Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning](https://arxiv.org/abs/2601.16163) <br>`cosmos-policy` | arXiv | Fine-tunes a pretrained video world model into a policy that also plans. | `video-generators-robot-policies` | [read](scripts/embodied-ai/world-models/cosmos-policy.md) |  |
-| 2026 | [DreamZero: World Action Models are Zero-shot Policies](https://arxiv.org/abs/2602.15922) <br>`dreamzero` | arXiv | Claims world-action models generalize zero-shot as policies. | `cosmos-policy` | [read](scripts/embodied-ai/world-models/dreamzero.md) |  |
+| No. | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
+|---|---|---|---|---|---|---|---|
+| E29 | 2018 | [World Models](https://arxiv.org/abs/1803.10122) <br>`world-models` | NeurIPS 2018 | V-M-C: compress with a VAE, predict with an MDN-RNN, act with a tiny controller, even inside the dream. |  | [read](scripts/embodied-ai/world-models/world-models.md) |  |
+| E30 | 2019 | [Dream to Control: Learning Behaviors by Latent Imagination](https://arxiv.org/abs/1912.01603) <br>`dreamer` | ICLR 2020 | Learns behaviours by backpropagating value gradients through imagined latent trajectories. | `world-models` | [read](scripts/embodied-ai/world-models/dreamer.md) |  |
+| E31 | 2023 | [Mastering Diverse Domains through World Models (DreamerV3)](https://arxiv.org/abs/2301.04104) <br>`dreamerv3` | Nature 2025 | One fixed set of hyperparameters across 150+ tasks; first to collect Minecraft diamonds from scratch. | `dreamer` | [read](scripts/embodied-ai/world-models/dreamerv3.md) |  |
+| E32 | 2023 | [Learning Interactive Real-World Simulators (UniSim)](https://arxiv.org/abs/2310.06114) <br>`unisim` | ICLR 2024 | Action-conditioned video model used as a learned simulator to train policies. | `world-models` | [read](scripts/embodied-ai/world-models/unisim.md) |  |
+| E33 | 2024 | [Genie: Generative Interactive Environments](https://arxiv.org/abs/2402.15391) <br>`genie` | ICML 2024 | Learns a latent action space from unlabelled video, yielding playable worlds. | `world-models` | [read](scripts/embodied-ai/world-models/genie.md) |  |
+| E34 | 2025 | [V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning](https://arxiv.org/abs/2506.09985) <br>`v-jepa-2` | arXiv | Predict in representation space, not pixels; a small action-conditioned head enables zero-shot robot planning. | `world-models` | [read](scripts/embodied-ai/world-models/v-jepa-2.md) |  |
+| E35 | 2025 | [Video Generators are Robot Policies](https://arxiv.org/abs/2508.00795) <br>`video-generators-robot-policies` | arXiv | Argues video generation pretraining can directly serve as a policy backbone. | `unisim` | [read](scripts/embodied-ai/world-models/video-generators-robot-policies.md) |  |
+| E36 | 2026 | [Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning](https://arxiv.org/abs/2601.16163) <br>`cosmos-policy` | arXiv | Fine-tunes a pretrained video world model into a policy that also plans. | `video-generators-robot-policies` | [read](scripts/embodied-ai/world-models/cosmos-policy.md) |  |
+| E37 | 2026 | [DreamZero: World Action Models are Zero-shot Policies](https://arxiv.org/abs/2602.15922) <br>`dreamzero` | arXiv | Claims world-action models generalize zero-shot as policies. | `cosmos-policy` | [read](scripts/embodied-ai/world-models/dreamzero.md) |  |
 
 <a id="robot-rl"></a>
 ## Robot Reinforcement Learning
@@ -112,58 +114,58 @@ _Learning control through trial, error and reward._
 
 _The policy-gradient and actor-critic workhorses used across robotics._
 
-| Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
-|---|---|---|---|---|---|---|
-| 2015 | [Continuous Control with Deep Reinforcement Learning (DDPG)](https://arxiv.org/abs/1509.02971) <br>`ddpg` | ICLR 2016 | Brought DQN-style off-policy learning to continuous action spaces. |  | [read](scripts/robot-rl/rl-algorithms/ddpg.md) | [film](animations/robot-rl/rl-algorithms/ddpg/film.py) |
-| 2015 | [Trust Region Policy Optimization](https://arxiv.org/abs/1502.05477) <br>`trpo` | ICML 2015 | Monotonic-improvement policy updates via a KL trust region. |  | [read](scripts/robot-rl/rl-algorithms/trpo.md) | [film](animations/robot-rl/rl-algorithms/trpo/film.py) |
-| 2017 | [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347) <br>`ppo` | arXiv | Clipped surrogate objective: TRPO's stability with first-order simplicity; default for sim-to-real locomotion. | `trpo` | [read](scripts/robot-rl/rl-algorithms/ppo.md) | [film](animations/robot-rl/rl-algorithms/ppo/film.py) |
-| 2018 | [QT-Opt: Scalable Deep RL for Vision-Based Robotic Manipulation](https://arxiv.org/abs/1806.10293) <br>`qt-opt` | CoRL 2018 | 580k real grasp attempts across a robot farm; Q-learning with CEM action selection. | `ddpg` | [read](scripts/robot-rl/rl-algorithms/qt-opt.md) | [film](animations/robot-rl/rl-algorithms/qt-opt/film.py) |
-| 2018 | [Soft Actor-Critic: Off-Policy Maximum Entropy Deep RL with a Stochastic Actor](https://arxiv.org/abs/1801.01290) <br>`sac` | ICML 2018 | Entropy-regularized off-policy actor-critic: sample-efficient and robust, the real-robot RL workhorse. | `ddpg` | [read](scripts/robot-rl/rl-algorithms/sac.md) | [film](animations/robot-rl/rl-algorithms/sac/film.py) |
+| No. | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
+|---|---|---|---|---|---|---|---|
+| R01 | 2015 | [Trust Region Policy Optimization](https://arxiv.org/abs/1502.05477) <br>`trpo` | ICML 2015 | Monotonic-improvement policy updates via a KL trust region. |  | [read](scripts/robot-rl/rl-algorithms/trpo.md) | [film](animations/robot-rl/rl-algorithms/trpo/film.py) |
+| R02 | 2017 | [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347) <br>`ppo` | arXiv | Clipped surrogate objective: TRPO's stability with first-order simplicity; default for sim-to-real locomotion. | `trpo` | [read](scripts/robot-rl/rl-algorithms/ppo.md) | [film](animations/robot-rl/rl-algorithms/ppo/film.py) |
+| R03 | 2015 | [Continuous Control with Deep Reinforcement Learning (DDPG)](https://arxiv.org/abs/1509.02971) <br>`ddpg` | ICLR 2016 | Brought DQN-style off-policy learning to continuous action spaces. |  | [read](scripts/robot-rl/rl-algorithms/ddpg.md) | [film](animations/robot-rl/rl-algorithms/ddpg/film.py) |
+| R04 | 2018 | [Soft Actor-Critic: Off-Policy Maximum Entropy Deep RL with a Stochastic Actor](https://arxiv.org/abs/1801.01290) <br>`sac` | ICML 2018 | Entropy-regularized off-policy actor-critic: sample-efficient and robust, the real-robot RL workhorse. | `ddpg` | [read](scripts/robot-rl/rl-algorithms/sac.md) | [film](animations/robot-rl/rl-algorithms/sac/film.py) |
+| R05 | 2018 | [QT-Opt: Scalable Deep RL for Vision-Based Robotic Manipulation](https://arxiv.org/abs/1806.10293) <br>`qt-opt` | CoRL 2018 | 580k real grasp attempts across a robot farm; Q-learning with CEM action selection. | `ddpg` | [read](scripts/robot-rl/rl-algorithms/qt-opt.md) | [film](animations/robot-rl/rl-algorithms/qt-opt/film.py) |
 
 ### Sim-to-real & massively parallel training
 
 _Train in simulation, transfer to hardware._
 
-| Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
-|---|---|---|---|---|---|---|
-| 2017 | [Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World](https://arxiv.org/abs/1703.06907) <br>`domain-randomization` | IROS 2017 | Randomize rendering enough and reality looks like just another variation. |  | [read](scripts/robot-rl/sim-to-real/domain-randomization.md) | [film](animations/robot-rl/sim-to-real/domain-randomization/film.py) |
-| 2018 | [Learning Dexterous In-Hand Manipulation](https://arxiv.org/abs/1808.00177) <br>`dactyl` | IJRR 2020 | Sim-only PPO with heavy randomization reorients a block on a real Shadow hand. | `domain-randomization`, `ppo` | [read](scripts/robot-rl/sim-to-real/dactyl.md) | [film](animations/robot-rl/sim-to-real/dactyl/film.py) |
-| 2019 | [Learning Agile and Dynamic Motor Skills for Legged Robots](https://arxiv.org/abs/1901.08652) <br>`anymal-hwangbo` | Science Robotics 2019 | Learned actuator network closed the sim-to-real gap for ANYmal locomotion. | `trpo` | [read](scripts/robot-rl/sim-to-real/anymal-hwangbo.md) | [film](animations/robot-rl/sim-to-real/anymal-hwangbo/film.py) |
-| 2019 | [Solving Rubik's Cube with a Robot Hand](https://arxiv.org/abs/1910.07113) <br>`rubiks-cube` | arXiv | Automatic Domain Randomization grows the randomization range as the policy improves. | `dactyl` | [read](scripts/robot-rl/sim-to-real/rubiks-cube.md) | [film](animations/robot-rl/sim-to-real/rubiks-cube/film.py) |
-| 2020 | [Learning Quadrupedal Locomotion over Challenging Terrain](https://arxiv.org/abs/2010.11251) <br>`lee-terrain-2020` | Science Robotics 2020 | Privileged teacher -> proprioceptive student distillation for blind robust locomotion. | `anymal-hwangbo` | [read](scripts/robot-rl/sim-to-real/lee-terrain-2020.md) | [film](animations/robot-rl/sim-to-real/lee-terrain-2020/film.py) |
-| 2021 | [Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning](https://arxiv.org/abs/2109.11978) <br>`legged-gym` | CoRL 2021 | Thousands of GPU-parallel robots learn to walk in minutes; game-inspired terrain curriculum. | `ppo` | [read](scripts/robot-rl/sim-to-real/legged-gym.md) | [film](animations/robot-rl/sim-to-real/legged-gym/film.py) |
-| 2021 | [RMA: Rapid Motor Adaptation for Legged Robots](https://arxiv.org/abs/2107.04034) <br>`rma` | RSS 2021 | Online estimate of environment extrinsics from history lets the policy adapt in fractions of a second. | `lee-terrain-2020` | [read](scripts/robot-rl/sim-to-real/rma.md) | [film](animations/robot-rl/sim-to-real/rma/film.py) |
-| 2023 | [Champion-level Drone Racing Using Deep Reinforcement Learning (Swift)](https://doi.org/10.1038/s41586-023-06419-4) <br>`swift-drone-racing` | Nature 2023 | First autonomous system to beat human world champions in a real physical sport. DOI: 10.1038/s41586-023-06419-4 | `ppo` | [read](scripts/robot-rl/sim-to-real/swift-drone-racing.md) | [film](animations/robot-rl/sim-to-real/swift-drone-racing/film.py) |
+| No. | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
+|---|---|---|---|---|---|---|---|
+| R11 | 2017 | [Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World](https://arxiv.org/abs/1703.06907) <br>`domain-randomization` | IROS 2017 | Randomize rendering enough and reality looks like just another variation. |  | [read](scripts/robot-rl/sim-to-real/domain-randomization.md) | [film](animations/robot-rl/sim-to-real/domain-randomization/film.py) |
+| R12 | 2018 | [Learning Dexterous In-Hand Manipulation](https://arxiv.org/abs/1808.00177) <br>`dactyl` | IJRR 2020 | Sim-only PPO with heavy randomization reorients a block on a real Shadow hand. | `domain-randomization`, `ppo` | [read](scripts/robot-rl/sim-to-real/dactyl.md) | [film](animations/robot-rl/sim-to-real/dactyl/film.py) |
+| R13 | 2019 | [Solving Rubik's Cube with a Robot Hand](https://arxiv.org/abs/1910.07113) <br>`rubiks-cube` | arXiv | Automatic Domain Randomization grows the randomization range as the policy improves. | `dactyl` | [read](scripts/robot-rl/sim-to-real/rubiks-cube.md) | [film](animations/robot-rl/sim-to-real/rubiks-cube/film.py) |
+| R14 | 2019 | [Learning Agile and Dynamic Motor Skills for Legged Robots](https://arxiv.org/abs/1901.08652) <br>`anymal-hwangbo` | Science Robotics 2019 | Learned actuator network closed the sim-to-real gap for ANYmal locomotion. | `trpo` | [read](scripts/robot-rl/sim-to-real/anymal-hwangbo.md) | [film](animations/robot-rl/sim-to-real/anymal-hwangbo/film.py) |
+| R15 | 2020 | [Learning Quadrupedal Locomotion over Challenging Terrain](https://arxiv.org/abs/2010.11251) <br>`lee-terrain-2020` | Science Robotics 2020 | Privileged teacher -> proprioceptive student distillation for blind robust locomotion. | `anymal-hwangbo` | [read](scripts/robot-rl/sim-to-real/lee-terrain-2020.md) | [film](animations/robot-rl/sim-to-real/lee-terrain-2020/film.py) |
+| R16 | 2021 | [RMA: Rapid Motor Adaptation for Legged Robots](https://arxiv.org/abs/2107.04034) <br>`rma` | RSS 2021 | Online estimate of environment extrinsics from history lets the policy adapt in fractions of a second. | `lee-terrain-2020` | [read](scripts/robot-rl/sim-to-real/rma.md) | [film](animations/robot-rl/sim-to-real/rma/film.py) |
+| R17 | 2021 | [Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning](https://arxiv.org/abs/2109.11978) <br>`legged-gym` | CoRL 2021 | Thousands of GPU-parallel robots learn to walk in minutes; game-inspired terrain curriculum. | `ppo` | [read](scripts/robot-rl/sim-to-real/legged-gym.md) | [film](animations/robot-rl/sim-to-real/legged-gym/film.py) |
+| R18 | 2023 | [Champion-level Drone Racing Using Deep Reinforcement Learning (Swift)](https://doi.org/10.1038/s41586-023-06419-4) <br>`swift-drone-racing` | Nature 2023 | First autonomous system to beat human world champions in a real physical sport. DOI: 10.1038/s41586-023-06419-4 | `ppo` | [read](scripts/robot-rl/sim-to-real/swift-drone-racing.md) | [film](animations/robot-rl/sim-to-real/swift-drone-racing/film.py) |
 
 ### Offline RL & sequence modelling
 
 _Learning policies from fixed datasets._
 
-| Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
-|---|---|---|---|---|---|---|
-| 2020 | [Conservative Q-Learning for Offline Reinforcement Learning](https://arxiv.org/abs/2006.04779) <br>`cql` | NeurIPS 2020 | Push down Q on out-of-distribution actions so offline policies don't exploit extrapolation errors. | `sac` | [read](scripts/robot-rl/offline-rl/cql.md) | [film](animations/robot-rl/offline-rl/cql/film.py) |
-| 2021 | [Decision Transformer: Reinforcement Learning via Sequence Modeling](https://arxiv.org/abs/2106.01345) <br>`decision-transformer` | NeurIPS 2021 | RL as conditional sequence modelling over (return-to-go, state, action) tokens. |  | [read](scripts/robot-rl/offline-rl/decision-transformer.md) | [film](animations/robot-rl/offline-rl/decision-transformer/film.py) |
-| 2021 | [Offline Reinforcement Learning with Implicit Q-Learning](https://arxiv.org/abs/2110.06169) <br>`iql` | ICLR 2022 | Never queries unseen actions: expectile regression on in-sample values. | `cql` | [read](scripts/robot-rl/offline-rl/iql.md) | [film](animations/robot-rl/offline-rl/iql/film.py) |
+| No. | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
+|---|---|---|---|---|---|---|---|
+| R08 | 2020 | [Conservative Q-Learning for Offline Reinforcement Learning](https://arxiv.org/abs/2006.04779) <br>`cql` | NeurIPS 2020 | Push down Q on out-of-distribution actions so offline policies don't exploit extrapolation errors. | `sac` | [read](scripts/robot-rl/offline-rl/cql.md) | [film](animations/robot-rl/offline-rl/cql/film.py) |
+| R09 | 2021 | [Offline Reinforcement Learning with Implicit Q-Learning](https://arxiv.org/abs/2110.06169) <br>`iql` | ICLR 2022 | Never queries unseen actions: expectile regression on in-sample values. | `cql` | [read](scripts/robot-rl/offline-rl/iql.md) | [film](animations/robot-rl/offline-rl/iql/film.py) |
+| R10 | 2021 | [Decision Transformer: Reinforcement Learning via Sequence Modeling](https://arxiv.org/abs/2106.01345) <br>`decision-transformer` | NeurIPS 2021 | RL as conditional sequence modelling over (return-to-go, state, action) tokens. |  | [read](scripts/robot-rl/offline-rl/decision-transformer.md) | [film](animations/robot-rl/offline-rl/decision-transformer/film.py) |
 
 ### Real-world RL & RL fine-tuning of generalists
 
 _Learning directly on robots, including RL on top of VLAs._
 
-| Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
-|---|---|---|---|---|---|---|
-| 2022 | [DayDreamer: World Models for Physical Robot Learning](https://arxiv.org/abs/2206.14176) <br>`daydreamer` | CoRL 2022 | Dreamer learns quadruped walking on hardware in ~1 hour, no simulator. | `dreamer` | [read](scripts/robot-rl/real-world-rl/daydreamer.md) | [film](animations/robot-rl/real-world-rl/daydreamer/film.py) |
-| 2024 | [Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning](https://arxiv.org/abs/2410.21845) <br>`hil-serl` | Science Robotics 2025 | Human corrections + RL reach near-perfect success on precise contact-rich tasks in 1-2.5 hours. | `serl` | [read](scripts/robot-rl/real-world-rl/hil-serl.md) | [film](animations/robot-rl/real-world-rl/hil-serl/film.py) |
-| 2024 | [SERL: A Software Suite for Sample-Efficient Robotic Reinforcement Learning](https://arxiv.org/abs/2401.16013) <br>`serl` | ICRA 2024 | Packaged recipe for real-world manipulation RL in under an hour per task. | `sac` | [read](scripts/robot-rl/real-world-rl/serl.md) | [film](animations/robot-rl/real-world-rl/serl/film.py) |
-| 2025 | [π*0.6: a VLA That Learns From Experience](https://arxiv.org/abs/2511.14759) <br>`pi-star-0-6` | RSS 2026 | RECAP: advantage-conditioned RL from autonomous rollouts and corrections improves a VLA's throughput on real tasks. | `pi0-5`, `hil-serl` | [read](scripts/robot-rl/real-world-rl/pi-star-0-6.md) | [film](animations/robot-rl/real-world-rl/pi-star-0-6/film.py) |
+| No. | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
+|---|---|---|---|---|---|---|---|
+| R19 | 2022 | [DayDreamer: World Models for Physical Robot Learning](https://arxiv.org/abs/2206.14176) <br>`daydreamer` | CoRL 2022 | Dreamer learns quadruped walking on hardware in ~1 hour, no simulator. | `dreamer` | [read](scripts/robot-rl/real-world-rl/daydreamer.md) | [film](animations/robot-rl/real-world-rl/daydreamer/film.py) |
+| R20 | 2024 | [SERL: A Software Suite for Sample-Efficient Robotic Reinforcement Learning](https://arxiv.org/abs/2401.16013) <br>`serl` | ICRA 2024 | Packaged recipe for real-world manipulation RL in under an hour per task. | `sac` | [read](scripts/robot-rl/real-world-rl/serl.md) | [film](animations/robot-rl/real-world-rl/serl/film.py) |
+| R21 | 2024 | [Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning](https://arxiv.org/abs/2410.21845) <br>`hil-serl` | Science Robotics 2025 | Human corrections + RL reach near-perfect success on precise contact-rich tasks in 1-2.5 hours. | `serl` | [read](scripts/robot-rl/real-world-rl/hil-serl.md) | [film](animations/robot-rl/real-world-rl/hil-serl/film.py) |
+| R22 | 2025 | [π*0.6: a VLA That Learns From Experience](https://arxiv.org/abs/2511.14759) <br>`pi-star-0-6` | RSS 2026 | RECAP: advantage-conditioned RL from autonomous rollouts and corrections improves a VLA's throughput on real tasks. | `pi0-5`, `hil-serl` | [read](scripts/robot-rl/real-world-rl/pi-star-0-6.md) | [film](animations/robot-rl/real-world-rl/pi-star-0-6/film.py) |
 
 ### Reward design & goal relabelling
 
 _Where the reward comes from._
 
-| Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
-|---|---|---|---|---|---|---|
-| 2017 | [Hindsight Experience Replay](https://arxiv.org/abs/1707.01495) <br>`her` | NeurIPS 2017 | Relabel failures as successes for the goal you actually reached. | `ddpg` | [read](scripts/robot-rl/reward-design/her.md) | [film](animations/robot-rl/reward-design/her/film.py) |
-| 2023 | [Eureka: Human-Level Reward Design via Coding Large Language Models](https://arxiv.org/abs/2310.12931) <br>`eureka` | ICLR 2024 | GPT-4 writes and evolves reward functions that beat expert-written ones. | `legged-gym`, `code-as-policies` | [read](scripts/robot-rl/reward-design/eureka.md) | [film](animations/robot-rl/reward-design/eureka/film.py) |
+| No. | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
+|---|---|---|---|---|---|---|---|
+| R06 | 2017 | [Hindsight Experience Replay](https://arxiv.org/abs/1707.01495) <br>`her` | NeurIPS 2017 | Relabel failures as successes for the goal you actually reached. | `ddpg` | [read](scripts/robot-rl/reward-design/her.md) | [film](animations/robot-rl/reward-design/her/film.py) |
+| R07 | 2023 | [Eureka: Human-Level Reward Design via Coding Large Language Models](https://arxiv.org/abs/2310.12931) <br>`eureka` | ICLR 2024 | GPT-4 writes and evolves reward functions that beat expert-written ones. | `legged-gym`, `code-as-policies` | [read](scripts/robot-rl/reward-design/eureka.md) | [film](animations/robot-rl/reward-design/eureka/film.py) |
 
 <a id="tinyml"></a>
 ## TinyML
@@ -174,57 +176,57 @@ _Machine learning on microcontrollers and milliwatt-scale hardware._
 
 _Networks designed for tight memory, compute and energy budgets._
 
-| Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
-|---|---|---|---|---|---|---|
-| 2016 | [SqueezeNet: AlexNet-level Accuracy with 50x Fewer Parameters and <0.5MB Model Size](https://arxiv.org/abs/1602.07360) <br>`squeezenet` | arXiv | Fire modules (squeeze 1x1 then expand) shrank CNNs to under 0.5 MB. |  | [read](scripts/tinyml/efficient-architectures/squeezenet.md) |  |
-| 2017 | [MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications](https://arxiv.org/abs/1704.04861) <br>`mobilenets` | arXiv | Depthwise-separable convolutions cut compute ~8-9x vs standard convolutions. |  | [read](scripts/tinyml/efficient-architectures/mobilenets.md) |  |
-| 2018 | [MobileNetV2: Inverted Residuals and Linear Bottlenecks](https://arxiv.org/abs/1801.04381) <br>`mobilenetv2` | CVPR 2018 | Inverted residual blocks: the backbone of most MCU vision models since. | `mobilenets` | [read](scripts/tinyml/efficient-architectures/mobilenetv2.md) |  |
-| 2019 | [EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks](https://arxiv.org/abs/1905.11946) <br>`efficientnet` | ICML 2019 | Compound scaling of depth, width and resolution together. | `mobilenetv2` | [read](scripts/tinyml/efficient-architectures/efficientnet.md) |  |
-| 2020 | [MCUNet: Tiny Deep Learning on IoT Devices](https://arxiv.org/abs/2007.10319) <br>`mcunet` | NeurIPS 2020 | TinyNAS + TinyEngine co-design: first ImageNet >70% top-1 on an off-the-shelf MCU. | `mobilenetv2`, `tflite-micro` | [read](scripts/tinyml/efficient-architectures/mcunet.md) |  |
-| 2020 | [MicroNets: Neural Network Architectures for Deploying TinyML Applications on Commodity Microcontrollers](https://arxiv.org/abs/2010.11267) <br>`micronets` | MLSys 2021 | Shows MCU latency is ~linear in ops, enabling cheap differentiable NAS for MCUs. | `mobilenetv2` | [read](scripts/tinyml/efficient-architectures/micronets.md) |  |
-| 2021 | [MCUNetV2: Memory-Efficient Patch-based Inference for Tiny Deep Learning](https://arxiv.org/abs/2110.15352) <br>`mcunetv2` | NeurIPS 2021 | Patch-by-patch inference for the memory-heavy early layers cuts peak SRAM ~4-8x. | `mcunet` | [read](scripts/tinyml/efficient-architectures/mcunetv2.md) |  |
+| No. | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
+|---|---|---|---|---|---|---|---|
+|  | 2016 | [SqueezeNet: AlexNet-level Accuracy with 50x Fewer Parameters and <0.5MB Model Size](https://arxiv.org/abs/1602.07360) <br>`squeezenet` | arXiv | Fire modules (squeeze 1x1 then expand) shrank CNNs to under 0.5 MB. |  | [read](scripts/tinyml/efficient-architectures/squeezenet.md) |  |
+|  | 2017 | [MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications](https://arxiv.org/abs/1704.04861) <br>`mobilenets` | arXiv | Depthwise-separable convolutions cut compute ~8-9x vs standard convolutions. |  | [read](scripts/tinyml/efficient-architectures/mobilenets.md) |  |
+|  | 2018 | [MobileNetV2: Inverted Residuals and Linear Bottlenecks](https://arxiv.org/abs/1801.04381) <br>`mobilenetv2` | CVPR 2018 | Inverted residual blocks: the backbone of most MCU vision models since. | `mobilenets` | [read](scripts/tinyml/efficient-architectures/mobilenetv2.md) |  |
+|  | 2019 | [EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks](https://arxiv.org/abs/1905.11946) <br>`efficientnet` | ICML 2019 | Compound scaling of depth, width and resolution together. | `mobilenetv2` | [read](scripts/tinyml/efficient-architectures/efficientnet.md) |  |
+|  | 2020 | [MCUNet: Tiny Deep Learning on IoT Devices](https://arxiv.org/abs/2007.10319) <br>`mcunet` | NeurIPS 2020 | TinyNAS + TinyEngine co-design: first ImageNet >70% top-1 on an off-the-shelf MCU. | `mobilenetv2`, `tflite-micro` | [read](scripts/tinyml/efficient-architectures/mcunet.md) |  |
+|  | 2020 | [MicroNets: Neural Network Architectures for Deploying TinyML Applications on Commodity Microcontrollers](https://arxiv.org/abs/2010.11267) <br>`micronets` | MLSys 2021 | Shows MCU latency is ~linear in ops, enabling cheap differentiable NAS for MCUs. | `mobilenetv2` | [read](scripts/tinyml/efficient-architectures/micronets.md) |  |
+|  | 2021 | [MCUNetV2: Memory-Efficient Patch-based Inference for Tiny Deep Learning](https://arxiv.org/abs/2110.15352) <br>`mcunetv2` | NeurIPS 2021 | Patch-by-patch inference for the memory-heavy early layers cuts peak SRAM ~4-8x. | `mcunet` | [read](scripts/tinyml/efficient-architectures/mcunetv2.md) |  |
 
 ### Compression, quantization & distillation
 
 _Making trained networks smaller and integer-friendly._
 
-| Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
-|---|---|---|---|---|---|---|
-| 2015 | [Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding](https://arxiv.org/abs/1510.00149) <br>`deep-compression` | ICLR 2016 | Three-stage pipeline shrinking networks 35-49x with no accuracy loss. |  | [read](scripts/tinyml/compression-quantization/deep-compression.md) |  |
-| 2015 | [Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531) <br>`distillation` | NeurIPS DL Workshop 2014 | Soft targets from a big teacher train a small student. |  | [read](scripts/tinyml/compression-quantization/distillation.md) |  |
-| 2017 | [Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference](https://arxiv.org/abs/1712.05877) <br>`integer-quantization` | CVPR 2018 | The affine int8 scheme (scale + zero-point) behind TFLite and nearly all MCU deployment. |  | [read](scripts/tinyml/compression-quantization/integer-quantization.md) |  |
-| 2018 | [The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks](https://arxiv.org/abs/1803.03635) <br>`lottery-ticket` | ICLR 2019 | Dense nets contain sparse subnetworks that train to full accuracy from their original init. | `deep-compression` | [read](scripts/tinyml/compression-quantization/lottery-ticket.md) |  |
+| No. | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
+|---|---|---|---|---|---|---|---|
+|  | 2015 | [Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding](https://arxiv.org/abs/1510.00149) <br>`deep-compression` | ICLR 2016 | Three-stage pipeline shrinking networks 35-49x with no accuracy loss. |  | [read](scripts/tinyml/compression-quantization/deep-compression.md) |  |
+|  | 2015 | [Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531) <br>`distillation` | NeurIPS DL Workshop 2014 | Soft targets from a big teacher train a small student. |  | [read](scripts/tinyml/compression-quantization/distillation.md) |  |
+|  | 2017 | [Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference](https://arxiv.org/abs/1712.05877) <br>`integer-quantization` | CVPR 2018 | The affine int8 scheme (scale + zero-point) behind TFLite and nearly all MCU deployment. |  | [read](scripts/tinyml/compression-quantization/integer-quantization.md) |  |
+|  | 2018 | [The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks](https://arxiv.org/abs/1803.03635) <br>`lottery-ticket` | ICLR 2019 | Dense nets contain sparse subnetworks that train to full accuracy from their original init. | `deep-compression` | [read](scripts/tinyml/compression-quantization/lottery-ticket.md) |  |
 
 ### Runtimes, kernels & benchmarks
 
 _The software stack and yardsticks for MCU inference._
 
-| Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
-|---|---|---|---|---|---|---|
-| 2017 | [Hello Edge: Keyword Spotting on Microcontrollers](https://arxiv.org/abs/1711.07128) <br>`hello-edge` | arXiv | Established the KWS-on-MCU design space that became the 'hello world' of TinyML. | `mobilenets` | [read](scripts/tinyml/runtimes-benchmarks/hello-edge.md) |  |
-| 2018 | [CMSIS-NN: Efficient Neural Network Kernels for Arm Cortex-M CPUs](https://arxiv.org/abs/1801.06601) <br>`cmsis-nn` | arXiv | Optimized int8/int16 kernels giving ~4.6x speed and ~4.9x energy gains on Cortex-M. | `integer-quantization` | [read](scripts/tinyml/runtimes-benchmarks/cmsis-nn.md) |  |
-| 2020 | [TensorFlow Lite Micro: Embedded Machine Learning on TinyML Systems](https://arxiv.org/abs/2010.08678) <br>`tflite-micro` | MLSys 2021 | Portable interpreter-based runtime for KB-scale devices. | `cmsis-nn` | [read](scripts/tinyml/runtimes-benchmarks/tflite-micro.md) |  |
-| 2021 | [MLPerf Tiny Benchmark](https://arxiv.org/abs/2106.07597) <br>`mlperf-tiny` | NeurIPS 2021 Datasets & Benchmarks | Standard four-task benchmark (KWS, VWW, image classification, anomaly detection) for tiny inference. | `tflite-micro` | [read](scripts/tinyml/runtimes-benchmarks/mlperf-tiny.md) |  |
-| 2024 | [Tiny Machine Learning: Progress and Futures](https://arxiv.org/abs/2403.19076) <br>`tinyml-progress-futures` | IEEE Circuits and Systems Magazine 2023 | Survey of the MCUNet line and the road to tiny LLMs/VLMs. | `mcunet`, `on-device-training-256kb` | [read](scripts/tinyml/runtimes-benchmarks/tinyml-progress-futures.md) |  |
+| No. | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
+|---|---|---|---|---|---|---|---|
+|  | 2017 | [Hello Edge: Keyword Spotting on Microcontrollers](https://arxiv.org/abs/1711.07128) <br>`hello-edge` | arXiv | Established the KWS-on-MCU design space that became the 'hello world' of TinyML. | `mobilenets` | [read](scripts/tinyml/runtimes-benchmarks/hello-edge.md) |  |
+|  | 2018 | [CMSIS-NN: Efficient Neural Network Kernels for Arm Cortex-M CPUs](https://arxiv.org/abs/1801.06601) <br>`cmsis-nn` | arXiv | Optimized int8/int16 kernels giving ~4.6x speed and ~4.9x energy gains on Cortex-M. | `integer-quantization` | [read](scripts/tinyml/runtimes-benchmarks/cmsis-nn.md) |  |
+|  | 2020 | [TensorFlow Lite Micro: Embedded Machine Learning on TinyML Systems](https://arxiv.org/abs/2010.08678) <br>`tflite-micro` | MLSys 2021 | Portable interpreter-based runtime for KB-scale devices. | `cmsis-nn` | [read](scripts/tinyml/runtimes-benchmarks/tflite-micro.md) |  |
+|  | 2021 | [MLPerf Tiny Benchmark](https://arxiv.org/abs/2106.07597) <br>`mlperf-tiny` | NeurIPS 2021 Datasets & Benchmarks | Standard four-task benchmark (KWS, VWW, image classification, anomaly detection) for tiny inference. | `tflite-micro` | [read](scripts/tinyml/runtimes-benchmarks/mlperf-tiny.md) |  |
+|  | 2024 | [Tiny Machine Learning: Progress and Futures](https://arxiv.org/abs/2403.19076) <br>`tinyml-progress-futures` | IEEE Circuits and Systems Magazine 2023 | Survey of the MCUNet line and the road to tiny LLMs/VLMs. | `mcunet`, `on-device-training-256kb` | [read](scripts/tinyml/runtimes-benchmarks/tinyml-progress-futures.md) |  |
 
 ### On-device learning
 
 _Training and adapting models under kilobyte memory budgets._
 
-| Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
-|---|---|---|---|---|---|---|
-| 2020 | [TinyTL: Reduce Memory, Not Parameters for Efficient On-Device Learning](https://arxiv.org/abs/2007.11622) <br>`tinytl` | NeurIPS 2020 | Freeze weights, learn biases + lite residuals: training memory is about activations, not parameters. | `mcunet` | [read](scripts/tinyml/on-device-learning/tinytl.md) |  |
-| 2022 | [On-Device Training Under 256KB Memory](https://arxiv.org/abs/2206.15472) <br>`on-device-training-256kb` | NeurIPS 2022 | Quantization-aware scaling + sparse layer updates make training fit in 256 KB SRAM. | `tinytl`, `mcunet` | [read](scripts/tinyml/on-device-learning/on-device-training-256kb.md) |  |
+| No. | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
+|---|---|---|---|---|---|---|---|
+|  | 2020 | [TinyTL: Reduce Memory, Not Parameters for Efficient On-Device Learning](https://arxiv.org/abs/2007.11622) <br>`tinytl` | NeurIPS 2020 | Freeze weights, learn biases + lite residuals: training memory is about activations, not parameters. | `mcunet` | [read](scripts/tinyml/on-device-learning/tinytl.md) |  |
+|  | 2022 | [On-Device Training Under 256KB Memory](https://arxiv.org/abs/2206.15472) <br>`on-device-training-256kb` | NeurIPS 2022 | Quantization-aware scaling + sparse layer updates make training fit in 256 KB SRAM. | `tinytl`, `mcunet` | [read](scripts/tinyml/on-device-learning/on-device-training-256kb.md) |  |
 
 ### Edge robotics & tiny policies
 
 _Where TinyML meets embodied AI, from nano-drones to small VLAs._
 
-| Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
-|---|---|---|---|---|---|---|
-| 2018 | [A 64mW DNN-based Visual Navigation Engine for Autonomous Nano-Drones](https://arxiv.org/abs/1805.01831) <br>`pulp-dronet` | IEEE IoT Journal 2019 | Fully onboard CNN navigation on a 27 g Crazyflie nano-drone at ~64 mW. | `integer-quantization` | [read](scripts/tinyml/edge-robotics/pulp-dronet.md) |  |
-| 2024 | [TinyVLA: Towards Fast, Data-Efficient Vision-Language-Action Models for Robotic Manipulation](https://arxiv.org/abs/2409.12514) <br>`tinyvla` | IEEE RA-L 2025 | Compact VLAs with a diffusion head: faster inference, no large-scale robot pretraining needed. | `openvla`, `diffusion-policy` | [read](scripts/tinyml/edge-robotics/tinyvla.md) |  |
-| 2025 | [SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics](https://arxiv.org/abs/2506.01844) <br>`smolvla` | arXiv | ~450M-parameter VLA trained on community data that runs on consumer hardware. | `pi0`, `tinyvla` | [read](scripts/tinyml/edge-robotics/smolvla.md) |  |
+| No. | Year | Paper | Venue | Why it matters | Builds on | Script | Scene |
+|---|---|---|---|---|---|---|---|
+|  | 2018 | [A 64mW DNN-based Visual Navigation Engine for Autonomous Nano-Drones](https://arxiv.org/abs/1805.01831) <br>`pulp-dronet` | IEEE IoT Journal 2019 | Fully onboard CNN navigation on a 27 g Crazyflie nano-drone at ~64 mW. | `integer-quantization` | [read](scripts/tinyml/edge-robotics/pulp-dronet.md) |  |
+|  | 2024 | [TinyVLA: Towards Fast, Data-Efficient Vision-Language-Action Models for Robotic Manipulation](https://arxiv.org/abs/2409.12514) <br>`tinyvla` | IEEE RA-L 2025 | Compact VLAs with a diffusion head: faster inference, no large-scale robot pretraining needed. | `openvla`, `diffusion-policy` | [read](scripts/tinyml/edge-robotics/tinyvla.md) |  |
+|  | 2025 | [SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics](https://arxiv.org/abs/2506.01844) <br>`smolvla` | arXiv | ~450M-parameter VLA trained on community data that runs on consumer hardware. | `pi0`, `tinyvla` | [read](scripts/tinyml/edge-robotics/smolvla.md) |  |
 
 <a id="lineage-graph"></a>
 ## Lineage graph

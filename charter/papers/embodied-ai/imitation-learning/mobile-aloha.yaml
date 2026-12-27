@@ -1,4 +1,5 @@
 id: mobile-aloha
+number: E05
 title: 'Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation'
 year: 2024
 venue: CoRL 2024
@@ -16,3 +17,4 @@ why_it_matters: Adds a mobile base and shows co-training with static ALOHA data 
 viz_idea: Base velocity + two arms as one whole-body action vector.
 script: scripts/embodied-ai/imitation-learning/mobile-aloha.md
 scene: null
+film: animations/embodied-ai/imitation-learning/mobile-aloha/film.py
