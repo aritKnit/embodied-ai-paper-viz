@@ -81,7 +81,7 @@ class S02(F):
         with self.beat(2):
             self.cue("The first part", e[1].animate.set_color(YELLOW), FadeIn(tx("?", 60, YELLOW, (e[1].get_x(), .8)), vase((e[1].get_x(), -.4), 1.2)))
             self.cue("people wrote those", FadeIn(tx("ANYmal: people wrote it", 32, at=(1.6, -.7))))
-            self.cue("In Eureka", FadeIn(tx("Eureka: a language model, then 1,000 hours of simulation", 32, at=(2.3, -1.3))))
+            self.cue("In Eureka", FadeIn(tx("Eureka: a language model, then 1,000 hours of simulation", 32, at=(2.7, -1.45))))
         with self.beat(3):
             self.cue("It paints a map", FadeIn(tx("here: a language model paints a map of the space", 40, GREEN, (0, -2.7))))
 

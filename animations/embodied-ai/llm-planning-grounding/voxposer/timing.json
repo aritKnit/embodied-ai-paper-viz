@@ -1,0 +1,195 @@
+{
+ "1": [
+  {
+   "text": "A drawer. In front of it, a vase. The instruction: open the upper drawer, and please watch out for the vase.",
+   "seconds": 6.165,
+   "key": "8d7839e90e12"
+  },
+  {
+   "text": "SayCan would look on its list. \"Open drawer\" is there. \"Watch out for the vase\" isn't. Code as Policies would call a function: open drawer. Does it have a parameter for vases? Probably not.",
+   "seconds": 11.989,
+   "key": "8c5a4ac3b71c"
+  },
+  {
+   "text": "Both have the same problem. They put finished movements together. But what's asked for here isn't a different movement. It's a change to the movement, everywhere at the same time. Stay away from there.",
+   "seconds": 11.52,
+   "key": "a973aa86a1a5"
+  },
+  {
+   "text": "How do you say something like that to a robot? You know a way from motion planning. You don't describe the path. You describe a landscape. Valleys where it's good, mountains where it isn't. And then you let the path flow by itself.",
+   "seconds": 13.099,
+   "key": "4347b07ac220"
+  }
+ ],
+ "2": [
+  {
+   "text": "Let's write it down. We're looking for a path. It should fulfil the task. It should be economical, and it should be physically possible. That's an optimisation problem: minimise the task cost plus the movement cost, under constraints.",
+   "seconds": 13.845,
+   "key": "fce8008e8a06"
+  },
+  {
+   "text": "The second part and the constraints are well known. The movement mustn't jerk, joints have limits. There are solvers for that.",
+   "seconds": 7.189,
+   "key": "fe96cbf2a1de"
+  },
+  {
+   "text": "The first part's the problem. What's the cost function for \"watch out for the vase\"? In the ANYmal video, people wrote those by hand. In Eureka, a language model wrote them, but then a thousand hours of simulation followed.",
+   "seconds": 13.845,
+   "key": "223560f9d426"
+  },
+  {
+   "text": "Here, the language model writes them, too. But differently. It doesn't write a formula for the whole state. It paints a map of the space.",
+   "seconds": 7.339,
+   "key": "35656a50c111"
+  }
+ ],
+ "3": [
+  {
+   "text": "Divide the workspace into little cubes. A hundred in each direction. That's a million. With a workspace of one metre, each one has an edge of a centimetre. Every cube gets a number: how good would it be if the hand were here?",
+   "seconds": 13.227,
+   "key": "88f6f7d5f156"
+  },
+  {
+   "text": "And now the language model writes code that fills this field. For the drawer: find the handle. Set the cubes there to one. For the vase: find the vase. Set all the cubes within a radius of ten centimetres to minus one.",
+   "seconds": 13.653,
+   "key": "fde67cdc5a4c"
+  },
+  {
+   "text": "It doesn't have to know where the vase is. It writes \"detect vase\", and an image model delivers the place. It doesn't have to know anything about joints, either. It only has to know what a person knows: the handle is good, the vase is bad, and \"a bit away\" is about ten centimetres.",
+   "seconds": 16.128,
+   "key": "57fbb4290fd2"
+  },
+  {
+   "text": "That's an excellent division of labour. The language model supplies the meaning, the image model the place, and the planner the path.",
+   "seconds": 7.275,
+   "key": "cf125c9884c5"
+  }
+ ],
+ "4": [
+  {
+   "text": "But one green cube in an empty room isn't a landscape. If the hand's at the other end, everything's zero all around. Where should it go?",
+   "seconds": 7.829,
+   "key": "f16c4db1a63a"
+  },
+  {
+   "text": "So the points are spread out. For the target, a distance map: each cube gets the distance to the nearest green one. Now there's a slope everywhere, that leads to the target. For the obstacle, it's smeared with a bell curve. Close by, it's very bad, further away, less so.",
+   "seconds": 16.192,
+   "key": "f1908ef77519"
+  },
+  {
+   "text": "Then both maps are added together. Target with weight two, obstacle with weight one. And the path? Always go to the best neighbouring cube. Greedy, as if a ball were rolling downhill.",
+   "seconds": 11.136,
+   "key": "93dfa6568f33"
+  },
+  {
+   "text": "Can it get stuck, in a hollow between two obstacles? Yes. That's the old weakness of potential fields. The remedy: plan anew, five times a second, and only ever carry out the first bit.",
+   "seconds": 11.605,
+   "key": "0f64039ef835"
+  }
+ ],
+ "5": [
+  {
+   "text": "A path isn't just places. How should the hand be turned? How fast? When does it close?",
+   "seconds": 4.779,
+   "key": "9c37fb6354af"
+  },
+  {
+   "text": "For that, there are more maps. In one, every cube contains a rotation. \"Near the handle, the hand should face the drawer.\" In another, a speed. \"Near the vase, slowly.\" In the third, open or closed.",
+   "seconds": 12.331,
+   "key": "ac314c8c3cf6"
+  },
+  {
+   "text": "So you can say: \"but do it slowly\", and the language model halves the numbers in the speed map. Nobody has taught a skill called \"open slowly\". You're not changing the movement. You're changing the space in which it's created.",
+   "seconds": 13.205,
+   "key": "922b3e0ebd5c"
+  },
+  {
+   "text": "And that's what makes it composable. \"Watch the vase, and be quiet, and keep the hand level.\" Three maps, one on top of the other. With skills, you'd need one for every combination.",
+   "seconds": 10.496,
+   "key": "0dadfd17dea7"
+  }
+ ],
+ "6": [
+  {
+   "text": "There's no trained policy. The policy is the planner that runs through the maps, five times a second. It's an optimisation, as with V-JEPA or in M P C.",
+   "seconds": 10.219,
+   "key": "ba757c0a80f5"
+  },
+  {
+   "text": "Compare it with a value function from reinforcement learning. That also says for every state how good it is. And there, too, you just walk uphill. The map here is something like a value function that somebody has painted, instead of learned. That's why it's called a value map.",
+   "seconds": 16.576,
+   "key": "69b68cbd3978"
+  },
+  {
+   "text": "But there's an important difference. A learned one takes the future into account: from here, it's still ten steps, and there's a wall in between. The painted one only knows the distance. What lies behind the wall, it doesn't see.",
+   "seconds": 13.333,
+   "key": "88df2ba2208a"
+  },
+  {
+   "text": "No log probability, no training, no demonstrations. And because everything is recalculated all the time, it reacts to disturbances without further ado. If somebody moves the vase, the hill moves with it.",
+   "seconds": 13.077,
+   "key": "17c1d4e9f9dd"
+  }
+ ],
+ "7": [
+  {
+   "text": "On a real arm. Five tasks, ten attempts each. Without disturbance: eighty-eight percent. If somebody pushes the objects during the task: seventy.",
+   "seconds": 9.28,
+   "key": "c7c8fe946f4b"
+  },
+  {
+   "text": "The comparison is a language model that calls finished movements, as in Code as Policies. Twenty-four percent. With disturbances: zero. A finished movement doesn't notice that something's shifted.",
+   "seconds": 12.288,
+   "key": "8fe29333c1c1"
+  },
+  {
+   "text": "In simulation, with new instructions and new objects: sixty-five to seventy-seven percent. A trained network that produced such maps from examples falls to zero there.",
+   "seconds": 10.709,
+   "key": "38b5f306453d"
+  },
+  {
+   "text": "And where are the errors? They break it down. The language model is hardly ever to blame. Mostly, it's the eye. The detector doesn't find the handle, or only the entire cupboard. We've had this result in every paper in this cluster. The planning is no longer the bottleneck.",
+   "seconds": 16.256,
+   "key": "9185e2037643"
+  }
+ ],
+ "8": [
+  {
+   "text": "There are things that you can't know from reading. A door handle has to be pressed down before the door opens. How far, how hard? For that, you have to try.",
+   "seconds": 9.088,
+   "key": "4d3b8d00c304"
+  },
+  {
+   "text": "But not blindly. The path from the map is a good first guess. It leads to the handle, and pulls. Now vary it slightly, a bit further up, a bit further down. Observe what happens. Learn a small model of this one door from it. And then plan with it.",
+   "seconds": 14.763,
+   "key": "e1f8d0d84d4a"
+  },
+  {
+   "text": "The numbers are impressive. With this prior knowledge: a door in just under two and a half minutes, with eighty-eight percent success. Without it, exploration at random in the entire space: not finished after twelve hours.",
+   "seconds": 13.696,
+   "key": "875b52a35ac0"
+  },
+  {
+   "text": "That's the same idea as with the interventions in HIL-SERL. Don't show the solution. Show the right room. What's a joystick there is a language model here.",
+   "seconds": 9.707,
+   "key": "446d116ceebc"
+  }
+ ],
+ "9": [
+  {
+   "text": "The limits: only the hand is planned, not the elbow. Anything soft, like cloth, can't be described with a map of points. And everything stands and falls with the eye.",
+   "seconds": 9.877,
+   "key": "51685864fa31"
+  },
+  {
+   "text": "Let's look back over the cluster. SayCan lets the language model choose. Inner Monologue tells it what's happened. Code as Policies lets it write. Voyager lets it collect. PaLM-E gives it eyes. And VoxPoser lets it paint.",
+   "seconds": 13.888,
+   "key": "e3248a4bc639"
+  },
+  {
+   "text": "At the same time, the other branch was growing: models in which language and movement are in one network. They've overtaken this cluster in many respects. But the ideas return, as a thinking layer on top. Whoever builds an agent for a robot today is standing on these six papers.",
+   "seconds": 17.621,
+   "key": "e71a124d9740"
+  }
+ ]
+}
