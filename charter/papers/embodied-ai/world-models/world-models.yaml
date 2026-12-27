@@ -18,3 +18,4 @@ why_it_matters: 'V-M-C: compress with a VAE, predict with an MDN-RNN, act with a
 viz_idea: Three boxes V, M, C; then the agent training inside its own hallucinated rollouts.
 script: scripts/embodied-ai/world-models/world-models.md
 scene: null
+film: animations/embodied-ai/world-models/world-models/film.py

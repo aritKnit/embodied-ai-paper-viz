@@ -1,0 +1,185 @@
+{
+ "1": [
+  {
+   "text": "You download a pretrained robot model. It was trained on hundreds of thousands of recordings. It expects one camera from the front, a sentence, and it outputs a movement of the hand.",
+   "seconds": 11.392,
+   "key": "ca0cbbe1ab6e"
+  },
+  {
+   "text": "Your robot has two cameras. A force sensor. And two arms that want to be controlled by joint angles. And now?",
+   "seconds": 6.848,
+   "key": "46f0dcf41129"
+  },
+  {
+   "text": "With most models at that time, that was the end of the story. The inputs and outputs were baked in. You'd have to rebuild half of it, and lose what was pretrained.",
+   "seconds": 9.344,
+   "key": "df3a80676f41"
+  },
+  {
+   "text": "Octo asks the question differently. Not: what's the best model? But: what must a model look like, so that somebody else can still change it afterwards? That sounds like software engineering. But it leads to an interesting architecture.",
+   "seconds": 14.4,
+   "key": "7db47b15e03c"
+  }
+ ],
+ "2": [
+  {
+   "text": "A transformer doesn't care what its tokens mean. It takes a list. So turn everything into tokens. The sentence: sixteen. The main camera: two hundred and fifty-six. The wrist camera: sixty-four. If you have a force sensor, build a small converter, and attach its tokens to the list.",
+   "seconds": 17.749,
+   "key": "31950135446e"
+  },
+  {
+   "text": "But wait. If you add new tokens, then all the others see them as well. And suddenly, the old ones behave differently, because they're paying attention to something they've never seen. What was pretrained is disturbed.",
+   "seconds": 12.651,
+   "key": "9796f22b004a"
+  },
+  {
+   "text": "That can be avoided with a rule about who's allowed to look at whom. The mask. In blocks: the images may look at the sentence and at earlier images. And if a camera is missing in one dataset, its block is masked. For the rest, it's as if it had never existed.",
+   "seconds": 15.872,
+   "key": "25bf78398299"
+  }
+ ],
+ "3": [
+  {
+   "text": "And where do you read off the result? Octo puts special tokens into the list. Readouts. They may look at everything that came before. But nobody may look at them.",
+   "seconds": 9.536,
+   "key": "24c0f271e674"
+  },
+  {
+   "text": "They're like silent observers in a meeting. They listen, take notes, and nobody pays any attention to them. So their presence doesn't change the discussion.",
+   "seconds": 9.003,
+   "key": "3bd4bea20028"
+  },
+  {
+   "text": "That's the trick. Do you need a second kind of output, say joint angles for two arms? Then put a second observer into the room, with a new notepad. The conversation of the others stays exactly as it was. Down to the last decimal place.",
+   "seconds": 13.845,
+   "key": "37ec0120d013"
+  },
+  {
+   "text": "In a mask, that's a column full of zeros. A tiny change, and from it follows that the model can be extended without breaking it.",
+   "seconds": 7.552,
+   "key": "f17e46bfab87"
+  }
+ ],
+ "4": [
+  {
+   "text": "From the readouts, the action must be formed. And there, Octo learned from the film that you've already seen. No average. No bins. A diffusion head.",
+   "seconds": 9.045,
+   "key": "34fee7970625"
+  },
+  {
+   "text": "But it's a small one. Three layers. The large transformer runs exactly once per decision. It delivers a vector, a summary of the situation. Then the small head takes noise, and transforms it into an action chunk in twenty steps. Only the small part is repeated. That makes it fast.",
+   "seconds": 18.24,
+   "key": "7d18638354bc"
+  },
+  {
+   "text": "The learning rule is the one you know. Take the real action, add noise, and let the head guess the noise. Squared error.",
+   "seconds": 6.827,
+   "key": "7384fcf584c8"
+  },
+  {
+   "text": "And they compared, with everything else unchanged. With squared error directly on the action: thirty-five percent. With two hundred and fifty-six bins: eighteen. With diffusion: eighty-three.",
+   "seconds": 11.669,
+   "key": "099f4128952f"
+  }
+ ],
+ "5": [
+  {
+   "text": "These three numbers deserve a closer look, because the authors describe how it looks on the robot.",
+   "seconds": 5.205,
+   "key": "7db820499342"
+  },
+  {
+   "text": "With squared error, the robot hesitates. It moves slowly, towards a point between two objects. That's the average, live.",
+   "seconds": 7.424,
+   "key": "8b6c67bb5856"
+  },
+  {
+   "text": "With bins, it's the other way round. It's decisive. It picks an object, and goes for it. But it misses it by a centimetre. The classes know nothing about distance, and a choice of bins isn't fine enough to grasp.",
+   "seconds": 12.608,
+   "key": "928cbfaeffb3"
+  },
+  {
+   "text": "With diffusion, it's both: decisive, and precise. Decisive, because the noise at the beginning chooses one mode. Precise, because the output is continuous.",
+   "seconds": 10.027,
+   "key": "6c391f9450bc"
+  },
+  {
+   "text": "Be careful with the conclusion, though. R T two uses bins, and is very good. OpenVLA as well. So bins aren't bad in themselves. In this network, with this amount of data, they lost.",
+   "seconds": 11.925,
+   "key": "b216bc60cb09"
+  }
+ ],
+ "6": [
+  {
+   "text": "The training data come from Open X-Embodiment. But not all of them. From one and a half million episodes, eight hundred thousand are selected. Twenty-five datasets. Without images, or with strange actions: out.",
+   "seconds": 13.547,
+   "key": "e4537e49ce84"
+  },
+  {
+   "text": "Then they're weighted by eye. Varied datasets count double. Repetitive ones count less. The authors compare: the mixture of the R T X models gives sixty percent. Their own, more diverse one, eighty-three. Only one robot's data: forty-three.",
+   "seconds": 16.064,
+   "key": "fb2e8318fbf5"
+  },
+  {
+   "text": "And many recordings have no sentence. Only about half do. What to do with the rest? A nice trick: take an image from later in the same recording, and say: this was the goal. Then it's a demonstration with a goal image. For free. You know this idea from hindsight experience replay.",
+   "seconds": 17.536,
+   "key": "e7b2efde984e"
+  },
+  {
+   "text": "In training, sometimes the sentence is left out, sometimes the image. So the model can be instructed in both ways later.",
+   "seconds": 7.275,
+   "key": "9e1ec04b2fbc"
+  }
+ ],
+ "7": [
+  {
+   "text": "Now the promise is put to the test. Take Octo, and a hundred demonstrations of your own. Train everything for fifty thousand steps. That takes five hours on one ordinary graphics card. The same settings for every robot.",
+   "seconds": 14.293,
+   "key": "53ae1e89728a"
+  },
+  {
+   "text": "Six set-ups at different laboratories. One has a force sensor. One has joint angles instead of hand movements. One has two arms. Average success: seventy-two percent. The same architecture, trained only on the hundred demonstrations: twenty. With a pretrained eye for images: fifteen.",
+   "seconds": 18.773,
+   "key": "5e76e1641bb1"
+  },
+  {
+   "text": "The peg with the force sensor: ten percent from scratch, seventy with Octo. And remember: Octo had never seen a force before. The new tokens were simply attached.",
+   "seconds": 10.197,
+   "key": "0b6bf9b6f3e0"
+  }
+ ],
+ "8": [
+  {
+   "text": "And straight out of the box, on robots from the training data? Better than R T one X, by twenty-nine percentage points on average. About as good as R T two X. Remember the sizes. Octo's base version has ninety-three million parameters. R T two X has fifty-five billion. That's a factor of about six hundred.",
+   "seconds": 20.117,
+   "key": "2f3b4b63bb1e"
+  },
+  {
+   "text": "Two of the findings go against intuition. If you give it a goal image instead of a sentence, it's twenty-five percent better. The image says more precisely what's wanted. And if you also give it the joint angles as an input, it gets worse. Probably because it then copies the recorded movement, and stops looking.",
+   "seconds": 18.837,
+   "key": "8ddb776c546a"
+  },
+  {
+   "text": "The authors list a whole page of things that didn't work. That's rare, and worth more than another table.",
+   "seconds": 5.675,
+   "key": "1e64fa508345"
+  }
+ ],
+ "9": [
+  {
+   "text": "Octo is small, and that has a price. It doesn't know the web. The word \"extinct\" means nothing to it. A new skill, that isn't in the data, almost never works: five percent.",
+   "seconds": 10.581,
+   "key": "291bd721d5c7"
+  },
+  {
+   "text": "So there are two opposite plans. Octo: a small, flexible model, made for adaptation. And the other way: take a large language model that knows the world, and squeeze the robot into it. That's OpenVLA.",
+   "seconds": 13.376,
+   "key": "210fddb02646"
+  },
+  {
+   "text": "And a third, a few months later, that wants to have both. A large model for understanding, and a small, flowing head for the movement. That's pi zero.",
+   "seconds": 9.024,
+   "key": "a525da544654"
+  }
+ ]
+}

@@ -16,3 +16,4 @@ why_it_matters: Interactive household simulator that underlies many embodied ben
 viz_idea: Room assembling from object meshes, each with state toggles (open/closed, on/off).
 script: scripts/embodied-ai/navigation-and-simulators/ai2-thor.md
 scene: null
+film: animations/embodied-ai/navigation-and-simulators/ai2-thor/film.py

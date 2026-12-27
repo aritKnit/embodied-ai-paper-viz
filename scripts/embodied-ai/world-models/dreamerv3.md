@@ -19,7 +19,7 @@ Lines starting with `>` are narration, spoken word for word.
 
 **On screen:** the twelve stages as a staircase. Then a wall of games: pendulum, Atari, robot, Minecraft, all connected to the same small box, "settings".
 
-**Source:** Abstract, Secs. 1 and "Minecraft". 20 minutes is the paper's order of magnitude for experienced players; check before recording.
+**Source:** Abstract, Secs. 1 and "Minecraft". 20 minutes is the paper's order of magnitude for experienced players; checked in the paper: "about 20 minutes for experienced human players".
 
 ## 2. The real enemy is the scale
 

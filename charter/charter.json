@@ -382,7 +382,8 @@
       "why_it_matters": "Interactive household simulator that underlies many embodied benchmarks.",
       "viz_idea": "Room assembling from object meshes, each with state toggles (open/closed, on/off).",
       "script": "scripts/embodied-ai/navigation-and-simulators/ai2-thor.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/navigation-and-simulators/ai2-thor/film.py"
     },
     {
       "id": "alfred",
@@ -406,7 +407,8 @@
       "why_it_matters": "Long-horizon household instruction-following benchmark in AI2-THOR.",
       "viz_idea": "Goal decomposed into a timeline of sub-goals with state changes.",
       "script": "scripts/embodied-ai/navigation-and-simulators/alfred.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/navigation-and-simulators/alfred/film.py"
     },
     {
       "id": "dd-ppo",
@@ -430,7 +432,8 @@
       "why_it_matters": "Decentralized distributed PPO reached near-perfect PointNav after 2.5B frames.",
       "viz_idea": "Success-rate curve vs frames on a log axis climbing toward 100%.",
       "script": "scripts/embodied-ai/navigation-and-simulators/dd-ppo.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/navigation-and-simulators/dd-ppo/film.py"
     },
     {
       "id": "habitat",
@@ -454,7 +457,8 @@
       "why_it_matters": "Thousands-of-FPS photorealistic simulator that made large-scale embodied RL practical.",
       "viz_idea": "FPS counter racing upward as many agents render in parallel.",
       "script": "scripts/embodied-ai/navigation-and-simulators/habitat.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/navigation-and-simulators/habitat/film.py"
     },
     {
       "id": "vln-r2r",
@@ -475,7 +479,8 @@
       "why_it_matters": "Introduced the Room-to-Room benchmark and the VLN task.",
       "viz_idea": "Navigation graph over a house with instruction words lighting up as nodes are visited.",
       "script": "scripts/embodied-ai/navigation-and-simulators/vln-r2r.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/navigation-and-simulators/vln-r2r/film.py"
     },
     {
       "id": "gemini-robotics-1-5",
@@ -799,7 +804,8 @@
       "why_it_matters": "Learns behaviours by backpropagating value gradients through imagined latent trajectories.",
       "viz_idea": "Latent state tree branching into imagined futures with value gradients flowing back.",
       "script": "scripts/embodied-ai/world-models/dreamer.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/world-models/dreamer/film.py"
     },
     {
       "id": "dreamerv3",
@@ -823,7 +829,8 @@
       "why_it_matters": "One fixed set of hyperparameters across 150+ tasks; first to collect Minecraft diamonds from scratch.",
       "viz_idea": "symlog transform squashing a wide-range reward axis.",
       "script": "scripts/embodied-ai/world-models/dreamerv3.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/world-models/dreamerv3/film.py"
     },
     {
       "id": "dreamzero",
@@ -869,7 +876,8 @@
       "why_it_matters": "Learns a latent action space from unlabelled video, yielding playable worlds.",
       "viz_idea": "Unlabelled frame pairs -> VQ latent action codebook of 8 buttons.",
       "script": "scripts/embodied-ai/world-models/genie.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/world-models/genie/film.py"
     },
     {
       "id": "unisim",
@@ -892,7 +900,8 @@
       "why_it_matters": "Action-conditioned video model used as a learned simulator to train policies.",
       "viz_idea": "Action arrows conditioning a stack of predicted frames.",
       "script": "scripts/embodied-ai/world-models/unisim.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/world-models/unisim/film.py"
     },
     {
       "id": "v-jepa-2",
@@ -961,7 +970,8 @@
       "why_it_matters": "V-M-C: compress with a VAE, predict with an MDN-RNN, act with a tiny controller, even inside the dream.",
       "viz_idea": "Three boxes V, M, C; then the agent training inside its own hallucinated rollouts.",
       "script": "scripts/embodied-ai/world-models/world-models.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/world-models/world-models/film.py"
     },
     {
       "id": "cql",

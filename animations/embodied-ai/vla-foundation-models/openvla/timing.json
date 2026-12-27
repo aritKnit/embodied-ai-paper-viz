@@ -1,0 +1,195 @@
+{
+ "1": [
+  {
+   "text": "R T two showed that a vision-language model can control a robot. Fifty-five billion parameters, on computers in the cloud. The weights: secret. The training: described in outline.",
+   "seconds": 11.989,
+   "key": "b17e39039e4a"
+  },
+  {
+   "text": "So if you're sitting in a laboratory with one arm and one graphics card, you've got a nice video, and nothing else.",
+   "seconds": 6.144,
+   "key": "a05f0b4f1722"
+  },
+  {
+   "text": "OpenVLA wants to change that. The same idea, but open. Weights, code, data. And small enough that you can work with it yourself.",
+   "seconds": 8.725,
+   "key": "5f8b656cc92a"
+  },
+  {
+   "text": "The surprise is that it's better, too. Seven billion parameters against fifty-five. Seventy-one percent against fifty-one, on the same robot. So it wasn't size that decided this. What was it?",
+   "seconds": 12.416,
+   "key": "4978afd8a944"
+  }
+ ],
+ "2": [
+  {
+   "text": "Let's walk through it from the front. The image goes through two different vision networks at the same time.",
+   "seconds": 5.483,
+   "key": "f2c26cfee936"
+  },
+  {
+   "text": "One is called SigLIP. It was trained with images and captions. It knows what something is. The other is called DINO version two. It was trained only with images, without any text. It's better at where something is: edges, shapes, parts.",
+   "seconds": 15.595,
+   "key": "9435798d6697"
+  },
+  {
+   "text": "For a caption, the first is enough. \"A cup on a table.\" But if you want to grasp the handle, you need to know where it begins.",
+   "seconds": 6.933,
+   "key": "ba1b2336beca"
+  },
+  {
+   "text": "For each patch of the image, both feature vectors are simply glued together. A small network translates them into the language of Llama. Then Llama reads the image like a sentence, and continues it. The answer is seven tokens.",
+   "seconds": 14.016,
+   "key": "2ee40dc537c1"
+  }
+ ],
+ "3": [
+  {
+   "text": "The actions become tokens, as with R T two. Seven numbers, each in one of two hundred and fifty-six bins. But where do the bins begin and end?",
+   "seconds": 9.259,
+   "key": "7c6fc206dcd3"
+  },
+  {
+   "text": "The obvious choice: from the smallest to the largest value in the data. Now imagine a single demonstration in which somebody jerked the controller. Suddenly, the range is ten times as wide. And your fine movements all fall into the same few bins.",
+   "seconds": 15.531,
+   "key": "e8e298a156df"
+  },
+  {
+   "text": "Let's calculate it. Movements between plus and minus one centimetre. With two hundred and fifty-six bins, that's less than a tenth of a millimetre each. With one outlier of ten centimetres on both sides, it's almost a full millimetre. So for grasping, you've thrown away a decimal place because of one jerk.",
+   "seconds": 18.816,
+   "key": "fc300dbae711"
+  },
+  {
+   "text": "The remedy: cut off the outermost one percent on both sides. From the first to the ninety-ninth percentile. Whatever lies outside goes into the last bin. And where do you get the tokens? Llama has no room for new words. So the two hundred and fifty-six rarest ones are overwritten.",
+   "seconds": 16.875,
+   "key": "1d603d130027"
+  }
+ ],
+ "4": [
+  {
+   "text": "So the policy is a chain of seven decisions. Each depends on the ones before it. The log probability is the sum of seven logarithms. Exact and cheap. The loss: cross-entropy on these seven tokens, nothing else.",
+   "seconds": 14.293,
+   "key": "66597ea49a80"
+  },
+  {
+   "text": "Nearly a million recordings, from Open X-Embodiment, weighted as in Octo. Sixty-four large graphics cards, fourteen days.",
+   "seconds": 8.363,
+   "key": "bbaef5ab8011"
+  },
+  {
+   "text": "What did they learn along the way? Three things. Larger images bring nothing, but take three times as long to train. So two hundred and twenty-four pixels. Then: normally, when you train such models, you freeze the eye. Here, that was a mistake. The eye has to learn, too. It was trained for captions, and not for millimetres.",
+   "seconds": 19.243,
+   "key": "bb2ae245e5c9"
+  },
+  {
+   "text": "And third: train for a long time. Language models see their data once or twice. This one, twenty-seven times. The robot data is small, by comparison, and the actions have to be right on the dot.",
+   "seconds": 12.779,
+   "key": "61b6cc4b9013"
+  }
+ ],
+ "5": [
+  {
+   "text": "Now you want to adapt it to your arm. Full training: seven billion parameters, a hundred and sixty-three gigabytes of memory. That doesn't fit on any single card.",
+   "seconds": 9.707,
+   "key": "fb17f64dcb61"
+  },
+  {
+   "text": "The idea of LoRA: the change that you need is small. Not in its number of entries, but in its rank. Leave the large matrix as it is, and add a product of two narrow ones.",
+   "seconds": 10.624,
+   "key": "b525e4a67e01"
+  },
+  {
+   "text": "An example. A matrix with four thousand and ninety-six rows and columns. Seventeen million numbers. With rank thirty-two, you need two strips of four thousand and ninety-six by thirty-two. Two hundred and sixty thousand. That's one and a half percent.",
+   "seconds": 15.765,
+   "key": "d5df963702d7"
+  },
+  {
+   "text": "And the result? Full training, seventy percent. LoRA, sixty-eight. The difference is within the error. On one card, in ten to fifteen hours. If you only train the last layer, it's thirty. If you freeze the eye, forty-seven. There it is again: the eye has to be involved.",
+   "seconds": 16.491,
+   "key": "5812e55cd7b7"
+  }
+ ],
+ "6": [
+  {
+   "text": "Then the operation. Seventeen gigabytes in half precision. With numbers of only eight bits: ten. With four bits: seven. Does it cost anything?",
+   "seconds": 9.003,
+   "key": "b51575168c5a"
+  },
+  {
+   "text": "Half precision: seventy-one percent. Four bits: seventy-two. Eight bits: fifty-eight. So eight is worse than four? That can't be. More bits should be better.",
+   "seconds": 9.707,
+   "key": "73c1b07e45fb"
+  },
+  {
+   "text": "The answer isn't in the numbers. It's in the clock. On this card, the eight-bit version computes slowly, because of the way it's implemented. One point two decisions per second. Four bits: three per second. The training data was at five.",
+   "seconds": 14.315,
+   "key": "d92ceb157329"
+  },
+  {
+   "text": "A policy that's called four times too rarely sees a different world. Each action was meant for a fifth of a second. Now it lasts almost a whole one. When they correct for that in a test, the eight-bit version is as good as the others.",
+   "seconds": 13.888,
+   "key": "7a287eb34fd4"
+  },
+  {
+   "text": "You know this from your own work with real-time systems. Latency isn't a comfort feature. It's part of the model.",
+   "seconds": 6.699,
+   "key": "973a106e1680"
+  }
+ ],
+ "7": [
+  {
+   "text": "Out of the box, on the WidowX arm: seventeen tasks, a hundred and seventy attempts. R T one X: nineteen percent. Octo: twenty. R T two X: fifty-one. OpenVLA: seventy-one.",
+   "seconds": 13.888,
+   "key": "10a651df64a0"
+  },
+  {
+   "text": "There's one category in which the large closed model stays ahead: concepts from the web. Celebrities, rare things. It's larger, and web data was mixed in until the end. OpenVLA was only trained on robots after that, and it forgets a bit.",
+   "seconds": 15.872,
+   "key": "ad1f7fd9b39f"
+  },
+  {
+   "text": "And for adaptation to new robots with ten to a hundred and fifty demonstrations? There, Diffusion Policy is the opponent. For a single, narrow task, Diffusion Policy is as good or better. It's smoother. As soon as there are several objects and the sentence decides, OpenVLA wins.",
+   "seconds": 18.197,
+   "key": "cc5c448d07a0"
+  },
+  {
+   "text": "So it's not \"large beats small\". It's: language helps when language is needed.",
+   "seconds": 5.013,
+   "key": "3c529ec43348"
+  }
+ ],
+ "8": [
+  {
+   "text": "And there are its limits. Six decisions per second, on a very good card. One action per decision. ALOHA needs fifty. So folding or threading is out of the question.",
+   "seconds": 10.688,
+   "key": "c0a755a420e3"
+  },
+  {
+   "text": "Where's the time going? For each of the seven numbers, the entire model with seven billion parameters runs once. One after the other. If you wanted chunks of fifty steps, that would be three hundred and fifty passes.",
+   "seconds": 12.672,
+   "key": "f0f132c809e5"
+  },
+  {
+   "text": "It also sees only a single image, with no history. It has no sense of its own joints. And it succeeds in less than ninety percent, on almost all tasks.",
+   "seconds": 9.877,
+   "key": "13a4d38aff8e"
+  },
+  {
+   "text": "The next model replaces precisely this end. The large model still understands. But the actions aren't spelled out one by one any more. They flow, all at once.",
+   "seconds": 9.92,
+   "key": "8a5c2e95043c"
+  }
+ ],
+ "9": [
+  {
+   "text": "OpenVLA became the workbench for a whole community. If someone has an idea for vision-language-action models, they try it out here first. There's a successor recipe with parallel decoding and chunks, that fixes much of what we've just criticised.",
+   "seconds": 15.061,
+   "key": "5679e6493ffe"
+  },
+  {
+   "text": "And for you, there are three rules in it. Bins according to quantiles. Don't freeze the eye. And measure the clock rate before you blame the quantisation.",
+   "seconds": 9.088,
+   "key": "45c146827645"
+  }
+ ]
+}

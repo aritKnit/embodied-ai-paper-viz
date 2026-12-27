@@ -1,0 +1,215 @@
+{
+ "1": [
+  {
+   "text": "Here is an instruction from the paper's evaluation. Move the banana near the sum of two plus one. On the table there are cards with numbers on them.",
+   "seconds": 9.195,
+   "key": "ad4b14c14136"
+  },
+  {
+   "text": "To do this, you need arithmetic. You need to read a card. You need to recognise a banana. And you need to move an arm through space.",
+   "seconds": 7.701,
+   "key": "125abf04bd72"
+  },
+  {
+   "text": "The robot demonstrations teach the last part. They don't teach arithmetic. A web-trained vision-language model has the opposite problem: it has seen plenty of sums and bananas, and has never moved anything.",
+   "seconds": 12.523,
+   "key": "907685ca53d8"
+  },
+  {
+   "text": "So we have two bodies of knowledge. What is the narrowest bridge that joins them?",
+   "seconds": 4.523,
+   "key": "f14718ef2fe9"
+  }
+ ],
+ "2": [
+  {
+   "text": "The obvious design is a hierarchy. Let the language model plan in words, then hand each step to a separate low-level policy. Pick up banana. Place near three.",
+   "seconds": 10.496,
+   "key": "58ebacc78b72"
+  },
+  {
+   "text": "That works, as long as the low-level policy already understands every word it's handed. But the small policy was trained only on robot data. If the plan mentions an object it has never seen, the knowledge stops at the interface. The planner knows. The controller doesn't.",
+   "seconds": 16.768,
+   "key": "b65d5a49fda9"
+  },
+  {
+   "text": "You've probably met this shape before in robotics software: a rich upstream module, a thin message, and everything the message can't express is lost.",
+   "seconds": 9.109,
+   "key": "d524ab0bd732"
+  },
+  {
+   "text": "What if there were no interface? What if the same weights that recognise the banana also produced the motion?",
+   "seconds": 6.037,
+   "key": "81bc4f0d198d"
+  }
+ ],
+ "3": [
+  {
+   "text": "A language model outputs tokens. So we need to write a motion as tokens.",
+   "seconds": 4.48,
+   "key": "be660d71b62b"
+  },
+  {
+   "text": "An action here has eight parts. One flag that says whether to end the episode. Three numbers for the change in position. Three for the change in rotation. One for the gripper. Every continuous number is cut into two hundred and fifty-six equal bins, and we keep only the bin's index.",
+   "seconds": 18.283,
+   "key": "c01cb89a81ab"
+  },
+  {
+   "text": "What does that cost in precision? Suppose, just for scale, one axis covers plus or minus five centimetres. That's a hundred millimetres in two hundred and fifty-six bins, so each bin is about zero point four millimetres wide. The worst rounding error is half of that. For picking up a banana, the bins are not the bottleneck.",
+   "seconds": 19.883,
+   "key": "41a1a61f4680"
+  },
+  {
+   "text": "So an action becomes a short string. Here's one from the paper. The instruction is: I'm hungry. The action is: one, one twenty-eight, one twenty-four, one thirty-six, one twenty-one, one fifty-eight, one eleven, two fifty-five.",
+   "seconds": 14.635,
+   "key": "bc1a3d899263"
+  },
+  {
+   "text": "Read it like an engineer. The middle of the scale is about one twenty-seven and a half. So one twenty-eight means almost no motion on x. One twenty-four is a small step in the negative y direction. One thirty-six, a slightly larger step in positive z. And two fifty-five is the gripper, at one end of its range.",
+   "seconds": 19.541,
+   "key": "b039b22174e2"
+  }
+ ],
+ "4": [
+  {
+   "text": "Now something strange. To the model, one twenty-eight is not a quantity. It's a symbol, like a word. Nothing in the loss says that one twenty-eight is close to one twenty-nine. If the right answer is one twenty-eight, then predicting one twenty-nine and predicting five can be punished equally.",
+   "seconds": 17.323,
+   "key": "f619e7a9acb8"
+  },
+  {
+   "text": "That sounds like a flaw. But look at what we gain. The model outputs a probability for every bin. If demonstrations went left half the time and right half the time, it can put a peak on each side. A network trained with squared error would average them and drive down the middle.",
+   "seconds": 16.192,
+   "key": "eb4fd19e93c8"
+  },
+  {
+   "text": "And the tokens come one at a time, each conditioned on those before it. A joint table over eight slots would need two hundred and fifty-six to the power eight entries. That's two to the sixty-four. Predicting in sequence needs just eight choices among two hundred and fifty-six.",
+   "seconds": 16.704,
+   "key": "f71b6586a9d2"
+  },
+  {
+   "text": "There's a practical detail as well: where do the symbols come from? One of the base models, PaLI-X, already has a separate token for every integer up to a thousand, so it just uses them. The other, PaLM-E, doesn't, so the authors overwrite its two hundred and fifty-six least used tokens. Rare words are sacrificed, and become motor commands.",
+   "seconds": 20.587,
+   "key": "d6bbf8c9aba7"
+  }
+ ],
+ "5": [
+  {
+   "text": "Let's write the policy properly. The state is the image and the instruction. The action is eight tokens. The probability of the whole action is a product: the first token, then the second given the first, and so on.",
+   "seconds": 13.163,
+   "key": "558babfc7652"
+  },
+  {
+   "text": "Training maximises the log probability of what the demonstrator did. The product becomes a sum, and that sum is exactly the language model's cross-entropy loss. So next-token prediction on robot data is behaviour cloning. The paper says so directly.",
+   "seconds": 16.555,
+   "key": "69177d93746a"
+  },
+  {
+   "text": "What does the gradient look like? For one token, the network produces a score for each symbol, and the softmax turns scores into probabilities. The gradient with respect to the scores is wonderfully simple: predicted probability, minus one for the right answer, minus zero for the others. Push up the bin the expert used. Push down everything else, in proportion to how much you believed in it.",
+   "seconds": 23.147,
+   "key": "2ab8fc054347"
+  },
+  {
+   "text": "Put a scale on it. A policy that knows nothing spreads its belief evenly over two hundred and fifty-six bins. Its loss is the log of two hundred and fifty-six: five point five five per token. Eight tokens, forty-four point four. If your training starts near that number, your labels are wired correctly. If it starts much higher, something's wrong.",
+   "seconds": 21.333,
+   "key": "c1d57a441456"
+  },
+  {
+   "text": "Notice what's missing. No reward, no advantage, no exploration. RT-2 is not reinforcement learning. But unlike the diffusion policy, it can tell you log pi for any action, exactly. That's the quantity policy-gradient methods need, so this kind of model can be fine-tuned with them later.",
+   "seconds": 18.88,
+   "key": "a06f6c2cec7e"
+  }
+ ],
+ "6": [
+  {
+   "text": "Now fine-tune the model on robot data. There's a danger. Train long enough on kitchen demonstrations, and the model can drift away from the very knowledge we wanted.",
+   "seconds": 10.027,
+   "key": "1ffe9f5c60e0"
+  },
+  {
+   "text": "So they keep the original web data in the mix. They call it co-fine-tuning. Some examples ask a question about a picture. Others ask what the robot should do. Same weights, same loss, same output format. Robot data is weighted up, to about half the mixture for PaLI-X and about two thirds for PaLM-E.",
+   "seconds": 18.859,
+   "key": "91f63f04a1cb"
+  },
+  {
+   "text": "One safety catch. When the prompt is a robot task, the decoder may only choose from valid action tokens. Otherwise the model could answer a motor command with a word.",
+   "seconds": 10.453,
+   "key": "c5429ec2fbf7"
+  },
+  {
+   "text": "How much does each ingredient matter? Look at the success rates on unseen conditions. A five-billion-parameter model trained from scratch: nine percent. The same model, pretrained and then fine-tuned on robot data: forty-two. With co-fine-tuning: forty-four. Now go up to fifty-five billion. Fine-tuned: fifty-two. Co-fine-tuned: sixty-three.",
+   "seconds": 21.461,
+   "key": "2424ee741f61"
+  },
+  {
+   "text": "So be precise about the lesson. The biggest jump comes from pretraining at all. Co-fine-tuning adds two points on the small model, and eleven on the large one.",
+   "seconds": 9.685,
+   "key": "fb499864f9fd"
+  }
+ ],
+ "7": [
+  {
+   "text": "Now the part that matters when this meets a real control loop.",
+   "seconds": 3.371,
+   "key": "ddefaecac090"
+  },
+  {
+   "text": "The large model runs at one to three hertz. That's between a third of a second and a full second for each decision. The small one manages about five hertz. Neither runs on the robot. The robot sends its request over the network to a cluster of TPUs.",
+   "seconds": 16.128,
+   "key": "2901360f6a86"
+  },
+  {
+   "text": "Put that in physical terms. If the hand moves at ten centimetres per second, then at one hertz it travels ten centimetres between decisions. At three hertz, a little over three. In that time, the world is assumed to stand still.",
+   "seconds": 13.973,
+   "key": "da2ae692f182"
+  },
+  {
+   "text": "For tabletop pick and place, that's tolerable. For catching something, or for balancing, it isn't. A faster low-level controller still has to track each command, and the language model acts as a slow outer loop.",
+   "seconds": 13.291,
+   "key": "6798954b4c73"
+  }
+ ],
+ "8": [
+  {
+   "text": "The authors ran about six thousand evaluation trials. On tasks seen in training, RT-2 scores ninety-one percent, and the older RT-1 scores ninety-two. No gain at all.",
+   "seconds": 11.968,
+   "key": "abbd8bc850d0"
+  },
+  {
+   "text": "On unseen objects, backgrounds and environments, it's sixty-two against thirty-two. That's where the web shows up.",
+   "seconds": 6.635,
+   "key": "887a16d52227"
+  },
+  {
+   "text": "And on the emergent tests, with symbols, reasoning, and recognising people, the best model averages sixty percent, against seventeen for RT-1.",
+   "seconds": 9.6,
+   "key": "ccdb7b6db4ee"
+  },
+  {
+   "text": "Now the most important sentence in the paper, in my view. The robot does not learn any new motions. Web data widened the set of situations where existing skills are applied. It did not add skills. Ask for wiping, or folding a towel, and it fails, because no demonstration contained those movements.",
+   "seconds": 18.901,
+   "key": "660a264e3105"
+  },
+  {
+   "text": "Knowledge of what transfers. Knowledge of how does not.",
+   "seconds": 3.179,
+   "key": "5d12df2d14d5"
+  }
+ ],
+ "9": [
+  {
+   "text": "One last experiment. They add a short plan before the action. The instruction is, I'm hungry. The model writes: plan, pick rxbar chocolate. And then it writes the numbers. Reasoning and motor control, in one stream of text. These results are examples, not a measured score, so treat them as a hint.",
+   "seconds": 19.051,
+   "key": "4be806d87b26"
+  },
+  {
+   "text": "RT-2 leaves two problems open. The actions are coarse symbols, produced one at a time. And the loop is slow. OpenVLA asks how small and how open the same recipe can be. Pi-zero drops the tokens, and generates smooth continuous motion with the flow idea from the diffusion video.",
+   "seconds": 19.52,
+   "key": "8ae198b96dc1"
+  },
+  {
+   "text": "But the bridge held. It turned out to be eight integers wide.",
+   "seconds": 3.285,
+   "key": "badb31246b7b"
+  }
+ ]
+}

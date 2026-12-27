@@ -19,3 +19,4 @@ why_it_matters: One fixed set of hyperparameters across 150+ tasks; first to col
 viz_idea: symlog transform squashing a wide-range reward axis.
 script: scripts/embodied-ai/world-models/dreamerv3.md
 scene: null
+film: animations/embodied-ai/world-models/dreamerv3/film.py

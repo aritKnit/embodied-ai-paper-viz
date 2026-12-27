@@ -17,3 +17,4 @@ why_it_matters: Learns a latent action space from unlabelled video, yielding pla
 viz_idea: Unlabelled frame pairs -> VQ latent action codebook of 8 buttons.
 script: scripts/embodied-ai/world-models/genie.md
 scene: null
+film: animations/embodied-ai/world-models/genie/film.py
