@@ -1,0 +1,195 @@
+{
+ "1": [
+  {
+   "text": "In the last video, an agent learned in its dream. It had eight hundred and sixty-seven numbers, and they were bred. Sixty-four candidates, the best survive, again.",
+   "seconds": 9.643,
+   "key": "357cc11ab97d"
+  },
+  {
+   "text": "That works, but it's blind. The breeder only knows: this one lived longer. It doesn't know why. Not which steering movement at which moment made the difference.",
+   "seconds": 8.96,
+   "key": "9e9aa1fc1389"
+  },
+  {
+   "text": "But the dream is a neural network. Every arrow in it is a formula. If I had steered a bit further to the left here, then the next state would've been a bit different, and the one after that as well, and the reward at the end. All these little changes can be calculated, with the chain rule.",
+   "seconds": 16.32,
+   "key": "5b79c083f109"
+  },
+  {
+   "text": "So don't ask: which driver was better? Ask: which direction makes this driver better? That's Dreamer. And with that, the policy can suddenly have hundreds of thousands of parameters.",
+   "seconds": 10.56,
+   "key": "26323d51d5ea"
+  }
+ ],
+ "2": [
+  {
+   "text": "First, we need the dream. The model from the last video had two separate parts, seeing and predicting. V knew nothing of what M needed. Here, they're trained together.",
+   "seconds": 9.984,
+   "key": "06a1ed9aaf95"
+  },
+  {
+   "text": "There are two ways to get to a state. One with your eyes open: you know the last state, the action, and you see the new image. That's the representation. The other with your eyes closed: you only know the last state and the action. That's the transition.",
+   "seconds": 14.741,
+   "key": "b7a396f62ffa"
+  },
+  {
+   "text": "And now the central requirement: both should say the same. What you'd expect with your eyes closed should be what you'd conclude with your eyes open. Because later, in the dream, there are no images. Then the transition has to manage on its own.",
+   "seconds": 14.187,
+   "key": "c547a2d2580c"
+  },
+  {
+   "text": "How do you measure the disagreement between two bells? With the KL divergence. It's the bridge between waking and dreaming.",
+   "seconds": 7.317,
+   "key": "f69c3523e2ed"
+  }
+ ],
+ "3": [
+  {
+   "text": "The model has to do three things at once. Draw the image from the state: so the state has to contain what you can see. Say the reward: so it has to contain what counts. And don't let the two bells drift apart.",
+   "seconds": 12.928,
+   "key": "e6465e694fc1"
+  },
+  {
+   "text": "The third one has two effects, that pull in opposite directions. It makes the prediction better. But it also holds back the seeing: every piece of information in the image that nobody could have foreseen costs something.",
+   "seconds": 12.8,
+   "key": "f8d775a1316c"
+  },
+  {
+   "text": "If this is too strong, the model takes the easy way. It simply stops looking. Then both bells are the same, and the KL is zero. A perfect prediction of nothing at all.",
+   "seconds": 10.923,
+   "key": "cd47b79ab074"
+  },
+  {
+   "text": "So there's an allowance. Up to three nats, the difference costs nothing. That's how much news each image may bring for free. Only beyond that does it become expensive. They're called free nats, and you'll find them in every implementation. If you leave them out, you'll wonder why your model has gone blind.",
+   "seconds": 17.301,
+   "key": "c4b73d93c76c"
+  }
+ ],
+ "4": [
+  {
+   "text": "Now the actor. It sees a dream state, and outputs a distribution over actions. A Gaussian, squashed with a hyperbolic tangent, as in soft actor-critic. And it uses the same trick. Don't roll the dice and forget how. Instead: mean plus spread times fixed noise.",
+   "seconds": 17.237,
+   "key": "2076e5c40231"
+  },
+  {
+   "text": "So the action is a formula. The next state is a formula, as well: again, mean plus spread times noise. The reward is a formula. The chain has no gap.",
+   "seconds": 10.112,
+   "key": "9ecc13e1f5bc"
+  },
+  {
+   "text": "Compare the two ways that we have by now. The policy gradient from the foundations: try it, and make it more likely if it was good. It needs the log probability, and no derivative of the world. And the way here: hold on to the noise, and differentiate through everything. It needs the derivative of the world, and no log probability.",
+   "seconds": 19.883,
+   "key": "52b7b7c616be"
+  },
+  {
+   "text": "In the real world, only the first is possible. In a dream that you've made yourself, you can use the second. It delivers a direction for each dimension of the action, instead of one number for all of them.",
+   "seconds": 12.16,
+   "key": "cd35256f2e46"
+  }
+ ],
+ "5": [
+  {
+   "text": "How far do you dream? Fifteen steps. Any further, and the errors add up, and the gradient gets long and shaky.",
+   "seconds": 6.571,
+   "key": "c2540fca55b5"
+  },
+  {
+   "text": "But fifteen steps is less than a second. An agent that only counts the rewards within this second is short-sighted. If the target is twenty steps away, nothing that it does brings anything. It stays put.",
+   "seconds": 12.459,
+   "key": "8a8fb1506b20"
+  },
+  {
+   "text": "So a second network. It estimates, at the end of the dream, what's still to come. The critic. It's trained on dreams as well, and never sees a real reward directly.",
+   "seconds": 9.877,
+   "key": "0637a04d2fea"
+  },
+  {
+   "text": "The authors check this precisely. Dream horizon ten, twenty, thirty, forty. Without a critic, the result depends strongly on the length. With a critic, it hardly matters. That's the central figure in the paper, for me. The critic makes the short dream long.",
+   "seconds": 15.787,
+   "key": "34b58a933ebe"
+  }
+ ],
+ "6": [
+  {
+   "text": "How exactly are dreamed rewards and the critic combined? There are three versions in the paper.",
+   "seconds": 5.483,
+   "key": "dc5f779ddbba"
+  },
+  {
+   "text": "The first: only the rewards up to the horizon. That's the short-sighted one. The second: rewards for k steps, then the critic. The third: a mixture of all k's, with weights that fall off with lambda.",
+   "seconds": 12.288,
+   "key": "1def462aecfe"
+  },
+  {
+   "text": "We've calculated the third one already, in the video about the robot dog. Three states, one reward at the end, and from back to front: one point seven six, one point six two, one point four eight. It's the same formula.",
+   "seconds": 13.781,
+   "key": "f4be7e81444d"
+  },
+  {
+   "text": "The actor wants to make this number large. The critic wants to predict it. Two losses, one number. With one important difference: for the critic, the number is held fixed. It should move towards the target. The target shouldn't come towards it.",
+   "seconds": 14.101,
+   "key": "0f36214dfc70"
+  }
+ ],
+ "7": [
+  {
+   "text": "And now everything in a circle. Drive for one episode in the real world, with the current policy, plus a bit of noise. Store everything. Then a hundred training steps. Each one: take fifty snippets of real memory, each fifty steps long. Improve the model. Start a dream at each of the two and a half thousand states. Improve the actor and the critic. Then the next real episode.",
+   "seconds": 22.293,
+   "key": "462a284860be"
+  },
+  {
+   "text": "Two and a half thousand states, each with fifteen steps: thirty-seven thousand dreamed steps for a single update.",
+   "seconds": 6.379,
+   "key": "f94b0ae48c5b"
+  },
+  {
+   "text": "And watch who's allowed to learn from whom. The gradient of the actor flows through the model, but it doesn't change it. Otherwise, the model would learn to dream of nice worlds. It'd invent rewards. The model only answers to reality.",
+   "seconds": 14.336,
+   "key": "bb9079e5d96d"
+  },
+  {
+   "text": "That's an important separation. The dreamer mustn't write the dream.",
+   "seconds": 3.797,
+   "key": "5dfe0c963486"
+  }
+ ],
+ "8": [
+  {
+   "text": "Twenty control tasks from images. Walkers, swings, a cheetah. After five million steps, Dreamer averages eight hundred and twenty-three points out of a thousand. PlaNet, the predecessor, which plans anew at each step in the same kind of model, has three hundred and thirty-three.",
+   "seconds": 17.365,
+   "key": "8c3d4b42eba8"
+  },
+  {
+   "text": "The best method without a model needs a hundred million steps for seven hundred and eighty-six. So twenty times as many.",
+   "seconds": 7.211,
+   "key": "a6f4aea227cd"
+  },
+  {
+   "text": "And in computing time, it's faster as well. PlaNet has to try out thousands of action sequences for each decision. Dreamer has a policy. One pass, done. Whoever has practised no longer has to think.",
+   "seconds": 13.099,
+   "key": "1569e31c0e1f"
+  },
+  {
+   "text": "Then the question of the representation. Drawing images works best. Instead, you can also learn to tell images apart, without drawing. That works for about half of the tasks. And only from the reward: hardly at all. The reward alone says too little about the world.",
+   "seconds": 16.533,
+   "key": "e4bff3af4b27"
+  }
+ ],
+ "9": [
+  {
+   "text": "For games with discrete actions, it wasn't yet competitive. You can't differentiate through a choice between left and right. And for each new kind of task, the settings had to be adjusted. How large is the reward? How strong is the allowance?",
+   "seconds": 14.848,
+   "key": "fed51792c242"
+  },
+  {
+   "text": "The third version clears that away. One setting for a hundred and fifty tasks. And in the end, it digs for diamonds in Minecraft, without anybody ever having shown it how.",
+   "seconds": 10.795,
+   "key": "616eca1bc4ce"
+  },
+  {
+   "text": "Keep this picture: the chain in which every link is a formula. As long as nothing in it is torn, you can tell every action what it'll lead to.",
+   "seconds": 8.533,
+   "key": "b2ec22c78157"
+  }
+ ]
+}

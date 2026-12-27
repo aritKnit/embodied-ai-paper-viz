@@ -1,0 +1,195 @@
+{
+ "1": [
+  {
+   "text": "How does a robot find its way through a flat it doesn't know? There are two schools.",
+   "seconds": 4.203,
+   "key": "44a8f56a5506"
+  },
+  {
+   "text": "The first one builds a map. Track points from image to image, compute where the camera is, enter the walls. Then plan the path. That's SLAM, forty years of geometry. You know the parts.",
+   "seconds": 11.221,
+   "key": "5946ae6d4c11"
+  },
+  {
+   "text": "The second one builds nothing. A network sees the picture, and says \"left\". How it knows that is its own business. It's learned it, by trying.",
+   "seconds": 8.107,
+   "key": "05cc3b2abaa2"
+  },
+  {
+   "text": "Whenever the two were compared, geometry won. Clearly. So is the matter closed? The authors look more closely, and notice something. The learning agents had been trained for five million steps. Not because that was enough. But because the simulators were so slow that nobody had the patience for more.",
+   "seconds": 18.091,
+   "key": "7d9a3b3142ae"
+  },
+  {
+   "text": "So perhaps it wasn't a comparison between two ideas at all. Perhaps it was a comparison between an idea and somebody else's rendering speed.",
+   "seconds": 8.789,
+   "key": "fe7f4b4a0952"
+  }
+ ],
+ "2": [
+  {
+   "text": "The houses in the last video were built by artists. These here are real. Somebody walked through a real building with a special camera, and turned the shots into a surface with photos on it. Matterport and Gibson are two such collections.",
+   "seconds": 14.016,
+   "key": "ddff7e7a2fdf"
+  },
+  {
+   "text": "What do you gain? Real clutter, real light, real floor plans. What do you lose? Nothing in it moves. The fridge is a picture of a fridge. You can walk past it, but not open it.",
+   "seconds": 10.816,
+   "key": "89626e3e4ee1"
+  },
+  {
+   "text": "And that has a second effect. If nothing moves, then nothing has to be simulated. No physics, no states. A step means: move the camera, draw the picture. A graphics card can do that at a breathtaking speed.",
+   "seconds": 13.099,
+   "key": "0856de661e4a"
+  },
+  {
+   "text": "So here's the trade. AI2-THOR has things that react. Habitat has things that are real, and fast. Neither's better. They ask different questions.",
+   "seconds": 9.28,
+   "key": "3cb217e7473c"
+  }
+ ],
+ "3": [
+  {
+   "text": "How fast? A single process manages about four thousand images a second. Five processes on one graphics card: more than ten thousand.",
+   "seconds": 9.024,
+   "key": "7731c0f098fd"
+  },
+  {
+   "text": "Let's work out what that means. Earlier simulators ran at about a hundred images per second. You want seventy-five million steps. At a hundred: eight and a half days, and that's only the images. At ten thousand: two hours.",
+   "seconds": 14.144,
+   "key": "8a3647050358"
+  },
+  {
+   "text": "The difference isn't convenience. With eight days per attempt, you try out one idea a week. You choose the safe one. With two hours, you try ten in a day, and one of them may be stupid.",
+   "seconds": 10.795,
+   "key": "cc2329824f3a"
+  },
+  {
+   "text": "But remember the last video. Rendering is only one part. Their whole training of a depth agent took four hundred and seventy-five hours on graphics cards. That's far more than two. Once the drawing's fast, the network is the slow one.",
+   "seconds": 14.272,
+   "key": "055d5e7f3849"
+  }
+ ],
+ "4": [
+  {
+   "text": "Now the task. It's called PointGoal. \"Go to the point five metres ahead and three to the left.\" The agent starts somewhere in an unknown building. It has a camera, and it has something like a perfect compass with GPS: at every moment, it knows where the goal is, relative to itself.",
+   "seconds": 17.493,
+   "key": "2f6d265866ec"
+  },
+  {
+   "text": "Four actions. Forward by twenty-five centimetres. Ten degrees left, ten degrees right. And stop.",
+   "seconds": 6.229,
+   "key": "04747a1c53dd"
+  },
+  {
+   "text": "Stop is the hardest. The agent has to say itself: I'm here. Within twenty centimetres. If it doesn't say it, or says it in the wrong place, it's a failure. Otherwise it could wander around at random, and call it a success if it happened to pass by.",
+   "seconds": 14.912,
+   "key": "621d44c4b18d"
+  },
+  {
+   "text": "With a perfect compass, you might think: then just walk straight there. They thought of that. Episodes in which the straight line is nearly the shortest path were sorted out. Between you and the goal, there's a wall. The compass says where. It doesn't say how.",
+   "seconds": 14.485,
+   "key": "145e12283a9f"
+  }
+ ],
+ "5": [
+  {
+   "text": "How do you grade that? The share of successes? Then an agent that searches the whole building first gets full marks. The length of the path? Then the one that stops immediately wins.",
+   "seconds": 10.368,
+   "key": "0244d8b088c5"
+  },
+  {
+   "text": "So multiply. Success, one or zero. Times the shortest possible path, divided by the one that was taken. The name is S P L: success weighted by path length.",
+   "seconds": 11.285,
+   "key": "eb7445b8fad5"
+  },
+  {
+   "text": "An example. The shortest path is ten metres. You needed twelve and a half, and arrived: zero point eight. You needed twenty: zero point five. You needed ten, and stopped a metre too early: zero.",
+   "seconds": 12.395,
+   "key": "eb7b07872644"
+  },
+  {
+   "text": "A useful feature: you can never get more than one, and you can only reach it by being perfect. And a snag: average S P L of zero point five can mean two things. Always arrived, with twice the path. Or arrived perfectly every other time. So always look at both numbers, success and S P L.",
+   "seconds": 18.837,
+   "key": "085c7da1096c"
+  }
+ ],
+ "6": [
+  {
+   "text": "The learner is what we sketched last time. A small network with three convolutions looks at the image. A recurrent layer, a G R U, remembers. At the end, four probabilities, one per action. Trained with P P O, exactly as in the first cluster.",
+   "seconds": 15.872,
+   "key": "8ec5ddd6f120"
+  },
+  {
+   "text": "The reward's worth a look. Ten points at the end for arriving. On the way, every step gives you as many points as you've come closer. Not as the crow flies, but along the path that you could actually walk. And a hundredth of a point off for each step, so that it doesn't dawdle.",
+   "seconds": 16.128,
+   "key": "d46617cb953c"
+  },
+  {
+   "text": "Why does this shaping not harm? Add up the distances. Ten minus nine, nine minus eight, everything in between cancels out. What's left is the start minus the end. So it doesn't matter how you wander, detours give nothing. That's potential-based shaping. It points the way without moving the goal.",
+   "seconds": 17.835,
+   "key": "006281eb1f2a"
+  }
+ ],
+ "7": [
+  {
+   "text": "Seventy-five million steps later. The buildings in the test are ones that nobody's ever seen.",
+   "seconds": 5.696,
+   "key": "58c0232eb056"
+  },
+  {
+   "text": "The classical map builder reaches an S P L of zero point five one. The learner with a colour camera: zero point four six. A bit less. The learner with a depth camera: zero point seven nine. Clearly more.",
+   "seconds": 13.739,
+   "key": "e154e040cf74"
+  },
+  {
+   "text": "And now the curve. At ten million steps, depth and map were level. At five million, where the earlier papers stopped, the map was still ahead. Both sides had been right, about different points on the same curve.",
+   "seconds": 12.395,
+   "key": "ddc0f707d83b"
+  },
+  {
+   "text": "Two surprises on top. Colour and depth together are worse than depth alone. More information, worse result. Colour invites you to learn the wallpaper by heart. And a blind agent, that sees nothing at all and only has its compass, manages zero point four two. It feels its way along the walls. That ought to make you suspicious of the zero point four six for the camera.",
+   "seconds": 22.784,
+   "key": "ecf92ee1289d"
+  }
+ ],
+ "8": [
+  {
+   "text": "Before you throw away your map, read the conditions. The movement is perfect. Twenty-five centimetres are always twenty-five centimetres. The compass is perfect. The depth camera has no noise, and sees through no window pane by mistake.",
+   "seconds": 14.699,
+   "key": "b65077d2eb06"
+  },
+  {
+   "text": "They try it with noise in the depth, without retraining. The learner loses zero point one three. The map builder only zero point zero two. So the old school is more robust against what it wasn't told about.",
+   "seconds": 13.035,
+   "key": "47281707f00b"
+  },
+  {
+   "text": "And the map builder is one particular construction, put together from standard parts, not tuned for months. \"Learning beats SLAM\" would be too much. \"This learner, with this much experience and perfect sensors, beats this SLAM pipeline\", that's what's been shown.",
+   "seconds": 15.424,
+   "key": "456139a4469a"
+  },
+  {
+   "text": "There's one more trick in this world. If the agent runs into a wall at an angle, it slides along it. A real robot doesn't slide. It gets stuck.",
+   "seconds": 9.216,
+   "key": "3d161bc5265f"
+  }
+ ],
+ "9": [
+  {
+   "text": "What stays of this paper? Not the zero point seven nine. It was beaten within months.",
+   "seconds": 5.035,
+   "key": "b28f9d5574a3"
+  },
+  {
+   "text": "What stays is the thought that the speed of a tool is a scientific variable. Conclusions about ideas were in truth conclusions about computing time. We'll meet that again at the other end of this charter, with tiny chips. There, too, the tool decides what you can find out.",
+   "seconds": 16.277,
+   "key": "8c311a80a110"
+  },
+  {
+   "text": "And a question remains. The curve for depth was still rising at seventy-five million. What happens if you don't stop? Not at a hundred million. At two and a half billion. For that, one machine isn't enough. You need sixty-four, and a clever way of keeping them in step.",
+   "seconds": 15.851,
+   "key": "8a4825a6f13f"
+  }
+ ]
+}

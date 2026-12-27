@@ -1,0 +1,195 @@
+{
+ "1": [
+  {
+   "text": "A racing car comes out of a bend at two hundred kilometres an hour. What the driver sees is already past. The light has to be processed, the hand has to move. If they only reacted to the image, they'd be in the gravel.",
+   "seconds": 13.333,
+   "key": "d22a168b38ec"
+  },
+  {
+   "text": "So what do they do? They have a model in their head. They know how the car behaves, and they steer according to what's about to happen.",
+   "seconds": 6.848,
+   "key": "6b4818995bf2"
+  },
+  {
+   "text": "The idea is ancient. We don't act on the world. We act on our idea of it.",
+   "seconds": 4.544,
+   "key": "8c4f8296dfd0"
+  },
+  {
+   "text": "In twenty eighteen, two researchers built this quite literally. An agent that first learns how its world works. And then practises in this idea of the world, with its eyes closed, so to speak. It's a small paper with small games. But almost everything in this cluster grew out of it.",
+   "seconds": 16.576,
+   "key": "3d1a2c098d32"
+  }
+ ],
+ "2": [
+  {
+   "text": "A picture from the game has sixty-four by sixty-four pixels in colour. Twelve thousand numbers. The agent decides on three: steering, gas, brake. And the feedback is a score at the end.",
+   "seconds": 11.861,
+   "key": "699dfab3d768"
+  },
+  {
+   "text": "If you train a large network on that signal, millions of parameters are hanging on one single thin wire. Which of them was to blame for the crash in the fifth bend? That's called the credit assignment problem, and it gets worse with every parameter.",
+   "seconds": 14.315,
+   "key": "6c25aa54ec5c"
+  },
+  {
+   "text": "Yet there's plenty of other information. Every image contains twelve thousand numbers to learn from. Every pair of images shows how the world works. None of that needs a reward.",
+   "seconds": 10.645,
+   "key": "3846510ff1b5"
+  },
+  {
+   "text": "So divide the work. The large part learns from the images, without a reward. And only a tiny part learns from the score. How tiny? Let's see.",
+   "seconds": 9.216,
+   "key": "ccb45dd0a78c"
+  }
+ ],
+ "3": [
+  {
+   "text": "The first part is called V, for vision. A variational autoencoder. It squeezes the image into thirty-two numbers, and then has to draw it again from those.",
+   "seconds": 9.749,
+   "key": "be26fb202ed6"
+  },
+  {
+   "text": "You know the principle. What's not in the thirty-two numbers is lost. So they have to contain what makes the images different: the curve of the road, the position of the car.",
+   "seconds": 9.728,
+   "key": "786f3a6fec7d"
+  },
+  {
+   "text": "The data comes from an agent that drives at random. Ten thousand runs. No talent is needed for that. It's only supposed to see what this world looks like.",
+   "seconds": 9.451,
+   "key": "06365695c210"
+  },
+  {
+   "text": "And one weakness is built in here. V learns what makes up many pixels. Not what's important for driving. The authors report that in the shooting game, it carefully draws the brick wall, and on the race track, it misses some details of the road. Remember that. The question of what a model should keep will be with us until the last paper of this cluster.",
+   "seconds": 20.736,
+   "key": "d94437e0e059"
+  }
+ ],
+ "4": [
+  {
+   "text": "The second part is M, for memory. It's a recurrent network. It gets the current code and the action, and predicts the next code.",
+   "seconds": 7.573,
+   "key": "3707f821538d"
+  },
+  {
+   "text": "But the future is open. In the shooting game, a monster may shoot in the next moment, or it may not. If the network predicts a single value with squared error, it says: half a fireball. You know this mistake by now.",
+   "seconds": 13.248,
+   "key": "588e22b3f5e5"
+  },
+  {
+   "text": "So it predicts a distribution. A mixture of five Gaussian bells for each number. One can stand for \"shoots\", another for \"doesn't shoot\". The training: maximise the probability of what really came next.",
+   "seconds": 12.757,
+   "key": "56cb4eef30d1"
+  },
+  {
+   "text": "The memory of the network, two hundred and fifty-six numbers, is worth just as much as the prediction. It sums up what's happened so far, in order to say what's coming. Whoever reads this memory knows something about the future, without having to calculate it.",
+   "seconds": 15.083,
+   "key": "342ad1b12b66"
+  }
+ ],
+ "5": [
+  {
+   "text": "And now the third part, the controller. The policy. It gets thirty-two numbers from V, and two hundred and fifty-six from M. It outputs three. A single matrix, plus three offsets.",
+   "seconds": 11.435,
+   "key": "22862816dc76"
+  },
+  {
+   "text": "Do the sum. Two hundred and eighty-eight times three is eight hundred and sixty-four. Plus three: eight hundred and sixty-seven. That's the entire driver. Behind it there are almost five million parameters, which only see and predict.",
+   "seconds": 14.485,
+   "key": "f3123dc15f6d"
+  },
+  {
+   "text": "It's a deterministic policy. No distribution, no log probability. So how do you train it? With so few numbers, you don't even need a gradient. You can breed it.",
+   "seconds": 9.899,
+   "key": "1f470b03649e"
+  },
+  {
+   "text": "Draw sixty-four sets of numbers from a Gaussian bell. Let each of them drive. Keep the best ones. Move and stretch the bell so that it fits them. Repeat that. That's evolution, in a version that also learns the shape of the bell. You know it as a cousin of the cross-entropy method from Q T Opt. Only here, it isn't searching for an action. It's searching for a whole driver.",
+   "seconds": 22.293,
+   "key": "cd8e130a218c"
+  }
+ ],
+ "6": [
+  {
+   "text": "The race track counts as solved if you average nine hundred points over a hundred races. Nobody had managed that until then.",
+   "seconds": 7.68,
+   "key": "a14128c90b28"
+  },
+  {
+   "text": "If the driver only gets the image from V, it reaches six hundred and thirty-two. It wobbles, and it leaves the track in sharp bends. It sees where it is, but not where it's going.",
+   "seconds": 10.773,
+   "key": "d2fa2c087ee2"
+  },
+  {
+   "text": "With the memory from M: nine hundred and six. The same tiny controller. It takes the bends smoothly.",
+   "seconds": 6.144,
+   "key": "f33273ddb01e"
+  },
+  {
+   "text": "In this experiment, nothing at all was dreamed yet. The model of the world was only used as an eye with a sense of time. So already here, you get something out of it: representations. Good predictions make good features. This thought will return, in V-JEPA.",
+   "seconds": 16.021,
+   "key": "defccb637f04"
+  }
+ ],
+ "7": [
+  {
+   "text": "Now the actual experiment. The game: dodge fireballs. M is given one more output: am I dead? And now you have everything you need for a game. A state, a transition, an end. So you can switch off the real game.",
+   "seconds": 13.632,
+   "key": "6df9604994ac"
+  },
+  {
+   "text": "The controller never sees an image from the game any more. It plays in M. M invents fireballs, and the controller dodges them. Generation after generation.",
+   "seconds": 10.475,
+   "key": "323a54277459"
+  },
+  {
+   "text": "Then the test. Put it into the real game. You need seven hundred and fifty steps to have solved it. It survives for about eleven hundred.",
+   "seconds": 8.064,
+   "key": "7504289987f0"
+  },
+  {
+   "text": "Pause for a moment on what's happened. An agent has learned a skill in a world that exists only as the memory of a neural network. And the skill was real.",
+   "seconds": 9.365,
+   "key": "71cfa5dc3bed"
+  }
+ ],
+ "8": [
+  {
+   "text": "But it only worked at the second attempt. In the first, the controller discovered something. There was a way of moving, to and fro, at which the monsters in the dream never shot. In the dream, it was immortal. In the real game, it died straight away.",
+   "seconds": 14.741,
+   "key": "c7fe052add33"
+  },
+  {
+   "text": "We know this pattern. Whoever optimises finds the errors in the model. With C Q L it was the critic, with Eureka the reward. Here, it's an entire world.",
+   "seconds": 10.027,
+   "key": "ebe44ecc4c08"
+  },
+  {
+   "text": "The countermeasure is surprising: make the dream worse. There's a dial, the temperature. It makes the predictions more random. Turned down to zero point one, everything in the dream is predictable. The controller gets over two thousand points there, and in reality, a hundred and ninety-three. Worse than pure chance.",
+   "seconds": 18.88,
+   "key": "1138cc803500"
+  },
+  {
+   "text": "Turned up to one point one five: in the dream, only nine hundred. In reality, eleven hundred. A dream that's more uncertain than the world makes you robust. That's domain randomisation, invented from the other side. And if you turn it up too far, nothing works at all any more.",
+   "seconds": 17.536,
+   "key": "c0294fc033c1"
+  }
+ ],
+ "9": [
+  {
+   "text": "The worlds were small. A random player was enough to collect the data. In a more difficult game, a random player never even gets to see the second room. The authors describe the remedy, but don't carry it out: collect with the agent, improve the model, practise, collect again. In a loop.",
+   "seconds": 17.237,
+   "key": "68d87cbf268f"
+  },
+  {
+   "text": "And the controller learned through evolution. That works with a thousand numbers. Not with a million.",
+   "seconds": 5.483,
+   "key": "6c275e9a04af"
+  },
+  {
+   "text": "But look again. M is a neural network. You can differentiate through it. Why breed, if you could calculate, for every action, how it changes the future? That's precisely the next paper. It's called Dreamer.",
+   "seconds": 12.416,
+   "key": "aa68180c6689"
+  }
+ ]
+}

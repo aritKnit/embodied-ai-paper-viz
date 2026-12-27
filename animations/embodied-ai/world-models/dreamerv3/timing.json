@@ -1,0 +1,180 @@
+{
+ "1": [
+  {
+   "text": "Minecraft. You land in a forest. In order to find a diamond, you have to fell trees, build a workbench, make a pickaxe out of wood. Then stone. Then find iron, build a furnace, smelt it. Then dig deep down. Twelve stages. For each one, there's one point the first time. Otherwise, nothing.",
+   "seconds": 18.133,
+   "key": "f046745d4056"
+  },
+  {
+   "text": "People need about twenty minutes, if they know how. For an algorithm that tries things at random, it's practically impossible.",
+   "seconds": 7.083,
+   "key": "9ea567035f14"
+  },
+  {
+   "text": "Until then, there were solutions that had watched thousands of hours of video of human players. Dreamer version three does it without anything. Only from images and points.",
+   "seconds": 10.197,
+   "key": "d9a8d71a763f"
+  },
+  {
+   "text": "And yet that isn't the most important result. The most important one: it's the same settings with which the algorithm also balances a pendulum, and plays Atari. Nobody turned a dial. How is that possible?",
+   "seconds": 13.077,
+   "key": "d7a22c29b4de"
+  }
+ ],
+ "2": [
+  {
+   "text": "Why does one need to retune at all? Look at the rewards. In one game, there's one point for a hit. In the next, ten thousand. In a third, minus one per second.",
+   "seconds": 9.941,
+   "key": "9e0cf6751feb"
+  },
+  {
+   "text": "The squared error doesn't cope with that. If the critic is off by ten percent, then in the first game that's an error of zero point zero one. In the second, a million. The gradient explodes. So you make the learning rate smaller. And then, in the first game, nothing happens any more.",
+   "seconds": 16.896,
+   "key": "df9c87bc0438"
+  },
+  {
+   "text": "The usual solution: cut off all rewards at one. But then a gold bar is worth as much as a crumb.",
+   "seconds": 6.208,
+   "key": "2d7442d441d8"
+  },
+  {
+   "text": "We need a function that leaves small numbers alone, and squeezes large ones. It has to work for negative numbers. And you have to be able to reverse it. The logarithm can almost do that. So we give it a symmetric twin.",
+   "seconds": 13.056,
+   "key": "7c016975c3c5"
+  }
+ ],
+ "3": [
+  {
+   "text": "It's called symlog. The sign, times the logarithm of the absolute value plus one. Zero point one becomes zero point zero nine five. Hardly changed. One: zero point six nine. Ten: two point four. A thousand: six point nine. A hundred thousand: eleven and a half.",
+   "seconds": 18.816,
+   "key": "63a377336076"
+  },
+  {
+   "text": "So the whole range of all the games fits between about minus twenty and plus twenty.",
+   "seconds": 4.523,
+   "key": "2b3728b4e1f9"
+  },
+  {
+   "text": "The network learns in this squeezed space. When you need the real number, you apply the inverse. The inputs, sensor values for example, go through the same function. Whether a joint speed is in radians or degrees then hardly matters any more.",
+   "seconds": 14.891,
+   "key": "3749d7976517"
+  },
+  {
+   "text": "It's a small function. But it replaces a decision that people otherwise make for each task: by what do I divide?",
+   "seconds": 6.592,
+   "key": "022d3c4a039a"
+  }
+ ],
+ "4": [
+  {
+   "text": "There's a second problem in the critic. In Minecraft, the same state leads to a return of zero in most cases, and sometimes to one of ten. A network with squared error learns the average. In the symlog space, it's even the wrong average, because the mean of the logarithms isn't the logarithm of the mean.",
+   "seconds": 18.773,
+   "key": "8a7ed794380f"
+  },
+  {
+   "text": "So let it learn a distribution, once again. Boxes. They're placed so that they're dense near zero, and further and further apart outside.",
+   "seconds": 8.085,
+   "key": "6ca0e8e0c387"
+  },
+  {
+   "text": "And what if the target lies between two boxes? Then share it. An example with the boxes zero, one point seven, six point four and nineteen. The target is three. It's closer to one point seven. So it gets seventy-three percent, and six point four gets twenty-seven. If you multiply that out again, you get exactly three.",
+   "seconds": 20.096,
+   "key": "212b6657bc02"
+  },
+  {
+   "text": "The trick: the gradient of a cross-entropy never gets larger than about one, no matter how large the reward was. The size is in the boxes, not in the error. That decouples learning from the scale.",
+   "seconds": 12.117,
+   "key": "3e91facefff4"
+  }
+ ],
+ "5": [
+  {
+   "text": "In the model, there was the bridge between eyes open and eyes closed. One KL that did two things at once. The prediction should become better. And the seeing should become more predictable.",
+   "seconds": 11.264,
+   "key": "1c6b291fbb4f"
+  },
+  {
+   "text": "In a simple world, you want the first one strongly, and the second one only a little. Otherwise, the model stops looking. In the last version, you had to set the balance per task.",
+   "seconds": 10.581,
+   "key": "5e91506d5772"
+  },
+  {
+   "text": "Now they're separated. Twice the same KL, but each time with one side held fixed. For the prediction: weight one. For the seeing: weight zero point one. And below one nat, both are switched off.",
+   "seconds": 12.629,
+   "key": "00d2774c0cd5"
+  },
+  {
+   "text": "And a tiny detail with a large effect. The states are categorical here, dice instead of bells. If a die says \"impossible\" with total conviction, and it happens after all, the KL is infinite. So mix in one percent of pure chance everywhere. Then no probability is ever smaller than three in ten thousand, for thirty-two faces, and the penalty never larger than about eight.",
+   "seconds": 23.424,
+   "key": "abd3a93b50f0"
+  }
+ ],
+ "6": [
+  {
+   "text": "And the actor? In the first version, the gradient ran through the dream. That needs continuous actions. In Minecraft, you choose: jump, hit, open the menu. You can't differentiate through a choice.",
+   "seconds": 12.224,
+   "key": "b677ea576620"
+  },
+  {
+   "text": "So version three goes back to the oldest formula in this series. Advantage times the gradient of the log probability. For everything, including robot arms. In the dream, that isn't expensive, because attempts cost nothing there. The variance that hurts so much in the real world is drowned in a flood of imagined samples.",
+   "seconds": 19.925,
+   "key": "19b6d37470cc"
+  },
+  {
+   "text": "To this, a bonus for randomness is added. And here comes the problem of the scale again. If the rewards are large, the bonus is meaningless. If they're small, the actor only does random things. That's why the weight of the bonus had to be tuned for every task.",
+   "seconds": 15.851,
+   "key": "74d320357f42"
+  }
+ ],
+ "7": [
+  {
+   "text": "So divide the advantages by their typical size. But by which one? The standard deviation is the obvious choice. But think of Minecraft at the beginning. All the returns are practically zero, plus a bit of noise from the critic. If you divide by this tiny spread, you turn noise into huge signals. The actor learns with full conviction from nothing.",
+   "seconds": 21.376,
+   "key": "26adcbd08fe1"
+  },
+  {
+   "text": "So two safeguards. Instead of the standard deviation, they take the distance between the fifth and the ninety-fifth percentile. Rare outliers then don't matter. And: never divide by less than one. Large returns are made smaller. Small ones are left small.",
+   "seconds": 15.915,
+   "key": "7e9ba6a1a1bb"
+  },
+  {
+   "text": "The effect is subtle. As long as there's nothing to be had, the bonus for randomness dominates, and the agent explores. As soon as there's something to be had, the signal takes over. The switch from curiosity to greed happens by itself.",
+   "seconds": 14.635,
+   "key": "0f75fb79f53c"
+  }
+ ],
+ "8": [
+  {
+   "text": "And then the test on the breadth. Eight very different collections of tasks, more than a hundred and fifty in total. In almost all of them, it's level with or ahead of the specialists that were built for just this collection. On Atari, for example: a median of eight hundred and thirty percent of human performance. PPO, with fixed settings as well, a hundred and eighty.",
+   "seconds": 21.547,
+   "key": "2e8ef57b62f5"
+  },
+  {
+   "text": "And the diamond? Every one of the ten runs found at least one during training. The comparison methods: none. But be honest about the size. At the end of the training, there's a diamond in one out of two hundred and fifty episodes. It's a proof that it's possible. It isn't a miner.",
+   "seconds": 16.853,
+   "key": "5794c8e468fb"
+  },
+  {
+   "text": "And one more thing that you don't take for granted in reinforcement learning. A larger network is simply better. From twelve to four hundred million parameters, without a kink. That was new. Usually, everything becomes unstable. All on one graphics card, in about nine days.",
+   "seconds": 16.64,
+   "key": "f6afcc79b107"
+  }
+ ],
+ "9": [
+  {
+   "text": "They leave each trick out once. None of them is decisive for everything. But for each one, there are tasks where without it, nothing works. The most important is the KL part. Then the normalisation. Then the boxes. That's how robustness looks: not one great idea, but ten small ones, each of which removes a way to die.",
+   "seconds": 19.712,
+   "key": "7b9ef7d7e0c2"
+  },
+  {
+   "text": "And one result for the big question of this cluster. What does the agent mainly learn from? They cut off the gradients: once those of the images, once those of the rewards. Without the images, it falls apart. So most of it comes from learning to predict the world. Not from the reward.",
+   "seconds": 16.661,
+   "key": "15ef91ce391a"
+  },
+  {
+   "text": "And that leads to the next step. If predicting the world contributes the most, and needs no reward, then why not learn it from all the videos in the world? That's what the next papers try.",
+   "seconds": 10.645,
+   "key": "9dc0321e8c4b"
+  }
+ ]
+}

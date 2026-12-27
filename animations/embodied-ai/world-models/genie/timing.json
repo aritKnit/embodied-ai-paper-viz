@@ -1,0 +1,200 @@
+{
+ "1": [
+  {
+   "text": "On the internet, there are hundreds of thousands of hours of people playing computer games. A little figure runs, jumps, climbs. You can see everything that happens. Except for one thing: the hands on the controller.",
+   "seconds": 12.907,
+   "key": "ca0ad72f5c57"
+  },
+  {
+   "text": "If you'd known which button was pressed when, you'd have the perfect training data for a simulator. Image, button, next image. But nobody recorded it.",
+   "seconds": 8.704,
+   "key": "7e16a2d9cd39"
+  },
+  {
+   "text": "The usual reaction is: then this data is useless. Collect new data, with buttons.",
+   "seconds": 4.949,
+   "key": "e1b765ef4283"
+  },
+  {
+   "text": "This paper says: wait. If the figure has jumped, then somebody pressed \"jump\". The button's in the video. You just have to find it. And if you find it, then every video in the world becomes a world that you can play in.",
+   "seconds": 12.672,
+   "key": "a0fb255cfd66"
+  }
+ ],
+ "2": [
+  {
+   "text": "How do you find something that nobody has named? You build a bottleneck.",
+   "seconds": 3.797,
+   "key": "c4a4413efba7"
+  },
+  {
+   "text": "One network sees the past, and also the next image. It's allowed to pass on a single message about what has changed. A second network only gets the past and the message. From these, it has to draw the next image.",
+   "seconds": 13.227,
+   "key": "44765e447eae"
+  },
+  {
+   "text": "How large may the message be? If it's large, the first network simply describes the whole image. Then the message isn't an action, but a photo. So it's made as small as possible. A choice from eight options. Three bits.",
+   "seconds": 13.205,
+   "key": "aada30d61b0d"
+  },
+  {
+   "text": "What do you put into three bits, if you want to help the other one? Not the clouds. It can guess those. Not the colour of the wall. It's already seen that. What it can't know is what the player decided. Left, right, jump. So precisely that ends up in the message. Not because somebody asked for it, but because there's nothing more useful.",
+   "seconds": 18.667,
+   "key": "58b1d9bbd392"
+  }
+ ],
+ "3": [
+  {
+   "text": "Afterwards, you've got eight buttons without labels. Which one is \"left\"? You have to try them out. Take any image, press button three, and look.",
+   "seconds": 8.021,
+   "key": "93eaa89fac23"
+  },
+  {
+   "text": "And here's the surprise. Button three means the same everywhere. In a game with a knight, in one with a frog, in a hand drawing. The figure goes to the right. Nobody demanded this consistency. It arises because the same decoder has to make do with the same eight messages for all games.",
+   "seconds": 17.685,
+   "key": "b836c47922d6"
+  },
+  {
+   "text": "When it's finished, the network that found the messages is thrown away. Only the table with the eight buttons stays. From now on, the person presses.",
+   "seconds": 8.491,
+   "key": "180104ab0760"
+  },
+  {
+   "text": "Do you remember GR00T? The latent actions there come from exactly this idea. Only that it's not a game any more, but human hands.",
+   "seconds": 7.445,
+   "key": "b33f5a816218"
+  }
+ ],
+ "4": [
+  {
+   "text": "Now the rest. Images are too large for a transformer. So another codebook. Each little tile of four by four pixels, across several frames, becomes one token out of a thousand and twenty-four. An image has about nine hundred and twenty tokens. Sixteen images: nearly fifteen thousand.",
+   "seconds": 18.389,
+   "key": "be05a93c132a"
+  },
+  {
+   "text": "If each token looks at every other one, that's two hundred million pairs. In every layer.",
+   "seconds": 4.971,
+   "key": "b52b3b72f59a"
+  },
+  {
+   "text": "But is that necessary? A tile at the top left in image three rarely needs to know what was at the bottom right in image nine. So they split the attention. First, all tiles look at each other within the same image. Then each tile looks back in time, only at itself.",
+   "seconds": 16.341,
+   "key": "93102f472ac3"
+  },
+  {
+   "text": "Do the sums: fourteen million instead of two hundred and seventeen. About sixteen times less. And the main part now only grows linearly with the number of images. Without this trick, video would be unaffordable.",
+   "seconds": 12.885,
+   "key": "9c8bef9e23b4"
+  }
+ ],
+ "5": [
+  {
+   "text": "Now the model that continues the game. It gets the past tokens and the button. It's supposed to output the nine hundred and twenty tokens of the next image.",
+   "seconds": 9.408,
+   "key": "4330e905f0bc"
+  },
+  {
+   "text": "One by one, like text? That'd be nine hundred and twenty passes per image. Instead, all at once, and then in rounds. The next image begins completely covered. The model guesses every tile. Some it's certain of: the sky, the ground. They're kept. The rest is covered again, and guessed anew, now with more context. After twenty-five rounds, the image is finished.",
+   "seconds": 21.717,
+   "key": "125c3f56bac7"
+  },
+  {
+   "text": "It's like a crossword puzzle. You begin with the easy words, and they help you with the hard ones.",
+   "seconds": 5.056,
+   "key": "cdd326186f44"
+  },
+  {
+   "text": "The training fits that: cover a random part, at least half, and have it filled in. Cross-entropy. Ten billion parameters, the biggest part of the whole. It's called the dynamics model, and it's trained on nine hundred and forty billion tokens.",
+   "seconds": 14.421,
+   "key": "41c8f014a55c"
+  }
+ ],
+ "6": [
+  {
+   "text": "How do you measure whether a world is controllable? The picture quality doesn't tell you. A film that ignores you can be beautiful.",
+   "seconds": 7.04,
+   "key": "1e319958bce6"
+  },
+  {
+   "text": "So a new measure. Take a real video. Let the model redraw it, with the actions that it itself has found in the video. Compare it with the original. Then once more, but with random buttons. That should fit worse.",
+   "seconds": 12.715,
+   "key": "4fe7b69f483c"
+  },
+  {
+   "text": "The difference between the two is the influence of the buttons. If it's zero, then it doesn't matter what you press. The larger, the more it listens. They state it in decibels.",
+   "seconds": 9.92,
+   "key": "f578454d8be2"
+  },
+  {
+   "text": "With this measure, they make a decision. Should the action finder look at the raw pixels, or at the compressed tokens? With tokens, the images are minimally prettier. But with pixels, it listens much better: one point nine instead of one point three. So pixels. If you only have a measure for beauty, you make the wrong choice.",
+   "seconds": 19.285,
+   "key": "bf7217b8a0c3"
+  }
+ ],
+ "7": [
+  {
+   "text": "Does this also work with robots? They take a large collection of robot videos, and throw the motor commands away. On purpose. Then the same method, two and a half billion parameters.",
+   "seconds": 11.371,
+   "key": "b3fb802de856"
+  },
+  {
+   "text": "And again, it finds consistent actions. Arm down, arm up, arm to the left. In a scene that it's never seen, with a bag of crisps that crumples when it's touched.",
+   "seconds": 9.92,
+   "key": "0cbfc85834b5"
+  },
+  {
+   "text": "That matters for us. It means: from videos of robots without a log file, or from videos of people, you can extract something that behaves like a command.",
+   "seconds": 9.067,
+   "key": "441ab24b16df"
+  },
+  {
+   "text": "It has a limit, of course. Eight buttons are plenty for a jumping frog. For a hand with twenty joints, they aren't.",
+   "seconds": 6.379,
+   "key": "802c32b02aee"
+  }
+ ],
+ "8": [
+  {
+   "text": "And now the step to the policy. Somebody plays a game really well. We only have the video. The action finder labels every image: button five, button five, button two.",
+   "seconds": 10.603,
+   "key": "ac67701e70ac"
+  },
+  {
+   "text": "Then ordinary imitation. A policy learns: with this image, button five. It's a choice from eight options, so a categorical distribution, with a log probability. Trained with cross-entropy.",
+   "seconds": 12.373,
+   "key": "ef111d90a326"
+  },
+  {
+   "text": "But the real game doesn't know button five. It knows \"jump\". So you need a translation. For that, a few recordings with real buttons are enough. Look at what was really pressed when the finder says five, and write it down in a table.",
+   "seconds": 13.547,
+   "key": "5154595890f0"
+  },
+  {
+   "text": "The result: with only two hundred labelled examples, this policy is as good as one that was given all the real buttons. Two hundred examples are a minute of playing. The rest came from watching.",
+   "seconds": 11.755,
+   "key": "dd8430e06251"
+  }
+ ],
+ "9": [
+  {
+   "text": "Is it a game? Not really. It creates about one image per second. It remembers sixteen images. Whatever happened before that is gone. And sometimes, it simply invents things.",
+   "seconds": 11.072,
+   "key": "99ce4ccaeaf1"
+  },
+  {
+   "text": "But the idea has spread. Newer versions run in real time, in three dimensions. And the latent actions have become a tool of their own, in robot models.",
+   "seconds": 9.707,
+   "key": "b5ae321baddb"
+  },
+  {
+   "text": "The big thought is: an action isn't something that has to be recorded. It's whatever is left over when you subtract everything that was predictable.",
+   "seconds": 8.256,
+   "key": "e82ec82f8dd3"
+  },
+  {
+   "text": "And there's a question that Genie leaves open. Does a model of the world really have to paint every pixel? For playing, yes. For planning, perhaps not. That's the next paper.",
+   "seconds": 10.453,
+   "key": "eb7f4050c3c0"
+  }
+ ]
+}

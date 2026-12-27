@@ -1,0 +1,205 @@
+{
+ "1": [
+  {
+   "text": "\"Sort the laundry by colour.\" A person hears this and does a lot in their head. White goes on the left. This is a sock, it's red. So it goes to the right. Take hold of it at the edge. Oh, it's slipped, again.",
+   "seconds": 12.565,
+   "key": "743fbd55a108"
+  },
+  {
+   "text": "A model like the previous one has to put all of that into a single step. From image and sentence straight to motor commands. It must have understood, implicitly, that red isn't white.",
+   "seconds": 11.2,
+   "key": "dcf82651ec83"
+  },
+  {
+   "text": "For short tasks, that's fine. For long ones, it gets lost. It doesn't know where it is. It can't tell you, either.",
+   "seconds": 6.443,
+   "key": "3d9ddd49f4e5"
+  },
+  {
+   "text": "In language models, one simple trick has helped a great deal. Let it write down its thoughts before it answers. So why not for movements?",
+   "seconds": 7.915,
+   "key": "1c3fec95036d"
+  }
+ ],
+ "2": [
+  {
+   "text": "The idea is called embodied thinking. The model doesn't only output actions. Now and then, it first outputs a sentence. \"Move the gripper to the left, above the red sock.\" And then the actions that go with it.",
+   "seconds": 12.715,
+   "key": "73b2e6a721e8"
+  },
+  {
+   "text": "Why does that help? It splits a difficult step into two easy ones. The first: what should happen in the next second? That's a language question, and the large model is good at language. The second: how do I carry out this one little sentence? For that, there's masses of data.",
+   "seconds": 15.915,
+   "key": "e32c430472e2"
+  },
+  {
+   "text": "Formally, it's a hidden variable. You don't go from the image to the action directly, but via a thought. And unlike the style variable in ACT, you can read this one. If the robot does something strange, you look at what it was thinking.",
+   "seconds": 14.208,
+   "key": "58d5f2d2f181"
+  },
+  {
+   "text": "The price is time. Every word costs a calculation step. So the thoughts are short, and they don't come before each movement.",
+   "seconds": 7.125,
+   "key": "f37002f6a598"
+  }
+ ],
+ "3": [
+  {
+   "text": "They switch the thinking on and off, in the same model. For all three robots, the progress on tasks with several steps rises. Most clearly for ALOHA.",
+   "seconds": 9.387,
+   "key": "f1f770d52a91"
+  },
+  {
+   "text": "And something appears that nobody trained for. A bottle slips out of the gripper. The next thought is: pick up the bottle. The model has noticed that it went wrong. Because it had to write down what the situation is.",
+   "seconds": 12.459,
+   "key": "6c3f49b8fd61"
+  },
+  {
+   "text": "I find that instructive. Whoever has to describe the situation has to look at it. A policy without thoughts can overlook that its hand is empty. One that has to write a sentence about it, not so easily.",
+   "seconds": 12.779,
+   "key": "fd5f860cc4ea"
+  },
+  {
+   "text": "But careful with the interpretation. The sentence isn't a window into the network. It's a second output. It can sound right while the action does something else.",
+   "seconds": 9.387,
+   "key": "b6bc99051cc4"
+  }
+ ],
+ "4": [
+  {
+   "text": "The second claim is about bodies. ALOHA with its two small arms. Two large Franka arms. And Apollo, a humanoid. All three are controlled by the same model with the same weights. Without extra training for each of them.",
+   "seconds": 14.016,
+   "key": "3a1d0a73cde0"
+  },
+  {
+   "text": "And beyond that: a task that was only ever demonstrated on ALOHA is carried out by the Franka arms. Without a single demonstration there.",
+   "seconds": 8.491,
+   "key": "1439d3de6084"
+  },
+  {
+   "text": "Remember Open X-Embodiment. There, the coordinate systems weren't aligned, and transfer happened, but in a rather uncontrolled way. Here, there's supposed to be a mechanism behind it. They call it motion transfer. It's meant to bring the movements of different robots into a common understanding.",
+   "seconds": 18.069,
+   "key": "c3d882762e8b"
+  },
+  {
+   "text": "How exactly? The report says: a new architecture and a new training recipe. That's all. So we can say what it achieves. How, we can't.",
+   "seconds": 8.512,
+   "key": "eece43c29f33"
+  }
+ ],
+ "5": [
+  {
+   "text": "If you can't open the box, you have to be all the more careful with the experiments. What would you compare?",
+   "seconds": 5.739,
+   "key": "82884c0b629a"
+  },
+  {
+   "text": "First: train only on data of one robot. Then test the task that it doesn't know. The result: poor, as expected.",
+   "seconds": 7.424,
+   "key": "5dd2fc66900a"
+  },
+  {
+   "text": "Second: data from all robots, but the ordinary recipe. If that already helps, then it's the data. Third: data from all, plus motion transfer. The difference between the second and the third is the contribution of the mechanism.",
+   "seconds": 14.059,
+   "key": "9054a2755628"
+  },
+  {
+   "text": "That's precisely what they do. And it's the reason that you can take the claim seriously, although the mechanism is missing. It helps the most where a robot has a medium amount of data of its own. With the humanoid, the effect is smaller. The authors suspect that there isn't enough data for it.",
+   "seconds": 17.493,
+   "key": "443bce563505"
+  },
+  {
+   "text": "Remember the scheme. Alone, together, together plus trick. With only two of these, you can't tell what was responsible.",
+   "seconds": 6.528,
+   "key": "785ea66c44b7"
+  }
+ ],
+ "6": [
+  {
+   "text": "For really long tasks, one more layer comes on top. \"Pack my suitcase for London.\" For that, you need to know the weather in London. That's a matter for a search engine.",
+   "seconds": 10.197,
+   "key": "df0ea1e98cc0"
+  },
+  {
+   "text": "So there are two models. The orchestrator: a reasoning model that plans, may search the web, and watches whether a step has worked. And the acting model: it gets one short instruction at a time, and carries it out.",
+   "seconds": 12.565,
+   "key": "b7ec92ade457"
+  },
+  {
+   "text": "You know this arrangement from SayCan. What's different? In SayCan, the planner was blind. It chose a next step, and assumed that it would work. Here, it watches. Has the step succeeded? If not, again, or differently.",
+   "seconds": 13.504,
+   "key": "10ddc77cff55"
+  },
+  {
+   "text": "So it's a closed loop on the level of whole tasks. And just as in control engineering, the sensor is what everything depends on. Here, the sensor is a question to a model: is it done?",
+   "seconds": 11.584,
+   "key": "20a2cbcdaf23"
+  }
+ ],
+ "7": [
+  {
+   "text": "Then there's a table that I'd like to see in every agent paper. They count what caused the failures.",
+   "seconds": 5.589,
+   "key": "5a4b0d25fe02"
+  },
+  {
+   "text": "With an ordinary language model as orchestrator: in twenty-five and a half percent of the runs, the plan was wrong. In six, it misjudged whether a step was done. In thirteen, the movement went wrong. Altogether, forty-four and a half percent failures.",
+   "seconds": 15.403,
+   "key": "fe3f3aefa94b"
+  },
+  {
+   "text": "With the specialised one: nine, four, and nine. Twenty-two altogether. Half as many.",
+   "seconds": 5.291,
+   "key": "2054a3e9c711"
+  },
+  {
+   "text": "Look at which number changed most. Planning. From twenty-five to nine. And the acting model was the same in both cases. Yet even the failures in movement dropped. A better plan gives instructions that are easier to carry out.",
+   "seconds": 13.909,
+   "key": "046c57e923d0"
+  },
+  {
+   "text": "If you build such a system: count by cause. Otherwise, you'll be improving the gripper, while the plan was wrong.",
+   "seconds": 6.293,
+   "key": "a14a9345add6"
+  }
+ ],
+ "8": [
+  {
+   "text": "A side remark in the report that says a lot about everyday life. During development, more than ninety percent of all test runs took place in simulation.",
+   "seconds": 9.387,
+   "key": "06345a480396"
+  },
+  {
+   "text": "Why? A test run on the real robot costs minutes and a person. If you want to compare twenty variants on two hundred tasks, that's impossible.",
+   "seconds": 8.811,
+   "key": "f66c15d2371c"
+  },
+  {
+   "text": "But can you trust the simulation? They don't check whether the numbers agree. They check whether the order agrees. If variant A is better than B in simulation, is it better in reality, too? That's a much weaker requirement. And it's enough, if you only want to choose.",
+   "seconds": 15.125,
+   "key": "d90ef273a2f9"
+  },
+  {
+   "text": "We had the opposite with the Rubik's cube: there, the simulation gave a wrong picture of the differences. So check the ranking, for your own system, again and again.",
+   "seconds": 10.005,
+   "key": "9fd6b01c0647"
+  }
+ ],
+ "9": [
+  {
+   "text": "Being nimble hasn't got any better, compared to the last version. The authors say so themselves. What's new is on the side of thinking, and of transfer.",
+   "seconds": 8.683,
+   "key": "637876d14aaa"
+  },
+  {
+   "text": "And the success detection has a problem with time. It has to be quick, because the robot is waiting. But the reliable answer takes long thinking. That's a trade-off that you have to make explicitly.",
+   "seconds": 11.627,
+   "key": "a109c2d522b8"
+  },
+  {
+   "text": "I'd keep two things. A thought between image and movement makes long tasks manageable, and errors visible. And: an agent is a control loop. It's only as good as its answer to the question: is it done?",
+   "seconds": 12.501,
+   "key": "0db371aa5e04"
+  }
+ ]
+}

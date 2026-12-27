@@ -1,0 +1,200 @@
+{
+ "1": [
+  {
+   "text": "Twenty seventeen. Computer vision is having its best years. A network looks at a photo and says: fridge. With ninety-something percent certainty.",
+   "seconds": 8.811,
+   "key": "a5bd76746f5e"
+  },
+  {
+   "text": "Now ask it: what's inside? It can't know. The photo shows a closed door. A person would walk over and open it. That takes two seconds.",
+   "seconds": 8.448,
+   "key": "28a9758477b4"
+  },
+  {
+   "text": "In a dataset of photos, there's no \"walk over\". Each picture is one glance, that somebody else has chosen. Nothing you do changes anything.",
+   "seconds": 8.597,
+   "key": "ec61436fda9c"
+  },
+  {
+   "text": "But most of the questions that a robot has are of exactly this kind. Where's the cup? Perhaps in the cupboard. Is the stove hot? Is this drawer empty? You don't answer them by looking harder. You answer them by acting. So what we need isn't a larger pile of photos. We need a house.",
+   "seconds": 16.576,
+   "key": "2dd6a8fc70bd"
+  }
+ ],
+ "2": [
+  {
+   "text": "Let's strip it down. What does a learning agent need from a world? Three functions.",
+   "seconds": 4.48,
+   "key": "0521e8e9df3a"
+  },
+  {
+   "text": "First, reset. Put me somewhere. Second, step. I give you an action, and you tell me what I see now. Third, somebody has to say how well I'm doing.",
+   "seconds": 9.088,
+   "key": "e532d07250fc"
+  },
+  {
+   "text": "You know this already. It's the decision process from the foundations. A state, an action, a next state. The simulator is the transition function, written as a programme instead of as a formula.",
+   "seconds": 11.925,
+   "key": "b29e4dc1ec18"
+  },
+  {
+   "text": "And there's an important split. The programme knows everything. Where each cup is, whether the fridge is open, how full the mug is. The agent only gets a picture. The full state on one side, the observation on the other. That gap makes it a partially observable problem. And it's a gap on purpose: we could remove it, but then we'd be training an agent for a world that doesn't exist.",
+   "seconds": 22.443,
+   "key": "ea500da7de3e"
+  }
+ ],
+ "3": [
+  {
+   "text": "Now the most interesting decision. What should an action be?",
+   "seconds": 3.264,
+   "key": "0dcf8c148c21"
+  },
+  {
+   "text": "You could make it physical. Seven joint angles, thirty times a second. Then picking up a cup is several hundred decisions, and the agent will spend a year on learning to grasp. If your research question was \"where do people keep cups?\", you'll never get there.",
+   "seconds": 15.083,
+   "key": "cfc9eab974fc"
+  },
+  {
+   "text": "Or you make it abstract. \"Pick up.\" One decision. The cup jumps into the hand, if it's visible and near enough. That's cheating, physically. But now you can study the planning.",
+   "seconds": 10.283,
+   "key": "239fd22e2ede"
+  },
+  {
+   "text": "The authors decided not to decide. There are several layers. Abstract: open, pick up, put down, throw. An arm with joints, if you want to study reaching. And beneath it, plain forces.",
+   "seconds": 11.989,
+   "key": "b4dbf5274667"
+  },
+  {
+   "text": "Remember this as a rule. The level of abstraction isn't a detail of the software. It decides which question you can ask.",
+   "seconds": 7.211,
+   "key": "e487d242f9f4"
+  }
+ ],
+ "4": [
+  {
+   "text": "What makes a house a house? That things have a state, and that states affect each other.",
+   "seconds": 4.437,
+   "key": "2c3bf25cc614"
+  },
+  {
+   "text": "The mug is empty. Put it under the coffee machine, switch the machine on. Now it's full. Nobody has written a rule for the agent: \"goal: full mug\". It follows from the rules of the objects.",
+   "seconds": 11.733,
+   "key": "762e1887a745"
+  },
+  {
+   "text": "The state changes are a short list. Open, cook, break, slice, switch on, fill, use up, get dirty. Every type of object knows which of these apply to it. An apple can be sliced. A television can break. A sofa can do nothing.",
+   "seconds": 14.677,
+   "key": "5ebdb8d2f59e"
+  },
+  {
+   "text": "And some are one-way streets. You can't unslice an apple. For learning, that's a big difference. In a maze, every mistake can be undone, you simply go back. Here, there are actions after which the task has become impossible. An agent that explores at random will discover this the hard way.",
+   "seconds": 17.92,
+   "key": "13e15a6c93dd"
+  }
+ ],
+ "5": [
+  {
+   "text": "The first version had a hundred and twenty rooms, built by artists by hand. Kitchens, bathrooms, bedrooms, living rooms. Beautiful ones. So agents were trained in them. And they learned these hundred and twenty rooms by heart.",
+   "seconds": 13.525,
+   "key": "9f1300d56ac8"
+  },
+  {
+   "text": "We know this story from the robot dogs, and from the hand with the cube. If the world has too little variety, then the policy learns the world, instead of the task. The remedy there was to roll dice for the physics. Here, roll dice for the houses.",
+   "seconds": 14.635,
+   "key": "35cbcb82709c"
+  },
+  {
+   "text": "So a programme that builds houses. Draw a floor plan, place doors, put furniture where it makes sense, scatter small things on top. Ten thousand houses. It could be more, it only costs computing time.",
+   "seconds": 12.395,
+   "key": "5f2a04027030"
+  },
+  {
+   "text": "And next to it, ten houses built by professionals, that nobody may train in. That's the exam. Never test in the same kind of world that you generated yourself. The generator has habits, and your agent will learn them.",
+   "seconds": 13.12,
+   "key": "0f87dc3fe844"
+  }
+ ],
+ "6": [
+  {
+   "text": "Reinforcement learning is hungry. Millions of steps. So everybody advertises with frames per second. Be careful with these numbers.",
+   "seconds": 8.235,
+   "key": "d0870355924e"
+  },
+  {
+   "text": "Suppose a simulator renders ten thousand images per second. Impressive. But your network needs time as well. And the houses have to be loaded, and that's slow. If one part takes a hundredth of the time of the others, then making it twice as fast brings nothing.",
+   "seconds": 16.021,
+   "key": "a40d0a417dd9"
+  },
+  {
+   "text": "The authors measure it differently. A complete training run, one million steps, with network, with loading, on the same computer with two graphics cards. Then it's about a hundred and seventy images per second for them. For Habitat, a simulator with a reputation for being hundreds of times faster, two hundred and thirty.",
+   "seconds": 19.627,
+   "key": "0f0a00d1e962"
+  },
+  {
+   "text": "So the difference shrinks to a third. That's Amdahl's law. A chain is as fast as its slowest link. When you read a speed, always ask: measured doing what?",
+   "seconds": 9.365,
+   "key": "e63e97e5cc9b"
+  }
+ ],
+ "7": [
+  {
+   "text": "There's a trap in every simulator, and it's called metadata. After each step, the programme can tell you everything. The position of every object. Whether it's visible. The shortest path to the goal.",
+   "seconds": 11.883,
+   "key": "4464623cd6a5"
+  },
+  {
+   "text": "That's a gift, if you use it in the right place. For the reward: how much closer have I come? For an expert that shows the way, so that you can imitate it. For checking whether the task was fulfilled.",
+   "seconds": 11.413,
+   "key": "db10d31fe7ad"
+  },
+  {
+   "text": "And it's poison in the wrong place. If the policy gets the position of the cup as an input, then it solves the task with three lines of code. And in a real kitchen, it's helpless.",
+   "seconds": 10.944,
+   "key": "8db00b7f8f95"
+  },
+  {
+   "text": "We've got a name for the clean way of using it: privileged information. The teacher in the ANYmal video was allowed to see the ground. The student wasn't. In training, the knowledge may flow into the grade. Never into the eye.",
+   "seconds": 13.504,
+   "key": "3f5dc651f9fb"
+  }
+ ],
+ "8": [
+  {
+   "text": "Let's put an agent in there, in our heads. Task: find the apple. Actions: a quarter of a metre forward, turn thirty degrees, look up, look down, and \"done\".",
+   "seconds": 9.323,
+   "key": "20682dd365ca"
+  },
+  {
+   "text": "The policy gets the picture and the word \"apple\". It outputs one probability for each action. A categorical distribution, with a log probability. So all the algorithms from the first cluster work here. P P O, for example.",
+   "seconds": 14.763,
+   "key": "d561159376a5"
+  },
+  {
+   "text": "The reward: how much shorter has the path to the apple become, minus a little for the time. At the end, ten points if it says \"done\" and the apple's in the picture.",
+   "seconds": 9.621,
+   "key": "8c73488d1b48"
+  },
+  {
+   "text": "And why does it need a memory? Because it has to know which rooms it's already been in. The picture alone doesn't say that. So there's a recurrent network between the eye and the decision. This construction, picture, memory, five actions, is the standard for the entire cluster. You'll see it again in the next four videos.",
+   "seconds": 18.795,
+   "key": "9e3504acc7f8"
+  }
+ ],
+ "9": [
+  {
+   "text": "The pictures are nearly realistic. Not quite. Whoever trains here still has to bridge the gap to a real camera. And the grip's a magic trick at the abstract level. A policy that says \"pick up\" has learned nothing about fingers.",
+   "seconds": 14.016,
+   "key": "cbc1a8107060"
+  },
+  {
+   "text": "But look at what's come of it. More than a hundred and fifty papers. The task collection ALFRED, which comes at the end of this cluster. And the idea that worlds can be generated like data.",
+   "seconds": 10.944,
+   "key": "7c4217fe8e07"
+  },
+  {
+   "text": "The simulator is never the result. It's the place where a question can be asked a million times, without anything breaking. So before you choose one, write down your question. Then you'll know whether you need fingers, or only a button.",
+   "seconds": 13.589,
+   "key": "8790ec3ddacd"
+  }
+ ]
+}

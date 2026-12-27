@@ -1,0 +1,210 @@
+{
+ "1": [
+  {
+   "text": "You're visiting somebody. \"The bathroom? Go up the stairs, past the piano, through the archway, and it's the second door on the left. Stop before the mirror.\"",
+   "seconds": 9.003,
+   "key": "67aacfcc56c7"
+  },
+  {
+   "text": "Notice what's in there. No metres. No degrees. No coordinates. Instead: things. A piano, an archway. And an order: first this, then that. And something to stop you.",
+   "seconds": 10.709,
+   "key": "d52ed01d08ce"
+  },
+  {
+   "text": "To follow this, you have to do three things at once. Understand the words. Recognise the things. And keep track of which part of the sentence you've already done.",
+   "seconds": 9.643,
+   "key": "46dbb5b1d675"
+  },
+  {
+   "text": "The agent from the last video finds every point in the house. But \"past the piano\" isn't a point. It's a relation between a sentence and what's in front of your eyes at the moment. That's called grounding: a word gets its meaning from the world.",
+   "seconds": 13.995,
+   "key": "4c562cd94d54"
+  }
+ ],
+ "2": [
+  {
+   "text": "They need real buildings, so they use Matterport. Ninety buildings, more than ten thousand panoramic photos. On average, every two metres and a quarter, somebody's put up a camera and photographed in all directions.",
+   "seconds": 13.056,
+   "key": "719c6404e743"
+  },
+  {
+   "text": "Between the photos, there's nothing. You can only stand where a camera stood. So the world's a graph. Nodes are places, edges are \"you can walk over there\". On average, each has four neighbours.",
+   "seconds": 11.051,
+   "key": "a4226bd61cbc"
+  },
+  {
+   "text": "That's a simplification, and an honest one. The agent doesn't have to steer around chairs. It jumps from photo to photo. In return, every picture is a real photo, without rendering errors.",
+   "seconds": 11.989,
+   "key": "f1c86be8de76"
+  },
+  {
+   "text": "The actions: turn left, turn right, look up, look down, by thirty degrees. Forward, to the neighbour that's in the middle of the picture. And stop. Six in all.",
+   "seconds": 9.344,
+   "key": "110a052866e3"
+  }
+ ],
+ "3": [
+  {
+   "text": "Then they need sentences. They choose seven thousand paths, about ten metres long, four to six edges. For each one, three people watch the path as a flight through the building, and write down: how would you explain it to a robot?",
+   "seconds": 13.632,
+   "key": "cbfaac1cc9cd"
+  },
+  {
+   "text": "Over four hundred people, sixteen hundred hours. In the end, twenty-one and a half thousand descriptions.",
+   "seconds": 5.995,
+   "key": "b23f30fcff8a"
+  },
+  {
+   "text": "And because three people describe the same path, you can see how free language is. One writes: \"leave the bedroom, turn right\". The next: \"go past the bed towards the hallway\". Both right. Hardly a word in common.",
+   "seconds": 13.419,
+   "key": "885a4ce32d3e"
+  },
+  {
+   "text": "And they do something that every dataset should do. They keep entire buildings back. Eighteen are only used for testing. And there are two validations. One in buildings that were seen in training, but with new paths. And one in unknown buildings. The difference between these two numbers will tell the story of the paper.",
+   "seconds": 18.923,
+   "key": "693cb8a6118c"
+  }
+ ],
+ "4": [
+  {
+   "text": "How would you build that in twenty eighteen? It looks like translation. A sentence goes in, a sequence comes out. Only that the target language has six words: left, right, up, down, forward, stop.",
+   "seconds": 12.352,
+   "key": "c60d8b24b7a0"
+  },
+  {
+   "text": "So an L S T M reads the sentence, and writes a vector for each word. A second one acts. It gets the current picture, squeezed into a vector by a finished image network, and its own last action.",
+   "seconds": 12.459,
+   "key": "8c2e5943256a"
+  },
+  {
+   "text": "And before each decision, it asks the sentence: which words matter now? That's attention. In the hallway, \"past the piano\" lights up. After the piano, \"through the archway\". The attention wanders along the sentence, and is its bookmark.",
+   "seconds": 13.739,
+   "key": "d1b868c803c9"
+  },
+  {
+   "text": "At the end, six numbers, softmax, one probability per action. So this is a policy as we know it. Categorical, with an exact log probability. Conditioned on a sentence, a picture, and its own history.",
+   "seconds": 13.312,
+   "key": "c59ba0b91472"
+  }
+ ],
+ "5": [
+  {
+   "text": "And how is it trained? For each place, the correct next action is known: the first step of the shortest path. So cross-entropy. Make the correct one more probable.",
+   "seconds": 9.749,
+   "key": "22baa809911c"
+  },
+  {
+   "text": "The first way is called teacher forcing. The agent's led along the correct path, always. At each step, it's asked: what would you do? Then it's graded, and led on, no matter what it said.",
+   "seconds": 11.029,
+   "key": "13260bb851c7"
+  },
+  {
+   "text": "That's comfortable. And it's a trap. Because in training, it's never standing in the wrong place. It learns: at the piano, turn left. But what it does if it's accidentally walked past the piano, and is standing in the kitchen? It's never seen the kitchen.",
+   "seconds": 14.613,
+   "key": "dc20766be88e"
+  },
+  {
+   "text": "In the test, nobody's holding its hand. It makes one mistake, stands somewhere it doesn't know, and from there it makes the next one.",
+   "seconds": 7.445,
+   "key": "d117fa62e96c"
+  },
+  {
+   "text": "You know this problem. It's the covariate shift from the imitation cluster, only with words. With an error rate of five percent, six decisions in a row are right in seventy-four percent of cases. And after the first mistake, the training no longer applies.",
+   "seconds": 15.787,
+   "key": "1c84745eae0a"
+  }
+ ],
+ "6": [
+  {
+   "text": "The second way. Let the student walk by itself. At each step, draw an action from its own distribution, and carry it out. Wherever it ends up, there's a correct answer there, too: the shortest path from here to the goal.",
+   "seconds": 12.8,
+   "key": "3adc10faf72b"
+  },
+  {
+   "text": "So it's allowed to go wrong. And it's told each time how to get out again. It learns from its own mistakes. In the literature on imitation, that's called DAgger. Here, it's called student forcing.",
+   "seconds": 11.605,
+   "key": "4a32e9844e76"
+  },
+  {
+   "text": "What does it need? An expert that you can ask anywhere, not only on the right path. In a graph, that's free. Compute the shortest paths once, done. With a human teacher, it'd be exhausting. They'd have to sit next to it for thousands of hours.",
+   "seconds": 13.909,
+   "key": "26482439a355"
+  },
+  {
+   "text": "Look closely at the formula. Only one thing has changed. Not the loss, not the target. Only who decides where you're standing when you're asked.",
+   "seconds": 8.171,
+   "key": "72e590f1f61c"
+  }
+ ],
+ "7": [
+  {
+   "text": "A success is stopping less than three metres from the goal. Chance alone manages sixteen percent.",
+   "seconds": 5.739,
+   "key": "63d694217cde"
+  },
+  {
+   "text": "In known buildings: hand-holding twenty-seven percent, walking by yourself thirty-nine. The idea works.",
+   "seconds": 6.187,
+   "key": "47ae197b090a"
+  },
+  {
+   "text": "And in unknown buildings? Twenty and twenty-two. Hardly above chance. The advantage has nearly gone.",
+   "seconds": 6.272,
+   "key": "46d6b79bab77"
+  },
+  {
+   "text": "So it isn't the walking that's missing. It's the seeing. The agent has learned what this piano looks like, in this living room. Not what a piano is. With sixty-one buildings, there's too little variety for that. The loss on unknown buildings stops falling early, while it carries on getting better in the known ones. Overfitting, in its purest form.",
+   "seconds": 19.605,
+   "key": "acb0dcaef795"
+  },
+  {
+   "text": "And humans? Eighty-six percent. With the same pictures, and the same six buttons. So the task can be solved. The gap is sixty-six points wide.",
+   "seconds": 9.045,
+   "key": "229e4eb59568"
+  }
+ ],
+ "8": [
+  {
+   "text": "One more number, that says a lot. \"Oracle success\". It asks: did the agent get near the goal at some point, even if it walked past?",
+   "seconds": 8.043,
+   "key": "8c6278f233a2"
+  },
+  {
+   "text": "In known buildings, fifty-three percent. Real success: thirty-nine. So in every seventh walk, it was there, and didn't notice. It didn't know that it should stop.",
+   "seconds": 9.472,
+   "key": "24f6ff109bdf"
+  },
+  {
+   "text": "Stopping is a decision like any other, and it's the most expensive one. In the cross-entropy, it appears once per walk, among a dozen others. The agent barely practises it. In Habitat, it was the same.",
+   "seconds": 12.395,
+   "key": "42d3cea4cd08"
+  },
+  {
+   "text": "And something the metric doesn't see. If you arrive, but by a completely different route from the one described, it still counts as a success. For a visitor, that's fine. As a measurement of understanding language, it's a gap. Later work closed it, by comparing the paths as well.",
+   "seconds": 16.533,
+   "key": "40576905668e"
+  }
+ ],
+ "9": [
+  {
+   "text": "The paper hardly solves anything. It asks. It puts down a task in such a way that everybody can measure themselves against it. Language that nobody simplified. Real buildings. A locked-away test.",
+   "seconds": 12.8,
+   "key": "72ac03bdde5c"
+  },
+  {
+   "text": "And the answers came. Models that look at the whole panorama. Models that practise with descriptions they've written themselves. And in the end, large models that have already read what a piano is. The gap to the human's become small.",
+   "seconds": 14.165,
+   "key": "61910d1d6d8a"
+  },
+  {
+   "text": "Keep the core idea of the training, because you'll need it for every robot. Let the student walk, and correct it wherever it ends up. In B C Z, there was a person with their thumb on a button. In HIL-SERL, a joystick. Here, it's a shortest path. It's always the same sentence: learn from the places that your own mistakes take you to.",
+   "seconds": 19.776,
+   "key": "db2b1023a49c"
+  },
+  {
+   "text": "And the agent still can't touch anything. \"Go to the kitchen\" works. \"And heat up the soup\" doesn't. One video's left.",
+   "seconds": 6.613,
+   "key": "5e5270b7544d"
+  }
+ ]
+}

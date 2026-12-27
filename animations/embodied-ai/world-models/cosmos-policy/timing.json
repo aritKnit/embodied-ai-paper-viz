@@ -1,0 +1,205 @@
+{
+ "1": [
+  {
+   "text": "In the last video, there were two networks. The director who sees the film, and the stuntman who copies it. In between, five cables and an adapter.",
+   "seconds": 8.747,
+   "key": "adf369061bfc"
+  },
+  {
+   "text": "Each of these parts is a decision. Which layers do you tap? How large is the small network? May the gradient go through? For every new video model, you start again from the beginning.",
+   "seconds": 10.389,
+   "key": "e0ba39da9538"
+  },
+  {
+   "text": "The question here is almost cheeky. What if you change nothing at all? You take a finished video model with two billion parameters. Input: images. Output: images. And you want movements from it.",
+   "seconds": 12.117,
+   "key": "90253d9b7246"
+  },
+  {
+   "text": "Then disguise the movements as images.",
+   "seconds": 2.112,
+   "key": "242783a51d59"
+  }
+ ],
+ "2": [
+  {
+   "text": "A video model works with latent frames. Each one is a small, thick tile, a block of numbers. The model gets a sequence of such blocks, and doesn't ask where they come from.",
+   "seconds": 10.603,
+   "key": "cfe66d0dc71a"
+  },
+  {
+   "text": "So take the action, a few dozen numbers. Bring them into the range from minus one to one. And then copy them, again and again, until they fill an entire block. That's a frame. For the human eye, a strange, striped pattern. For the model, one more tile in the strip.",
+   "seconds": 16.32,
+   "key": "cef9b1a15f42"
+  },
+  {
+   "text": "Do the same with the state of the robot. And with the value: how good is the situation? A single number, copied thousands of times.",
+   "seconds": 7.957,
+   "key": "f65b3c67555d"
+  },
+  {
+   "text": "And how do you read it out again? You take the average of all copies. That has a pleasant side effect. If the model is a bit off for each copy, then the errors average out. With a hundred independent copies, the noise is ten times smaller.",
+   "seconds": 14.059,
+   "key": "0f38e917b7f2"
+  }
+ ],
+ "3": [
+  {
+   "text": "The training is the usual one for a diffusion model. Add noise to the entire strip, images and strange frames alike. Let the network remove the noise. Squared error.",
+   "seconds": 10.496,
+   "key": "bf61c2f5005c"
+  },
+  {
+   "text": "That's all. No second loss, no weighting, no barrier. The model learns, in one go, what the future looks like, what you have to do for it, and how good that is.",
+   "seconds": 9.045,
+   "key": "4e41d002877a"
+  },
+  {
+   "text": "And because everything's in the same strip, everything pays attention to everything else. The action knows the future image, and the image knows the action. They have to fit together, otherwise the strip isn't consistent.",
+   "seconds": 12.885,
+   "key": "68dc4ff9e3c1"
+  },
+  {
+   "text": "Is the exchange worth it? They leave the future images and the value out, and only train the action. Success in the kitchen drops from sixty-seven to forty-four percent. So the network plans better, if it also has to show where this leads. That's the same finding as in the last paper, with a completely different construction.",
+   "seconds": 19.477,
+   "key": "3c375a81b2c2"
+  }
+ ],
+ "4": [
+  {
+   "text": "Now comes the elegant part. In training, some frames can be left clear. The model sees them, and doesn't have to guess them. Whatever is noisy, it has to fill in.",
+   "seconds": 9.557,
+   "key": "3429be57b28d"
+  },
+  {
+   "text": "Leave the present clear, and make everything else noisy. Then the model has to guess action, future and value. That's a policy.",
+   "seconds": 7.552,
+   "key": "f01770629d70"
+  },
+  {
+   "text": "Leave the present and the action clear. Then it has to guess the future. That's a world model.",
+   "seconds": 5.184,
+   "key": "45bdccec5c6f"
+  },
+  {
+   "text": "Leave everything clear except for the value. Then it has to judge. That's a critic.",
+   "seconds": 4.608,
+   "key": "79c8b46aef98"
+  },
+  {
+   "text": "The same network, the same weights. Which role it has is decided only by the question of which frames are covered. They mix them in training: half of the batch as a policy, a quarter as a world model, a quarter as a critic. In classical reinforcement learning, these would be three networks, with three trainings.",
+   "seconds": 18.368,
+   "key": "b7990dab38ed"
+  }
+ ],
+ "5": [
+  {
+   "text": "A critic needs a target. For that, they use the simplest of all definitions. An attempt that succeeded at the end gets one point, one that failed gets zero. Going back from the end, it's discounted step by step. So a state shortly before success is worth almost one. One far away from it, less.",
+   "seconds": 18.389,
+   "key": "a5c0ff9aef77"
+  },
+  {
+   "text": "That's a Monte Carlo value, as in pi star zero point six. It tells you how it went for the previous policy. No Bellman equation, no stitching together.",
+   "seconds": 9.835,
+   "key": "4c95a416022d"
+  },
+  {
+   "text": "But where do the failures come from? The demonstrations are all successful. If you only train on them, the critic learns: everything will be fine. It can't judge.",
+   "seconds": 9.259,
+   "key": "e0de04662cf8"
+  },
+  {
+   "text": "So let the first policy run, a few hundred times, including all its failures. With this data, a second version of the network is trained, mainly as a world model and critic. The authors use both: one that proposes, one that checks.",
+   "seconds": 14.528,
+   "key": "5021f7d624d5"
+  }
+ ],
+ "6": [
+  {
+   "text": "Now you can plan. Let the policy make eight suggestions. Eight times different noise, eight different paths. For each one, ask the world model: how does this end? And the critic: how good is that? Then carry out the best.",
+   "seconds": 13.141,
+   "key": "790aa39b067c"
+  },
+  {
+   "text": "What does it bring? Let's do the maths. Suppose the quality of the suggestions is distributed like a bell curve. The best of eight is on average one point four standard deviations above the mean. That's a lot.",
+   "seconds": 12.501,
+   "key": "317dc0b61d57"
+  },
+  {
+   "text": "But only if you can recognise the best one. If the critic is wrong, you pick one that looks good. If its judgement correlates with the truth at zero point nine, one point three is left. At zero point five, only zero point seven. The gain is simply one point four, times the correlation.",
+   "seconds": 18.176,
+   "key": "7363619202ba"
+  },
+  {
+   "text": "So more suggestions bring little, if the critic is bad. That's the most important number when you plan with a learned model. Not how many you try. How well you judge.",
+   "seconds": 9.749,
+   "key": "0a1df5e37b63"
+  }
+ ],
+ "7": [
+  {
+   "text": "A quick look at our table. From different noise come different actions. A real distribution, with several modes. But its probability isn't accessible, as with every diffusion.",
+   "seconds": 10.453,
+   "key": "e12f17a0bf91"
+  },
+  {
+   "text": "You could ask: then how do you improve the policy with rewards? The answer here: not at all. The weights of the policy don't change through the value. It only becomes better in operation, by selecting.",
+   "seconds": 11.84,
+   "key": "232842e291a5"
+  },
+  {
+   "text": "That's a legitimate way of doing reinforcement learning. Policy improvement by search, instead of by gradient. AlphaGo did it like that. A policy that suggests moves, a value that judges, and a search in between.",
+   "seconds": 13.483,
+   "key": "f18d317efe11"
+  },
+  {
+   "text": "The two ways complement each other. A gradient costs you once, in training. Search costs you every time.",
+   "seconds": 6.059,
+   "key": "740fbb37ed7f"
+  }
+ ],
+ "8": [
+  {
+   "text": "On LIBERO, a popular collection of tasks, ninety-eight and a half percent. The next best have ninety-seven. That's no longer a difference. This test is saturated.",
+   "seconds": 10.091,
+   "key": "743bc4d98d69"
+  },
+  {
+   "text": "In the RoboCasa kitchen, with only fifty demonstrations per task: sixty-seven, at the top as well. On the real ALOHA: ninety-four points. Pi zero point five gets eighty-nine. But in unfamiliar situations, pi zero point five is ahead, ninety-two against eighty-nine. It's seen far more homes.",
+   "seconds": 20.245,
+   "key": "f035057a59fc"
+  },
+  {
+   "text": "The planning brings about twelve points on difficult tasks. And what does it cost? Without planning: six tenths of a second per plan. With it: almost five seconds, on eight large graphics cards.",
+   "seconds": 12.011,
+   "key": "054cd0d6388f"
+  },
+  {
+   "text": "And a surprise at the end. In the kitchen, one single denoising step is enough. Sixty-six instead of sixty-seven percent. At a sixth of a second.",
+   "seconds": 9.323,
+   "key": "a94a2d3d6dae"
+  }
+ ],
+ "9": [
+  {
+   "text": "The planning only looks one step into the future: one plan, one result. And the critic needs hundreds of attempts, before it's worth something.",
+   "seconds": 8.384,
+   "key": "2f03aff00970"
+  },
+  {
+   "text": "But the construction is so simple that you can remember it. A video model fills in what's missing. Give it a strip with present, action, future and value. Cover what you want to know. And it becomes whatever you need.",
+   "seconds": 12.843,
+   "key": "9a48d8d3b861"
+  },
+  {
+   "text": "That's a new way of looking at robot learning. Policy, model and critic aren't three machines. They're three gaps in the same text.",
+   "seconds": 7.595,
+   "key": "bd50e7d1461b"
+  },
+  {
+   "text": "What's left is the clock. Half a second to five seconds per thought. The last paper in this cluster takes a model that's seven times as large, and makes it react seven times a second.",
+   "seconds": 10.837,
+   "key": "24d8e5ea7a76"
+  }
+ ]
+}

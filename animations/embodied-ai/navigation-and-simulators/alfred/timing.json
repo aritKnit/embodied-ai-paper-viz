@@ -1,0 +1,200 @@
+{
+ "1": [
+  {
+   "text": "\"Put a clean, sliced apple in the fridge.\" Ten words. A child of six can do it.",
+   "seconds": 4.843,
+   "key": "7bf093635043"
+  },
+  {
+   "text": "Now write down what's hidden in it. Find an apple. Where's a knife? Pick up the knife. Go to the apple. Slice it. Put the knife down again, because you've only got one hand. Take a slice. To the sink. Put it in, tap on, tap off, take it out again. To the fridge. Open it. Put it in. Close it.",
+   "seconds": 18.923,
+   "key": "228cf602a252"
+  },
+  {
+   "text": "That's fifty actions. And each one depends on the one before. If you forget to put the knife down, then you can't take the apple, and everything that follows is meaningless.",
+   "seconds": 9.856,
+   "key": "34c8b8d0dc09"
+  },
+  {
+   "text": "In the last video, one mistake cost you a few metres. Here, one mistake costs you the apple. And the paper that built this test has a result that you rarely see in print. The best model reached zero point four percent.",
+   "seconds": 13.483,
+   "key": "979a97a2da24"
+  }
+ ],
+ "2": [
+  {
+   "text": "The collection's called ALFRED. Twenty-five thousand descriptions for eight thousand demonstrations, in the hundred and twenty rooms of AI2-THOR.",
+   "seconds": 8.896,
+   "key": "b65013002406"
+  },
+  {
+   "text": "There are seven kinds of task. Pick something up and put it somewhere. Stack. Two of the same. Look at something under the lamp. And three with a detour: wash it, heat it, cool it.",
+   "seconds": 10.155,
+   "key": "802cd3e82b21"
+  },
+  {
+   "text": "Each demonstration comes with two kinds of language. The goal, in one sentence. And the steps, sentence by sentence: \"turn left and go to the counter; pick up the knife next to the sink\". So you can test whether an agent only needs the goal, or whether it has to be taken by the hand.",
+   "seconds": 17.301,
+   "key": "2a8cfe8ec5ae"
+  },
+  {
+   "text": "Who demonstrated it? Not a person. A planner that knows everything: every position, every state. It computes the sequence, and people write the sentences to go with it afterwards. That's the privileged information from the A I two THOR video, used in the permitted place.",
+   "seconds": 16.661,
+   "key": "a45c05d4c1b3"
+  }
+ ],
+ "3": [
+  {
+   "text": "In navigation, a button was enough. Here, \"pick up\" raises a question: pick up what?",
+   "seconds": 4.907,
+   "key": "49f7094ec38e"
+  },
+  {
+   "text": "You could say: \"pick up apple number three\". But then you'd be giving the agent a list of the objects. That'd be the forbidden kind of knowledge again. A real robot doesn't get a list. It gets a picture.",
+   "seconds": 11.456,
+   "key": "3b1c4c12f6e3"
+  },
+  {
+   "text": "So the agent has to point. It paints a mask over the picture: these pixels. The simulator looks at which object fits best under it, and carries out the action on that one. If the mask lies next to it, on the table, nothing happens.",
+   "seconds": 14.229,
+   "key": "1321c9865ccc"
+  },
+  {
+   "text": "So the action has two parts. A word out of thirteen, and a picture with three hundred by three hundred yes-or-no decisions. A policy with two outputs. That's a clean compromise. The fingers are still a trick. But the pointing's real.",
+   "seconds": 14.549,
+   "key": "e8c4a7ffef87"
+  }
+ ],
+ "4": [
+  {
+   "text": "The model's a relative of the one from the last video. One network reads the text, in both directions. A second one acts, step by step. Before every step, attention searches the text for the passage that matters now.",
+   "seconds": 13.632,
+   "key": "99ddfc4f7c68"
+  },
+  {
+   "text": "In: the picture, as features of a finished network, the passage of text, and its own last action. Out: the action word, and via a small network that enlarges again, the mask.",
+   "seconds": 11.179,
+   "key": "dc30d8b0ec09"
+  },
+  {
+   "text": "The training is imitation. Cross-entropy for the word, and for each pixel of the mask, a yes-or-no loss. Teacher forcing. The agent's led along the demonstration.",
+   "seconds": 10.432,
+   "key": "468b783c221d"
+  },
+  {
+   "text": "But we'd just learned that you should let the student walk! The authors know that. It's just that here, it's difficult. After a wrong action, there's a sliced tomato lying around, or a cup in the wrong cupboard. Then the planner would have to find a completely new way from every such mess. In a graph of rooms, that's free. In a kitchen, it isn't.",
+   "seconds": 19.435,
+   "key": "a19e1a3d3f0a"
+  }
+ ],
+ "5": [
+  {
+   "text": "With fifty steps, there's another problem. The agent forgets where it is. It heats the egg. Then it heats the egg. And then it heats the egg. The picture in front of the microwave always looks the same, after all.",
+   "seconds": 12.757,
+   "key": "34e38ff17bb4"
+  },
+  {
+   "text": "So they give it two additional questions. At every moment, it's supposed to say: what fraction of the time has passed? And: how many of the sub-goals have been completed?",
+   "seconds": 9.835,
+   "key": "ed2f1fcb5b5b"
+  },
+  {
+   "text": "Nobody needs the answers. They aren't used for acting. But in order to be able to answer, the memory has to contain something like progress. The loss forces the L S T M to keep a kind of clock.",
+   "seconds": 12.011,
+   "key": "14f0f08969b7"
+  },
+  {
+   "text": "That's called an auxiliary task. We had it in the world models: whoever has to predict something learns to notice it. It doubles the success in known rooms, from two to four percent. Doubled. And still four.",
+   "seconds": 12.48,
+   "key": "741f8101eb63"
+  }
+ ],
+ "6": [
+  {
+   "text": "Zero point four percent. Is the model hopeless? Let's do the sums.",
+   "seconds": 4.096,
+   "key": "178c0cd1cdec"
+  },
+  {
+   "text": "They also measure the sub-goals separately. Put the agent in the right place, with a correct past, and let it do only the next piece. In unknown rooms, it manages forty-six percent on average. Not bad.",
+   "seconds": 12.587,
+   "key": "35bc3753dba2"
+  },
+  {
+   "text": "But a task has seven and a half such pieces on average. So zero point four six, to the power of seven and a half. That's zero point three percent.",
+   "seconds": 9.195,
+   "key": "8313774acdb0"
+  },
+  {
+   "text": "That's practically the measured value. There's no mystery. It's nothing but the chain. In known rooms, it's sixty-eight percent per piece, so five and a half for the whole. Measured: four.",
+   "seconds": 10.795,
+   "key": "3b7b9475e732"
+  },
+  {
+   "text": "Turn it round, too. How good would each piece have to be, for the whole to succeed half the time? The seven-and-a-halfth root of a half: ninety-one percent. For ninety percent overall: ninety-eight point six. That's the real message of the paper. For long tasks, you don't need a slightly better model. You need pieces that practically never fail. Or a way of noticing when they do.",
+   "seconds": 21.824,
+   "key": "14625bfe8c65"
+  }
+ ],
+ "7": [
+  {
+   "text": "Now a test that you should copy for your own work. Take away the agent's language. It doesn't know the task any more. Result: zero point two percent. Take away its eyes: also zero point two.",
+   "seconds": 12.203,
+   "key": "c77549febf12"
+  },
+  {
+   "text": "And the whole model? Zero point four. With more than fifteen hundred attempts, that's six successes against three. That's nearly noise.",
+   "seconds": 7.552,
+   "key": "2c68a8e2049f"
+  },
+  {
+   "text": "There's a second score, that's more sensitive. It counts how many of the conditions have been fulfilled. The apple's sliced: one point. It's in the fridge: another one. There, the whole model gets seven percent. And the blind one gets six point six.",
+   "seconds": 15.104,
+   "key": "c7eb5cf1e53a"
+  },
+  {
+   "text": "So: in unknown rooms, the agent isn't seeing anything useful. It's learned what you usually do. Walk forward, pick something up. The authors print this openly. It's worth more than any victory. If your blind agent's nearly as good as your seeing one, then you haven't got a seeing one.",
+   "seconds": 16.597,
+   "key": "606709141218"
+  }
+ ],
+ "8": [
+  {
+   "text": "Is the task perhaps impossible? They let people do it, with the same view and the same buttons. A hundred tasks. Ninety-one percent.",
+   "seconds": 8.171,
+   "key": "cf947a5ddfce"
+  },
+  {
+   "text": "So that's the distance: ninety-one to zero point four. When it appeared, this was one of the widest gaps in the field.",
+   "seconds": 7.061,
+   "key": "ac01779d8c84"
+  },
+  {
+   "text": "How was it closed, over the following years? Not with a larger L S T M. With structure. One part that turns the sentence into a list of sub-goals. One that builds a map, so that the agent knows where the fridge was. One that recognises objects. And one that tries again, if something doesn't work.",
+   "seconds": 18.411,
+   "key": "464145f7873b"
+  },
+  {
+   "text": "Sound familiar? That's the LLM planning cluster. SayCan for the list, Inner Monologue for the trying again. The chain with zero point four six turned out to be the best argument for feedback. From our calculation there: if you notice failures in ninety percent of cases and repeat, then a zero point four six turns into a zero point nine.",
+   "seconds": 20.779,
+   "key": "9679b7374e4d"
+  }
+ ],
+ "9": [
+  {
+   "text": "Five videos, one path. AI2-THOR built a house that reacts. Habitat made glances so fast that you can ask new questions. D D P P O walked for eighty years, and solved a task without solving the problem. R two R brought in language. And ALFRED put everything together, and showed how far away we were.",
+   "seconds": 20.053,
+   "key": "adb43c635233"
+  },
+  {
+   "text": "The best benchmarks aren't the ones on which you win. It's those that tell you precisely what you're losing by. Here, the answer was a power with an exponent of seven and a half.",
+   "seconds": 10.069,
+   "key": "06634a9dbf9e"
+  },
+  {
+   "text": "When you next see a robot that does one thing with eighty percent, ask how many things the task consists of. And then take your calculator.",
+   "seconds": 7.744,
+   "key": "c6c74d441fa2"
+  }
+ ]
+}

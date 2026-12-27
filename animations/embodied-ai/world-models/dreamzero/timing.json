@@ -1,0 +1,200 @@
+{
+ "1": [
+  {
+   "text": "A robot stands in front of a mannequin with a hat. The instruction: take off the hat. In the five hundred hours of training data, there's no hat, no mannequin, and nothing similar.",
+   "seconds": 10.688,
+   "key": "57dd26496ebe"
+  },
+  {
+   "text": "A vision-language-action model understands the sentence. It knows from the web what a hat is. But its hand has never done this. So it does what it knows: it reaches for the table.",
+   "seconds": 10.304,
+   "key": "20aa7d64ea80"
+  },
+  {
+   "text": "Why? What it learned on the web was words about images. What it lacks is a feeling for how things move. How a hat comes off a head, that's not in any caption.",
+   "seconds": 9.003,
+   "key": "1e755d8d5c43"
+  },
+  {
+   "text": "But it's in videos. And a video model has seen thousands of heads and hats. The thesis of this paper: for new movements, dreaming is a better preparation than reading. For the hat, by the way: eighty-six percent of the possible points.",
+   "seconds": 14.08,
+   "key": "10b3bc129ec3"
+  }
+ ],
+ "2": [
+  {
+   "text": "The model is called a world action model. It has fourteen billion parameters, and was originally only a video generator. Now it predicts two things at once: the next images, and the movements that belong to them.",
+   "seconds": 12.971,
+   "key": "9cf411c61297"
+  },
+  {
+   "text": "You can take that apart, as in the video before last. First, what will happen? Then, which movement leads to it? But here, they don't build two networks for this. One network, one loss, both together.",
+   "seconds": 11.947,
+   "key": "cb269356ca39"
+  },
+  {
+   "text": "The loss is flow matching, known from pi zero. A straight line from noise to the real thing. Only that now, the \"thing\" is a pair: film and action. The network predicts the velocity for both.",
+   "seconds": 12.331,
+   "key": "631d3c0cfad8"
+  },
+  {
+   "text": "So during training, the film pulls the action along. The network can't invent a movement that doesn't fit the film. And the film has to show what this movement brings about.",
+   "seconds": 9.963,
+   "key": "b92e92c9444e"
+  }
+ ],
+ "3": [
+  {
+   "text": "A film of one minute can't be generated in one go. And it shouldn't be, because in the meantime, the world changes. So piece by piece. Each piece is one point six seconds. That's two latent images, and forty-eight movement steps.",
+   "seconds": 14.059,
+   "key": "ecb92f07d9f9"
+  },
+  {
+   "text": "The next piece builds on the one before. That's called autoregressive. It has a well-known weakness. If the first piece is a bit off, the second is built on that, and is further off. After half a minute, the robot's dreaming of a kitchen that doesn't exist.",
+   "seconds": 14.763,
+   "key": "d7a385ca0e31"
+  },
+  {
+   "text": "And now something that only works with robots. After one point six seconds, you don't need the dream any more. You have the truth. The robot has moved, and the camera shows what really happened.",
+   "seconds": 11.499,
+   "key": "855353c1dfa1"
+  },
+  {
+   "text": "So throw away the dreamed images, and put the real ones in their place. The next piece builds on reality. The drift is gone. A film generator could never do that. It has no reality to look at.",
+   "seconds": 12.203,
+   "key": "a50074deac50"
+  }
+ ],
+ "4": [
+  {
+   "text": "Technically, that's done in the KV cache. You know it from language models. For every token that's been processed, the keys and values are stored, so that you don't have to compute them again.",
+   "seconds": 10.688,
+   "key": "580e8524fe8b"
+  },
+  {
+   "text": "Here, the past images are in there. After each piece, the entries of the dream are deleted. The real images run through the network once, and their entries are put into the cache. The next dream then looks back at real memories only.",
+   "seconds": 14.272,
+   "key": "f771e89518ac"
+  },
+  {
+   "text": "In training, it's the same. The model always sees the real past, and dreams the next piece. That's called teacher forcing. In language models, it has a bad reputation, because in operation, you suddenly have to build on your own words. Here, it's harmless. In operation, too, there's a teacher: the camera.",
+   "seconds": 18.901,
+   "key": "0bd273dee803"
+  },
+  {
+   "text": "The memory reaches back six point six seconds. After that, it forgets. Whoever put the keys in the drawer ten seconds ago won't find them.",
+   "seconds": 8.427,
+   "key": "638f9d99dcde"
+  }
+ ],
+ "5": [
+  {
+   "text": "Now the clock. The naive version needs five point seven seconds, for one point six seconds of movement. It'd be standing still most of the time.",
+   "seconds": 9.024,
+   "key": "336332d494ce"
+  },
+  {
+   "text": "They fight for every factor. The model is asked twice per step because of guidance, once with the sentence and once without. Do that on two cards at the same time. Then: between neighbouring steps, the network's output hardly changes. So reuse it. Sixteen steps become four. Then faster kernels, smaller numbers.",
+   "seconds": 19.413,
+   "key": "664f38e832ca"
+  },
+  {
+   "text": "Together, that's a factor of about seventeen on their fastest hardware. Three hundred and fifty milliseconds are left. And then one more trick takes four steps down to one: a hundred and fifty. Thirty-eight times as fast as at the beginning.",
+   "seconds": 14.08,
+   "key": "2f9adc95aa69"
+  },
+  {
+   "text": "And because the thinking happens while the robot's still carrying out the last piece, there's no gap. As long as a hundred and fifty milliseconds are less than one point six seconds, and that they certainly are.",
+   "seconds": 11.456,
+   "key": "e85cca92476f"
+  }
+ ],
+ "6": [
+  {
+   "text": "The last trick is worth a closer look. If you only allow a single step, the action becomes worse. Success falls from eighty-three to fifty-two percent.",
+   "seconds": 9.088,
+   "key": "94e0240acdea"
+  },
+  {
+   "text": "Why? Look at the state after one step. The film is still blurred. During training, the network has learned that film and action are always equally noisy. So with a blurred film, it's never had to deliver a sharp action.",
+   "seconds": 12.885,
+   "key": "997e759bedb9"
+  },
+  {
+   "text": "So change the training. Let the noise of the film and the noise of the action be different. The film mostly very noisy, on average only an eighth of the way to being clear. The action, everywhere between. So the network practises exactly this: a sharp movement, although the film is only a hint.",
+   "seconds": 18.133,
+   "key": "f8d001d0dd8c"
+  },
+  {
+   "text": "Then one step achieves seventy-four percent. You don't have to see the film to the end in order to know what to do. It's like with a dream. In the morning, you don't remember the pictures, but you know where you wanted to go.",
+   "seconds": 12.395,
+   "key": "f25b4cddf199"
+  }
+ ],
+ "7": [
+  {
+   "text": "The comparison. The same five hundred hours of training. On known kinds of tasks, in new surroundings: sixty-two percent of the points for DreamZero, twenty-seven for the best vision-language-action model. On entirely new tasks: forty to sixteen.",
+   "seconds": 15.616,
+   "key": "856fa069b2cb"
+  },
+  {
+   "text": "And in a second experiment, on a different robot, with an open dataset: forty-nine against thirty-three. If you only count complete successes, it's twenty-two and a half against twelve and a half. So keep both numbers in mind. \"Task progress\" sounds better than \"done\".",
+   "seconds": 15.829,
+   "key": "010f07f5c064"
+  },
+  {
+   "text": "What's the reason? The authors look at the failures. When it goes wrong, it's mostly the film that's wrong. The action follows the film faithfully, even into error. So a better video model would mean a better robot.",
+   "seconds": 12.651,
+   "key": "879c825fcc20"
+  },
+  {
+   "text": "Two more findings. The size counts: with five billion parameters, twenty-one percent, with fourteen, fifty. And varied data beats repetition, once again: fifty against thirty-three.",
+   "seconds": 11.605,
+   "key": "dfa8d31330f0"
+  }
+ ],
+ "8": [
+  {
+   "text": "If the model primarily predicts films, then it should be able to learn from films without actions. For example, from a completely different robot. Or from people.",
+   "seconds": 9.536,
+   "key": "3288fee068fc"
+  },
+  {
+   "text": "They try it. Twelve minutes of film with a person carrying out new tasks. No action, only images. The model's trained on it, but only with the film part of the loss. Result: from thirty-eight to fifty-four percent on these tasks. Twenty minutes of another robot: fifty-five.",
+   "seconds": 17.067,
+   "key": "e6323762c68b"
+  },
+  {
+   "text": "The error bars are plus or minus ten. So don't get too excited. But twelve minutes!",
+   "seconds": 4.971,
+   "key": "48bb3f03f0d6"
+  },
+  {
+   "text": "And the other way round: a new robot with only half an hour of practice. The model keeps its ability to understand sentences, and reaches for things that didn't appear in this half hour. The reason: the new robot only changes the last part, from film to joints. The rest of the dream stays valid.",
+   "seconds": 18.069,
+   "key": "b75818a95580"
+  }
+ ],
+ "9": [
+  {
+   "text": "So where are we? DreamZero needs two of the fastest computers there are for its seven thoughts per second. Pi zero point five manages more than that on a card for gamers. For tasks with less than a centimetre of tolerance, the dreamer is too imprecise. And it has no long-term memory.",
+   "seconds": 17.728,
+   "key": "4c439ce6df1d"
+  },
+  {
+   "text": "But look at the arc of this cluster. An agent with eight hundred and sixty-seven numbers, which practised in its dream. Then gradients through the dream. Then dreams made from the world's videos. And now: the dream itself is the policy.",
+   "seconds": 14.443,
+   "key": "77d5923334ee"
+  },
+  {
+   "text": "The policy in this film, by the way, is once more a flow. You can sample from it, and you don't have a log probability. Learning from rewards is still to come.",
+   "seconds": 9.045,
+   "key": "e9076781c507"
+  },
+  {
+   "text": "Whether you should predict pixels, or features, or nothing at all, is open. In five years, one of these three will look obvious. That's the good thing about a field that's alive.",
+   "seconds": 10.496,
+   "key": "99853f05e713"
+  }
+ ]
+}

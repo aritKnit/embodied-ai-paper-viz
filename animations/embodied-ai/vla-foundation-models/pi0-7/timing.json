@@ -1,0 +1,200 @@
+{
+ "1": [
+  {
+   "text": "You've collected ten thousand demonstrations. Some are elegant. Some are slow, because somebody was new. In some, the shirt fell on the floor. And then there are thousands of attempts by the robot itself, half of them failed.",
+   "seconds": 13.525,
+   "key": "bdbec4ca43a5"
+  },
+  {
+   "text": "What do you do with it? If you throw away everything except the best, you lose most of the variety. If you train on everything, the robot learns the average. A bit elegant, a bit slow, and now and then, the shirt on the floor.",
+   "seconds": 12.928,
+   "key": "c9cab6d07a20"
+  },
+  {
+   "text": "That's a genuine dilemma, and it gets worse with every robot that collects.",
+   "seconds": 4.203,
+   "key": "7bce3b6e1d2b"
+  },
+  {
+   "text": "The answer in this paper: throw nothing away. Write on it what it is.",
+   "seconds": 3.669,
+   "key": "6296a23594dc"
+  }
+ ],
+ "2": [
+  {
+   "text": "Every recording gets a label. How fast was it? How good, from one to five? Was there a mistake in it? In the training, the model reads this label along with the command.",
+   "seconds": 9.941,
+   "key": "49c933ac1376"
+  },
+  {
+   "text": "So it doesn't learn \"this is how you fold a shirt\". It learns \"this is how you fold a shirt quickly and well\". And also: \"this is how you fold it slowly and badly\".",
+   "seconds": 9.963,
+   "key": "d7dfd23f29cf"
+  },
+  {
+   "text": "When it's running, you write on the label what you want. Quality: five. Mistakes: none. Speed: like the fastest fifteen percent of recordings for this task.",
+   "seconds": 9.835,
+   "key": "aeff820d47cd"
+  },
+  {
+   "text": "You know this from pi star zero point six. There, it was one word, \"advantage positive\", and a judge had to compute it. Here, it's several simple facts that you can largely read off from the recording. A different way to the same place: turn quality from a filter into an input.",
+   "seconds": 17.515,
+   "key": "08723cc908e1"
+  }
+ ],
+ "3": [
+  {
+   "text": "There's a lovely experiment about that. Take only the best thirty percent of the data. Then the best fifty. Then eighty. Then everything. So with each step, worse data is added.",
+   "seconds": 10.709,
+   "key": "dfbaa7a972e6"
+  },
+  {
+   "text": "Without labels, at some point it starts to hurt. The average drops. With labels, it goes on rising, right to the end.",
+   "seconds": 7.168,
+   "key": "e1a1f4480d17"
+  },
+  {
+   "text": "Why should bad recordings help at all? Because they still show how fabric behaves. How a sleeve falls. What it looks like when the gripper has missed. All of that is knowledge about the world. Only the last step was bad. And the label says so.",
+   "seconds": 13.973,
+   "key": "c616facf52d6"
+  },
+  {
+   "text": "One more check. Take away twenty percent of the data. Once at random, and once the most varied twenty percent. The second one hurts more. We've known that since R T one.",
+   "seconds": 10.389,
+   "key": "e3df22d3e606"
+  }
+ ],
+ "4": [
+  {
+   "text": "Now you can go one step further. The model knows two things. How somebody folds, when you say nothing about quality. And how, when you say \"five\". The difference between the two is the direction \"better\".",
+   "seconds": 12.075,
+   "key": "90c8a3795fc6"
+  },
+  {
+   "text": "Take a bit more of it than normal. Not one times, but one point three, or one point seven, or two point two times. That's guidance, as in the video on pi star zero point six.",
+   "seconds": 11.648,
+   "key": "6d06eaaf1c66"
+  },
+  {
+   "text": "A number to go with it. Without a label, the velocity at a point is zero point two. With the label, zero point five. The difference is zero point three. With a factor of one point seven, that's zero point two plus zero point five one: zero point seven one. More than the model has ever seen as an answer.",
+   "seconds": 19.392,
+   "key": "44b524069cc8"
+  },
+  {
+   "text": "And that's the danger, too. You're leaving the area of the data. That's why the factors stay small.",
+   "seconds": 5.419,
+   "key": "870a9478245e"
+  }
+ ],
+ "5": [
+  {
+   "text": "Some things are hard to put into words. \"Put the towel over the bar, so that the left side hangs down a bit further.\" It'd be easier to show a photo of the result.",
+   "seconds": 9.536,
+   "key": "8b914bc1c009"
+  },
+  {
+   "text": "So the model also accepts goal images. This is what the scene should look like in a few seconds. Where do they come from? In training, from the recording itself: just look at what came later. In operation, from a second model, an image generator with fourteen billion parameters. It gets the current image and the instruction, and draws the goal.",
+   "seconds": 20.352,
+   "key": "4cf6673cbfca"
+  },
+  {
+   "text": "So one model imagines what it should look like. The other works out how to get there. The generator doesn't need to know anything about joints. And the acting model only has to compare two images.",
+   "seconds": 11.157,
+   "key": "41a23e6a8fc6"
+  },
+  {
+   "text": "That's a way around the lack of robot data. The generator has learned from countless pictures of the world. It knows what a towel on a bar looks like, even if no robot has ever hung one up.",
+   "seconds": 11.136,
+   "key": "212493f433ed"
+  }
+ ],
+ "6": [
+  {
+   "text": "Now the prompt is a long form: task, subtask, goal image, speed, quality, mistakes, type of control. If it were always completely filled in during training, the model would be helpless as soon as something's missing.",
+   "seconds": 13.525,
+   "key": "f4e38f598d9b"
+  },
+  {
+   "text": "So fields are left empty at random. The goal image is only there in a quarter of the examples. The labels are missing in fifteen percent of cases altogether, and beyond that each one now and then on its own. That way, the model learns all combinations. And as a by-product, you get the version \"without a label\", that you need for guidance.",
+   "seconds": 20.693,
+   "key": "d4288f4fba77"
+  },
+  {
+   "text": "The same with the memory. This model sees up to six earlier images, one per second. In thirty percent of cases, they're missing. Why? Because otherwise it'd copy its own past, instead of looking at the present. We've already seen this disease with R T one and Octo.",
+   "seconds": 16.704,
+   "key": "a75bff318bac"
+  },
+  {
+   "text": "Leaving out is a tool here. It decides what the model may lean on.",
+   "seconds": 3.733,
+   "key": "b9a9d59677f4"
+  }
+ ],
+ "7": [
+  {
+   "text": "The model has about five billion parameters. Thinking takes up to two hundred and forty milliseconds. At fifty hertz, that's twelve steps. In this time, the robot carries on moving, with the old plan.",
+   "seconds": 12.224,
+   "key": "acc47c8b6a31"
+  },
+  {
+   "text": "So the new plan begins at a place where the robot is no longer standing. The movement jumps. You know the simple way out from UMI: throw away the expired steps. But the new plan knows nothing about what's happened in the meantime.",
+   "seconds": 13.717,
+   "key": "ad0b01f371c6"
+  },
+  {
+   "text": "The better way: tell the model in training that the first few steps are already fixed. Zero to twelve, at random. \"These steps will happen in any case. Continue from there.\" Then the new plan joins on smoothly, whatever the delay.",
+   "seconds": 13.909,
+   "key": "7ea6a040ed3d"
+  },
+  {
+   "text": "The policy itself is a flow over fifty steps, with five integration steps. Fifteen or twenty-five of them are carried out. Imitation, no log probability. And the gradient of the flow doesn't go back into the language model. There, the actions are learned as tokens.",
+   "seconds": 17.152,
+   "key": "ffdd6b066631"
+  }
+ ],
+ "8": [
+  {
+   "text": "One model, without special training, performs as well on the dexterous tasks as the specialists that were trained on exactly this task with reinforcement learning. For laundry and boxes, it's even faster.",
+   "seconds": 12.736,
+   "key": "28f9032e8624"
+  },
+  {
+   "text": "And then a shirt. The UR5, a large industrial arm, folds it. There was no demonstration of that on this robot. It succeeds in eighty percent of cases. When people control the same arm by hand: eighty-one percent. So the model is as good as the people at this, on a robot on which it never practised it.",
+   "seconds": 19.563,
+   "key": "961276f6bf0c"
+  },
+  {
+   "text": "For things that are really new, the authors give a range: sixty to eighty percent. For known ones: over ninety. I like that they say this so plainly.",
+   "seconds": 8.875,
+   "key": "4fd760699cbe"
+  },
+  {
+   "text": "And they raise the question of what \"new\" even means. With such large datasets, nobody can say for certain that something similar wasn't in there somewhere.",
+   "seconds": 9.152,
+   "key": "05e3ae7fd47d"
+  }
+ ],
+ "9": [
+  {
+   "text": "Let's look back at this cluster. R T one: actions as a choice. R T two: a language model that acts. Open X: data from everybody. Octo: modular. OpenVLA: open. Pi zero: flow. Pi zero point five: into strange homes. And now: a model that you can steer.",
+   "seconds": 20.075,
+   "key": "d0956fbfc96c"
+  },
+  {
+   "text": "What changes along this line isn't so much the network. It's the question of what the policy is conditioned on. First, just the image. Then a sentence. Then a self-written sentence. Now a whole form.",
+   "seconds": 12.736,
+   "key": "03255ec169ed"
+  },
+  {
+   "text": "And long tasks still need a person who coaches it, step by step. The authors write that openly.",
+   "seconds": 5.867,
+   "key": "bc285563c5bd"
+  },
+  {
+   "text": "The most practical lesson: before you throw away bad data, consider whether you can't simply describe it.",
+   "seconds": 5.909,
+   "key": "038a685172b8"
+  }
+ ]
+}
