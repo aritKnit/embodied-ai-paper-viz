@@ -1,0 +1,36 @@
+RL algorithms
+
+1. TRPO
+2. PPO
+3. DDPG
+4. SAC
+5. QT-Opt
+
+Reward design
+
+6. HER
+7. Eureka
+
+Offline RL
+
+8. CQL
+9. IQL
+10. Decision Transformer
+
+Sim-to-real
+
+11. Domain randomization
+12. Dactyl
+13. Rubik's cube
+14. ANYmal (Hwangbo)
+15. Rough terrain (Lee 2020)
+16. RMA
+17. Legged Gym
+18. Swift drone racing
+
+Real-world RL
+
+19. DayDreamer
+20. SERL
+21. HIL-SERL
+22. π*0.6
