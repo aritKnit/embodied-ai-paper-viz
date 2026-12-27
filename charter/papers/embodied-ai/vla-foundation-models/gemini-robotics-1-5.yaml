@@ -20,3 +20,4 @@ viz_idea: Interleaved thought bubbles and action segments on a timeline, one pol
   robots.
 script: scripts/embodied-ai/vla-foundation-models/gemini-robotics-1-5.md
 scene: null
+film: animations/embodied-ai/vla-foundation-models/gemini-robotics-1-5/film.py

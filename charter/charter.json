@@ -499,7 +499,8 @@
       "why_it_matters": "VLA that 'thinks before acting' and transfers motions across embodiments.",
       "viz_idea": "Interleaved thought bubbles and action segments on a timeline, one policy driving three different robots.",
       "script": "scripts/embodied-ai/vla-foundation-models/gemini-robotics-1-5.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/vla-foundation-models/gemini-robotics-1-5/film.py"
     },
     {
       "id": "gemini-robotics",
@@ -522,7 +523,8 @@
       "why_it_matters": "Builds a VLA and an embodied-reasoning model (ER) on Gemini 2.0.",
       "viz_idea": "3D pointing and grasp prediction overlaid on a scene, then actions streaming out.",
       "script": "scripts/embodied-ai/vla-foundation-models/gemini-robotics.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/vla-foundation-models/gemini-robotics/film.py"
     },
     {
       "id": "gr00t-n1",
@@ -546,7 +548,8 @@
       "why_it_matters": "Dual-system (System 2 VLM + System 1 diffusion transformer) humanoid foundation model trained on a data pyramid of real, synthetic and human video.",
       "viz_idea": "Data pyramid (web video / sim / real) feeding a slow-thinking and fast-acting pair of modules.",
       "script": "scripts/embodied-ai/vla-foundation-models/gr00t-n1.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/vla-foundation-models/gr00t-n1/film.py"
     },
     {
       "id": "octo",
@@ -647,7 +650,8 @@
       "why_it_matters": "Co-training on heterogeneous data lets a VLA clean up entirely unseen homes.",
       "viz_idea": "Hierarchy: high-level subtask text decoded, then low-level flow actions, in an unseen kitchen map.",
       "script": "scripts/embodied-ai/vla-foundation-models/pi0-5.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/vla-foundation-models/pi0-5/film.py"
     },
     {
       "id": "pi0-7",
@@ -671,7 +675,8 @@
       "why_it_matters": "Next π generation, framed around steerability and emergent capabilities.",
       "viz_idea": "Same scene, different steering prompts, diverging action trajectories.",
       "script": "scripts/embodied-ai/vla-foundation-models/pi0-7.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/vla-foundation-models/pi0-7/film.py"
     },
     {
       "id": "pi0",

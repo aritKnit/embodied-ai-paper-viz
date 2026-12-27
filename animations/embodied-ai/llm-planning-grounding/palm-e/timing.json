@@ -1,0 +1,190 @@
+{
+ "1": [
+  {
+   "text": "SayCan had a clever language model. But it was blind. It received a sentence, and suggested something. What was in the room, only the value function knew. And that could only say one thing: this skill works, or it doesn't.",
+   "seconds": 13.035,
+   "key": "ab5aab9336a6"
+  },
+  {
+   "text": "Now, somebody says: \"sort the blocks into the corners by colour.\" The planner would have to know which blocks are lying where. Which one's already in the corner. Which one's hidden behind another. You can't press that into five hundred numbers between zero and one.",
+   "seconds": 14.741,
+   "key": "0c82ee42f749"
+  },
+  {
+   "text": "You could describe the scene in words. \"There's a red block at the top left.\" But who writes that? And which details do you leave out?",
+   "seconds": 7.211,
+   "key": "347870871b78"
+  },
+  {
+   "text": "There's a more direct way. Let the model look at the image itself. The question's just: how do you get an image into something that can only read words?",
+   "seconds": 8.576,
+   "key": "a15aec117d98"
+  }
+ ],
+ "2": [
+  {
+   "text": "What does a language model do with the word \"apple\"? It looks up a vector in a table. A few thousand numbers. From this point on, there are no more words. There are only vectors, one after the other.",
+   "seconds": 11.477,
+   "key": "71529d5b3f7c"
+  },
+  {
+   "text": "The transformer doesn't know where a vector comes from. It could be from the table. Or from somewhere else.",
+   "seconds": 5.589,
+   "key": "d1ac168fa7dc"
+  },
+  {
+   "text": "So take an image. Send it through a vision network. That gives you vectors, one per tile of the image. They have the wrong length, and they speak a different language. So a matrix that translates them. After that, they look like words. Words that aren't in any dictionary.",
+   "seconds": 15.872,
+   "key": "ad7debd4e953"
+  },
+  {
+   "text": "And then you insert them into the sentence. \"What's happened between\", then two hundred and fifty-six image vectors, \"and\", again two hundred and fifty-six, \"question mark\". The authors call that a multimodal sentence.",
+   "seconds": 13.269,
+   "key": "5318d4809a1c"
+  }
+ ],
+ "3": [
+  {
+   "text": "And it doesn't stop at images. The robot's state, a list of joint angles? A small network turns it into a vector. Another word. A scene that's been divided into objects? One word per object.",
+   "seconds": 12.096,
+   "key": "26a00a0a4197"
+  },
+  {
+   "text": "They try out several eyes. A large, pretrained vision network. A smaller one, trained from scratch. And one that divides the scene into objects by itself, without anybody telling it where they are.",
+   "seconds": 12.416,
+   "key": "d08b062b5e77"
+  },
+  {
+   "text": "For planning with many blocks, the last one wins. If there are three objects in the picture, then you want three words. Not two hundred and fifty-six tiles, from which you first have to piece together what belongs together.",
+   "seconds": 12.928,
+   "key": "e748c806dbb7"
+  },
+  {
+   "text": "That's a point that easily gets lost with today's large models. How you cut up the world decides what's easy to think about.",
+   "seconds": 6.997,
+   "key": "6ded6f696240"
+  }
+ ],
+ "4": [
+  {
+   "text": "What's trained? The model gets the beginning, with images, sensors and the question. It has to continue the text. Cross-entropy on the words of the answer. For the images, no loss. It isn't supposed to predict images. It's supposed to read them.",
+   "seconds": 15.147,
+   "key": "f80e61c07c65"
+  },
+  {
+   "text": "For a robot, the answer is a plan. \"One: push the yellow block to the green one.\" A low-level policy carries it out. It's a different, smaller network that understands short sentences like these. While it works, PaLM-E looks at the new picture, and writes the next step. Once a second.",
+   "seconds": 16.981,
+   "key": "a2e8a7675c28"
+  },
+  {
+   "text": "So the policy is once again two-storeyed. Above, a language model with a log probability for each word. Below, a trained hand at five hertz.",
+   "seconds": 9.237,
+   "key": "81c3893700eb"
+  },
+  {
+   "text": "And compared with SayCan? The value function has gone. The knowledge of what's possible in the room is now in the image, and in the training data. That's more elegant. But it's also less certain, because nobody checks whether the suggested step can be done at all.",
+   "seconds": 15.317,
+   "key": "b8e4b2e5744a"
+  }
+ ],
+ "5": [
+  {
+   "text": "The training mix isn't only robots. On the contrary. Images with captions. Questions about images. Texts. The robot data makes up eight point nine percent.",
+   "seconds": 10.731,
+   "key": "0d4ded2b0615"
+  },
+  {
+   "text": "We've had something like that with pi zero point five: two point four percent. Again and again, the same experience. The robot data teaches what a robot does. Everything else teaches what the world is.",
+   "seconds": 12.864,
+   "key": "175309868192"
+  },
+  {
+   "text": "They test it with a task on a simulated table. Only one percent of the robot data is used, three hundred and twenty examples. A model that was only trained on robot data makes a mess of it. If images and questions from the web come along, it works well.",
+   "seconds": 16.064,
+   "key": "932b439ab78a"
+  },
+  {
+   "text": "In a comparison with SayCan, which was given perfect value functions there: thirty-nine percent against eighty-three.",
+   "seconds": 6.976,
+   "key": "ffd488304d17"
+  }
+ ],
+ "6": [
+  {
+   "text": "Now the most interesting finding, for me. If you fine-tune a language model for something new, then it normally loses the old. It learns to control robots, and can no longer write a summary. That's called catastrophic forgetting.",
+   "seconds": 13.867,
+   "key": "bb1631457289"
+  },
+  {
+   "text": "They measure this for three sizes. On a collection of tasks for writing text. The small model, twelve billion parameters: it loses eighty-seven percent of its ability. It's practically ruined. The large one, five hundred and sixty-two billion: not quite four percent.",
+   "seconds": 16.917,
+   "key": "1588db62ad13"
+  },
+  {
+   "text": "The same training, the same data. Only the size is different.",
+   "seconds": 3.648,
+   "key": "80d3e534128a"
+  },
+  {
+   "text": "Why might that be? Picture a huge space, with room everywhere. The new things only need a small shift in some direction in which nothing old is stored. In a small space, every direction's already taken. Whatever you move, you knock something over.",
+   "seconds": 14.869,
+   "key": "1583605d9c68"
+  }
+ ],
+ "7": [
+  {
+   "text": "There's a cheaper way not to forget. Don't touch the language model at all. Only train the eye and the small translation matrix. The language stays as it was, by construction.",
+   "seconds": 10.475,
+   "key": "0aa1eb58342d"
+  },
+  {
+   "text": "That works amazingly well. For questions about images, the frozen model with twelve billion parameters is quite good. The images learn to be words that the model already understands.",
+   "seconds": 11.179,
+   "key": "a7311e48c42e"
+  },
+  {
+   "text": "For robot tasks, it's sometimes not enough. If something is needed that the model has never thought, no translation helps.",
+   "seconds": 7.275,
+   "key": "dcf4537ab772"
+  },
+  {
+   "text": "For your own experiments, this is the first thing to try. It costs little, and it can't break anything. And it tells you how much of your problem is a translation problem, and how much is really new.",
+   "seconds": 11.627,
+   "key": "8655fb34379c"
+  }
+ ],
+ "8": [
+  {
+   "text": "Then the real thing. A mobile robot in a kitchen. \"Bring me the bag of rice crisps from the drawer.\" PaLM-E writes the steps, and a policy, R T one, carries them out. A person takes the bag away again and puts it back. The next picture shows that. The next step takes it into account. The loop is closed, without anybody having written a success detector. It's simply in the image.",
+   "seconds": 22.464,
+   "key": "e20fb98d1165"
+  },
+  {
+   "text": "And on the table with the coloured blocks: \"push everything that's red to the cup\". It works for objects that it didn't see in training. A toy turtle, for example.",
+   "seconds": 9.259,
+   "key": "310709534a9e"
+  },
+  {
+   "text": "But these are demonstrations, for the most part. In the simulated table, there are numbers, and there, the larger model is better in two of three tasks. So size helps. Not everywhere.",
+   "seconds": 11.349,
+   "key": "c815bcb6a248"
+  }
+ ],
+ "9": [
+  {
+   "text": "PaLM-E can see, talk and plan. But it can't move. It writes sentences, and somebody else has to carry them out.",
+   "seconds": 6.677,
+   "key": "78bbd1d51cec"
+  },
+  {
+   "text": "The next step suggests itself. If images can be words, then why not movements, too? Not at the entrance, but at the exit. That was R T two, a few months later. And one of its two base models was precisely this one, in the version with twelve billion.",
+   "seconds": 15.403,
+   "key": "42f29317f27c"
+  },
+  {
+   "text": "So the picture to keep is the row of cards. Text, image, sensor, all of the same size, all in one row. If you've understood this row, you've understood the building plan of nearly every multimodal model today.",
+   "seconds": 12.971,
+   "key": "504d4136e730"
+  }
+ ]
+}

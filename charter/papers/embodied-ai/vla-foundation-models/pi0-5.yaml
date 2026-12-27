@@ -19,3 +19,4 @@ viz_idea: 'Hierarchy: high-level subtask text decoded, then low-level flow actio
   map.'
 script: scripts/embodied-ai/vla-foundation-models/pi0-5.md
 scene: null
+film: animations/embodied-ai/vla-foundation-models/pi0-5/film.py

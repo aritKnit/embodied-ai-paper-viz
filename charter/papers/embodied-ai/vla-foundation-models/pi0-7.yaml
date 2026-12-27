@@ -18,3 +18,4 @@ why_it_matters: Next π generation, framed around steerability and emergent capa
 viz_idea: Same scene, different steering prompts, diverging action trajectories.
 script: scripts/embodied-ai/vla-foundation-models/pi0-7.md
 scene: null
+film: animations/embodied-ai/vla-foundation-models/pi0-7/film.py
