@@ -143,7 +143,7 @@ class S06(F):
             self.cue("for only twelve", FadeIn(*[Square(.34, stroke_width=0, fill_color=YELLOW, fill_opacity=.9).move_to([x, .9, 0]) for x in X[:12]], tx("actions: only 12", 28, YELLOW, (1.8, .9))))
         h = HBars([("Diffusion Policy, 12", 21, DIM, "21\\%"), ("Video Policy, 12", 41, GREEN, "41\\%"), ("Video Policy, actions for all", 63, BLUE, "63\\%")], (.6, -.75), 5, .45, .68, 63, 28)
         with self.beat(1):
-            self.cue("twenty-one percent", *h.grow(0), FadeIn(tx("average over all 24 tasks", 26, DIM, (4.9, -.75))))
+            self.cue("twenty-one percent", *h.grow(0), FadeIn(tx("average over all 24 tasks", 26, DIM, (4.4, 0))))
             self.cue("forty-one", *h.grow(1))
         with self.beat(2):
             self.cue("sixty-three", *h.grow(2))
