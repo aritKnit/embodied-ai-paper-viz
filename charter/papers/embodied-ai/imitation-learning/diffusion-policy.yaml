@@ -1,4 +1,5 @@
 id: diffusion-policy
+number: E04
 title: 'Diffusion Policy: Visuomotor Policy Learning via Action Diffusion'
 year: 2023
 venue: RSS 2023

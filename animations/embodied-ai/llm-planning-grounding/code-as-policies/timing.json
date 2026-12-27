@@ -1,0 +1,205 @@
+{
+ "1": [
+  {
+   "text": "SayCan has a list of five hundred and fifty-one skills. Now you say: put the block five centimetres to the left of the bowl. Is there a skill for that? No. So another one for five centimetres. And for six? And for \"between the two bowls\"? And for \"in a circle around\"?",
+   "seconds": 16.085,
+   "key": "8c82e6e129cc"
+  },
+  {
+   "text": "The list explodes. Words are infinite, and a list isn't.",
+   "seconds": 3.413,
+   "key": "444644094fa9"
+  },
+  {
+   "text": "But you know a language in which you can express any number of relations with a few building blocks. In which \"five\" can be replaced by \"six\" without anybody having to train anything. Code.",
+   "seconds": 11.008,
+   "key": "191c87de7c06"
+  },
+  {
+   "text": "And as it happens, language models have read an awful lot of code. So don't let the model choose. Let it write.",
+   "seconds": 6.421,
+   "key": "975b75d09d2d"
+  }
+ ],
+ "2": [
+  {
+   "text": "A sentence as an instruction goes to a skill, and the skill does what it does. A program can do three things that a sentence can't.",
+   "seconds": 7.637,
+   "key": "fa3fa31b999c"
+  },
+  {
+   "text": "First, arithmetic. \"The point in the middle between the two\" is one line. Nobody has to have demonstrated it.",
+   "seconds": 6.656,
+   "key": "8eb374175d2f"
+  },
+  {
+   "text": "Second, logic. \"If you see an orange, go back.\" That's an if. \"Until you see the apple\": that's a while. So the feedback that we laboriously wrote into the text in the last video is simply a loop here, with the camera in it.",
+   "seconds": 13.269,
+   "key": "a84d208ae28c"
+  },
+  {
+   "text": "Third, composition. A function can be called by another one. What you've written once, you can use again.",
+   "seconds": 5.995,
+   "key": "dcb83592485c"
+  },
+  {
+   "text": "So a program isn't a plan. It's a policy. It takes observations, and gives actions, as long as it runs. We've written a neural network for it in every video up to now. But nobody ever said that a policy has to be a network.",
+   "seconds": 14.272,
+   "key": "76fe632b662d"
+  }
+ ],
+ "3": [
+  {
+   "text": "How does the model know which functions this robot has? You put it at the beginning of the text. As import lines. \"From robot utils import get object position, put first on second.\" That's all. The model reads this as a programmer would: aha, these exist.",
+   "seconds": 15.893,
+   "key": "6b2d814e4554"
+  },
+  {
+   "text": "Then a few examples. A comment with the instruction, below it the code. \"Put the blue block on the green bowl.\" And the two lines for it. Then the next. After about ten examples, the new instruction comes as a comment, and the model carries on writing.",
+   "seconds": 15.04,
+   "key": "75ee41c35f1a"
+  },
+  {
+   "text": "The names of the functions are part of the performance. If a function is called \"get object position\", then the model knows what it does, without an explanation. If it's called \"f seventeen\", it doesn't.",
+   "seconds": 12.075,
+   "key": "4dc985cd9c4e"
+  },
+  {
+   "text": "It's a nice thought: the documentation of your interface is the training data of your policy. Whoever writes clean code gets a better robot.",
+   "seconds": 8.491,
+   "key": "a4d445855968"
+  }
+ ],
+ "4": [
+  {
+   "text": "Then something nice happens. The model writes: \"if the area of the blue block is larger than the area of the red one\". And it calls a function \"get object bounding box area\". That doesn't exist.",
+   "seconds": 11.925,
+   "key": "c67ccfa58fff"
+  },
+  {
+   "text": "A normal programme would crash. Here, it's taken as a request. Go through the code, look for all functions that are called, but not defined. For each one, ask the model again: please write this function.",
+   "seconds": 12.437,
+   "key": "11932732f562"
+  },
+  {
+   "text": "It writes: take the bounding box, width times height. In doing so, it calls \"get bounding box\". That exists. Done. If something's missing there, too, then one level deeper.",
+   "seconds": 10.432,
+   "key": "1da518b1605b"
+  },
+  {
+   "text": "So it works like a good programmer. First write down what you need, as if it already existed. And then fill in the gaps, from top to bottom. The programme grows like a tree.",
+   "seconds": 10.133,
+   "key": "21deaed8d7cb"
+  }
+ ],
+ "5": [
+  {
+   "text": "They measure it. Thirty-seven small tasks from robotics, each one with tests. Written flat, in one go: eighty-one percent. As a tree: ninety-five.",
+   "seconds": 9.131,
+   "key": "6796f4aeb8fb"
+  },
+  {
+   "text": "And not only for robots. There's a well-known test for programming, with a hundred and sixty-four tasks. At the time, the best result was thirty-six percent at the first attempt. With the hierarchical method: thirty-nine point eight.",
+   "seconds": 14.165,
+   "key": "1bd221e6183d"
+  },
+  {
+   "text": "But it only works with the strongest model. With the smaller one, the tree brings hardly anything: fifty-four to fifty-seven. Why? If every function is right with eighty percent probability, and you've got four of them, the whole is only right in forty-one percent of cases. Splitting up only helps if the parts become so easy that they're nearly always right.",
+   "seconds": 21.056,
+   "key": "c3ff5b32e6c1"
+  },
+  {
+   "text": "That's a general rule for everything that you do with language models. Break it down only as far as each piece becomes reliable.",
+   "seconds": 7.339,
+   "key": "b4fb9a59e8b0"
+  }
+ ],
+ "6": [
+  {
+   "text": "Now, you should be feeling uneasy. We're letting a language model write a program, and execute it on a machine weighing a hundred kilos. Unread.",
+   "seconds": 8.683,
+   "key": "c3d6ffd98e06"
+  },
+  {
+   "text": "The paper has a minimum of protection. The code is checked before it runs. No import. No access to names with double underscores. No nested \"exec\". It only knows the functions that you've put into its environment. So it can't delete your hard drive.",
+   "seconds": 15.936,
+   "key": "281281459796"
+  },
+  {
+   "text": "But it can drive the arm into the table. If the function \"move to\" accepts any position, then the model may demand any. The protection has to be further down, in the functions themselves. Limits for space, speed, force.",
+   "seconds": 13.483,
+   "key": "72b6bc7f2616"
+  },
+  {
+   "text": "You know that from the SERL video. The policy may want anything. What reaches the motor is decided by a layer that doesn't believe anybody. Here, it's just the same.",
+   "seconds": 10.176,
+   "key": "fd4078e0d785"
+  }
+ ],
+ "7": [
+  {
+   "text": "Let's put it in our table. The programme is deterministic: same input, same output. The language model that writes it is called with temperature zero, so it's deterministic as well. There's a distribution over programmes, with a log probability per token. But nobody uses it here.",
+   "seconds": 17.323,
+   "key": "cfe345af0676"
+  },
+  {
+   "text": "It isn't trained. No reward, no demonstration by this robot. Everything comes from the text that the model has read.",
+   "seconds": 7.275,
+   "key": "6d325aa09834"
+  },
+  {
+   "text": "And that has a consequence. If it goes wrong, there's no gradient. You can improve the prompt, or the functions. Or, and that's the idea of a later paper, let the model itself read the error message.",
+   "seconds": 12.032,
+   "key": "1c6e701659ca"
+  },
+  {
+   "text": "On the other hand, you can read this policy. With seven million weights, you ask yourself: why did it do that? Here, it says so. Line four. And you can correct line four by hand.",
+   "seconds": 10.475,
+   "key": "577587dd1417"
+  }
+ ],
+ "8": [
+  {
+   "text": "In simulation, against CLIPort, which was trained with thirty thousand demonstrations. On known tasks with known objects: CLIPort is quite good. In geometric tasks, it's even better, ninety-seven to eighty-nine.",
+   "seconds": 13.995,
+   "key": "f641f60f8398"
+  },
+  {
+   "text": "Then change the colours of the objects. CLIPort's long tasks drop to thirty-seven percent. The code stays at ninety-eight. Now the instructions as well. CLIPort: zero. The code: eighty.",
+   "seconds": 12.779,
+   "key": "7db3994d9895"
+  },
+  {
+   "text": "For the programme, a purple block is just a different string. For a network, it's a different world.",
+   "seconds": 5.333,
+   "key": "d5f7a2d3445a"
+  },
+  {
+   "text": "But be fair. The programme gets the positions of the objects as a finished list. The hard part, the seeing, is done by somebody else. Where there's no function that describes what you need, \"how crumpled is the cloth?\", it's over.",
+   "seconds": 13.525,
+   "key": "f75dfe9709ad"
+  }
+ ],
+ "9": [
+  {
+   "text": "\"Build a house out of the blocks.\" It fails at that. That's several levels of abstraction further up than the examples. And it assumes that every command is possible. It never says: I can't.",
+   "seconds": 11.52,
+   "key": "99c93d08083e"
+  },
+  {
+   "text": "And everything that can't be put into coordinates remains closed to it. Cloth, dough, cables.",
+   "seconds": 5.547,
+   "key": "0eeb041f9dbd"
+  },
+  {
+   "text": "But the idea has two important successors in our charter. One asks: what if the robot collected its own functions, and got better and better with them? That's Voyager. The other: what if the code didn't call a movement, but painted a map of where it's good to be? That's VoxPoser.",
+   "seconds": 16.747,
+   "key": "f8bc6008be0f"
+  },
+  {
+   "text": "The thought to keep: a policy doesn't have to be a network. If the relations are clear, ten lines of code beat thirty thousand demonstrations.",
+   "seconds": 8.341,
+   "key": "0e9fa4fc0c8a"
+  }
+ ]
+}

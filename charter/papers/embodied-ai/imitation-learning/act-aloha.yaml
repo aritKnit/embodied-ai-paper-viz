@@ -1,4 +1,5 @@
 id: act-aloha
+number: E03
 title: Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ACT / ALOHA)
 year: 2023
 venue: RSS 2023
@@ -17,3 +18,4 @@ why_it_matters: Action Chunking with Transformers + a ~$20k teleop rig made fine
 viz_idea: Overlapping action chunks blending via temporal ensembling.
 script: scripts/embodied-ai/imitation-learning/act-aloha.md
 scene: null
+film: animations/embodied-ai/imitation-learning/act-aloha/film.py

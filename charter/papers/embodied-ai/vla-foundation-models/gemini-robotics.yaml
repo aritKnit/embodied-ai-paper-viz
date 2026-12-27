@@ -1,4 +1,5 @@
 id: gemini-robotics
+number: E21
 title: 'Gemini Robotics: Bringing AI into the Physical World'
 year: 2025
 venue: arXiv
@@ -16,3 +17,4 @@ why_it_matters: Builds a VLA and an embodied-reasoning model (ER) on Gemini 2.0.
 viz_idea: 3D pointing and grasp prediction overlaid on a scene, then actions streaming out.
 script: scripts/embodied-ai/vla-foundation-models/gemini-robotics.md
 scene: null
+film: animations/embodied-ai/vla-foundation-models/gemini-robotics/film.py

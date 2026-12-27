@@ -1,0 +1,205 @@
+{
+ "1": [
+  {
+   "text": "If you want to teach a robot in many kitchens, you have to carry it into many kitchens. An arm, a control box, a computer, cables. That's why almost all robot data comes from laboratories, and all laboratories look the same.",
+   "seconds": 14.101,
+   "key": "3f3d98f0de05"
+  },
+  {
+   "text": "So leave the robot at home. What does the policy need in the end? What the gripper sees. And how the gripper moves. For that, you need a gripper and a camera. The arm behind it is irrelevant.",
+   "seconds": 11.243,
+   "key": "3bf56f36e95c"
+  },
+  {
+   "text": "That's UMI. A gripper from the 3D printer, with a trigger, and an action camera on top. You take it in your hand, and do the task. In a café, at a fountain, anywhere. The parts cost seventy-three dollars, plus about three hundred for the camera.",
+   "seconds": 15.061,
+   "key": "09dc0c1636cd"
+  },
+  {
+   "text": "Then you screw the same gripper with the same camera onto a robot arm. The view is the same. The question is whether the rest is the same, too.",
+   "seconds": 8.405,
+   "key": "ba4020c4287f"
+  }
+ ],
+ "2": [
+  {
+   "text": "People have tried this before. It mostly worked for simple, slow movements. The paper names three gaps through which the information escapes.",
+   "seconds": 8.277,
+   "key": "5d70925bf02b"
+  },
+  {
+   "text": "The first: the view. A camera on the wrist sees little. The object disappears from the picture as soon as you get close.",
+   "seconds": 6.955,
+   "key": "56ccf02bd7d2"
+  },
+  {
+   "text": "The second: the movement. It has to be read off from the video. With ordinary methods, it's scaled wrongly, and blurred when you move quickly.",
+   "seconds": 8.107,
+   "key": "76d0844b4b61"
+  },
+  {
+   "text": "The third is the one that's most often overlooked: time. When you collect, image and movement are simultaneous. On the robot, the image arrives late, and the arm moves even later. For slow tasks, that doesn't matter. When throwing, it does.",
+   "seconds": 15.04,
+   "key": "2002ee8133d3"
+  },
+  {
+   "text": "We'll now close them one after the other. It's an engineering paper, in the best sense. And you'll find that a lot of it consists of things you know from visual odometry.",
+   "seconds": 9.685,
+   "key": "1217e32abb56"
+  }
+ ],
+ "3": [
+  {
+   "text": "The view: a fisheye lens with a hundred and fifty-five degrees. It sees the object, the fingers, and at the edge, still the entire table. The image isn't rectified. If you flattened it, the edges would be stretched, and the centre would be tiny. The network can cope with the curvature.",
+   "seconds": 17.195,
+   "key": "9e99528ae106"
+  },
+  {
+   "text": "But a single camera has no depth. So there are two small mirrors on the left and on the right in the field of view. Each one shows the scene from a different angle, as if there were two more cameras. That's stereo, for the price of two mirrors.",
+   "seconds": 13.44,
+   "key": "a354845f7db3"
+  },
+  {
+   "text": "One trap: in a mirror, everything is reversed. If you feed that in as it is, it hurts. You first have to flip the image regions back digitally.",
+   "seconds": 8.597,
+   "key": "613d1e9fb639"
+  },
+  {
+   "text": "They measure the effect. With an ordinary view: fifty-five percent. With a fisheye: ninety. With flipped mirrors: a hundred.",
+   "seconds": 7.36,
+   "key": "44750957fc74"
+  }
+ ],
+ "4": [
+  {
+   "text": "The movement comes from SLAM. The camera also has an inertial sensor, and records its data in the video. Together, that gives the pose of the gripper, with real scale, even if the picture is blurred for a moment. They use an ORB-SLAM3 variant for it.",
+   "seconds": 16.171,
+   "key": "4a03f48f57cb"
+  },
+  {
+   "text": "One thing's done cleverly here. First, you film the surroundings once in peace and quiet, and make a map. All the demonstrations are then located in this map. That saves the initialisation for each episode. And if two hands are working, both are in the same map. So you know the position of one gripper relative to the other.",
+   "seconds": 19.648,
+   "key": "de6810fcdd25"
+  },
+  {
+   "text": "The accuracy: six millimetres, and three and a half degrees. Between the two grippers, ten millimetres.",
+   "seconds": 5.483,
+   "key": "981d4a81bbb4"
+  },
+  {
+   "text": "Is that good enough? For the absolute position in the room, no. If you plug something in, six millimetres are too much. But look at what we actually need. Not where the gripper is in the café. Only how it moves from here.",
+   "seconds": 13.077,
+   "key": "76c3228ed662"
+  }
+ ],
+ "5": [
+  {
+   "text": "That brings us to the most important decision: in which coordinates do we state the actions?",
+   "seconds": 4.971,
+   "key": "2f9418881971"
+  },
+  {
+   "text": "Absolute, in the room: go to forty-one centimetres. But in the café, there's no agreed origin. And if the robot's base is moved, everything's wrong.",
+   "seconds": 9.408,
+   "key": "47994aef6757"
+  },
+  {
+   "text": "As steps: always relative to the previous one. That needs no origin. But the errors add up. Sixteen steps, each with two millimetres of noise: at the end, that's about eight.",
+   "seconds": 10.795,
+   "key": "80c923497e9c"
+  },
+  {
+   "text": "UMI does a third thing. The whole chunk is relative to the pose now. Step one, step two, step sixteen, all measured from the same starting point. No origin needed, and nothing adds up.",
+   "seconds": 12.053,
+   "key": "ccb41fdb105b"
+  },
+  {
+   "text": "The measurement: absolute, twenty-five percent. Steps, eighty. Relative trajectory, a hundred. The same policy, the same data. Only a different matrix in front of it.",
+   "seconds": 10.816,
+   "key": "8bde0534ea99"
+  }
+ ],
+ "6": [
+  {
+   "text": "Now the third gap. On the robot, everything is late. The camera delivers the image after a while. The arm carries out the command after about a tenth of a second. The gripper after a hundred and twenty milliseconds.",
+   "seconds": 13.291,
+   "key": "349ef84b77fb"
+  },
+  {
+   "text": "The solution has two halves. On the input side: line everything up with the slowest sensor. If the image is from a moment ago, then look up where the arm was at that moment. Interpolate. So the policy sees a consistent moment, even if it's in the past.",
+   "seconds": 15.765,
+   "key": "6ddbb86ba37e"
+  },
+  {
+   "text": "On the output side: the policy delivers sixteen steps, with time stamps. By the time the calculation is finished, the first ones have already passed. Throw them away. And send each command earlier, by exactly the time the arm needs.",
+   "seconds": 14.421,
+   "key": "c567b46b9e4f"
+  },
+  {
+   "text": "How do you measure such delays? With a clock on a screen, as a QR code. Film it. The difference between the filmed time and the current time is the latency of the camera. That's all it takes.",
+   "seconds": 11.349,
+   "key": "4cb0df45cb4b"
+  }
+ ],
+ "7": [
+  {
+   "text": "What learns from this data? Diffusion Policy, almost unchanged. It gets the image, and its own recent movement, also relative. It takes noise, and shapes it into a chunk. Sixteen denoising steps.",
+   "seconds": 12.757,
+   "key": "e224a45dc6b3"
+  },
+  {
+   "text": "Why does it matter here that it can express several options? Because many different people do the demonstrating, in many places. Nobody agreed on doing it the same way. An averaging policy would fail with precisely this data.",
+   "seconds": 13.419,
+   "key": "06433b053788"
+  },
+  {
+   "text": "One addition for two arms. Each gripper is told where the other one is, relative to itself. That's possible thanks to the shared map. Without this information, folding a jumper succeeds in thirty percent of cases. With it, in seventy.",
+   "seconds": 14.891,
+   "key": "7f67fc9734cf"
+  },
+  {
+   "text": "As with every diffusion policy, there's no probability of an action that you could use for reinforcement learning. This is a data paper. The learning rule stays as it was: predict the noise, squared error.",
+   "seconds": 12.608,
+   "key": "1193156cb398"
+  }
+ ],
+ "8": [
+  {
+   "text": "Throwing is the test for time. Grasp an object, and throw it into the right bin, up to where the arm can't reach. With the correction of the latency: eighty-seven percent. Without: fifty-seven. The gripper then simply opens a tenth of a second too late.",
+   "seconds": 15.915,
+   "key": "7bf66fe8f355"
+  },
+  {
+   "text": "Washing up: seven steps in a row, turning on the tap, taking the plate, wiping with the sponge. Seventy percent.",
+   "seconds": 6.656,
+   "key": "ea5762c050e5"
+  },
+  {
+   "text": "And then the real test. Three people collect fourteen hundred demonstrations in thirty places. Twelve hours of work. Then the robot is put in front of a café and at a fountain, places that it's never seen. Seventy-two percent. With cups it doesn't know, seventy-five.",
+   "seconds": 17.109,
+   "key": "359f42e39307"
+  },
+  {
+   "text": "A policy with data from the laboratory only: zero. The same network. So it wasn't the model that couldn't generalise. It was the data that contained nothing to generalise from.",
+   "seconds": 11.136,
+   "key": "935da938f178"
+  }
+ ],
+ "9": [
+  {
+   "text": "There are limits. A person moves in ways that some arms can't. That only shows up afterwards, when you check the recordings against the robot's kinematics and throw some away. SLAM fails in front of white walls. And the hand feels forces that aren't recorded anywhere.",
+   "seconds": 16.128,
+   "key": "6a17d3179f23"
+  },
+  {
+   "text": "And of course it's slower than a bare hand. About half as fast. But three times as fast as controlling a robot with a space mouse. And you can take it into any kitchen.",
+   "seconds": 10.005,
+   "key": "a579d08ce059"
+  },
+  {
+   "text": "The lesson I take away: the interface is part of the learning algorithm. Whether you write absolute or relative, whether a mirror is flipped, whether a tenth of a second is missing. Each of these decides more than another million parameters.",
+   "seconds": 14.443,
+   "key": "8e6c6ccf7770"
+  }
+ ]
+}

@@ -386,6 +386,85 @@ def card(text="$(s,a,r,s')$", at=(0, 0), color=BLUE, w=1.9, h=.62, size=26):
     return VGroup(r, tx(text, size, color)).move_to([*at, 0])
 
 
+# ---- cameras, people, objects ----------------------------------------------------------------
+def cup(at=(0, 0), s=1.0, color=BLUE):
+    b = Polygon([-.26, .3, 0], [.26, .3, 0], [.2, -.3, 0], [-.2, -.3, 0], color=color, fill_color=color, fill_opacity=.85, stroke_width=2)
+    h = Arc(radius=.14, start_angle=-PI / 2, angle=PI, color=color, stroke_width=5).move_to([.33, .04, 0])
+    return VGroup(b, h).scale(s, about_point=ORIGIN).shift([*at, 0])
+
+
+def bottle(at=(0, 0), s=1.0, color=GREEN):
+    b = RoundedRectangle(width=.42, height=.75, corner_radius=.1, color=color, fill_color=color, fill_opacity=.85, stroke_width=2)
+    n = Rectangle(width=.16, height=.28, color=color, fill_color=color, fill_opacity=.85, stroke_width=2).move_to([0, .5, 0])
+    return VGroup(b, n).shift(DOWN * .12).scale(s, about_point=ORIGIN).shift([*at, 0])
+
+
+def sponge(at=(0, 0), s=1.0, color=YELLOW):
+    return RoundedRectangle(width=.7, height=.36, corner_radius=.08, color=color, fill_color=color, fill_opacity=.85, stroke_width=2).scale(s).move_to([*at, 0])
+
+
+def photo(at=(0, 0), w=2.4, h=1.7, objs=(), frame=INK):
+    """A small camera picture: a table with objects. `objs` are mobjects placed relative to the picture's centre."""
+    r = Rectangle(width=w, height=h, color=frame, stroke_width=3, fill_color="#0b0f14", fill_opacity=1)
+    t = Rectangle(width=w - .06, height=h * .42, stroke_width=0, fill_color="#3a2f25", fill_opacity=1).align_to(r, DOWN).shift(UP * .03)
+    return VGroup(r, t, *objs).shift([*at, 0])
+
+
+def camera(at=(0, 0), angle=0.0, s=1.0, color=INK, view=0.0):
+    """Camera looking along `angle`; view > 0 also draws its field of view."""
+    g = VGroup()
+    if view:
+        g.add(Polygon([.2, 0, 0], [view, view * .45, 0], [view, -view * .45, 0], stroke_width=0, fill_color=YELLOW, fill_opacity=.14))
+    g.add(RoundedRectangle(width=.5, height=.34, corner_radius=.06, color=color, fill_color=PANEL, fill_opacity=1, stroke_width=3),
+          Polygon([.25, .08, 0], [.42, .15, 0], [.42, -.15, 0], [.25, -.08, 0], color=color, fill_color=color, fill_opacity=.7, stroke_width=2))
+    return g.scale(s, about_point=ORIGIN).rotate(angle, about_point=ORIGIN).shift([*at, 0])
+
+
+def person(at=(0, 0), s=1.0, color=INK, arms=((-.5, .1), (.5, .1))):
+    """Stick figure. `at` is the hip; `arms` are the hand positions relative to it."""
+    g = VGroup(Circle(radius=.17, color=color, stroke_width=4).move_to([0, .95, 0]), limb((0, 0), (0, .75), color, 7 * s),
+               limb((0, 0), (-.2, -.75), color, 7 * s), limb((0, 0), (.2, -.75), color, 7 * s))
+    for h in arms:
+        g.add(limb((0, .62), h, color, 6 * s))
+    return g.scale(s, about_point=ORIGIN).shift([*at, 0])
+
+
+def gripper(at=(0, 0), s=1.0, gap=.5, angle=0.0, color=INK):
+    """Two-finger gripper pointing down."""
+    g = VGroup(limb((0, .95), (0, .5), color, 9 * s), limb((-gap / 2 - .08, .5), (gap / 2 + .08, .5), color, 9 * s))
+    for d in (-1, 1):
+        g.add(limb((d * (gap / 2 + .08), .5), (d * (gap / 2 + .08), 0), color, 8 * s))
+    return g.scale(s, about_point=ORIGIN).rotate(angle, about_point=ORIGIN).shift([*at, 0])
+
+
+def tokens(n, at=(0, 0), color=BLUE, cell=.3, gap=.07, labels=None, size=22, opacity=.85):
+    """A row of token squares, optionally with a label in each."""
+    g = VGroup()
+    for i in range(n):
+        q = Square(cell - gap if labels is None else cell, stroke_width=0, fill_color=color, fill_opacity=opacity)
+        g.add(q if labels is None else VGroup(q, tx(labels[i], size, BG)))
+    return g.arrange(RIGHT, buff=gap).move_to([*at, 0])
+
+
+def bubble(text, at=(0, 0), color=BLUE, size=30, tail=LEFT, pad=.28):
+    """Speech bubble. `tail` is the side of the speaker."""
+    t = tx(text, size)
+    r = RoundedRectangle(width=t.width + 2 * pad, height=t.height + 2 * pad, corner_radius=.18, color=color, fill_color=PANEL, fill_opacity=1, stroke_width=3)
+    x = r.get_left()[0] + .35 if tail[0] < 0 else r.get_right()[0] - .35
+    y = r.get_bottom()[1]
+    k = Polygon([x - .12, y + .02, 0], [x + .12, y + .02, 0], [x + .3 * np.sign(tail[0]), y - .3, 0], color=color, fill_color=color, fill_opacity=1, stroke_width=1)
+    return VGroup(k, r, t).move_to([*at, 0])
+
+
+def heat(vals, cell=.4, at=(0, 0), color=YELLOW, gap=.03, vmax=None):
+    """Matrix drawn as squares whose opacity is the value."""
+    v = np.asarray(vals, float)
+    top = vmax or max(v.max(), 1e-9)
+    R, C = v.shape
+    return VGroup(*[Square(cell - gap, stroke_width=1, stroke_color=FAINT, fill_color=color, fill_opacity=float(np.clip(v[r, c] / top, 0, 1)))
+                    .move_to([(c - (C - 1) / 2) * cell, ((R - 1) / 2 - r) * cell, 0]) for r in range(R) for c in range(C)]).move_to([*at, 0])
+
+
 # ---- the scene ------------------------------------------------------------------------------
 class Film(NarratedScene):
     domain = "robot-rl"

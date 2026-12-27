@@ -1,4 +1,5 @@
 id: trpo
+number: R01
 title: Trust Region Policy Optimization
 year: 2015
 venue: ICML 2015

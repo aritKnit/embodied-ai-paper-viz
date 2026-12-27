@@ -1,4 +1,5 @@
 id: habitat
+number: E25
 title: 'Habitat: A Platform for Embodied AI Research'
 year: 2019
 venue: ICCV 2019
@@ -17,3 +18,4 @@ why_it_matters: Thousands-of-FPS photorealistic simulator that made large-scale 
 viz_idea: FPS counter racing upward as many agents render in parallel.
 script: scripts/embodied-ai/navigation-and-simulators/habitat.md
 scene: null
+film: animations/embodied-ai/navigation-and-simulators/habitat/film.py

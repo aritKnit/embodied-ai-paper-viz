@@ -1,4 +1,5 @@
 id: legged-gym
+number: R17
 title: Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning
 year: 2021
 venue: CoRL 2021

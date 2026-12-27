@@ -1,0 +1,195 @@
+{
+ "1": [
+  {
+   "text": "If you want to train a robot in simulation, somebody has to build the simulation. Every cupboard, every drawer, every tomato. With mass, friction, texture. An artist needs days for one kitchen. And in the end, the tomato still looks like plastic, and you can't cut it.",
+   "seconds": 16.661,
+   "key": "189560fa4b7a"
+  },
+  {
+   "text": "At the same time, there are more videos on the internet than anyone could watch in ten thousand years. Tomatoes being cut, doors being opened, cloths being wrung out. The physics of the world is in there, filmed a million times over.",
+   "seconds": 14.123,
+   "key": "ed9db90abcd1"
+  },
+  {
+   "text": "A video model learns to continue such films. But a film isn't a simulator. In a film, what happens, happens. In a simulator, I can ask: and what if I'd pushed the cup to the left?",
+   "seconds": 11.093,
+   "key": "fb2441a85cb8"
+  },
+  {
+   "text": "The difference is one word: action. A simulator is a video model that listens.",
+   "seconds": 4.821,
+   "key": "2827fe234eb1"
+  }
+ ],
+ "2": [
+  {
+   "text": "Now here's the difficulty. A robot has motor commands. Seven numbers. A video of somebody cutting onions doesn't have any numbers at all. At best, there's a caption: \"cutting onions\". A tour through a flat has camera movements. A photo on the internet has a line of text.",
+   "seconds": 17.493,
+   "key": "93e12e263015"
+  },
+  {
+   "text": "Is any of that an action? The authors say: all of it. An action is whatever explains why the next image looks different from the last.",
+   "seconds": 7.808,
+   "key": "a4c54c7d5f3d"
+  },
+  {
+   "text": "So translate everything into one language. Text goes through a language model. Motor commands are normalised, and divided into fine steps, four thousand and ninety-six per number. Camera movements become words like \"turn left\". A single photo is a film with only one image, and its caption is the action that led to it.",
+   "seconds": 20.011,
+   "key": "58a63e911d0c"
+  },
+  {
+   "text": "With this definition, suddenly everything fits together. Robot data teaches precise movements. Videos of people teach which things there are, and how they behave. And pictures teach what the world looks like.",
+   "seconds": 12.757,
+   "key": "07e315051291"
+  }
+ ],
+ "3": [
+  {
+   "text": "The model itself is a video diffusion model. It gets the last four images and an action. It starts with noise, and out of it emerges the next piece of film. The principle is known from Diffusion Policy. Only that the output isn't a movement. It's the world after the movement.",
+   "seconds": 17.045,
+   "key": "90996384e5a9"
+  },
+  {
+   "text": "So it's the mirror image of a policy. The policy asks: given the world, what do I do? The simulator asks: given what I do, what happens to the world?",
+   "seconds": 8.981,
+   "key": "fe17ba413a43"
+  },
+  {
+   "text": "The loss is the usual one. Take a real piece of film, add noise, and guess the noise. The policy maths isn't needed here at all, as there isn't any policy yet. It's going to come later, and will live in this simulator.",
+   "seconds": 13.056,
+   "key": "220f3c59dde1"
+  },
+  {
+   "text": "The model has five point six billion parameters. First it draws small, with twenty-four by forty pixels, and then two further models enlarge that. Training: five hundred and twelve processors for twenty days.",
+   "seconds": 13.376,
+   "key": "a252898c8677"
+  }
+ ],
+ "4": [
+  {
+   "text": "There's a danger. The model sees four images of a hand moving to the left. And the action says: to the right. What does it do? In most films, hands carry on moving in the same direction. So it ignores the action, and lets the hand go left. It's a good film. And a useless simulator.",
+   "seconds": 17.152,
+   "key": "556fcc7c1b41"
+  },
+  {
+   "text": "The remedy is an old acquaintance: guidance. Ask the model twice. Once with the action, once without. The difference shows what the action changes. Amplify it.",
+   "seconds": 9.856,
+   "key": "07cf5aa1739c"
+  },
+  {
+   "text": "We've already used this in pi star zero point six, to make a movement better. Here, it makes the world more obedient. It's the same formula.",
+   "seconds": 9.024,
+   "key": "32fec4753de9"
+  },
+  {
+   "text": "It costs something, though. If you turn it up too far, the images become unnatural. Between a pretty world and one that obeys, there's a dial.",
+   "seconds": 8.299,
+   "key": "e3fd723ae20b"
+  }
+ ],
+ "5": [
+  {
+   "text": "One piece of film lasts a second or so. For a long task, you put them together. The last images of one are the beginning of the next. Open the drawer. Put the bowl in. Close the drawer.",
+   "seconds": 11.435,
+   "key": "6e76ccab8857"
+  },
+  {
+   "text": "What does the model need to remember for that? They compare. If it only sees the last image, it gets clearly worse. With four recent ones, better. One image contains no speeds.",
+   "seconds": 10.795,
+   "key": "2265cfd1bed7"
+  },
+  {
+   "text": "But four images aren't much, either. If the camera turns away and comes back, the cup may be a different one. What isn't in the picture doesn't exist for the model. A classical simulator has a list of all objects. This one only has a short-term memory.",
+   "seconds": 15.232,
+   "key": "7877afe5f89f"
+  },
+  {
+   "text": "That's perhaps the deepest difference between the two. One knows everything about a small world. The other knows a little about everything, and forgets it after a second.",
+   "seconds": 9.301,
+   "key": "a6fe362e3ff9"
+  }
+ ],
+ "6": [
+  {
+   "text": "And now we use it. Take a policy that sees an image and a sentence, and outputs small movements. Pretrained on demonstrations. In the test, it manages fifty-eight percent of the tasks. For pointing at things, only twelve.",
+   "seconds": 14.464,
+   "key": "c3c04174df09"
+  },
+  {
+   "text": "Now let it practise in the film. The policy outputs a movement. The video model shows what happens. The policy looks at that, and moves again. At the end, a reward: was the instruction fulfilled? And then the simplest of all learning rules, REINFORCE. Make what led to success more likely.",
+   "seconds": 17.963,
+   "key": "69c9476d9798"
+  },
+  {
+   "text": "For that, the policy needs a log probability. This one has it, because it outputs tokens. The video model doesn't need one. It's just the environment.",
+   "seconds": 9.344,
+   "key": "6107132366b9"
+  },
+  {
+   "text": "After this: eighty-one percent. For pointing, seventy-one. And these policies were then tried on a real robot, without any further training. The film was good enough to learn something true from it.",
+   "seconds": 11.584,
+   "key": "c1906d3c656f"
+  }
+ ],
+ "7": [
+  {
+   "text": "You can also train a planner with it. The task: push blocks of different colours together. A language model proposes instructions, one after the other.",
+   "seconds": 9.173,
+   "key": "6e361afc2fe8"
+  },
+  {
+   "text": "Here, there's a trick that you know from hindsight experience replay. Let the simulator run for ten thousand long sequences, with all kinds of instructions. At the end, look at what's come out, and say: that was the goal. So each sequence becomes a perfect example for some goal.",
+   "seconds": 16.832,
+   "key": "98ca18a6d967"
+  },
+  {
+   "text": "The planner that's trained on this is three to four times as good as the one that has only seen the demonstrations. No robot has moved for it. Ten thousand sequences would be weeks of laboratory work.",
+   "seconds": 12.096,
+   "key": "a8d48b60d686"
+  },
+  {
+   "text": "There's a sober reading of these numbers, though. The measure is how much closer the blocks get to the goal, and it rose from zero point one one to zero point three four. That's a big improvement on something small.",
+   "seconds": 12.651,
+   "key": "4dfea8a9ed2e"
+  }
+ ],
+ "8": [
+  {
+   "text": "Where are the limits? If you give the model an action that makes no sense, it invents something. \"Wash your hands\", on a table with a robot. Suddenly, a sink appears, or hands. It never says: that's not possible.",
+   "seconds": 12.779,
+   "key": "80a65f45e60c"
+  },
+  {
+   "text": "For a policy that practises there, it's a risk. We've seen it with the first world model: whoever optimises looks for the errors. If the video model believes that objects are drawn to the gripper, then the policy will learn not to grasp.",
+   "seconds": 14.037,
+   "key": "6fc22c81c93c"
+  },
+  {
+   "text": "And there are no forces. The picture doesn't show how hard you're pressing. For everything in which feeling matters, a film is the wrong teacher.",
+   "seconds": 7.979,
+   "key": "abc03fe6d0b6"
+  },
+  {
+   "text": "Then there's the speed. Two hundred and fifty-six steps of denoising for each piece. The paper is a proof that it works. It isn't a tool for everyday use yet.",
+   "seconds": 9.728,
+   "key": "698f74af1627"
+  }
+ ],
+ "9": [
+  {
+   "text": "UniSim turned the question round. Not: how do I build a simulator? But: which videos do I need so that one emerges?",
+   "seconds": 7.851,
+   "key": "20e83eb2c679"
+  },
+  {
+   "text": "Two things are missing. It needed captions and motor data. What about the vast majority of videos, where nothing is noted down? That's what Genie is for. It invents the actions itself.",
+   "seconds": 11.307,
+   "key": "57116901c0b9"
+  },
+  {
+   "text": "And second: if the video model already knows what happens next, why do you still need a separate policy? Can't you just let it film the solution, and copy that? That's the question of the last three papers in this cluster.",
+   "seconds": 12.736,
+   "key": "3efc44c1b005"
+  }
+ ]
+}

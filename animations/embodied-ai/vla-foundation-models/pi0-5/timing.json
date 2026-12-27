@@ -1,0 +1,195 @@
+{
+ "1": [
+  {
+   "text": "Almost all the videos of robots folding laundry have something in common. They were filmed in the room in which the robot was trained. The same table, the same lamp, the same cupboard.",
+   "seconds": 10.731,
+   "key": "05a7f363f246"
+  },
+  {
+   "text": "Carry the robot over to your neighbour's. Now the cupboard has different handles. The sink is on the left. And on the table, there's something nobody's ever seen.",
+   "seconds": 9.045,
+   "key": "8adc79debfe4"
+  },
+  {
+   "text": "That's the difference between a trick and a skill. And it's what this paper measures. Three homes that didn't appear in the training. \"Put the dishes in the sink.\" \"Make the bed.\" Ten to fifteen minutes at a time.",
+   "seconds": 11.477,
+   "key": "98c8ac57e5ec"
+  },
+  {
+   "text": "The network is almost the one from pi zero. What's changed is the menu that it's fed with, and the order of the courses.",
+   "seconds": 7.04,
+   "key": "d6de0c37c2fa"
+  }
+ ],
+ "2": [
+  {
+   "text": "The robot that's to be used is a mobile one, with two arms. For it, there are about four hundred hours of data, from about a hundred homes. That's a lot of work. And yet, in the first phase of training, it makes up only two point four percent of the examples.",
+   "seconds": 15.189,
+   "key": "726c69a7a1b1"
+  },
+  {
+   "text": "And the rest? Other robots, fixed to tables, in many different homes. Then the laboratory data of other arms. Then images from the web with captions and questions. And recordings in which people have written down what's going on: \"now pick up the plate\".",
+   "seconds": 15.467,
+   "key": "3889f28d2f0b"
+  },
+  {
+   "text": "It's like with a cook. How to cook in this particular kitchen, they learn in a day. But that eggs break, and what a pan is, they've known for a long time. The two point four percent are the day in the new kitchen.",
+   "seconds": 12.16,
+   "key": "98f98c8abbd1"
+  },
+  {
+   "text": "The bet is that each source closes a different gap. Now let's see how to press all of that into one network.",
+   "seconds": 5.973,
+   "key": "1b5813c06a22"
+  }
+ ],
+ "3": [
+  {
+   "text": "First, the actions. OpenVLA wrote down seven tokens for each step. For a chunk of fifty steps, that's three hundred and fifty. And most of them are superfluous, because the hand moves smoothly. Step twenty-one is almost the same as step twenty.",
+   "seconds": 15.936,
+   "key": "9e8d6019cf62"
+  },
+  {
+   "text": "You know this problem from images and music. J PEG and M P three do the same thing: don't store the values, but the frequencies.",
+   "seconds": 8.597,
+   "key": "c821b71dfb87"
+  },
+  {
+   "text": "Take the fifty values of one joint. Convert them into cosine waves. For a smooth movement, almost everything is in the first few waves. Round off the rest to zero. In our example, eleven numbers are left out of fifty, with an error of half a percent of a radian. With coarser rounding: four numbers.",
+   "seconds": 19.093,
+   "key": "5cfb508d56b8"
+  },
+  {
+   "text": "Then a compression as with text, where frequent pairs become one token. That's FAST. The actions have become a short, dense sentence. And a language model can learn sentences.",
+   "seconds": 10.837,
+   "key": "70df638a3801"
+  }
+ ],
+ "4": [
+  {
+   "text": "Why bother with tokens again, when pi zero has such a lovely flow?",
+   "seconds": 3.968,
+   "key": "d3a61eaed6b0"
+  },
+  {
+   "text": "Because of the learning. If you attach a fresh flow head to a language model, then in the beginning, it sends back wild gradients. They damage what the model knows. And learning is slow. With tokens, everything looks like text to the model. It learns quickly, and it can do web data and robot data with one and the same loss.",
+   "seconds": 19.456,
+   "key": "0af86cecab05"
+  },
+  {
+   "text": "Because of the operation. Spelling out tokens one by one is slow. The flow is fast, and smooth.",
+   "seconds": 5.845,
+   "key": "de7c509f96de"
+  },
+  {
+   "text": "So one after the other. Two hundred and eighty thousand steps with tokens only. Then attach the small expert, and eighty thousand steps with both. The text loss stays, and the flow loss is added to it, ten times as strongly. When it's running, the actions come from the flow.",
+   "seconds": 16.939,
+   "key": "1103ddd384e6"
+  }
+ ],
+ "5": [
+  {
+   "text": "The command is: tidy up the kitchen. What should the hand do in the next second? You can't read that off from the sentence.",
+   "seconds": 6.549,
+   "key": "cef777496154"
+  },
+  {
+   "text": "So the network proceeds in two stages. First, it writes a sentence for itself: \"pick up the plate\". That's ordinary text generation. Then it takes this sentence as the instruction, and lets the movement flow.",
+   "seconds": 12.928,
+   "key": "0cf232c281f2"
+  },
+  {
+   "text": "It's the same idea as SayCan, or thinking in Gemini. But here, it isn't two models. The same weights do both. So the planner sees what the hand sees. And it can't suggest things that the hand doesn't know, because both have learned from the same recordings.",
+   "seconds": 15.424,
+   "key": "1dc88658633f"
+  },
+  {
+   "text": "How much does it bring? They leave it out, and it gets worse. And a surprise: even if you only do it in training, and leave it out later, most of the benefit remains. So writing the sentences has made the network cleverer, whether or not it says them out loud.",
+   "seconds": 15.253,
+   "key": "d27cb40aabda"
+  }
+ ],
+ "6": [
+  {
+   "text": "Let's put it into our table. The upper stage is a language model. It delivers a distribution over sentences, with an exact log probability. The lower one is a flow. You can sample from it, but not simply ask for the probability.",
+   "seconds": 14.379,
+   "key": "3c37f875400a"
+  },
+  {
+   "text": "So it's a mixed policy. The thought has a probability, the movement hasn't. If you later want to improve it with rewards, you could use policy gradients for the thoughts, and something else for the movement.",
+   "seconds": 11.371,
+   "key": "e14669dafa76"
+  },
+  {
+   "text": "And a detail that has become a habit since. The large model doesn't get any gradients from actions through the back door, if you don't want it to. In this paper, the tokens teach the large model about actions, and the flow expert reads along. It doesn't look at the tokens, because otherwise, it would simply copy the answer.",
+   "seconds": 19.179,
+   "key": "78749cdefb5b"
+  }
+ ],
+ "7": [
+  {
+   "text": "Now the most useful experiment. How many different homes do you need in the training? They train with three, twelve, twenty-two, fifty-three, eighty-two, and a hundred and four. The network, the steps, the number of examples stay the same.",
+   "seconds": 13.76,
+   "key": "5c4de912b9c6"
+  },
+  {
+   "text": "The performance in strange homes rises, with every stage. With all hundred and four, it's close to a model that was allowed to train in the test homes themselves.",
+   "seconds": 9.707,
+   "key": "b6caa87517a9"
+  },
+  {
+   "text": "So there's a point at which the unknown home is hardly any different from a known one. Not because the network has understood what a home is. But because, among a hundred homes, there's always one that's similar.",
+   "seconds": 12.16,
+   "key": "5a64af3dbb42"
+  },
+  {
+   "text": "But that only works with the other sources. A model that's trained only on this robot's data, from all hundred and four homes, stays well below it.",
+   "seconds": 8.832,
+   "key": "303397d35133"
+  }
+ ],
+ "8": [
+  {
+   "text": "And then leave things out. Without the web images: in the known tests, hardly any difference. But if the command contains an object that the robot data doesn't know, it doesn't find it any more. So the web supplies the words.",
+   "seconds": 13.056,
+   "key": "f2c9cce84c92"
+  },
+  {
+   "text": "Without the other robots, in other homes and in the laboratory: clearly worse, everywhere. They supply the movements.",
+   "seconds": 6.357,
+   "key": "83aa3daf7d2c"
+  },
+  {
+   "text": "For putting things in drawers, the web is important. For the dishes, the other robots. So there isn't one best source. There's a mixture, and its parts can only be judged by tasks.",
+   "seconds": 10.688,
+   "key": "bd18acf47060"
+  },
+  {
+   "text": "That's a lesson for your own experiments. If you leave out a source, and the average doesn't change, look at the individual tasks before you throw it away.",
+   "seconds": 8.512,
+   "key": "9cced42e1fbf"
+  }
+ ],
+ "9": [
+  {
+   "text": "It doesn't always succeed. A strange handle, a heavy cupboard. A spill that's hidden behind the arm. Sometimes it opens and closes the same drawer, again and again. Because it has no memory. It doesn't know that it's just done that.",
+   "seconds": 14.272,
+   "key": "dc063c6bef97"
+  },
+  {
+   "text": "The paper measures points for partial success, not \"the kitchen is tidy\". So don't imagine a household help.",
+   "seconds": 6.485,
+   "key": "49853ba87cf0"
+  },
+  {
+   "text": "But it's one of the first experiments in which a robot does something longer in a stranger's home, without having seen it. And the way there wasn't a new formula. It was a menu.",
+   "seconds": 9.813,
+   "key": "8d573ff71837"
+  },
+  {
+   "text": "What's missing is a memory. And a way to tell the model precisely what you want. That's what pi zero point seven adds.",
+   "seconds": 7.339,
+   "key": "9760aab43340"
+  }
+ ]
+}

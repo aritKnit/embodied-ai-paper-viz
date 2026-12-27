@@ -1,0 +1,185 @@
+{
+ "1": [
+  {
+   "text": "Thirteen robots stand in office kitchens. For seventeen months, people control them. Pick up the can. Open the drawer. Put the apple next to the sponge. In the end, there are a hundred and thirty thousand demonstrations for more than seven hundred instructions.",
+   "seconds": 15.275,
+   "key": "37a27143bfe3"
+  },
+  {
+   "text": "In language and images, people had seen by then: if you have a lot of varied data, and a network that can absorb it, then abilities appear that nobody put in explicitly.",
+   "seconds": 10.24,
+   "key": "84ddfb0ed9a7"
+  },
+  {
+   "text": "For robots, this was open. Images from the internet cost nothing. A demonstration costs a minute of a person's time and a robot's. So is a hundred and thirty thousand a lot, or a little?",
+   "seconds": 11.819,
+   "key": "731e3f20b850"
+  },
+  {
+   "text": "And there's a second problem that a language model doesn't have. A robot can't think for as long as it likes. While it's calculating, the world goes on.",
+   "seconds": 8.683,
+   "key": "09bba9f263f2"
+  }
+ ],
+ "2": [
+  {
+   "text": "Let's start with the clock. The robot should decide three times a second. Camera, network, motor, everything has to fit into a third of a second. The network gets a hundred milliseconds of that.",
+   "seconds": 11.349,
+   "key": "c88aba427170"
+  },
+  {
+   "text": "Now do the arithmetic with a transformer. An image yields eighty-one tokens. To understand movement, you want to see the last six images. That's four hundred and eighty-six tokens. Attention compares each with each. That's two hundred and thirty-six thousand comparisons, per layer and head.",
+   "seconds": 17.984,
+   "key": "ce404a326b50"
+  },
+  {
+   "text": "So something has to go. But what? Most of the kitchen in the image is irrelevant. The can matters. The gripper matters. The wallpaper doesn't.",
+   "seconds": 8.405,
+   "key": "ab211902eaa4"
+  },
+  {
+   "text": "So let the network learn itself which eight summaries of the image it wants to keep. That's called TokenLearner. Eighty-one become eight. Six images give forty-eight tokens, and only two thousand three hundred comparisons. A hundred times fewer.",
+   "seconds": 14.741,
+   "key": "153f4640ad0d"
+  }
+ ],
+ "3": [
+  {
+   "text": "The eye is an EfficientNet, pretrained on ordinary photos. Into it, the instruction is mixed, with the method from the last cluster, FiLM. Each channel is turned up or down, depending on the sentence.",
+   "seconds": 12.821,
+   "key": "3297e509c0ed"
+  },
+  {
+   "text": "But there's a danger. If you put random layers into a pretrained network, you destroy it at the first step. So the new layers start at zero, in such a way that they don't change anything at first. The factor is one, the shift is zero. The network behaves as before, and only gradually learns to listen.",
+   "seconds": 18.261,
+   "key": "553fe21faf2a"
+  },
+  {
+   "text": "Remember this trick. A new part in an old network is connected so that it's silent at the beginning. You'll find it in LoRA, in ControlNet, everywhere.",
+   "seconds": 9.024,
+   "key": "333351d2e668"
+  },
+  {
+   "text": "And then TokenLearner. It makes eight attention maps over the image, and for each, a weighted average of the features. It's related to the spatial softmax. But that only told you where something is. This one tells you what is there.",
+   "seconds": 13.717,
+   "key": "871f11d39598"
+  }
+ ],
+ "4": [
+  {
+   "text": "What comes out? Eleven numbers. Seven for the arm: position, rotation, gripper. Three for the base. And one that says who's moving now: arm, base, or finished.",
+   "seconds": 10.155,
+   "key": "3d86b8397205"
+  },
+  {
+   "text": "Each number is divided into two hundred and fifty-six bins, and the network chooses one. So it's no longer a regression, but a classification. You've seen this with R T two. It comes from here.",
+   "seconds": 12.096,
+   "key": "99cc43196fa1"
+  },
+  {
+   "text": "How much does that matter? They replaced it with continuous outputs, one number for each dimension, with squared error. Success on known tasks fell from ninety-seven to sixty-eight percent. With distracting objects, from eighty-three to thirty-seven.",
+   "seconds": 14.827,
+   "key": "adad96dfe3e4"
+  },
+  {
+   "text": "You know why. People do the same task in different ways. A choice over bins can say: here or there. A single number can only say: in the middle.",
+   "seconds": 9.152,
+   "key": "28b2e4cd9e63"
+  }
+ ],
+ "5": [
+  {
+   "text": "R T two chooses its numbers one after the other. Each one knows the ones before it. R T one chooses all eleven at the same time. So they're independent of each other, given the image.",
+   "seconds": 12.075,
+   "key": "55c39475c175"
+  },
+  {
+   "text": "In theory, that's a weakness. Suppose half of the people go left and turn clockwise, the other half right and anticlockwise. Independent choices can combine left with anticlockwise. Nobody ever did that.",
+   "seconds": 12.693,
+   "key": "5f0ddc828bc0"
+  },
+  {
+   "text": "They tried the other version. One after the other, it takes thirty-six milliseconds instead of fifteen. And it isn't better, but worse: eighty-five instead of ninety-seven.",
+   "seconds": 10.112,
+   "key": "a00533071623"
+  },
+  {
+   "text": "So the theory isn't wrong, but something else weighs more here. Perhaps it's that this version sees its own last actions, and simply carries on with them, instead of looking. That's a well-known disease in imitation learning. Whoever sees what they've just done, copies themselves.",
+   "seconds": 16.149,
+   "key": "11c695fc42ba"
+  }
+ ],
+ "6": [
+  {
+   "text": "So, formally. The policy is a product of eleven categorical distributions. The log probability is a sum of eleven logarithms. It's exact, and it costs nothing. You could use it for reinforcement learning straight away.",
+   "seconds": 14.101,
+   "key": "2d5ecff7e2d0"
+  },
+  {
+   "text": "But here, there's no reward. The loss is the negative logarithm of what the person did. Imitation, with every step weighted equally. The transformer has eight layers and nineteen million parameters. With the eye, that's thirty-five million. By the standards of language models, that's tiny.",
+   "seconds": 17.664,
+   "key": "070c9062c729"
+  },
+  {
+   "text": "And why does it see six images, and not one? Without the history, success with distractors drops from eighty-three to fifty. If the arm covers the can for a moment, one image isn't enough. In the language of the foundations: a single image isn't a state.",
+   "seconds": 15.509,
+   "key": "4353dae7cdf3"
+  }
+ ],
+ "7": [
+  {
+   "text": "On known instructions: ninety-seven percent. BC-Z gets seventy-two, Gato sixty-five. On new instructions, meaning new combinations of known words: seventy-six. In front of a new background, with a different tablecloth: fifty-nine.",
+   "seconds": 15.253,
+   "key": "de4fe2c66e17"
+  },
+  {
+   "text": "Then combine it with a planner, the language model SayCan. It breaks down \"bring me something to drink\" into steps. In the kitchen where the robot learned: sixty-seven percent of the plans are carried out to the end. In a second, unknown kitchen: also sixty-seven. The others collapse there, to thirteen and to zero.",
+   "seconds": 19.072,
+   "key": "c35a684c72a2"
+  },
+  {
+   "text": "That's the strongest argument in the paper. A chain of ten steps only holds if every link holds. And in a new kitchen, for the first time, one did.",
+   "seconds": 9.237,
+   "key": "4e3b76d96eec"
+  }
+ ],
+ "8": [
+  {
+   "text": "Now the experiment that I find most important. They take data away. Once, they only remove quantity: half of all demonstrations, but all of the tasks are still there. Once, they only remove variety: a quarter of the tasks, but almost all of the data stays.",
+   "seconds": 16.469,
+   "key": "01bee471004c"
+  },
+  {
+   "text": "Halving the data costs quite a lot. New instructions fall from seventy-six to fifty-two. But removing a quarter of the tasks, with ninety-seven percent of the data still there, does damage in the same range: sixty-seven for new instructions, and with distractors, from eighty-three to forty-two.",
+   "seconds": 17.92,
+   "key": "d7bc9d026eaa"
+  },
+  {
+   "text": "The authors sum it up: variety is worth more than quantity. If you've got a thousand demonstrations to give away, don't show the same thing a thousand times.",
+   "seconds": 9.472,
+   "key": "badbee180aa8"
+  },
+  {
+   "text": "And they mix in foreign data. From a simulator, and from a completely different robot arm. The old abilities hardly suffer, and new ones are added. That's the seed of the next video.",
+   "seconds": 10.752,
+   "key": "67ed21bfa2f5"
+  }
+ ],
+ "9": [
+  {
+   "text": "It imitates. So it doesn't get better than the people. It combines known things. A movement that nobody has shown, it can't invent. And the tasks are pick, place, open. No threading, no folding.",
+   "seconds": 12.117,
+   "key": "1042946c341c"
+  },
+  {
+   "text": "But it showed that the recipe works. Collect broadly, discretise, use a transformer. A few months later, the same group replaced the small network with a huge, pretrained one. That was R T two.",
+   "seconds": 12.224,
+   "key": "72173be1c683"
+  },
+  {
+   "text": "The sentence to keep: with robots, the question isn't only what your model can do. It's what it can do in a hundred milliseconds.",
+   "seconds": 7.445,
+   "key": "3a1dbbedd71c"
+  }
+ ]
+}

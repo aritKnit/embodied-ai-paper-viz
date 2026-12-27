@@ -1,4 +1,5 @@
 id: dd-ppo
+number: E26
 title: 'DD-PPO: Learning Near-Perfect PointGoal Navigators from 2.5 Billion Frames'
 year: 2019
 venue: ICLR 2020
@@ -17,3 +18,4 @@ why_it_matters: Decentralized distributed PPO reached near-perfect PointNav afte
 viz_idea: Success-rate curve vs frames on a log axis climbing toward 100%.
 script: scripts/embodied-ai/navigation-and-simulators/dd-ppo.md
 scene: null
+film: animations/embodied-ai/navigation-and-simulators/dd-ppo/film.py

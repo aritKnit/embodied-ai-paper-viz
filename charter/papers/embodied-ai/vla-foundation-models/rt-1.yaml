@@ -1,4 +1,5 @@
 id: rt-1
+number: E13
 title: 'RT-1: Robotics Transformer for Real-World Control at Scale'
 year: 2022
 venue: RSS 2023
@@ -18,3 +19,4 @@ viz_idea: Image + instruction flow through FiLM-EfficientNet into TokenLearner t
   action bins.
 script: scripts/embodied-ai/vla-foundation-models/rt-1.md
 scene: null
+film: animations/embodied-ai/vla-foundation-models/rt-1/film.py

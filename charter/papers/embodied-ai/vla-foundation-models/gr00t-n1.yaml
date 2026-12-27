@@ -1,4 +1,5 @@
 id: gr00t-n1
+number: E19
 title: 'GR00T N1: An Open Foundation Model for Generalist Humanoid Robots'
 year: 2025
 venue: arXiv
@@ -18,3 +19,4 @@ why_it_matters: Dual-system (System 2 VLM + System 1 diffusion transformer) huma
 viz_idea: Data pyramid (web video / sim / real) feeding a slow-thinking and fast-acting pair of modules.
 script: scripts/embodied-ai/vla-foundation-models/gr00t-n1.md
 scene: null
+film: animations/embodied-ai/vla-foundation-models/gr00t-n1/film.py

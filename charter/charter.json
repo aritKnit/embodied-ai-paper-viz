@@ -82,6 +82,7 @@
   "papers": [
     {
       "id": "act-aloha",
+      "number": "E03",
       "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ACT / ALOHA)",
       "year": 2023,
       "venue": "RSS 2023",
@@ -99,10 +100,12 @@
       "why_it_matters": "Action Chunking with Transformers + a ~$20k teleop rig made fine bimanual skills learnable from 50 demos.",
       "viz_idea": "Overlapping action chunks blending via temporal ensembling.",
       "script": "scripts/embodied-ai/imitation-learning/act-aloha.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/imitation-learning/act-aloha/film.py"
     },
     {
       "id": "bc-z",
+      "number": "E02",
       "title": "BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning",
       "year": 2022,
       "venue": "CoRL 2021",
@@ -119,10 +122,12 @@
       "why_it_matters": "Large-scale language/video-conditioned BC that generalizes zero-shot to unseen tasks.",
       "viz_idea": "Embedding space where instruction and video embeddings of the same task cluster together.",
       "script": "scripts/embodied-ai/imitation-learning/bc-z.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/imitation-learning/bc-z/film.py"
     },
     {
       "id": "diffusion-policy",
+      "number": "E04",
       "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
       "year": 2023,
       "venue": "RSS 2023",
@@ -145,6 +150,7 @@
     },
     {
       "id": "mobile-aloha",
+      "number": "E05",
       "title": "Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation",
       "year": 2024,
       "venue": "CoRL 2024",
@@ -163,10 +169,12 @@
       "why_it_matters": "Adds a mobile base and shows co-training with static ALOHA data boosts success.",
       "viz_idea": "Base velocity + two arms as one whole-body action vector.",
       "script": "scripts/embodied-ai/imitation-learning/mobile-aloha.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/imitation-learning/mobile-aloha/film.py"
     },
     {
       "id": "umi",
+      "number": "E06",
       "title": "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots",
       "year": 2024,
       "venue": "RSS 2024",
@@ -185,10 +193,12 @@
       "why_it_matters": "Hand-held GoPro grippers collect robot-ready demos anywhere, no robot needed.",
       "viz_idea": "Fisheye camera frame + SLAM trajectory traced in 3D, then replayed by an arm.",
       "script": "scripts/embodied-ai/imitation-learning/umi.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/imitation-learning/umi/film.py"
     },
     {
       "id": "visuomotor-e2e",
+      "number": "E01",
       "title": "End-to-End Training of Deep Visuomotor Policies",
       "year": 2015,
       "venue": "JMLR 2016",
@@ -205,10 +215,12 @@
       "why_it_matters": "First to train a CNN mapping raw pixels to motor torques on a real robot.",
       "viz_idea": "Pixels -> spatial-softmax keypoints -> torques; keypoints tracking objects as the arm moves.",
       "script": "scripts/embodied-ai/imitation-learning/visuomotor-e2e.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/imitation-learning/visuomotor-e2e/film.py"
     },
     {
       "id": "code-as-policies",
+      "number": "E09",
       "title": "Code as Policies: Language Model Programs for Embodied Control",
       "year": 2022,
       "venue": "ICRA 2023",
@@ -227,10 +239,12 @@
       "why_it_matters": "LLMs write Python policy code that calls perception and control APIs.",
       "viz_idea": "Instruction typing out, code lines appearing, each line triggering a motion.",
       "script": "scripts/embodied-ai/llm-planning-grounding/code-as-policies.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/llm-planning-grounding/code-as-policies/film.py"
     },
     {
       "id": "inner-monologue",
+      "number": "E08",
       "title": "Inner Monologue: Embodied Reasoning through Planning with Language Models",
       "year": 2022,
       "venue": "CoRL 2022",
@@ -249,10 +263,12 @@
       "why_it_matters": "Closes the loop by feeding success detection and scene descriptions back into the LLM's prompt.",
       "viz_idea": "Scrolling dialogue transcript between planner, robot and environment feedback.",
       "script": "scripts/embodied-ai/llm-planning-grounding/inner-monologue.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/llm-planning-grounding/inner-monologue/film.py"
     },
     {
       "id": "palm-e",
+      "number": "E10",
       "title": "PaLM-E: An Embodied Multimodal Language Model",
       "year": 2023,
       "venue": "ICML 2023",
@@ -271,10 +287,12 @@
       "why_it_matters": "Injects continuous sensor embeddings directly into an LLM's token stream for embodied reasoning.",
       "viz_idea": "Sensor vectors morphing into word-like tokens interleaved inside a sentence.",
       "script": "scripts/embodied-ai/llm-planning-grounding/palm-e.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/llm-planning-grounding/palm-e/film.py"
     },
     {
       "id": "saycan",
+      "number": "E07",
       "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
       "year": 2022,
       "venue": "CoRL 2022",
@@ -292,10 +310,12 @@
       "why_it_matters": "Scores LLM-proposed skills by a learned value function so plans stay physically feasible.",
       "viz_idea": "Two bar charts multiplying: LLM 'say' probability x robot 'can' value, the argmax skill lighting up.",
       "script": "scripts/embodied-ai/llm-planning-grounding/saycan.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/llm-planning-grounding/saycan/film.py"
     },
     {
       "id": "voxposer",
+      "number": "E12",
       "title": "VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models",
       "year": 2023,
       "venue": "CoRL 2023",
@@ -315,10 +335,12 @@
       "why_it_matters": "LLM-written code composes 3D affordance/avoidance voxel maps that a motion planner follows.",
       "viz_idea": "3D voxel heatmaps summing (attract - avoid) and a trajectory sliding down the gradient.",
       "script": "scripts/embodied-ai/llm-planning-grounding/voxposer.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/llm-planning-grounding/voxposer/film.py"
     },
     {
       "id": "voyager",
+      "number": "E11",
       "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
       "year": 2023,
       "venue": "TMLR 2024",
@@ -338,10 +360,12 @@
       "why_it_matters": "GPT-4 agent in Minecraft that grows a reusable skill library through an automatic curriculum.",
       "viz_idea": "Skill library graph growing node by node as the tech tree unlocks.",
       "script": "scripts/embodied-ai/llm-planning-grounding/voyager.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/llm-planning-grounding/voyager/film.py"
     },
     {
       "id": "ai2-thor",
+      "number": "E24",
       "title": "AI2-THOR: An Interactive 3D Environment for Visual AI",
       "year": 2017,
       "venue": "arXiv",
@@ -358,10 +382,12 @@
       "why_it_matters": "Interactive household simulator that underlies many embodied benchmarks.",
       "viz_idea": "Room assembling from object meshes, each with state toggles (open/closed, on/off).",
       "script": "scripts/embodied-ai/navigation-and-simulators/ai2-thor.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/navigation-and-simulators/ai2-thor/film.py"
     },
     {
       "id": "alfred",
+      "number": "E28",
       "title": "ALFRED: A Benchmark for Interpreting Grounded Instructions for Everyday Tasks",
       "year": 2020,
       "venue": "CVPR 2020",
@@ -381,10 +407,12 @@
       "why_it_matters": "Long-horizon household instruction-following benchmark in AI2-THOR.",
       "viz_idea": "Goal decomposed into a timeline of sub-goals with state changes.",
       "script": "scripts/embodied-ai/navigation-and-simulators/alfred.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/navigation-and-simulators/alfred/film.py"
     },
     {
       "id": "dd-ppo",
+      "number": "E26",
       "title": "DD-PPO: Learning Near-Perfect PointGoal Navigators from 2.5 Billion Frames",
       "year": 2019,
       "venue": "ICLR 2020",
@@ -404,10 +432,12 @@
       "why_it_matters": "Decentralized distributed PPO reached near-perfect PointNav after 2.5B frames.",
       "viz_idea": "Success-rate curve vs frames on a log axis climbing toward 100%.",
       "script": "scripts/embodied-ai/navigation-and-simulators/dd-ppo.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/navigation-and-simulators/dd-ppo/film.py"
     },
     {
       "id": "habitat",
+      "number": "E25",
       "title": "Habitat: A Platform for Embodied AI Research",
       "year": 2019,
       "venue": "ICCV 2019",
@@ -427,10 +457,12 @@
       "why_it_matters": "Thousands-of-FPS photorealistic simulator that made large-scale embodied RL practical.",
       "viz_idea": "FPS counter racing upward as many agents render in parallel.",
       "script": "scripts/embodied-ai/navigation-and-simulators/habitat.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/navigation-and-simulators/habitat/film.py"
     },
     {
       "id": "vln-r2r",
+      "number": "E27",
       "title": "Vision-and-Language Navigation: Interpreting Visually-Grounded Navigation Instructions in Real Environments",
       "year": 2018,
       "venue": "CVPR 2018",
@@ -447,10 +479,12 @@
       "why_it_matters": "Introduced the Room-to-Room benchmark and the VLN task.",
       "viz_idea": "Navigation graph over a house with instruction words lighting up as nodes are visited.",
       "script": "scripts/embodied-ai/navigation-and-simulators/vln-r2r.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/navigation-and-simulators/vln-r2r/film.py"
     },
     {
       "id": "gemini-robotics-1-5",
+      "number": "E22",
       "title": "Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer",
       "year": 2025,
       "venue": "arXiv",
@@ -470,10 +504,12 @@
       "why_it_matters": "VLA that 'thinks before acting' and transfers motions across embodiments.",
       "viz_idea": "Interleaved thought bubbles and action segments on a timeline, one policy driving three different robots.",
       "script": "scripts/embodied-ai/vla-foundation-models/gemini-robotics-1-5.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/vla-foundation-models/gemini-robotics-1-5/film.py"
     },
     {
       "id": "gemini-robotics",
+      "number": "E21",
       "title": "Gemini Robotics: Bringing AI into the Physical World",
       "year": 2025,
       "venue": "arXiv",
@@ -492,10 +528,12 @@
       "why_it_matters": "Builds a VLA and an embodied-reasoning model (ER) on Gemini 2.0.",
       "viz_idea": "3D pointing and grasp prediction overlaid on a scene, then actions streaming out.",
       "script": "scripts/embodied-ai/vla-foundation-models/gemini-robotics.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/vla-foundation-models/gemini-robotics/film.py"
     },
     {
       "id": "gr00t-n1",
+      "number": "E19",
       "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
       "year": 2025,
       "venue": "arXiv",
@@ -515,10 +553,12 @@
       "why_it_matters": "Dual-system (System 2 VLM + System 1 diffusion transformer) humanoid foundation model trained on a data pyramid of real, synthetic and human video.",
       "viz_idea": "Data pyramid (web video / sim / real) feeding a slow-thinking and fast-acting pair of modules.",
       "script": "scripts/embodied-ai/vla-foundation-models/gr00t-n1.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/vla-foundation-models/gr00t-n1/film.py"
     },
     {
       "id": "octo",
+      "number": "E16",
       "title": "Octo: An Open-Source Generalist Robot Policy",
       "year": 2024,
       "venue": "RSS 2024",
@@ -539,10 +579,12 @@
       "why_it_matters": "Open transformer policy with a diffusion action head, designed for fast fine-tuning to new robots.",
       "viz_idea": "Modular token blocks: tasks, observations, readout tokens feeding a diffusion head.",
       "script": "scripts/embodied-ai/vla-foundation-models/octo.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/vla-foundation-models/octo/film.py"
     },
     {
       "id": "open-x-embodiment",
+      "number": "E15",
       "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
       "year": 2023,
       "venue": "ICRA 2024",
@@ -562,10 +604,12 @@
       "why_it_matters": "Pooled 1M+ trajectories from 22 robot types and showed positive transfer across embodiments.",
       "viz_idea": "22 robot silhouettes pouring data streams into a single shared policy.",
       "script": "scripts/embodied-ai/vla-foundation-models/open-x-embodiment.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/vla-foundation-models/open-x-embodiment/film.py"
     },
     {
       "id": "openvla",
+      "number": "E17",
       "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
       "year": 2024,
       "venue": "CoRL 2024",
@@ -586,10 +630,12 @@
       "why_it_matters": "7B open VLA (Llama 2 + DINOv2/SigLIP) that beat the 55B RT-2-X with 7x fewer parameters.",
       "viz_idea": "Two vision encoders fusing, projected into Llama, size comparison bars vs RT-2-X.",
       "script": "scripts/embodied-ai/vla-foundation-models/openvla.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/vla-foundation-models/openvla/film.py"
     },
     {
       "id": "pi0-5",
+      "number": "E20",
       "title": "π0.5: a Vision-Language-Action Model with Open-World Generalization",
       "year": 2025,
       "venue": "CoRL 2025",
@@ -609,10 +655,12 @@
       "why_it_matters": "Co-training on heterogeneous data lets a VLA clean up entirely unseen homes.",
       "viz_idea": "Hierarchy: high-level subtask text decoded, then low-level flow actions, in an unseen kitchen map.",
       "script": "scripts/embodied-ai/vla-foundation-models/pi0-5.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/vla-foundation-models/pi0-5/film.py"
     },
     {
       "id": "pi0-7",
+      "number": "E23",
       "title": "π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities",
       "year": 2026,
       "venue": "arXiv",
@@ -632,10 +680,12 @@
       "why_it_matters": "Next π generation, framed around steerability and emergent capabilities.",
       "viz_idea": "Same scene, different steering prompts, diverging action trajectories.",
       "script": "scripts/embodied-ai/vla-foundation-models/pi0-7.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/vla-foundation-models/pi0-7/film.py"
     },
     {
       "id": "pi0",
+      "number": "E18",
       "title": "π0: A Vision-Language-Action Flow Model for General Robot Control",
       "year": 2024,
       "venue": "RSS 2025",
@@ -656,10 +706,12 @@
       "why_it_matters": "Adds a flow-matching action expert to a VLM for 50 Hz continuous, dexterous control.",
       "viz_idea": "Noise vectors flowing along a learned velocity field into a smooth action chunk.",
       "script": "scripts/embodied-ai/vla-foundation-models/pi0.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/vla-foundation-models/pi0/film.py"
     },
     {
       "id": "rt-1",
+      "number": "E13",
       "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
       "year": 2022,
       "venue": "RSS 2023",
@@ -679,10 +731,12 @@
       "why_it_matters": "Showed a single transformer trained on 130k real demos generalizes across 700+ tasks.",
       "viz_idea": "Image + instruction flow through FiLM-EfficientNet into TokenLearner tokens, out come discretized action bins.",
       "script": "scripts/embodied-ai/vla-foundation-models/rt-1.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/vla-foundation-models/rt-1/film.py"
     },
     {
       "id": "rt-2",
+      "number": "E14",
       "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
       "year": 2023,
       "venue": "CoRL 2023",
@@ -703,10 +757,12 @@
       "why_it_matters": "Coined 'VLA': co-fine-tunes a web-scale VLM to emit robot actions as text tokens.",
       "viz_idea": "Action vector -> integers -> string tokens, appended to the VLM vocabulary.",
       "script": "scripts/embodied-ai/vla-foundation-models/rt-2.md",
-      "scene": "animations/embodied-ai/vla-foundation-models/rt-2/scene.py"
+      "scene": "animations/embodied-ai/vla-foundation-models/rt-2/scene.py",
+      "film": "animations/embodied-ai/vla-foundation-models/rt-2/film.py"
     },
     {
       "id": "cosmos-policy",
+      "number": "E36",
       "title": "Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning",
       "year": 2026,
       "venue": "arXiv",
@@ -725,10 +781,12 @@
       "why_it_matters": "Fine-tunes a pretrained video world model into a policy that also plans.",
       "viz_idea": "Video latents and action latents denoised jointly.",
       "script": "scripts/embodied-ai/world-models/cosmos-policy.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/world-models/cosmos-policy/film.py"
     },
     {
       "id": "dreamer",
+      "number": "E30",
       "title": "Dream to Control: Learning Behaviors by Latent Imagination",
       "year": 2019,
       "venue": "ICLR 2020",
@@ -747,10 +805,12 @@
       "why_it_matters": "Learns behaviours by backpropagating value gradients through imagined latent trajectories.",
       "viz_idea": "Latent state tree branching into imagined futures with value gradients flowing back.",
       "script": "scripts/embodied-ai/world-models/dreamer.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/world-models/dreamer/film.py"
     },
     {
       "id": "dreamerv3",
+      "number": "E31",
       "title": "Mastering Diverse Domains through World Models (DreamerV3)",
       "year": 2023,
       "venue": "Nature 2025",
@@ -770,10 +830,12 @@
       "why_it_matters": "One fixed set of hyperparameters across 150+ tasks; first to collect Minecraft diamonds from scratch.",
       "viz_idea": "symlog transform squashing a wide-range reward axis.",
       "script": "scripts/embodied-ai/world-models/dreamerv3.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/world-models/dreamerv3/film.py"
     },
     {
       "id": "dreamzero",
+      "number": "E37",
       "title": "DreamZero: World Action Models are Zero-shot Policies",
       "year": 2026,
       "venue": "arXiv",
@@ -792,10 +854,12 @@
       "why_it_matters": "Claims world-action models generalize zero-shot as policies.",
       "viz_idea": "World model imagination and action stream sharing one backbone.",
       "script": "scripts/embodied-ai/world-models/dreamzero.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/world-models/dreamzero/film.py"
     },
     {
       "id": "genie",
+      "number": "E33",
       "title": "Genie: Generative Interactive Environments",
       "year": 2024,
       "venue": "ICML 2024",
@@ -814,10 +878,12 @@
       "why_it_matters": "Learns a latent action space from unlabelled video, yielding playable worlds.",
       "viz_idea": "Unlabelled frame pairs -> VQ latent action codebook of 8 buttons.",
       "script": "scripts/embodied-ai/world-models/genie.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/world-models/genie/film.py"
     },
     {
       "id": "unisim",
+      "number": "E32",
       "title": "Learning Interactive Real-World Simulators (UniSim)",
       "year": 2023,
       "venue": "ICLR 2024",
@@ -836,10 +902,12 @@
       "why_it_matters": "Action-conditioned video model used as a learned simulator to train policies.",
       "viz_idea": "Action arrows conditioning a stack of predicted frames.",
       "script": "scripts/embodied-ai/world-models/unisim.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/world-models/unisim/film.py"
     },
     {
       "id": "v-jepa-2",
+      "number": "E34",
       "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
       "year": 2025,
       "venue": "arXiv",
@@ -859,10 +927,12 @@
       "why_it_matters": "Predict in representation space, not pixels; a small action-conditioned head enables zero-shot robot planning.",
       "viz_idea": "Masked video patches predicted in embedding space; MPC rollouts in latent space.",
       "script": "scripts/embodied-ai/world-models/v-jepa-2.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/world-models/v-jepa-2/film.py"
     },
     {
       "id": "video-generators-robot-policies",
+      "number": "E35",
       "title": "Video Generators are Robot Policies",
       "year": 2025,
       "venue": "arXiv",
@@ -881,10 +951,12 @@
       "why_it_matters": "Argues video generation pretraining can directly serve as a policy backbone.",
       "viz_idea": "Generated future frames with an action decoder reading off them.",
       "script": "scripts/embodied-ai/world-models/video-generators-robot-policies.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/world-models/video-generators-robot-policies/film.py"
     },
     {
       "id": "world-models",
+      "number": "E29",
       "title": "World Models",
       "year": 2018,
       "venue": "NeurIPS 2018",
@@ -902,10 +974,12 @@
       "why_it_matters": "V-M-C: compress with a VAE, predict with an MDN-RNN, act with a tiny controller, even inside the dream.",
       "viz_idea": "Three boxes V, M, C; then the agent training inside its own hallucinated rollouts.",
       "script": "scripts/embodied-ai/world-models/world-models.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/embodied-ai/world-models/world-models/film.py"
     },
     {
       "id": "cql",
+      "number": "R08",
       "title": "Conservative Q-Learning for Offline Reinforcement Learning",
       "year": 2020,
       "venue": "NeurIPS 2020",
@@ -929,6 +1003,7 @@
     },
     {
       "id": "decision-transformer",
+      "number": "R10",
       "title": "Decision Transformer: Reinforcement Learning via Sequence Modeling",
       "year": 2021,
       "venue": "NeurIPS 2021",
@@ -950,6 +1025,7 @@
     },
     {
       "id": "iql",
+      "number": "R09",
       "title": "Offline Reinforcement Learning with Implicit Q-Learning",
       "year": 2021,
       "venue": "ICLR 2022",
@@ -973,6 +1049,7 @@
     },
     {
       "id": "daydreamer",
+      "number": "R19",
       "title": "DayDreamer: World Models for Physical Robot Learning",
       "year": 2022,
       "venue": "CoRL 2022",
@@ -996,6 +1073,7 @@
     },
     {
       "id": "hil-serl",
+      "number": "R21",
       "title": "Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning",
       "year": 2024,
       "venue": "Science Robotics 2025",
@@ -1019,6 +1097,7 @@
     },
     {
       "id": "pi-star-0-6",
+      "number": "R22",
       "title": "π*0.6: a VLA That Learns From Experience",
       "year": 2025,
       "venue": "RSS 2026",
@@ -1044,6 +1123,7 @@
     },
     {
       "id": "serl",
+      "number": "R20",
       "title": "SERL: A Software Suite for Sample-Efficient Robotic Reinforcement Learning",
       "year": 2024,
       "venue": "ICRA 2024",
@@ -1067,6 +1147,7 @@
     },
     {
       "id": "eureka",
+      "number": "R07",
       "title": "Eureka: Human-Level Reward Design via Coding Large Language Models",
       "year": 2023,
       "venue": "ICLR 2024",
@@ -1092,6 +1173,7 @@
     },
     {
       "id": "her",
+      "number": "R06",
       "title": "Hindsight Experience Replay",
       "year": 2017,
       "venue": "NeurIPS 2017",
@@ -1115,6 +1197,7 @@
     },
     {
       "id": "ddpg",
+      "number": "R03",
       "title": "Continuous Control with Deep Reinforcement Learning (DDPG)",
       "year": 2015,
       "venue": "ICLR 2016",
@@ -1137,6 +1220,7 @@
     },
     {
       "id": "ppo",
+      "number": "R02",
       "title": "Proximal Policy Optimization Algorithms",
       "year": 2017,
       "venue": "arXiv",
@@ -1160,6 +1244,7 @@
     },
     {
       "id": "qt-opt",
+      "number": "R05",
       "title": "QT-Opt: Scalable Deep RL for Vision-Based Robotic Manipulation",
       "year": 2018,
       "venue": "CoRL 2018",
@@ -1184,6 +1269,7 @@
     },
     {
       "id": "sac",
+      "number": "R04",
       "title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep RL with a Stochastic Actor",
       "year": 2018,
       "venue": "ICML 2018",
@@ -1207,6 +1293,7 @@
     },
     {
       "id": "trpo",
+      "number": "R01",
       "title": "Trust Region Policy Optimization",
       "year": 2015,
       "venue": "ICML 2015",
@@ -1228,6 +1315,7 @@
     },
     {
       "id": "anymal-hwangbo",
+      "number": "R14",
       "title": "Learning Agile and Dynamic Motor Skills for Legged Robots",
       "year": 2019,
       "venue": "Science Robotics 2019",
@@ -1251,6 +1339,7 @@
     },
     {
       "id": "dactyl",
+      "number": "R12",
       "title": "Learning Dexterous In-Hand Manipulation",
       "year": 2018,
       "venue": "IJRR 2020",
@@ -1276,6 +1365,7 @@
     },
     {
       "id": "domain-randomization",
+      "number": "R11",
       "title": "Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World",
       "year": 2017,
       "venue": "IROS 2017",
@@ -1296,6 +1386,7 @@
     },
     {
       "id": "lee-terrain-2020",
+      "number": "R15",
       "title": "Learning Quadrupedal Locomotion over Challenging Terrain",
       "year": 2020,
       "venue": "Science Robotics 2020",
@@ -1320,6 +1411,7 @@
     },
     {
       "id": "legged-gym",
+      "number": "R17",
       "title": "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning",
       "year": 2021,
       "venue": "CoRL 2021",
@@ -1344,6 +1436,7 @@
     },
     {
       "id": "rma",
+      "number": "R16",
       "title": "RMA: Rapid Motor Adaptation for Legged Robots",
       "year": 2021,
       "venue": "RSS 2021",
@@ -1368,6 +1461,7 @@
     },
     {
       "id": "rubiks-cube",
+      "number": "R13",
       "title": "Solving Rubik's Cube with a Robot Hand",
       "year": 2019,
       "venue": "arXiv",
@@ -1391,6 +1485,7 @@
     },
     {
       "id": "swift-drone-racing",
+      "number": "R18",
       "title": "Champion-level Drone Racing Using Deep Reinforcement Learning (Swift)",
       "year": 2023,
       "venue": "Nature 2023",

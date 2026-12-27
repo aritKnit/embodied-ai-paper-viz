@@ -1,4 +1,5 @@
 id: saycan
+number: E07
 title: 'Do As I Can, Not As I Say: Grounding Language in Robotic Affordances'
 year: 2022
 venue: CoRL 2022
@@ -17,3 +18,4 @@ viz_idea: 'Two bar charts multiplying: LLM ''say'' probability x robot ''can'' v
   lighting up.'
 script: scripts/embodied-ai/llm-planning-grounding/saycan.md
 scene: null
+film: animations/embodied-ai/llm-planning-grounding/saycan/film.py

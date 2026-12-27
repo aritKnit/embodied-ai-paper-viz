@@ -1,0 +1,190 @@
+{
+ "1": [
+  {
+   "text": "A laboratory in Freiburg teaches a Franka arm to open drawers. A laboratory in Berkeley teaches a WidowX to put pots on a stove. One in New York opens doors. Each collects a few thousand demonstrations, trains a network, writes a paper. And the next one starts from zero.",
+   "seconds": 17.643,
+   "key": "36d75e355781"
+  },
+  {
+   "text": "With images, it was like that, too, once. Then came shared datasets, and suddenly you could begin with a network that had already seen the world.",
+   "seconds": 8.299,
+   "key": "94d374df6134"
+  },
+  {
+   "text": "Why not for robots? Because every robot is different. Six joints or seven. Camera on the left, on the right, on the wrist. Large or small.",
+   "seconds": 8.597,
+   "key": "62d94fb13339"
+  },
+  {
+   "text": "The question sounds simple. If my robot watches yours, does it learn anything? More than twenty institutions put their data together to find out. Over a million recordings, from twenty-two types of robot.",
+   "seconds": 12.309,
+   "key": "ec4f256f72d5"
+  }
+ ],
+ "2": [
+  {
+   "text": "The engineer in you says: first clean up. All cameras calibrated. All movements converted into the same coordinate system. All speeds, all scales, unified.",
+   "seconds": 10.027,
+   "key": "657cf9d9b93a"
+  },
+  {
+   "text": "For sixty datasets from thirty-four laboratories, that's hopeless. Often, nobody knows any more exactly where the camera was.",
+   "seconds": 7.68,
+   "key": "06bd23680202"
+  },
+  {
+   "text": "So how much tidiness do you really need? The authors make a brave decision: hardly any. One camera per dataset, scaled to the same size. The action is seven numbers: shift, rotation, gripper. Each dataset is normalised for itself. That's it.",
+   "seconds": 15.979,
+   "key": "2fd936da56ee"
+  },
+  {
+   "text": "The coordinate systems aren't aligned. For one robot, plus x means forward, for the other, to the left. With one, it's a speed, with the other, a target position. The same seven numbers can move two robots in completely different ways. And the network isn't told.",
+   "seconds": 15.915,
+   "key": "f318a70e1363"
+  }
+ ],
+ "3": [
+  {
+   "text": "That sounds like a mistake. Why doesn't it average out into nonsense?",
+   "seconds": 3.712,
+   "key": "649b813bc635"
+  },
+  {
+   "text": "Because the network sees the image. In the image, you can see which robot it is. A black WidowX on a wooden table: here, plus x means to the left. A grey Google robot in a kitchen: here, it means forward. The network works out the coordinate system from the picture. It learns a policy per robot, inside one set of weights.",
+   "seconds": 20.821,
+   "key": "26289d7dce7c"
+  },
+  {
+   "text": "What does it share, then? The things that are the same everywhere. What's a mug? Where do you grasp it? What does \"next to\" mean? First approach, then close.",
+   "seconds": 8.427,
+   "key": "021eb5aae45c"
+  },
+  {
+   "text": "So the output is specific to each robot, and understanding is common property. But that also says what doesn't work. A completely new robot, that's never appeared in the data. For that one, the network has no coordinate system. The paper is honest about this: it didn't test it.",
+   "seconds": 17.429,
+   "key": "1155b5768f97"
+  }
+ ],
+ "4": [
+  {
+   "text": "They don't invent a new network. They take the two that exist. R T one, small, with thirty-five million parameters. And R T two, the vision-language model with fifty-five billion. Trained on the mixture, they're called R T one X and R T two X.",
+   "seconds": 16.171,
+   "key": "c095b6e79c20"
+  },
+  {
+   "text": "Both choose among two hundred and fifty-six bins for each dimension. Seven for the movement, one for \"finished\". The loss is the cross-entropy, plain imitation. The logarithm of the probability is available. No reward, no critic.",
+   "seconds": 14.891,
+   "key": "e24ed8c09983"
+  },
+  {
+   "text": "The mixture for training is smaller than the whole dataset: nine kinds of arm. The rest arrived too late for the experiments. If you read \"trained on twenty-two robots\" anywhere, that's not right.",
+   "seconds": 11.797,
+   "key": "fea1878063b0"
+  },
+  {
+   "text": "So the only thing that changes in this paper is the data. That makes it a clean experiment. The same network, with foreign data and without.",
+   "seconds": 8.448,
+   "key": "657b2bfda019"
+  }
+ ],
+ "5": [
+  {
+   "text": "First result. Five laboratories with little data of their own. Each had developed its own method, for its own robot. Now they get R T one X, trained on everybody's data.",
+   "seconds": 11.477,
+   "key": "3fec0bb11fc5"
+  },
+  {
+   "text": "In four of five cases, the foreign generalist beats the local specialist. On average, it's fifty percent better.",
+   "seconds": 6.72,
+   "key": "db284bfd2d1a"
+  },
+  {
+   "text": "Think about what that means. Somebody spent months tuning a method to one robot. And a general network that's seen mostly other robots does it better.",
+   "seconds": 8.427,
+   "key": "997d0b36d915"
+  },
+  {
+   "text": "It's the same logic as with images. If you have little data, then what you share with others is more than what's special about you.",
+   "seconds": 7.339,
+   "key": "8f6a61c62399"
+  }
+ ],
+ "6": [
+  {
+   "text": "Second result, and it goes the other way. Two datasets that are already large. Here, R T one X is worse than the same network trained only on local data. Seventy-three instead of ninety-two percent, on Google's own tasks.",
+   "seconds": 14.528,
+   "key": "b3835f6004ed"
+  },
+  {
+   "text": "The small network is full. Thirty-five million parameters aren't enough to be good at everything at once. It has to divide itself up. In technical terms: it's underfitting.",
+   "seconds": 10.517,
+   "key": "d269ae75f3c4"
+  },
+  {
+   "text": "And the large one, with fifty-five billion? It doesn't lose anything there: ninety-one percent. And on the other dataset, it's better than the local one: fifty against forty.",
+   "seconds": 10.069,
+   "key": "0b4b24839757"
+  },
+  {
+   "text": "So you can't say: foreign data helps. Or: foreign data hurts. It depends on whether there's enough space in the network, and on how much data of your own you have. Capacity and data have to grow together.",
+   "seconds": 12.587,
+   "key": "b221ccd9b5c9"
+  }
+ ],
+ "7": [
+  {
+   "text": "Third result, the most exciting one. The Google robot has never seen certain tasks in its own data. But they're in the data of the WidowX, a small arm in Berkeley. \"Put the apple between the can and the orange.\" Fine spatial distinctions like that.",
+   "seconds": 15.339,
+   "key": "415e52b73cff"
+  },
+  {
+   "text": "Can the Google robot do it, after training together? Without the foreign data: twenty-seven percent. With it: seventy-six. Almost three times as much.",
+   "seconds": 9.387,
+   "key": "06e63d65f208"
+  },
+  {
+   "text": "Now, that could have a thousand reasons. More data, a longer training. So they make the decisive check. Leave everything in, except the WidowX data. The success drops to forty-three.",
+   "seconds": 11.627,
+   "key": "e0876bf83846"
+  },
+  {
+   "text": "So about two thirds of the gain comes from this one small arm. A robot from Berkeley has taught a robot from Google something, and they've never met.",
+   "seconds": 8.448,
+   "key": "115f0856ab59"
+  }
+ ],
+ "8": [
+  {
+   "text": "The other rows of the table are a small textbook. A short history of images: from fifteen to forty-four percent. Pretraining on the web: without it, zero. Not \"a bit worse\". Zero.",
+   "seconds": 11.605,
+   "key": "8bd7c80e8071"
+  },
+  {
+   "text": "That puts the result into perspective. The transfer between robots works on the foundation of a network that already knows what an apple is and what \"between\" means. The robots teach each other movements. The web teaches them the words.",
+   "seconds": 14.272,
+   "key": "f0f436f126ea"
+  },
+  {
+   "text": "And another honest detail. Training web and robot data at the same time, or first one and then the other? It makes hardly any difference here. In the R T two paper, mixing was important. So results of this kind depend on the details. If somebody tells you a general law, ask about the setting.",
+   "seconds": 18.432,
+   "key": "a683a4e647e5"
+  }
+ ],
+ "9": [
+  {
+   "text": "The real legacy is the dataset. Practically every open robot model since then has started with it: Octo, OpenVLA, pi zero. All with small corrections, because the mixture is uneven. A few datasets make up most of it. Many have no language. Some are almost worthless.",
+   "seconds": 18.261,
+   "key": "b4038b72b275"
+  },
+  {
+   "text": "The open question is still there. When does transfer help, and when does it hurt? The authors say plainly that they have no rule for it.",
+   "seconds": 7.616,
+   "key": "32df8ff62944"
+  },
+  {
+   "text": "The next two papers take these data and build what was missing: models that anybody can download and adapt to their own robot.",
+   "seconds": 7.723,
+   "key": "6f68234fc939"
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 id: dreamzero
+number: E37
 title: 'DreamZero: World Action Models are Zero-shot Policies'
 year: 2026
 venue: arXiv
@@ -16,3 +17,4 @@ why_it_matters: Claims world-action models generalize zero-shot as policies.
 viz_idea: World model imagination and action stream sharing one backbone.
 script: scripts/embodied-ai/world-models/dreamzero.md
 scene: null
+film: animations/embodied-ai/world-models/dreamzero/film.py

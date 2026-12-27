@@ -1,0 +1,205 @@
+{
+ "1": [
+  {
+   "text": "SayCan is supposed to bring a cola can. Step one: find the can. Step two: pick it up. The gripper closes, slips off, and the can falls over. Step three: bring it to the person. The robot drives off. It arrives, holds out an empty gripper, and opens it.",
+   "seconds": 16.683,
+   "key": "276187b55789"
+  },
+  {
+   "text": "It isn't stupid. It just hasn't noticed. In its text, it says: \"two, pick up the can\". And after that, comes three.",
+   "seconds": 6.869,
+   "key": "fae30295f806"
+  },
+  {
+   "text": "In control engineering, that's called open loop. You compute what's to be done, and then you do it, without looking. That works as long as nothing goes wrong. And with robots, something always does.",
+   "seconds": 11.285,
+   "key": "76fe7609f4f4"
+  },
+  {
+   "text": "You know the solution, it's a hundred years old. Feedback. Measure, compare, correct. The only question is: how do you feed a measurement into a language model?",
+   "seconds": 9.493,
+   "key": "bb06bb392c16"
+  }
+ ],
+ "2": [
+  {
+   "text": "With an ordinary controller, the feedback is a number. The difference between target and actual. But a language model doesn't compute with numbers. It reads.",
+   "seconds": 9.088,
+   "key": "c3d9d1920906"
+  },
+  {
+   "text": "So write it down. After each step, a sentence is attached to the text. \"Robot action: pick up the cola can. Success: no.\" And then let the model continue writing.",
+   "seconds": 10.645,
+   "key": "96e1cb598053"
+  },
+  {
+   "text": "What does it write? Probably: \"Robot action: pick up the cola can.\" Again. Not because someone programmed it: if failed, repeat. But because, in all the texts that it's read, people do it like that. If something fails, you try again.",
+   "seconds": 14.421,
+   "key": "410f2475214c"
+  },
+  {
+   "text": "That's the whole idea of the paper. No new training, no new module. The world gets a voice, and joins in the conversation that the model is having with itself. Hence the name: inner monologue.",
+   "seconds": 12.011,
+   "key": "39a0c6ee02cf"
+  }
+ ],
+ "3": [
+  {
+   "text": "They distinguish three kinds of feedback.",
+   "seconds": 2.091,
+   "key": "97cbf42b930d"
+  },
+  {
+   "text": "The first: did it work? Yes or no. That comes from a small detector that compares the images before and after. It's sparse, but always relevant.",
+   "seconds": 9.003,
+   "key": "8d33ccb08975"
+  },
+  {
+   "text": "The second: what can be seen? \"Scene: there's a cola can, an apple, and a sponge.\" That's reported after every step, without being asked. So the model notices if something new appears, or if something's missing.",
+   "seconds": 12.501,
+   "key": "b0a0e922b5cf"
+  },
+  {
+   "text": "The third: an answer to a question. The model itself asks: \"is the drawer open?\" And somebody answers. A person, or an image model. That's a new quality. The planner decides what it wants to know. In the language of robotics: active perception.",
+   "seconds": 15.488,
+   "key": "c7468e8b580c"
+  },
+  {
+   "text": "The first two are like sensors that always run. The third is like a sensor that you point at something.",
+   "seconds": 5.76,
+   "key": "01d2f143a8f1"
+  }
+ ],
+ "4": [
+  {
+   "text": "Let's calculate that. A skill succeeds in seventy percent of cases. Five skills in a row. Without feedback: zero point seven to the power of five. Seventeen percent.",
+   "seconds": 11.349,
+   "key": "c5a02a8cb941"
+  },
+  {
+   "text": "Now a detector that notices a failure in ninety percent of cases. Then you try again. How high is the success for one step now? Either it works immediately: seventy percent. Or it doesn't, thirty, and it's noticed, ninety percent of that, and you start from the beginning.",
+   "seconds": 16.299,
+   "key": "6a8a46af9464"
+  },
+  {
+   "text": "That's a geometric series. Zero point seven divided by one minus zero point two seven. Ninety-six percent. To the power of five: eighty-one.",
+   "seconds": 9.856,
+   "key": "d9fa3cc876bd"
+  },
+  {
+   "text": "From seventeen to eighty-one, without the hand getting any better. The same gripper, the same mistakes. Only that somebody's looking. I don't know of any cheaper improvement in robotics.",
+   "seconds": 10.816,
+   "key": "6999841690ec"
+  }
+ ],
+ "5": [
+  {
+   "text": "That was the ideal case. A real detector makes two kinds of mistakes. It overlooks failures: then the robot carries on, with an empty hand. And it reports failures that weren't any. Then the robot repeats something that's already done. It wants to pick up the can that it's already holding.",
+   "seconds": 17.216,
+   "key": "4a6bc6e246ae"
+  },
+  {
+   "text": "The first one's the more dangerous. The second only costs time, mostly.",
+   "seconds": 4.352,
+   "key": "a02b258cbd29"
+  },
+  {
+   "text": "And now you see why the second voice matters. If the scene description says \"the can is no longer on the table\", then the model can recognise that the detector was wrong. Several weak sensors that contradict each other are better than one. You know that as sensor fusion. Here, it's done by a language model, with common sense instead of a covariance matrix.",
+   "seconds": 21.013,
+   "key": "8d57c84cefac"
+  },
+  {
+   "text": "The experiment shows it. Stacking blocks, on a real table, with artificial disturbances. Only the scene: forty percent. Only the success: forty. Both: a hundred.",
+   "seconds": 11.115,
+   "key": "6d10f90b266e"
+  }
+ ],
+ "6": [
+  {
+   "text": "What has changed in the policy? With SayCan, the decision depended on the instruction and its own list of steps. Now, it depends on the whole history, including the observations.",
+   "seconds": 11.2,
+   "key": "dabada26cb32"
+  },
+  {
+   "text": "In the foundations, we said: if you can't see the state, you need the history. A partially observable problem. Here, the history is a text. The language model reads it, and forms its idea of the situation from it. Like the LSTM of the robot hand, only legible.",
+   "seconds": 17.173,
+   "key": "a8244957631d"
+  },
+  {
+   "text": "The policy isn't trained. It's a distribution over skills, given the text. And it has a strange property: you can change it by writing something in. \"Please don't use the apple.\" That's an additional input at run time. Nobody has planned a slot for it.",
+   "seconds": 14.784,
+   "key": "396039b5799f"
+  },
+  {
+   "text": "The price: the text gets longer and longer. And whatever is in there is believed.",
+   "seconds": 4.693,
+   "key": "91c800cbe0dd"
+  }
+ ],
+ "7": [
+  {
+   "text": "The hardest test: a person interferes on purpose. They take the can out of the gripper. They close the drawer again. In the kitchen with the mobile robot, a hundred and twenty attempts.",
+   "seconds": 10.773,
+   "key": "3658a0db238a"
+  },
+  {
+   "text": "SayCan without feedback, with disturbances: for grasping, twelve percent. For driving and for the drawers: zero. Of course. It doesn't notice anything.",
+   "seconds": 9.344,
+   "key": "d8a11ae3cbc7"
+  },
+  {
+   "text": "With the success message and the scene: a third for grasping, three quarters for driving, almost half for the drawers.",
+   "seconds": 6.912,
+   "key": "5092a93be79f"
+  },
+  {
+   "text": "Without any disturbances, it also gets better, from fifty to seventy-five for grasping. So even without a mischievous person, enough goes wrong by itself.",
+   "seconds": 9.92,
+   "key": "ada06c83441d"
+  },
+  {
+   "text": "But look at the limit. With the drawers, half still goes wrong. If the hand really can't manage it, then the best commentary doesn't help.",
+   "seconds": 7.573,
+   "key": "f35e4da6eba9"
+  }
+ ],
+ "8": [
+  {
+   "text": "And then a list of things that simply appeared. You can change your mind in the middle: \"no, stop, bring me the apple instead\". It drops the old goal. You can say: \"back to the previous task\". It remembers.",
+   "seconds": 12.459,
+   "key": "8ead15674c6e"
+  },
+  {
+   "text": "If a block's too heavy to be lifted, it suggests another one by itself. You can speak Chinese to it, although all the examples are in English. And you can ask it afterwards: which blocks are in the bowl? It answers from its history.",
+   "seconds": 14.101,
+   "key": "f66bb2ff530d"
+  },
+  {
+   "text": "Nobody trained that. It's all in the language model already. The closed loop only gives it the opportunity to show itself.",
+   "seconds": 7.189,
+   "key": "3e5701e45923"
+  },
+  {
+   "text": "Be careful with the word \"emergent\", though. These are individual examples, not a measurement. They show that it can happen. Not how often.",
+   "seconds": 7.915,
+   "key": "89e1c02262cc"
+  }
+ ],
+ "9": [
+  {
+   "text": "In the kitchen, the scene description partly came from people. So the paper shows what would be possible with a good eye. Not that the eye's there. That's a limitation the authors state.",
+   "seconds": 10.176,
+   "key": "f48803756ca7"
+  },
+  {
+   "text": "Today, that gap's nearly closed. The language models can see for themselves. In Gemini one point five, a model asks itself after each step: is it done? The structure is exactly this one.",
+   "seconds": 12.309,
+   "key": "3a5f1a10aff4"
+  },
+  {
+   "text": "So take away two things. A formula: success, divided by one minus the noticed failures. And a sentence: the cheapest improvement for a robot is that it notices when it's gone wrong.",
+   "seconds": 11.904,
+   "key": "3bfb02896fd1"
+  }
+ ]
+}

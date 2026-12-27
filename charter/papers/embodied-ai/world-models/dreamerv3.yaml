@@ -1,4 +1,5 @@
 id: dreamerv3
+number: E31
 title: Mastering Diverse Domains through World Models (DreamerV3)
 year: 2023
 venue: Nature 2025
@@ -18,3 +19,4 @@ why_it_matters: One fixed set of hyperparameters across 150+ tasks; first to col
 viz_idea: symlog transform squashing a wide-range reward axis.
 script: scripts/embodied-ai/world-models/dreamerv3.md
 scene: null
+film: animations/embodied-ai/world-models/dreamerv3/film.py

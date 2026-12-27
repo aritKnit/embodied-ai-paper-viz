@@ -1,0 +1,205 @@
+{
+ "1": [
+  {
+   "text": "Imagine a film director. You show them an image: a robot in front of a drawer. And a sentence: \"open the drawer\". The director closes their eyes, and sees the film. The hand moves forward, takes hold of the handle, pulls. They've never controlled a robot. But they know what it looks like when it works.",
+   "seconds": 17.771,
+   "key": "a746b1d7d9dd"
+  },
+  {
+   "text": "Next to them, there's a stuntman. They only see the film, and copy the movement. They don't have to understand what a drawer is. They only have to translate: if the hand in the picture is here, then the joint has to go there.",
+   "seconds": 12.352,
+   "key": "1e71d2e37157"
+  },
+  {
+   "text": "Who has the hard job? The director. They have to know what handles look like, where you pull, what happens next. The stuntman's job is always the same, whatever the film.",
+   "seconds": 9.771,
+   "key": "9127665861bd"
+  },
+  {
+   "text": "That's the thesis of this paper. The video generator is the policy. The rest is an adapter.",
+   "seconds": 5.525,
+   "key": "16025f83b144"
+  }
+ ],
+ "2": [
+  {
+   "text": "Look at ordinary imitation once more. For each image, there are seven numbers as feedback: this is how the person moved. That's a thin signal. The network has to deduce from it what an object is, what matters, where it's going.",
+   "seconds": 14.059,
+   "key": "972aa5c7fdb6"
+  },
+  {
+   "text": "With fifty demonstrations, it finds shortcuts. \"If there's something red at the top left, move to the right.\" That works in the laboratory, and nowhere else.",
+   "seconds": 8.981,
+   "key": "15fab7bcd1be"
+  },
+  {
+   "text": "If you ask the network for the film instead, the feedback is enormous. Every pixel of the next seconds. To draw a hand that opens a drawer, it has to know where the handle is, that the drawer is rigid, that it only slides in one direction. No shortcut paints a correct film.",
+   "seconds": 16.789,
+   "key": "def946f64760"
+  },
+  {
+   "text": "And there's a second advantage. The video generator had already seen millions of films before it ever met a robot. It isn't beginning at zero.",
+   "seconds": 8.299,
+   "key": "b9d1d3dd2037"
+  }
+ ],
+ "3": [
+  {
+   "text": "Two networks, side by side. The first is a finished video model, Stable Video Diffusion. It gets the first image and the sentence. From noise, it develops a film, in thirty steps.",
+   "seconds": 11.819,
+   "key": "ebac1b558ee8"
+  },
+  {
+   "text": "The second is small, and you know it: the action network from Diffusion Policy. It also starts with noise, and develops a path for the gripper, thirty-two steps long.",
+   "seconds": 9.835,
+   "key": "3087ae3fe7ae"
+  },
+  {
+   "text": "What connects them? At every step of the denoising, five layers in the video model are tapped. Not the finished film. The features inside, while it's being created. They're compressed into a vector, and tell the action network what's just emerging in the film.",
+   "seconds": 15.104,
+   "key": "b7a05d766e57"
+  },
+  {
+   "text": "So both become clear at the same time. In step one, the film is a grey fog, and the action as well. In step thirty, the hand is at the handle, on both sides. The action doesn't wait for the finished film. It grows along with it.",
+   "seconds": 14.315,
+   "key": "88f4b8e59c57"
+  }
+ ],
+ "4": [
+  {
+   "text": "The training is known in both halves. For the film: add noise to the real video, guess the noise. For the action: add noise to the real path, guess the noise. Two squared errors.",
+   "seconds": 10.859,
+   "key": "bd378e3b0e17"
+  },
+  {
+   "text": "And now the question that keeps coming up in this series: may the second one change the first? If the action error flows back into the video model, then it learns to be useful for the action. That sounds good.",
+   "seconds": 12.075,
+   "key": "5586cc0926c5"
+  },
+  {
+   "text": "The authors say: no. Put up a barrier. The video model learns only from films. According to them, it's clearly better that way.",
+   "seconds": 7.68,
+   "key": "6b7274dcfdfe"
+  },
+  {
+   "text": "Why would that be? The thin signal, seven numbers from fifty demonstrations, would draw the shortcuts into the large model again. We've seen the same decision in pi zero point seven, there it was called knowledge insulation. And in Dreamer: the actor may read from the model, but not write in it. Three papers, the same barrier.",
+   "seconds": 19.776,
+   "key": "a117a58d8a4d"
+  }
+ ],
+ "5": [
+  {
+   "text": "Let's sort it into our table. Image and sentence go in, a path comes out. So yes, it's a policy. With different noise, a different path comes out. So it's a distribution. As with all diffusion models, you can't simply look up the probability of a path.",
+   "seconds": 15.488,
+   "key": "5988d0e2d93b"
+  },
+  {
+   "text": "But it's a policy with a peculiarity. It first decides what the world should look like. And then how you get there.",
+   "seconds": 6.379,
+   "key": "707292ec098d"
+  },
+  {
+   "text": "You can write that as a product. The probability of the film, given the start. Times the probability of the action, given the film. The first factor contains all the understanding. The second is called inverse dynamics: from a change to a movement. It's always the same for a robot, whether it's opening drawers or stacking cups.",
+   "seconds": 20.181,
+   "key": "bc9839847568"
+  },
+  {
+   "text": "And that's a prediction that you can test. If the second factor really doesn't know anything about the task, then you should be able to train it on some tasks, and use it for others.",
+   "seconds": 9.813,
+   "key": "a8841ef23bf5"
+  }
+ ],
+ "6": [
+  {
+   "text": "And that's precisely what they do. Twenty-four kitchen tasks in simulation. The video model sees films of all twenty-four. The action head gets the actions for only twelve.",
+   "seconds": 11.115,
+   "key": "6af1df1f3b70"
+  },
+  {
+   "text": "Then the test on all twenty-four. For half of them, no action was ever shown. An ordinary Diffusion Policy, trained on the same twelve, manages twenty-one percent on average. This method: forty-one.",
+   "seconds": 12.992,
+   "key": "81c83179f2ba"
+  },
+  {
+   "text": "So it's transferred. Not perfectly. If it had had the actions for everything, it'd be at sixty-three. But a good part of the way can be covered with films alone.",
+   "seconds": 9.472,
+   "key": "c158e0c2e4e8"
+  },
+  {
+   "text": "That's worth a lot of money. A film without actions can be recorded by anybody. A demonstration with a robot costs time, a robot and a trained person.",
+   "seconds": 9.877,
+   "key": "cb1382b5648f"
+  }
+ ],
+ "7": [
+  {
+   "text": "Another experiment. How long should the film be? They let the model predict thirty-two steps, sixteen, or none at all. \"None\" means: it only has to repeat the current image. The network is the same, the size as well. Only the task is different.",
+   "seconds": 15.168,
+   "key": "a67a28fcc919"
+  },
+  {
+   "text": "No preview: thirty percent. Sixteen steps: fifty-five. Thirty-two: sixty-seven.",
+   "seconds": 5.547,
+   "key": "7834277ac8e1"
+  },
+  {
+   "text": "So it's not the size of the network, and not the pretrained weights alone. It's the looking ahead. Whoever has to predict what happens understands the scene better.",
+   "seconds": 8.981,
+   "key": "9a4f4b80fc4f"
+  },
+  {
+   "text": "And the opposite check: take the video model as it was downloaded, without showing it robot films. Nine percent. So knowing films in general isn't enough. It has to have seen what this robot looks like.",
+   "seconds": 12.48,
+   "key": "6b6cf2ff9d66"
+  },
+  {
+   "text": "And one after the other is better than at the same time. First only the film, then the action: sixty-three. Both together: fifty-seven.",
+   "seconds": 8.235,
+   "key": "d2eece038e0d"
+  }
+ ],
+ "8": [
+  {
+   "text": "On the kitchen tasks with fifty demonstrations: sixty-three percent. GR00T, with three hundred demonstrations: fifty. On another collection, ninety-four, ahead of pi zero with eighty-five.",
+   "seconds": 12.053,
+   "key": "007634fa6fd7"
+  },
+  {
+   "text": "On the real robot, five tasks with ten attempts each. Drawers: eight to ten out of ten, even with strange drawers and backgrounds. Stacking cups: two or three out of ten.",
+   "seconds": 10.88,
+   "key": "26f7c446c3e1"
+  },
+  {
+   "text": "And why does it fail there? You can look at it. The film is already wrong. The cup tips over, and rights itself again. The physics in the video doesn't add up, and the stuntman faithfully copies the nonsense.",
+   "seconds": 11.776,
+   "key": "8d8710aa2c46"
+  },
+  {
+   "text": "That's a strength in its own way. If an ordinary policy fails, you see seven strange numbers. Here, you watch the film, and you know what it was thinking.",
+   "seconds": 8.832,
+   "key": "993942f3b209"
+  }
+ ],
+ "9": [
+  {
+   "text": "The biggest catch is speed. Creating a film takes nine seconds, on an expensive graphics card. In this time, the robot stands still, or carries out a long plan blindly. Catching a ball is out of the question.",
+   "seconds": 13.312,
+   "key": "36835397c563"
+  },
+  {
+   "text": "The authors name it openly, and point to methods that make video diffusion faster.",
+   "seconds": 5.035,
+   "key": "6a93655e777d"
+  },
+  {
+   "text": "So there are two questions for the next two papers. Do you need two networks at all, director and stuntman? Or can the video model write down the action itself? And: can it be done fast enough, so that you can react?",
+   "seconds": 12.267,
+   "key": "edf27bc56015"
+  },
+  {
+   "text": "The first is answered by Cosmos Policy. The second by DreamZero.",
+   "seconds": 4.373,
+   "key": "2743b07f5803"
+  }
+ ]
+}

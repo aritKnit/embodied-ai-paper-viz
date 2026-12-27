@@ -1,4 +1,5 @@
 id: ddpg
+number: R03
 title: Continuous Control with Deep Reinforcement Learning (DDPG)
 year: 2015
 venue: ICLR 2016

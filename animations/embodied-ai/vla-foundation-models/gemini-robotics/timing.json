@@ -1,0 +1,195 @@
+{
+ "1": [
+  {
+   "text": "Show a language model a photo of a coffee mug, and ask: what is this? A mug. What is it for? For drinking. All correct.",
+   "seconds": 7.253,
+   "key": "14e718262d4f"
+  },
+  {
+   "text": "Now ask: show me the pixel at which you'd grasp it. And from which angle. Suddenly, it gets difficult. That's never written in a caption.",
+   "seconds": 7.893,
+   "key": "31865b276abd"
+  },
+  {
+   "text": "But that's exactly the knowledge that a robot needs. Not words about the world, but places in it. The authors call it embodied reasoning. Pointing at things. Estimating boxes in three dimensions. Predicting a path. Recognising the same point from two cameras.",
+   "seconds": 16.448,
+   "key": "4443512a3779"
+  },
+  {
+   "text": "The bet of this paper: first teach the big model that. Then the way to acting is short.",
+   "seconds": 4.928,
+   "key": "ad2d0ee862ae"
+  }
+ ],
+ "2": [
+  {
+   "text": "How do you measure that? They build a test with four hundred questions about images. In which direction must the gripper move? Which of the marked paths would close the lid? Four options.",
+   "seconds": 10.304,
+   "key": "7d3062a081da"
+  },
+  {
+   "text": "The best models answer around half of them correctly. Guessing gives a quarter. So there's still a lot of air above.",
+   "seconds": 6.443,
+   "key": "71dd2c8c537d"
+  },
+  {
+   "text": "One detail is worth pausing on. If you ask the models to think step by step first, they all get better. The largest Gemini rises from forty-eight to fifty-five percent. So there's something in the model that doesn't come out in a quick answer.",
+   "seconds": 14.443,
+   "key": "e0b0e8191a23"
+  },
+  {
+   "text": "And a specialised version, Gemini Robotics E R, is trained further for pointing and three-dimensional boxes. In pointing, it's well ahead on two of three tests. On the third, an open model wins, one that was built for pointing.",
+   "seconds": 14.677,
+   "key": "2bbc67cbf796"
+  }
+ ],
+ "3": [
+  {
+   "text": "Now without any training on robot movements. Give the model access to a few functions. Detect object. Move gripper to. Close gripper. And ask it to write a program that does the task.",
+   "seconds": 11.691,
+   "key": "69ddbbc93f50"
+  },
+  {
+   "text": "It works, to some extent. In simulation, the ordinary model succeeds in twenty-seven percent. The specialised one in fifty-three. Same functions, same tasks. The difference is only that it knows better where things are.",
+   "seconds": 13.931,
+   "key": "3b637e9f45dc"
+  },
+  {
+   "text": "Then show it ten demonstrations, as text in the prompt. No gradient, no training. Just examples. That raises it to sixty-five.",
+   "seconds": 8.875,
+   "key": "fcf4daafbca0"
+  },
+  {
+   "text": "On the real robot, zero-shot, it's only twenty-five percent. And folding a dress: zero. You can't fold fabric with \"move gripper to\". Understanding where the hem is isn't the same as feeling how it falls. So at some point, you need a model that itself outputs movements.",
+   "seconds": 16.768,
+   "key": "b2265caac386"
+  }
+ ],
+ "4": [
+  {
+   "text": "The large model runs in a data centre. The robot is standing in a laboratory. In between, there's a network cable. One request there and back: under a hundred and sixty milliseconds, and that's already a trimmed-down version.",
+   "seconds": 13.952,
+   "key": "8be85349c430"
+  },
+  {
+   "text": "The hand wants a new command every twenty milliseconds. So the large model is at least eight times too slow.",
+   "seconds": 6.4,
+   "key": "f33a2c8f2eaf"
+  },
+  {
+   "text": "The solution is a division of labour that you may know from your own spinal cord. The large part in the cloud looks at the images and the sentence, and sends back a compressed thought. A small part on the robot, the action decoder, turns it into movements, on the spot, fifty times a second.",
+   "seconds": 17.237,
+   "key": "1b8121a10545"
+  },
+  {
+   "text": "Altogether, there's about a quarter of a second between seeing and acting. In addition, the actions come in chunks, so there's never a gap. In the time of one delay, about thirteen steps are carried out. They have to be in the last chunk already.",
+   "seconds": 14.187,
+   "key": "762c18d3d808"
+  }
+ ],
+ "5": [
+  {
+   "text": "At this point, normally, there's the formula of the loss. How many parameters, which learning rate? The report doesn't say. How exactly does the small decoder work? It doesn't say that, either.",
+   "seconds": 11.008,
+   "key": "5b61cb725c36"
+  },
+  {
+   "text": "We do know: thousands of hours of demonstrations, collected on two-armed robots over twelve months. Mixed with web data, code and image questions. And actions in chunks.",
+   "seconds": 11.029,
+   "key": "f92e19854e68"
+  },
+  {
+   "text": "So what can we say about the policy? It's trained by imitation. It's conditioned on image and sentence. Whether it's a flow, or tokens, or something else, isn't stated. So we don't know either whether a log probability would be available.",
+   "seconds": 14.592,
+   "key": "efbee4a31d12"
+  },
+  {
+   "text": "I'm saying that out loud, because it's part of reading. A paper that you can't rebuild is a report. You can learn from it what's possible. How it's done, you need to look up elsewhere. In our code sheet, we'll therefore use the head from pi zero, and mark it as our own choice.",
+   "seconds": 15.68,
+   "key": "dbd8bc0d5725"
+  }
+ ],
+ "6": [
+  {
+   "text": "How good is it? They test generalisation in three ways, and this division is worth remembering.",
+   "seconds": 5.632,
+   "key": "1c934ba5c407"
+  },
+  {
+   "text": "New to look at: a different background, different light, strange objects on the table. New in the wording: the instruction in Spanish, or with a typo. New in the movement: the object lies somewhere else, or has a different shape.",
+   "seconds": 13.504,
+   "key": "4c883d8585da"
+  },
+  {
+   "text": "A model can be excellent in one and useless in another. If it's only seen English, Spanish is an abyss. But for a language model, it's nothing at all. There, the pretraining pays off directly.",
+   "seconds": 11.947,
+   "key": "c570599894b2"
+  },
+  {
+   "text": "Gemini Robotics is ahead of the comparison models on all three axes. And the interesting cases are where the others are at zero, and it isn't. Zero is a different quality from \"a bit worse\".",
+   "seconds": 12.16,
+   "key": "4097ab8d515a"
+  }
+ ],
+ "7": [
+  {
+   "text": "Then the showpieces. Fold a fox out of paper. Pack a lunch box: bread into the bag, zip it up, everything into the box. That takes over two minutes. Play cards.",
+   "seconds": 10.176,
+   "key": "a8f6f0f61940"
+  },
+  {
+   "text": "For each of these tasks, there are between two and five thousand additional demonstrations. After that: seventy-nine percent on average. The lunch box: a hundred.",
+   "seconds": 10.112,
+   "key": "7b4bd9c0b82e"
+  },
+  {
+   "text": "And now the counter-check. The same network, the same demonstrations, but without the pretraining. Zero percent. On all six.",
+   "seconds": 7.893,
+   "key": "8638573ede69"
+  },
+  {
+   "text": "So five thousand demonstrations alone aren't enough. And the pretraining alone isn't either. It needs both: the broad ability, and the special practice. That's the same picture as with pi zero, with two completely different systems.",
+   "seconds": 14.421,
+   "key": "c66537aebd75"
+  }
+ ],
+ "8": [
+  {
+   "text": "And if you only have a hundred demonstrations? That's between a quarter of an hour and an hour of work. On seven of eight short tasks, it gets over seventy percent.",
+   "seconds": 9.899,
+   "key": "61dcd102d0a3"
+  },
+  {
+   "text": "On the easy ones, by the way, the small models do just as well. For \"pour the lettuce\", you don't need a data centre.",
+   "seconds": 6.187,
+   "key": "e34799087136"
+  },
+  {
+   "text": "Another robot? Two Franka arms, instead of ALOHA: sixty-three percent on average, after adaptation. And there's a humanoid with five-fingered hands, but only as a demonstration, without numbers.",
+   "seconds": 12.501,
+   "key": "31358fde0b1f"
+  },
+  {
+   "text": "And they test safety. Not only: does the robot stop before it hits somebody? But also: does the model understand that you don't put a hot pan next to a child? That's a new kind of test. It's about judgement, not about force limits.",
+   "seconds": 13.973,
+   "key": "7c85ab1f2943"
+  }
+ ],
+ "9": [
+  {
+   "text": "The most important idea is the split. Understanding needs size, and may be slow. Movement needs speed, and may be small. In between: a compressed thought, and enough steps in reserve to bridge the delay.",
+   "seconds": 12.48,
+   "key": "097fc42438c8"
+  },
+  {
+   "text": "If you've ever put an application together out of a server and an edge device, you know the questions. What if the network drops out? How old may the thought be? What does the reflex do when nothing comes?",
+   "seconds": 11.285,
+   "key": "7d410113dedd"
+  },
+  {
+   "text": "The report doesn't answer these. In the next version, the model learns something different: to think before acting. And to transfer what it's learned from one body to another.",
+   "seconds": 10.005,
+   "key": "a8d22e7c2694"
+  }
+ ]
+}

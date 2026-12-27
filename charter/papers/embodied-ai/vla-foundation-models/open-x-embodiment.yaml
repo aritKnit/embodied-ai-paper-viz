@@ -1,4 +1,5 @@
 id: open-x-embodiment
+number: E15
 title: 'Open X-Embodiment: Robotic Learning Datasets and RT-X Models'
 year: 2023
 venue: ICRA 2024
@@ -17,3 +18,4 @@ why_it_matters: Pooled 1M+ trajectories from 22 robot types and showed positive 
 viz_idea: 22 robot silhouettes pouring data streams into a single shared policy.
 script: scripts/embodied-ai/vla-foundation-models/open-x-embodiment.md
 scene: null
+film: animations/embodied-ai/vla-foundation-models/open-x-embodiment/film.py

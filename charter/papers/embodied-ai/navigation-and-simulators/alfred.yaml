@@ -1,4 +1,5 @@
 id: alfred
+number: E28
 title: 'ALFRED: A Benchmark for Interpreting Grounded Instructions for Everyday Tasks'
 year: 2020
 venue: CVPR 2020
@@ -17,3 +18,4 @@ why_it_matters: Long-horizon household instruction-following benchmark in AI2-TH
 viz_idea: Goal decomposed into a timeline of sub-goals with state changes.
 script: scripts/embodied-ai/navigation-and-simulators/alfred.md
 scene: null
+film: animations/embodied-ai/navigation-and-simulators/alfred/film.py

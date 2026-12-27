@@ -1,0 +1,195 @@
+{
+ "1": [
+  {
+   "text": "Imagine you play Minecraft for an entire day. You've learned how to build a pickaxe, how to fight a zombie, how to find iron. In the evening you go to bed. In the morning, you've forgotten everything.",
+   "seconds": 11.755,
+   "key": "25d8a01d3462"
+  },
+  {
+   "text": "That's how it is for a language model. In a conversation, it solves the hardest task. But the next conversation begins from nothing. Its weights are fixed. And its short-term memory, the text window, is limited.",
+   "seconds": 12.779,
+   "key": "4b739d40c516"
+  },
+  {
+   "text": "We've seen agents that learn. Dreamer found a diamond, with a hundred million steps, and its knowledge is in its weights. For a model like G P T four, nobody can change the weights. Not you, and not the authors.",
+   "seconds": 13.333,
+   "key": "fd4f642372ab"
+  },
+  {
+   "text": "So the question is: where do you put what's been learned, if not in the network?",
+   "seconds": 3.925,
+   "key": "4b6a45359c4f"
+  }
+ ],
+ "2": [
+  {
+   "text": "The answer of this paper: in a library. When the agent has learned to do something, then it writes it down. As a programme. \"Function craft wooden pickaxe.\" With all of the steps.",
+   "seconds": 10.901,
+   "key": "437c74e10df5"
+  },
+  {
+   "text": "Next time, it doesn't have to think about it. It calls the function. And if it wants to make a stone pickaxe, then it writes a new function that uses the old one.",
+   "seconds": 9.067,
+   "key": "57dd8748d261"
+  },
+  {
+   "text": "So its abilities build on each other, as they do in any software project. And there's something that a neural network can't do: nothing's forgotten. Whoever learns to smelt iron doesn't lose the ability to fell trees by doing so. The function's still there, unchanged, down to the last bracket.",
+   "seconds": 17.707,
+   "key": "20f3f228857a"
+  },
+  {
+   "text": "Remember PaLM-E. The small model lost eighty-seven percent of its ability through further training. A library loses nothing.",
+   "seconds": 7.232,
+   "key": "496e20b2d17d"
+  }
+ ],
+ "3": [
+  {
+   "text": "After a while, there are a hundred functions on the shelf. You can't put all of them into the prompt. It'd get too long, and the model would lose track.",
+   "seconds": 8.192,
+   "key": "9783e02cb713"
+  },
+  {
+   "text": "So a catalogue. For every function, another model writes a short description. \"Makes an iron pickaxe from three iron bars and two sticks.\" It's turned into a vector.",
+   "seconds": 9.941,
+   "key": "74aab63a0544"
+  },
+  {
+   "text": "When a new task comes along, it's described as well, and turned into a vector. Then you compare the angles. The five functions with the most similar direction are taken off the shelf, and put into the prompt.",
+   "seconds": 12.245,
+   "key": "e913830961f9"
+  },
+  {
+   "text": "If you've ever built a system with retrieval, you've recognised it. It's exactly that. Only the documents aren't company reports. They're abilities that the agent has given itself.",
+   "seconds": 10.709,
+   "key": "a069031646e2"
+  }
+ ],
+ "4": [
+  {
+   "text": "But how does a function come into being? The first draft's almost always wrong. It calls something that doesn't exist. Or it wants to craft an axe out of acacia wood, and there's no such thing in the game.",
+   "seconds": 11.413,
+   "key": "d381410e9011"
+  },
+  {
+   "text": "So it's tried out. And there are three kinds of answer. The interpreter says: line seven, unknown function. The game says: I can't craft this, I'm missing two sticks. And a third voice, another language model, looks at the result, and says whether the task has been fulfilled. And if not, what should be done differently.",
+   "seconds": 18.709,
+   "key": "6b8e62d5e5f3"
+  },
+  {
+   "text": "All three are written into the prompt. Then the next draft. After at most four rounds, it stops, and takes on something else.",
+   "seconds": 6.976,
+   "key": "29579053557f"
+  },
+  {
+   "text": "Compare that with training a network. Here, too, there's an attempt, an error and an improvement. But the error isn't a number that's distributed among millions of weights. It's a sentence. \"You're missing two sticks.\" You get further with that in one step than with a thousand gradients.",
+   "seconds": 16.277,
+   "key": "7674863c2a22"
+  }
+ ],
+ "5": [
+  {
+   "text": "The third voice is the most important. Only when it says \"fulfilled\" does the function come onto the shelf.",
+   "seconds": 6.485,
+   "key": "2ad95c0bb063"
+  },
+  {
+   "text": "Think about what would happen otherwise. A faulty function is stored. Later, another one uses it, and a third one uses that. The mistake's now deep in the foundation, and nobody can find it.",
+   "seconds": 11.755,
+   "key": "0c3cd1db0a73"
+  },
+  {
+   "text": "They try it without this check. The number of things discovered drops by seventy-three percent. That's the largest loss of all the parts of the loop.",
+   "seconds": 8.405,
+   "key": "299c5c2f4650"
+  },
+  {
+   "text": "That's a rule for any system that learns from its own results. You can be generous with attempts. But be strict about what's kept. In software, we call it a test before the merge.",
+   "seconds": 10.517,
+   "key": "520c9d3eb789"
+  }
+ ],
+ "6": [
+  {
+   "text": "And what should it practise? Nobody gives it a goal. There's only one general wish: discover as many different things as possible.",
+   "seconds": 7.36,
+   "key": "96a03ea26e96"
+  },
+  {
+   "text": "So a third task for the language model. It gets the current state. What do I have in my bag? Where am I? What time is it? What have I already managed, and what not? And it suggests the next task. \"You have a stone pickaxe, and there's iron nearby. Mine iron.\"",
+   "seconds": 15.552,
+   "key": "078f6fdb3122"
+  },
+  {
+   "text": "Not too easy, not too hard. We've had this idea several times now. The Rubik's cube with its exams. The robot dogs, that move up to the next staircase. Here, nobody calculates a success rate. The model knows from its reading what usually comes next.",
+   "seconds": 16.448,
+   "key": "f95bc0ddb504"
+  },
+  {
+   "text": "If you draw the tasks at random instead, the discoveries drop by ninety-three percent. That's the strongest effect in the paper. What you practise is more important than how.",
+   "seconds": 10.325,
+   "key": "cd29815c6cff"
+  }
+ ],
+ "7": [
+  {
+   "text": "Let's sort it. The policy at the lowest level is the programme. It reads the state of the game, and calls functions. Deterministic.",
+   "seconds": 7.595,
+   "key": "eb4a788932a8"
+  },
+  {
+   "text": "Above it, there's a language model that writes programmes, given task, state and library. That's a distribution over programmes, but we can't see its probabilities, and we don't need them.",
+   "seconds": 10.645,
+   "key": "345f14e5c402"
+  },
+  {
+   "text": "And what's learned? The weights stay fixed. What grows is the library. So the policy changes, because its input changes. In the language of reinforcement learning, that's strange. In the language of people, it's completely normal. You don't become a better cook because your brain weighs more. You've got more recipes.",
+   "seconds": 18.752,
+   "key": "1329122b3be6"
+  },
+  {
+   "text": "There isn't a proof of convergence, nor an advantage function. But there's a hill climb: try, check, keep. A bit like Eureka, only that nothing's thrown away here.",
+   "seconds": 9.941,
+   "key": "b9497e1cd779"
+  }
+ ],
+ "8": [
+  {
+   "text": "A hundred and sixty rounds. Voyager discovers sixty-three different items, three point three times as many as the other language model agents. The first wooden tool after six rounds, the next best needs ninety-two. The diamond level: reached once, in three runs. The others never got there.",
+   "seconds": 18.56,
+   "key": "aa7a14a584da"
+  },
+  {
+   "text": "And the transfer. A new world, empty pockets, new goals. With its library, it solves all four tasks, in all three runs. Without the library, it manages almost all of them too, but needs one and a half times as long.",
+   "seconds": 13.653,
+   "key": "7bed1bce6d1e"
+  },
+  {
+   "text": "The most interesting line in the table is another one. Give the library to a competitor, AutoGPT. Suddenly it solves tasks that it couldn't do before. So the ability really is in the shelf. You can hand it on. Try that with the weights of a network.",
+   "seconds": 15.701,
+   "key": "0fc3e6859d6d"
+  }
+ ],
+ "9": [
+  {
+   "text": "Now the cold water. Voyager doesn't see anything. The game reports in text what's there. And it doesn't control any muscles. \"Go to the tree\" is a ready-made function that always works. All the difficulties that we've talked about in the other clusters don't occur.",
+   "seconds": 16.192,
+   "key": "feb588568c7a"
+  },
+  {
+   "text": "So as a robot paper, it's a thought experiment. What if the hand were already perfect? Then a library of programmes would be a good memory.",
+   "seconds": 7.957,
+   "key": "a5b756f8cdce"
+  },
+  {
+   "text": "And it's expensive. Every round is several requests to a large model. At the time, that cost about fifteen times as much with G P T four as with the smaller one. And the smaller one couldn't do it.",
+   "seconds": 12.672,
+   "key": "9b6036832ef7"
+  },
+  {
+   "text": "But the principle can be transferred. Write down what works. Check before you save it. And let the next task come from what you can already do. That's not a bad motto for people, either.",
+   "seconds": 10.368,
+   "key": "748a20c27138"
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 id: inner-monologue
+number: E08
 title: 'Inner Monologue: Embodied Reasoning through Planning with Language Models'
 year: 2022
 venue: CoRL 2022
@@ -17,3 +18,4 @@ why_it_matters: Closes the loop by feeding success detection and scene descripti
 viz_idea: Scrolling dialogue transcript between planner, robot and environment feedback.
 script: scripts/embodied-ai/llm-planning-grounding/inner-monologue.md
 scene: null
+film: animations/embodied-ai/llm-planning-grounding/inner-monologue/film.py

@@ -1,0 +1,200 @@
+{
+ "1": [
+  {
+   "text": "A tree in the wind. A model is supposed to predict the next second of this video. Every single leaf. Each of them moves in its own way, nobody can predict that. And yet the model spends most of its effort on it, because leaves have many pixels.",
+   "seconds": 14.891,
+   "key": "ced43fa6507f"
+  },
+  {
+   "text": "In front of the tree, a ball rolls onto the road. That's small. A few dozen pixels. But it's the only thing in the picture that you need to know.",
+   "seconds": 8.341,
+   "key": "9c7ad9ba0483"
+  },
+  {
+   "text": "With the previous papers in this cluster, the model had to draw. So it had to deal with the leaves. Or it drew them blurred, because the average is the best answer to uncertainty.",
+   "seconds": 10.219,
+   "key": "565145c54fa5"
+  },
+  {
+   "text": "Yann LeCun has argued for years: this is the wrong target. You shouldn't predict the image. You should predict what the image means. This paper is the largest attempt so far to do that. And to control a robot with it.",
+   "seconds": 13.205,
+   "key": "4aa8a6e43511"
+  }
+ ],
+ "2": [
+  {
+   "text": "Here's how it works. Take a video, and cover large parts of it. An encoder sees only the rest. It turns that into feature vectors. A second network, the predictor, gets those, and has to say what's under the covers.",
+   "seconds": 13.035,
+   "key": "2f9c9c194e51"
+  },
+  {
+   "text": "But not which colours. Which features. For that, there's a second encoder. It's allowed to see the whole video. Its features for the covered parts are the target.",
+   "seconds": 9.301,
+   "key": "b45b201b970e"
+  },
+  {
+   "text": "So the comparison takes place in the space of meanings. If the second encoder has decided that single leaves are unimportant, then they don't appear in the target, and the predictor doesn't have to bother with them. \"Foliage, moving\" is enough.",
+   "seconds": 13.973,
+   "key": "631bc43c5049"
+  },
+  {
+   "text": "The loss is the absolute difference between the two vectors. No image is ever painted. There isn't even a part that could do it.",
+   "seconds": 7.168,
+   "key": "df246585e421"
+  }
+ ],
+ "3": [
+  {
+   "text": "You may have noticed the loophole. The target is produced by the network itself. What if the encoder outputs the same vector for everything? A row of zeros. Then the prediction is always perfect. Loss zero, and nothing learned.",
+   "seconds": 14.08,
+   "key": "89a5e66987f0"
+  },
+  {
+   "text": "That's called collapse, and it's the ghost that haunts this family of methods. A model that has to draw can't do that. The pixels are what they are.",
+   "seconds": 8.192,
+   "key": "7ab782f2b0cb"
+  },
+  {
+   "text": "Two measures prevent it. First: no gradient flows into the target. The target encoder can't make itself easier to predict. Second: it's a slow copy. Its weights are an average over the past of the other one. So the learner chases after a target that moves slowly, and never agrees with it on a shortcut.",
+   "seconds": 18.773,
+   "key": "2ca3031211e0"
+  },
+  {
+   "text": "Is that a proof? No. In theory, the collapse is still a solution. In practice, it isn't reached. If you build it yourself, monitor the spread of the features. If it falls towards zero, you have the ghost in the house.",
+   "seconds": 12.8,
+   "key": "8ef818aeb091"
+  }
+ ],
+ "4": [
+  {
+   "text": "Then size. Over a million hours of video, plus a million images. The encoder has up to a billion parameters. They measure step by step what helps: more data, a point. A larger model, one and a half. Longer training, a bit less. Higher resolution, a bit less again.",
+   "seconds": 16.981,
+   "key": "58e100e9d740"
+  },
+  {
+   "text": "Afterwards, the encoder is frozen, and you put small readers on top. What's happening in this video? What will the person do next? On tests about movements, it reaches seventy-seven percent, and for the question about the next action in the kitchen, it's clearly better than models that are eight times its size.",
+   "seconds": 18.197,
+   "key": "591c66c9e2a3"
+  },
+  {
+   "text": "That's remarkable, because nobody ever told it what a kitchen is. No text, no captions. It only had to predict what's behind the covers.",
+   "seconds": 8.363,
+   "key": "c193fd58627e"
+  },
+  {
+   "text": "But so far, it's an observer. It doesn't know what it can do. It lacks an action.",
+   "seconds": 4.629,
+   "key": "bc56e18ba00e"
+  }
+ ],
+ "5": [
+  {
+   "text": "Now the second stage. Freeze the encoder. And train a new predictor. It gets the features now, the position of the robot arm and the action. And it predicts the features a quarter of a second later.",
+   "seconds": 12.48,
+   "key": "26adb694cbd7"
+  },
+  {
+   "text": "The data: sixty-two hours of a robot arm, from an open dataset. No goals, no rewards, failed attempts included. For a world model, a failure is just as good as a success. It shows what happens.",
+   "seconds": 12.971,
+   "key": "bd47393e0669"
+  },
+  {
+   "text": "Compare that: a million hours of watching, sixty-two hours of doing. A child does it in a similar proportion, incidentally.",
+   "seconds": 8.0,
+   "key": "28e5aff4c703"
+  },
+  {
+   "text": "The loss has two parts. In the first, the predictor always gets the real past, and predicts one step. In the second, it has to continue from its own prediction. We know why that's important. Whoever has only ever learned from the truth gets lost at the first mistake of their own.",
+   "seconds": 16.939,
+   "key": "bb79975999d4"
+  }
+ ],
+ "6": [
+  {
+   "text": "And how does the robot act? There's no policy. No network that says: do this. Instead, there's a question.",
+   "seconds": 6.357,
+   "key": "a571e42d7ca1"
+  },
+  {
+   "text": "You give it a photo of the goal. The cup stands there. The encoder turns it into features. Then the robot asks its model: if I did this, how close would I be to the goal? The distance between the predicted features and the goal's features is called the energy. Low is good.",
+   "seconds": 16.384,
+   "key": "f7388a201c6e"
+  },
+  {
+   "text": "And now search for the action with the lowest energy. With the cross-entropy method, that we know from Q T Opt. Eight hundred random actions. Look at the best ones. Draw new ones around them. Ten rounds. Carry out the first action. Take a new picture. Start again.",
+   "seconds": 16.427,
+   "key": "157c9fa2b2e4"
+  },
+  {
+   "text": "So the policy is an optimisation, at every step anew. It's no distribution that you've learned, and it has no log probability. The good thing: a new goal needs no new training. Only a new photo.",
+   "seconds": 12.523,
+   "key": "cc48928687f6"
+  }
+ ],
+ "7": [
+  {
+   "text": "How long does that take? Eight hundred actions times ten rounds: eight thousand questions to the model. Sixteen seconds. That's two thousandths of a second per question.",
+   "seconds": 10.24,
+   "key": "312f010ea299"
+  },
+  {
+   "text": "The comparison: a video model that draws. Cosmos. There, they could only afford eighty candidates, and it took four minutes. Three tenths of a second per question. So the model without pixels is a hundred and fifty times faster per question.",
+   "seconds": 14.869,
+   "key": "f48ed67b1c3b"
+  },
+  {
+   "text": "And better, too. Putting the cup down at the right place: eighty percent. The one that draws: zero. For some tasks, it only reaches or barely grasps.",
+   "seconds": 8.96,
+   "key": "e70ccef366cc"
+  },
+  {
+   "text": "That's the argument, in a nutshell. If you only want to know whether the cup will be standing at the right place, you don't have to paint the wallpaper. Still: sixteen seconds per movement isn't exactly nimble. It's a thinker, not a juggler.",
+   "seconds": 13.696,
+   "key": "93fa857c526e"
+  }
+ ],
+ "8": [
+  {
+   "text": "The test takes place in two laboratories that don't appear in the training data. A Franka arm, one ordinary camera, not calibrated. No additional training.",
+   "seconds": 9.728,
+   "key": "b101b8d16c3a"
+  },
+  {
+   "text": "Reaching for a place: always. Grasping the cup: sixty-five percent. The box, only twenty-five. Pick up the cup and put it down: eighty percent. A comparison model, Octo, that imitates: fifteen.",
+   "seconds": 12.693,
+   "key": "3e5ec2c482f0"
+  },
+  {
+   "text": "Look at the odd thing in these numbers. Picking up and putting down works better than grasping alone. That's because for the longer task, they give it several goal photos in between: at the object, holding it, at the target. So the difficult part, the long planning, is done by a human being.",
+   "seconds": 16.939,
+   "key": "d0d0d0861701"
+  },
+  {
+   "text": "The plan itself only ever looks one step ahead. For longer ones, the error grows, and the number of possibilities explodes.",
+   "seconds": 7.296,
+   "key": "2a4511fb0b2e"
+  }
+ ],
+ "9": [
+  {
+   "text": "One weakness is telling. If the robot's base isn't visible in the picture, the model doesn't know what \"forward\" means. The action is in the coordinates of the robot, and the model has to guess these from the image. So the authors tried several camera positions until it worked. We had this problem with Open X, too.",
+   "seconds": 18.901,
+   "key": "9481f60b29a4"
+  },
+  {
+   "text": "And goals have to be photos. \"Tidy up\" isn't a photo.",
+   "seconds": 3.371,
+   "key": "427af527da11"
+  },
+  {
+   "text": "But the principle stays: separate understanding from drawing. A million hours to learn how the world behaves. A few dozen to find out what you can do in it.",
+   "seconds": 8.896,
+   "key": "bb02fe73b52f"
+  },
+  {
+   "text": "The next three papers take the opposite side. They say: no, please do draw. Because in a good film, the action is already there. Watch it as a debate. Both sides have good arguments.",
+   "seconds": 11.584,
+   "key": "b1b33c1c4f88"
+  }
+ ]
+}

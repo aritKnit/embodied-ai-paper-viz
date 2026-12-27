@@ -1,4 +1,5 @@
 id: umi
+number: E06
 title: 'Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots'
 year: 2024
 venue: RSS 2024
@@ -16,3 +17,4 @@ why_it_matters: Hand-held GoPro grippers collect robot-ready demos anywhere, no 
 viz_idea: Fisheye camera frame + SLAM trajectory traced in 3D, then replayed by an arm.
 script: scripts/embodied-ai/imitation-learning/umi.md
 scene: null
+film: animations/embodied-ai/imitation-learning/umi/film.py

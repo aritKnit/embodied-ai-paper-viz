@@ -1,4 +1,5 @@
 id: rt-2
+number: E14
 title: 'RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control'
 year: 2023
 venue: CoRL 2023
@@ -18,3 +19,4 @@ why_it_matters: 'Coined ''VLA'': co-fine-tunes a web-scale VLM to emit robot act
 viz_idea: Action vector -> integers -> string tokens, appended to the VLM vocabulary.
 script: scripts/embodied-ai/vla-foundation-models/rt-2.md
 scene: animations/embodied-ai/vla-foundation-models/rt-2/scene.py
+film: animations/embodied-ai/vla-foundation-models/rt-2/film.py

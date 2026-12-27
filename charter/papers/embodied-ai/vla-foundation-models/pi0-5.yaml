@@ -1,4 +1,5 @@
 id: pi0-5
+number: E20
 title: 'π0.5: a Vision-Language-Action Model with Open-World Generalization'
 year: 2025
 venue: CoRL 2025
@@ -18,3 +19,4 @@ viz_idea: 'Hierarchy: high-level subtask text decoded, then low-level flow actio
   map.'
 script: scripts/embodied-ai/vla-foundation-models/pi0-5.md
 scene: null
+film: animations/embodied-ai/vla-foundation-models/pi0-5/film.py

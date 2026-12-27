@@ -28,7 +28,7 @@ def load_papers() -> list[dict]:
 
 def validate(papers: list[dict], tax: dict) -> list[str]:
     errors: list[str] = []
-    ids = {}
+    ids, numbers = {}, {}
     for p in papers:
         rel = p["_path"].relative_to(ROOT)
         for k in REQUIRED:
@@ -38,6 +38,10 @@ def validate(papers: list[dict], tax: dict) -> list[str]:
         if pid in ids:
             errors.append(f"{rel}: duplicate id '{pid}' (also {ids[pid]})")
         ids[pid] = rel
+        num = p.get("number")
+        if num and num in numbers:
+            errors.append(f"{rel}: duplicate number '{num}' (also {numbers[num]})")
+        numbers[num] = rel
         if p["_path"].stem != pid:
             errors.append(f"{rel}: filename must equal id '{pid}'")
         dom, clu = p.get("domain"), p.get("cluster")

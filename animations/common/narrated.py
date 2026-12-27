@@ -16,6 +16,7 @@ tools/build_film.py can write matching subtitles.
 import inspect
 import json
 import os
+import re
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -44,9 +45,15 @@ class NarratedScene(Scene):
         self._log = []
         if self.heading:
             head = T(self.heading, 30, DOMAIN_COLORS.get(self.domain, BLUE)).to_corner(UL, buff=0.35)
-            tag = T(f"{self.section}", 24, DIM).to_corner(UR, buff=0.35)
+            tag = T(self.label(), 24, DIM).to_corner(UR, buff=0.35)
             self.add(head, tag)
         self._chrome = list(self.mobjects)
+
+    def label(self):
+        """Film number from the paper's YAML, then the section: "E01 / 3"."""
+        yaml = next((ROOT / "charter" / "papers").rglob(f"{self.paper_id}.yaml"), None)
+        found = re.search(r"^number: *(\S+)", yaml.read_text(encoding="utf-8"), re.M) if yaml else None
+        return f"{found[1]} / {self.section}" if found else f"{self.section}"
 
     @property
     def now(self):

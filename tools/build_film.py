@@ -5,7 +5,8 @@
     python tools/build_film.py diffusion-policy -s 4 6     # only some sections
     python tools/build_film.py diffusion-policy -s 4 --join   # redo section 4 of a finished film
 
-Output: media/films/<id>-<height>p.mp4 and a matching .srt file.
+Output: media/films/<number>-<id>-<height>p.mp4 and a matching .srt file.
+The number (E01, R01, ...) is the paper's place in the viewing order, from its YAML.
 """
 from __future__ import annotations
 
@@ -92,7 +93,8 @@ def main() -> int:
 
     out = ROOT / "media" / "films"
     out.mkdir(parents=True, exist_ok=True)
-    target = out / f"{a.paper}-{size.split(',')[1]}p.mp4"
+    name = "-".join(filter(None, (paper.get("number"), a.paper)))
+    target = out / f"{name}-{size.split(',')[1]}p.mp4"
     offsets, t = [], 0.0
     for c in clips:
         offsets.append(t)

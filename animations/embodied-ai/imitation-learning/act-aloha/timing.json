@@ -1,0 +1,190 @@
+{
+ "1": [
+  {
+   "text": "Slot a battery into a remote control. Open a small sauce cup with two hands. Thread a strip of velcro through a loop.",
+   "seconds": 6.997,
+   "key": "b1de9a8a2048"
+  },
+  {
+   "text": "For that, industry uses arms that cost as much as a house, and are precise to a hundredth of a millimetre. The arms in this paper cost five thousand six hundred dollars. When they're told to go to a point, they're off by five to eight millimetres.",
+   "seconds": 14.443,
+   "key": "d637e2832ae9"
+  },
+  {
+   "text": "And yet a person can do all of these things with these arms. They look, see that it's off, and correct. Fifty times a second. The person doesn't need exact arms. They need eyes and a fast loop.",
+   "seconds": 11.477,
+   "key": "1baa8979ff2a"
+  },
+  {
+   "text": "So the skill isn't in the hardware. It's in the feedback. And if it's in the data that this person produces, then perhaps a network can learn it. This paper builds both: the cheap robot, and the learner.",
+   "seconds": 11.883,
+   "key": "b3fcd11e6aed"
+  }
+ ],
+ "2": [
+  {
+   "text": "How does the person control it? With a second, smaller pair of arms. You take them by the handles and move them. The large pair copies every joint, directly. No inverse kinematics, no virtual reality glasses. Joint angle to joint angle.",
+   "seconds": 15.019,
+   "key": "b4b969381416"
+  },
+  {
+   "text": "And now something that's easy to miss. What's recorded as the action? Not where the robot arm is. It's where the small arm is, the one that the person moves.",
+   "seconds": 9.152,
+   "key": "24a7f5e2b763"
+  },
+  {
+   "text": "The difference between the two is important. If the person presses the battery against its spring, the leading arm goes a bit further than the following one can. That difference is the force. It's in the data, although nobody has measured a force.",
+   "seconds": 14.037,
+   "key": "c9605611913d"
+  },
+  {
+   "text": "All of it at fifty hertz. They tested whether this matters. At five hertz, people need sixty-two percent more time for the same tasks.",
+   "seconds": 8.128,
+   "key": "29009b4df48f"
+  }
+ ],
+ "3": [
+  {
+   "text": "Now learn from it. Fifty demonstrations per task. That's ten to twenty minutes of recordings.",
+   "seconds": 5.525,
+   "key": "cf5232cc8ce3"
+  },
+  {
+   "text": "Fifty hertz is a blessing for the person. For cloning, it's a curse. One episode has about five hundred steps. Suppose the network makes one slip in a hundred steps, that throws it off track. Then it survives five hundred steps with a probability of less than one percent.",
+   "seconds": 16.704,
+   "key": "2a7e09f2fbca"
+  },
+  {
+   "text": "And there's something else. People pause. For a moment, they hold still before they let go. If the network only sees the current image, then before and after the pause look the same. So it doesn't know whether it's already waited. It stays there forever.",
+   "seconds": 14.635,
+   "key": "2eaf9210a9c3"
+  },
+  {
+   "text": "Both problems have the same root. Too many decisions, each one with too little context. So make fewer decisions.",
+   "seconds": 6.741,
+   "key": "1f0517a520df"
+  }
+ ],
+ "4": [
+  {
+   "text": "The network doesn't predict one step. It predicts the next hundred. Two seconds of movement in one go. An episode with five hundred steps then has only five decisions. With one slip in a hundred decisions, it survives in ninety-five percent of cases.",
+   "seconds": 15.616,
+   "key": "aa222200f5ad"
+  },
+  {
+   "text": "It's a bit of a trick, of course. A chunk with a hundred steps is harder to predict than a single one. But within a chunk, everything fits together. It's one connected movement, like a word when you're typing. You don't think in letters.",
+   "seconds": 13.205,
+   "key": "1723a54c770e"
+  },
+  {
+   "text": "And the pause is solved, too. \"Wait half a second, then let go\" is one single prediction. It no longer has to be read off from the image.",
+   "seconds": 8.555,
+   "key": "3e6795bdeefd"
+  },
+  {
+   "text": "They measure it. Chunk size one: one percent success. A hundred: forty-four. Larger than that, it drops again. Because with four hundred steps, the robot is flying almost blind. So there's an optimum, between compounding and blindness.",
+   "seconds": 15.211,
+   "key": "0ea1c4645b10"
+  }
+ ],
+ "5": [
+  {
+   "text": "A hundred steps without looking? That contradicts the first section. The whole skill was in the feedback.",
+   "seconds": 5.696,
+   "key": "6efcfe44584e"
+  },
+  {
+   "text": "The solution: ask the network at every step anyway. Each time, it delivers a whole chunk. So for this moment, there's a prediction from just now, one from the step before, and so on. Up to a hundred opinions about the same moment.",
+   "seconds": 14.421,
+   "key": "2387ed186ab2"
+  },
+  {
+   "text": "Take a weighted average. With weights that fall exponentially. Be careful, though: the oldest prediction gets the largest weight. That sounds the wrong way round. But it makes the movement calm. New observations flow in gradually.",
+   "seconds": 14.187,
+   "key": "e05ae5139439"
+  },
+  {
+   "text": "A small example. Four opinions, m equals one half. The weights are forty-six, twenty-eight, seventeen and ten percent. And isn't that averaging, which we've warned against? Yes. But these are predictions from the same network, moments apart. As long as they mean the same movement, their average is that movement. The gain is modest: three percentage points.",
+   "seconds": 21.824,
+   "key": "879b35523094"
+  }
+ ],
+ "6": [
+  {
+   "text": "There's one thing left. Ask a person to do the same thing twice. Once they move left around the cup, once right. Sometimes quickly, sometimes hesitantly. The image was the same.",
+   "seconds": 10.923,
+   "key": "c65400ce63c5"
+  },
+  {
+   "text": "With an average, you hit the cup. That's the old problem. Diffusion Policy solves it by sampling. ACT solves it with a hidden variable.",
+   "seconds": 8.555,
+   "key": "0cc68b2255a7"
+  },
+  {
+   "text": "In training, there's an additional network. It's allowed to see the entire real action sequence, and it sums it up in a small vector, z. Call it the style of this demonstration. \"Left, fast.\" The actual policy gets the image and z. Now its task is unambiguous, and there's nothing left to average.",
+   "seconds": 18.56,
+   "key": "151eb7c72639"
+  },
+  {
+   "text": "But when the robot is running, nobody knows the future. So where does z come from? During training, z is charged for. Every bit of information in it costs something. So only what's really necessary goes in. And in operation, you simply set it to zero: the most average style.",
+   "seconds": 16.832,
+   "key": "eda2f9c52a50"
+  }
+ ],
+ "7": [
+  {
+   "text": "So in the end, it's a deterministic policy. Same image, same chunk. The variation of the people wasn't reproduced. It was sorted out, and taken away.",
+   "seconds": 9.792,
+   "key": "9a059a83a65f"
+  },
+  {
+   "text": "How important is that? With perfectly regular, programmed demonstrations: not at all. With human ones: without this variable, success drops from thirty-five percent to two.",
+   "seconds": 10.901,
+   "key": "ed739e76a157"
+  },
+  {
+   "text": "And there's another choice that fits here. For the error, they take the absolute value instead of the square. The square leads to the mean. The absolute value leads to the median. If seven people go left and three go right, the mean is somewhere in the middle. The median is on the left. It chooses the majority. That's no substitute for a real distribution. But it's more precise, and in the last millimetre, you can tell.",
+   "seconds": 24.021,
+   "key": "9b674e1cbb18"
+  }
+ ],
+ "8": [
+  {
+   "text": "Inside, there's a transformer. Four cameras, each through a ResNet. That gives twelve hundred image tokens. Then the fourteen joint angles, and the style. A decoder queries this memory with one hundred slots, one for each future step, and fills in all of them at once. Eighty million parameters. One hundredth of a second per prediction, on an ordinary graphics card.",
+   "seconds": 22.293,
+   "key": "99040cacea93"
+  },
+  {
+   "text": "The results, after fifty demonstrations: open the zip bag, eighty-eight percent. Slot the battery, ninety-six. Open the cup, eighty-four. Put on the shoe and fasten it, ninety-two.",
+   "seconds": 11.435,
+   "key": "08091fb637d7"
+  },
+  {
+   "text": "The best other methods don't complete a single one of the real tasks. That comparison isn't entirely fair to today's eyes, because they didn't have chunks. If you give chunks to the others, they get better, too. ACT stays in front, but the main effect belongs to the chunk.",
+   "seconds": 16.491,
+   "key": "8c3c57380c71"
+  },
+  {
+   "text": "And the velcro: only twenty percent. Black velcro in front of a black background. What the camera can't see, no loop can correct.",
+   "seconds": 7.701,
+   "key": "319bdb8dc88f"
+  }
+ ],
+ "9": [
+  {
+   "text": "It's hard to overestimate the effect. Chunks are in almost every robot model since: in Diffusion Policy, in Octo, in pi zero. And the design of the robot was published, so that others could rebuild it.",
+   "seconds": 13.12,
+   "key": "57ff521ec762"
+  },
+  {
+   "text": "The limits: each task has its own network. It has no language, and nothing it learned about batteries helps with shoes. Anything that takes strength is beyond the small motors.",
+   "seconds": 10.261,
+   "key": "2f2ad85551f4"
+  },
+  {
+   "text": "The next paper puts the robot on wheels. And there, for the first time, it turns out that the old data from the table is worth something for completely new tasks.",
+   "seconds": 9.344,
+   "key": "a7d2b9a9599a"
+  }
+ ]
+}
