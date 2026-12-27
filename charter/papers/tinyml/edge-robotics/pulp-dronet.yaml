@@ -1,4 +1,5 @@
 id: pulp-dronet
+number: T19
 title: A 64mW DNN-based Visual Navigation Engine for Autonomous Nano-Drones
 year: 2018
 venue: IEEE IoT Journal 2019
@@ -16,3 +17,4 @@ why_it_matters: Fully onboard CNN navigation on a 27 g Crazyflie nano-drone at ~
 viz_idea: Power budget pie of a nano-drone with the CNN slice highlighted.
 script: scripts/tinyml/edge-robotics/pulp-dronet.md
 scene: null
+film: animations/tinyml/edge-robotics/pulp-dronet/film.py

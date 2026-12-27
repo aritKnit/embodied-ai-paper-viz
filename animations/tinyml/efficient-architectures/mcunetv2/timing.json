@@ -1,0 +1,200 @@
+{
+ "1": [
+  {
+   "text": "Draw the memory requirement of a network, layer by layer. We did that with MCUNet. For MobileNetV2, you get a strange picture. At the front, a steep mountain. Behind it, a plain.",
+   "seconds": 11.691,
+   "key": "8239eec054b2"
+  },
+  {
+   "text": "The first five blocks need over four hundred and fifty kilobytes. The remaining thirteen fit comfortably into two hundred and fifty-six. One single block, the third, needs eight times as much as the rest.",
+   "seconds": 11.925,
+   "key": "a7460074cd38"
+  },
+  {
+   "text": "And the chip? It has to have as much RAM as the highest peak. For most of the calculation, seven eighths of it lie idle.",
+   "seconds": 7.531,
+   "key": "21ede2d7cf1c"
+  },
+  {
+   "text": "It's as if you'd rented a hall all year round because of one party. MCUNet searched for flatter networks. That helps. But the cause remains: at the front, the pictures are large. This paper asks something more fundamental. Does the entire picture have to be there at the same time?",
+   "seconds": 17.301,
+   "key": "47845911fc1c"
+  }
+ ],
+ "2": [
+  {
+   "text": "Think of a very large painting, and you're holding a sheet of paper with a hole over it. You look at the top left corner. You make a small note: \"sky, a bird\". Then you move the paper on. \"Sky, a tower.\" After sixteen positions, you have sixteen notes. You can throw the painting away. The notes are enough for everything else.",
+   "seconds": 19.115,
+   "key": "2409ac2fae46"
+  },
+  {
+   "text": "That's what they do. Take the front part of the network. Don't compute it layer by layer over the entire picture. Compute it for a sixteenth of the picture, all the way through, up to the point where the data has become small. Store the small result. Delete everything else. Then the next sixteenth.",
+   "seconds": 17.323,
+   "key": "027b79121549"
+  },
+  {
+   "text": "Only when all the small results have been put together does it continue normally, layer by layer.",
+   "seconds": 5.141,
+   "key": "5e9279e0d4f0"
+  },
+  {
+   "text": "The memory at the front now holds only one patch at a time. In the example: down from thirteen hundred and seventy-two kilobytes to a hundred and seventy-two. Eight times less. The network's still the same. Not a single weight has been changed.",
+   "seconds": 15.424,
+   "key": "0f9d24cbdcd5"
+  }
+ ],
+ "3": [
+  {
+   "text": "There's a snag, and you already know it if you've ever cut up a picture for a filter. What happens at the edge?",
+   "seconds": 5.717,
+   "key": "cd273635f065"
+  },
+  {
+   "text": "A three-by-three filter needs its neighbours. If you want to have an output of ten pixels, you need twelve at the input. One more on each side. With the layer before it, two more again. The further you go towards the front, the wider the edge.",
+   "seconds": 14.357,
+   "key": "09402174736f"
+  },
+  {
+   "text": "And if there's a step of two in between, everything before that counts double. After a handful of layers with three reductions, a small output patch needs a large piece of the picture. The hole must be bigger than a sixteenth.",
+   "seconds": 13.483,
+   "key": "7fc0c868045b"
+  },
+  {
+   "text": "Then the holes overlap. The pixels at the edge are computed two, three, four times. That's the price. We save memory, and pay with calculations.",
+   "seconds": 9.067,
+   "key": "8ae0d7f956f5"
+  }
+ ],
+ "4": [
+  {
+   "text": "A small example. Three layers, each three by three. The first and the third halve the picture. We want one output patch with four by four pixels.",
+   "seconds": 8.981,
+   "key": "98c15cb18df7"
+  },
+  {
+   "text": "Backwards. The third layer: four minus one, times two, plus three. Nine. The second: nine plus two, eleven. The first: eleven minus one, times two, plus three. Twenty-three.",
+   "seconds": 11.861,
+   "key": "c80b23397514"
+  },
+  {
+   "text": "Without an edge, sixteen would've been enough. Four times two times two. So we need twenty-three by twenty-three instead of sixteen by sixteen. Twice the area.",
+   "seconds": 9.664,
+   "key": "351e3bffd726"
+  },
+  {
+   "text": "But only at the front! Towards the back, it's hardly any more. And the front part is only a part of the whole. With MobileNetV2, they work out: forty-two percent more work in the patch part. For the whole network, ten percent. Eight times less memory, for ten percent more work. I'd sign that.",
+   "seconds": 17.728,
+   "key": "7b59a46d3b67"
+  }
+ ],
+ "5": [
+  {
+   "text": "Ten percent's all right. But for other networks, it's more. Can that be reduced?",
+   "seconds": 4.309,
+   "key": "d1c7e22efcc0"
+  },
+  {
+   "text": "The overlap comes from the network looking around at the front. From the three-by-three filters. What if it looked around less there?",
+   "seconds": 6.827,
+   "key": "c0f1f33ddebf"
+  },
+  {
+   "text": "Use smaller filters in the patch part. The hole shrinks, from seventy-five to sixty-three pixels. The network's lost some of its field of view, though. So give it back. At the back, where everything's small and is computed in one go anyway, add more looking around. There, it costs no overlap.",
+   "seconds": 17.557,
+   "key": "614c16e0e3fd"
+  },
+  {
+   "text": "In total, the network sees about as far as before. It's only looking around at a different place. The accuracy stays comparable. And the additional work falls from ten to three percent.",
+   "seconds": 11.157,
+   "key": "f28f4f1a74f4"
+  },
+  {
+   "text": "They call it receptive field redistribution. I like the thought, because it's so general. If something has to be done, but it's expensive here: can I do it somewhere else?",
+   "seconds": 10.069,
+   "key": "e4a893067698"
+  }
+ ],
+ "6": [
+  {
+   "text": "Now there are new sliders. How many patches: one, two by two, three by three, four by four? For how many blocks do you go through the keyhole?",
+   "seconds": 8.64,
+   "key": "80e85769518d"
+  },
+  {
+   "text": "And they're linked with the old ones. If patches are cheap, then you can afford larger pictures. If the picture's larger, you need a different network. So everything has to be searched for together: the network and the order of computing.",
+   "seconds": 13.312,
+   "key": "993c2dd83ff8"
+  },
+  {
+   "text": "They do that with an evolutionary search, as in the first MCUNet. A hundred candidates. The best twenty survive. From them, fifty children through crossing, and fifty through mutation. Thirty rounds.",
+   "seconds": 12.843,
+   "key": "69ea7a336a66"
+  },
+  {
+   "text": "And what does it make possible? Networks with a larger picture at the front. That was exactly what the RAM had always forbidden. For recognising an object, the resolution doesn't matter that much. But for finding one, for small objects somewhere in the picture, it's everything.",
+   "seconds": 16.661,
+   "key": "9a4cfdef00f0"
+  }
+ ],
+ "7": [
+  {
+   "text": "On ImageNet, a thousand classes, on a chip with half a megabyte of RAM: seventy-one point eight percent. MobileNetV2 has seventy-two. On a phone! And this here runs on something that costs a few dollars.",
+   "seconds": 13.973,
+   "key": "fb7ddfa16cd3"
+  },
+  {
+   "text": "With a hundred and ninety-six kilobytes: sixty-five percent.",
+   "seconds": 3.627,
+   "key": "3662295dc004"
+  },
+  {
+   "text": "\"Is there a person in the picture?\" Over ninety percent, with less than thirty-two kilobytes. That's four times less than before.",
+   "seconds": 7.275,
+   "key": "45aee43b231d"
+  },
+  {
+   "text": "And with object detection, the jump is the greatest. Sixty-eight instead of fifty-one. Seventeen points. Because finally, the pictures may be sharp enough. If a bottleneck disappears, it's not the old task that gets better the most. It's the one that was impossible before.",
+   "seconds": 16.427,
+   "key": "6a21dbfe8dc5"
+  }
+ ],
+ "8": [
+  {
+   "text": "Why am I telling you this in a project about robots? Because of the time.",
+   "seconds": 4.096,
+   "key": "c99e0586c994"
+  },
+  {
+   "text": "A policy on a drone doesn't get a photo once a minute. It gets a stream of them. And for it, latency's more important than for a doorbell camera. Three percent more operations are nothing. But the patches also have to be cut out, and put together. Measure it, don't just calculate it.",
+   "seconds": 17.131,
+   "key": "608531c49693"
+  },
+  {
+   "text": "And one more idea that follows from it, almost by itself. If you're already going through the picture in patches: do you have to look at all of them? Most of the sky hasn't changed since the last image. A policy could decide where the keyhole goes. Then \"where do I look?\" would be an action, with a probability and a reward. That isn't in this paper. But it wouldn't be a bad one.",
+   "seconds": 21.739,
+   "key": "04877727475b"
+  }
+ ],
+ "9": [
+  {
+   "text": "In the MobileNetV2 video, we said: memory's a property of the network and of the order. There, the channels were cut into strips. Here, the picture.",
+   "seconds": 9.301,
+   "key": "65c7c68bd6d4"
+  },
+  {
+   "text": "In both cases, not a single weight has changed. The result's the same. Only the schedule's different. And suddenly it fits into an eighth.",
+   "seconds": 8.299,
+   "key": "869dbd442cc8"
+  },
+  {
+   "text": "That's an old wisdom from high-performance computing, by the way. It's called tiling, or loop reordering. There, it's done for the cache. Here, for a chip for a few dollars.",
+   "seconds": 10.219,
+   "key": "ca77bbfcbf1f"
+  },
+  {
+   "text": "Before you make your network smaller, ask: do I have to know everything at the same time? In surprisingly many cases, the honest answer's no.",
+   "seconds": 8.32,
+   "key": "79b7fda109b3"
+  }
+ ]
+}

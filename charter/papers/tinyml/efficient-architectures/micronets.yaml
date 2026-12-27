@@ -1,4 +1,5 @@
 id: micronets
+number: T06
 title: 'MicroNets: Neural Network Architectures for Deploying TinyML Applications on Commodity Microcontrollers'
 year: 2020
 venue: MLSys 2021
@@ -16,3 +17,4 @@ why_it_matters: Shows MCU latency is ~linear in ops, enabling cheap differentiab
 viz_idea: Scatter of ops vs latency with a straight fit line.
 script: scripts/tinyml/efficient-architectures/micronets.md
 scene: null
+film: animations/tinyml/efficient-architectures/micronets/film.py

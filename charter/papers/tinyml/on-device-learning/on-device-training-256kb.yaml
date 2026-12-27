@@ -1,4 +1,5 @@
 id: on-device-training-256kb
+number: T13
 title: On-Device Training Under 256KB Memory
 year: 2022
 venue: NeurIPS 2022
@@ -17,3 +18,4 @@ why_it_matters: Quantization-aware scaling + sparse layer updates make training 
 viz_idea: Backward graph pruned to a sparse subset of layers, fitting under a 256 KB line.
 script: scripts/tinyml/on-device-learning/on-device-training-256kb.md
 scene: null
+film: animations/tinyml/on-device-learning/on-device-training-256kb/film.py

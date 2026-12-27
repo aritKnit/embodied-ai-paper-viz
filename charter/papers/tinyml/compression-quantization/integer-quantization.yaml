@@ -1,4 +1,5 @@
 id: integer-quantization
+number: T09
 title: Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference
 year: 2017
 venue: CVPR 2018
@@ -15,3 +16,4 @@ why_it_matters: The affine int8 scheme (scale + zero-point) behind TFLite and ne
 viz_idea: Real number line mapped onto int8 ticks via r = S(q - Z).
 script: scripts/tinyml/compression-quantization/integer-quantization.md
 scene: null
+film: animations/tinyml/compression-quantization/integer-quantization/film.py

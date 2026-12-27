@@ -1,0 +1,267 @@
+{
+ "1": [
+  {
+   "text": "If you've deployed models at the edge, you've probably fought for milliseconds on a device with gigabytes of memory. Let's take the gigabytes away.",
+   "seconds": 8.341,
+   "key": "50bcc383b2bd"
+  },
+  {
+   "text": "This is an STM32F746 microcontroller. It has three hundred and twenty kilobytes of SRAM, and one megabyte of flash. There's no DRAM to fall back on. A phone from the same period has four gigabytes of memory, more than ten thousand times as much.",
+   "seconds": 17.984,
+   "key": "b2fc125b5bc2"
+  },
+  {
+   "text": "The task is ImageNet. A thousand classes. The obvious candidate is MobileNetV2, a network designed to be small. Quantise it to eight bits, and it still needs one point seven megabytes of memory at its peak. That's five point three times too much.",
+   "seconds": 16.96,
+   "key": "b3f2505eda6f"
+  },
+  {
+   "text": "So a network famous for being small does not fit. Small in what sense, then?",
+   "seconds": 4.459,
+   "key": "668aa17cc7db"
+  }
+ ],
+ "2": [
+  {
+   "text": "A microcontroller has two kinds of memory, and they hold different things.",
+   "seconds": 3.947,
+   "key": "7e8347a0601c"
+  },
+  {
+   "text": "Flash is read-only while the program runs. Weights don't change during inference, so they live there. SRAM is what you can write to. Activations, the numbers flowing between layers, have to live there.",
+   "seconds": 12.139,
+   "key": "1ef7a7581715"
+  },
+  {
+   "text": "So flash limits how many parameters you have in total. SRAM limits something else: the worst single moment, when a layer needs its input and its output alive at the same time.",
+   "seconds": 11.008,
+   "key": "b94ef124257d"
+  },
+  {
+   "text": "Let's compute one of those moments. A typical first layer takes an image of two twenty-four by two twenty-four by three. In eight bits that's about a hundred and fifty kilobytes. It produces a map of a hundred and twelve by a hundred and twelve, with thirty-two channels. That's about four hundred kilobytes.",
+   "seconds": 18.027,
+   "key": "92559cf1b122"
+  },
+  {
+   "text": "The output of the very first layer is already bigger than all the memory we have. Add the input, and we're at five hundred and fifty.",
+   "seconds": 7.723,
+   "key": "a142e8bd822b"
+  },
+  {
+   "text": "And here's the trap. How many weights does that layer have? Three by three, by three, by thirty-two. Eight hundred and sixty-four. In a parameter count, this layer is invisible. In SRAM, it ends the project.",
+   "seconds": 12.821,
+   "key": "d27233ece4ea"
+  }
+ ],
+ "3": [
+  {
+   "text": "This explains an odd fact in the paper. Compare MobileNetV2 with ResNet-18, at similar accuracy. MobileNetV2 has four point six times fewer parameters. But its peak activation is one point eight times larger.",
+   "seconds": 15.339,
+   "key": "0da00b972757"
+  },
+  {
+   "text": "Years of work on efficient networks reduced parameters and operations. Peak memory wasn't the target, so nobody was guarding it. It got worse.",
+   "seconds": 8.853,
+   "key": "9075706b15cf"
+  },
+  {
+   "text": "The natural repair is to scale the whole network down. Use fewer channels, and smaller images. Activation memory falls with the square of the resolution, so this does work. It fits. And accuracy falls to thirty-five percent.",
+   "seconds": 14.699,
+   "key": "a6b34a91f6a3"
+  },
+  {
+   "text": "Shrinking treats every layer the same. But only a few layers are at the peak. We're starving the whole network to fix its worst moment.",
+   "seconds": 7.616,
+   "key": "093baa5ac112"
+  }
+ ],
+ "4": [
+  {
+   "text": "Let's write down what we actually want. Choose an architecture, a. Maximise its accuracy, after its weights have been trained. Subject to three limits: peak memory under the SRAM, model size under the flash, and latency under the deadline.",
+   "seconds": 15.083,
+   "key": "2db21757b5c7"
+  },
+  {
+   "text": "The three limits scale differently, and that's the key to the whole paper. Let r be the resolution, and w the width. Activations are height times width times channels. So they grow with r squared, times w. Weights are kernel area, times input channels, times output channels. So they grow with w squared, and don't depend on r at all. Computation is the product of both effects: r squared, w squared.",
+   "seconds": 24.043,
+   "key": "d33a6dcc6a4b"
+  },
+  {
+   "text": "Try it. Halve the resolution: activations fall four times, and weights don't move. Halve the width instead: activations only halve, and weights fall four times.",
+   "seconds": 10.005,
+   "key": "b228f77f183b"
+  },
+  {
+   "text": "So resolution is the lever for SRAM, and width is the lever for flash. Each chip has its own ratio of the two, and so its own best combination.",
+   "seconds": 9.429,
+   "key": "4a1d4a18d398"
+  },
+  {
+   "text": "And notice that this isn't a problem you can solve with gradients. Accuracy sits behind a full training run, and the memory limit is a hard yes or no. Some architecture-search methods treat that as reinforcement learning: a policy proposes networks, and the reward is accuracy. MCUNet doesn't. There's no policy here, and no reward signal. It uses a memory check, a counting heuristic, and evolution.",
+   "seconds": 24.747,
+   "key": "8e1c21a8a6e2"
+  }
+ ],
+ "5": [
+  {
+   "text": "So use architecture search. Let an algorithm pick the kernel sizes, depths and widths for each layer. But search inside what space? Someone has to choose the overall image resolution and the width of the network. For phones, people use settings refined over years. For a microcontroller, there's no such tradition.",
+   "seconds": 20.011,
+   "key": "6857049e935f"
+  },
+  {
+   "text": "TinyNAS makes that the first stage of the search. Take twelve resolutions and nine width multipliers. That gives a hundred and eight candidate spaces. Each one contains around ten to the twenty-five networks. We cannot train our way through that.",
+   "seconds": 15.552,
+   "key": "b33e7e127a30"
+  },
+  {
+   "text": "So they need a cheap test for a good space. Here it is. Sample a thousand networks from each space. Keep those that fit in memory. Then look at how much computation they do. Choose the space with the highest average.",
+   "seconds": 13.483,
+   "key": "8db0119789cd"
+  },
+  {
+   "text": "That should feel backwards. Aren't we trying to reduce computation? No. Memory is the hard wall. Among the networks that already fit behind the wall, more computation usually means more capacity, and more capacity usually means better accuracy. So a good space is one that turns each byte of SRAM into the most useful arithmetic.",
+   "seconds": 20.693,
+   "key": "5ee70315fcaa"
+  },
+  {
+   "text": "It's a rule of thumb, and the authors check it empirically rather than prove it. But it needs no training at all, so a hundred and eight spaces become affordable.",
+   "seconds": 9.045,
+   "key": "5954d4b9f3fd"
+  },
+  {
+   "text": "The second stage is more familiar. Train one large network that contains all the smaller ones and shares their weights. Then run an evolutionary search over it, rejecting anything that doesn't fit.",
+   "seconds": 12.437,
+   "key": "8dd1a57fa483"
+  }
+ ],
+ "6": [
+  {
+   "text": "So far we've blamed the network. Now look at the software that runs it.",
+   "seconds": 4.032,
+   "key": "2c0609f6dbc6"
+  },
+  {
+   "text": "A typical runtime for microcontrollers is an interpreter. It carries the model as data, and decides what to do while running. That's flexible, and flexibility has a price. The paper measures it: up to sixty-five percent of peak memory, and twenty-two percent extra latency.",
+   "seconds": 17.216,
+   "key": "8911f851a205"
+  },
+  {
+   "text": "But on a microcontroller, the model never changes after you flash it. So why decide anything at run time? TinyEngine moves those decisions to compile time. It generates code for exactly this network. Operations you don't use are never compiled in. Loops are unrolled for the kernel sizes you actually have. Memory is planned for the whole network, not one layer at a time.",
+   "seconds": 22.869,
+   "key": "71869e121a69"
+  },
+  {
+   "text": "Then there's a lovely trick. A depthwise convolution filters each channel separately. Channel seven's output depends only on channel seven's input. So once channel seven is done, its input is dead.",
+   "seconds": 12.672,
+   "key": "daaedcdcf267"
+  },
+  {
+   "text": "The usual implementation keeps all N input channels and all N output channels. Two N buffers. Instead, compute the first channel into one spare buffer. Now channel one's input is free, so write channel two's output there. Then channel three's output goes into channel two's old place, and so on. At the end, copy the spare buffer back. N plus one buffers instead of two N.",
+   "seconds": 23.125,
+   "key": "8e9e5e1cceb1"
+  },
+  {
+   "text": "For thirty-two channels, that's thirty-three instead of sixty-four. Almost half. On real hardware, they measure a reduction of one point six times.",
+   "seconds": 8.939,
+   "key": "34ac756b01af"
+  }
+ ],
+ "7": [
+  {
+   "text": "To write this engine, we need one more piece: how a chip runs a layer with integers only.",
+   "seconds": 5.312,
+   "key": "8531fa2c57e1"
+  },
+  {
+   "text": "Every real number r is stored as an eight-bit integer q, with a scale S and an offset Z. Real equals scale, times q minus Z.",
+   "seconds": 8.789,
+   "key": "d828a99d59d7"
+  },
+  {
+   "text": "Multiply a weight by an input, and the two scales multiply as well. Add up the products in a thirty-two-bit accumulator. Then convert back to the scale of the output. That conversion is multiplication by a single constant, M: the two input scales over the output scale.",
+   "seconds": 17.472,
+   "key": "5ca95caad36e"
+  },
+  {
+   "text": "M is known before the program ever runs. So we store it as an integer and a shift. Take scales of zero point zero two and zero point zero zero five, and an output scale of zero point zero five. M is zero point zero zero two. If the accumulator holds twelve thousand, the output is twenty-four. No floating point was used on the device.",
+   "seconds": 22.912,
+   "key": "f97a87b16a5e"
+  },
+  {
+   "text": "The four-byte accumulator also explains something about memory. Only one is needed per output value, and only while that value is being computed. The large arrays stay at one byte per element.",
+   "seconds": 11.989,
+   "key": "2c926e56c400"
+  }
+ ],
+ "8": [
+  {
+   "text": "Now the result I find most instructive. Same chip: three hundred and twenty kilobytes, one megabyte. Four combinations.",
+   "seconds": 7.637,
+   "key": "04b9ec6b5f30"
+  },
+  {
+   "text": "Start with the scaled-down MobileNetV2 on Arm's existing library, CMSIS-NN. Thirty-five point two percent.",
+   "seconds": 7.616,
+   "key": "d5fd2152bb84"
+  },
+  {
+   "text": "Change only the engine. The accuracy becomes forty-seven point four. But an engine doesn't change what a network computes. How can it change accuracy? Because it frees memory, and a larger version of the network now fits.",
+   "seconds": 13.995,
+   "key": "3764d75cbc16"
+  },
+  {
+   "text": "Go back, and change only the network search. Fifty-five point five.",
+   "seconds": 4.139,
+   "key": "9ac648fa7149"
+  },
+  {
+   "text": "Change both. Sixty-one point eight.",
+   "seconds": 2.283,
+   "key": "727e653f7763"
+  },
+  {
+   "text": "That's the argument for co-design. The engine decides how much room there is, and the search decides how to fill it. If you search against the wrong engine, you get the best network for a budget you don't really have.",
+   "seconds": 12.437,
+   "key": "240b4a0280e2"
+  }
+ ],
+ "9": [
+  {
+   "text": "Move to a bigger microcontroller, the H743, with five hundred and twelve kilobytes of SRAM and two megabytes of flash. With four-bit weights, MCUNet reaches seventy point seven percent. The paper claims this is the first result above seventy on an off-the-shelf commercial microcontroller.",
+   "seconds": 19.648,
+   "key": "d339fd65b082"
+  },
+  {
+   "text": "But don't quote that number without its conditions. It's the larger chip, with four-bit quantisation. And if you need speed, accuracy drops: on the smaller board, at ten frames per second, it's forty point five.",
+   "seconds": 12.885,
+   "key": "3e66e0063f9b"
+  },
+  {
+   "text": "There's also a useful design rule in how the search behaves. Give it more SRAM, and it chooses higher resolution. Give it more flash, and it chooses wider layers. That's just what our two-memories picture predicts. Resolution costs activations. Width costs weights most of all.",
+   "seconds": 17.259,
+   "key": "06f1400032da"
+  }
+ ],
+ "10": [
+  {
+   "text": "What's left? Look at the memory skyline once more. Even in a searched network, the early layers are the tall ones, because that's where the image is still large.",
+   "seconds": 9.195,
+   "key": "821e8e00ae6a"
+  },
+  {
+   "text": "MCUNet makes the tower shorter. It still computes each layer over the whole image. The follow-up asks a sharper question: do we need the whole image in memory at once? What if we process those early layers one patch at a time?",
+   "seconds": 14.208,
+   "key": "3f5f0df380c4"
+  },
+  {
+   "text": "That's MCUNet version two. And after that comes a harder question. All of this was inference. Training has to keep activations for the backward pass. Can that fit in two hundred and fifty-six kilobytes?",
+   "seconds": 12.736,
+   "key": "f8f9b4adab14"
+  },
+  {
+   "text": "For now, keep one habit from this paper. Before you ask how big a model is, ask: big in which memory, and at which moment?",
+   "seconds": 7.253,
+   "key": "9dff7e4c3b36"
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 id: smolvla
+number: T21
 title: 'SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics'
 year: 2025
 venue: arXiv
@@ -18,3 +19,4 @@ why_it_matters: ~450M-parameter VLA trained on community data that runs on consu
 viz_idea: 'Async inference: action chunk executing while the next one is computed.'
 script: scripts/tinyml/edge-robotics/smolvla.md
 scene: null
+film: animations/tinyml/edge-robotics/smolvla/film.py

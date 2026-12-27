@@ -1,4 +1,5 @@
 id: tinyml-progress-futures
+number: T18
 title: 'Tiny Machine Learning: Progress and Futures'
 year: 2024
 venue: IEEE Circuits and Systems Magazine 2023
@@ -16,3 +17,4 @@ why_it_matters: Survey of the MCUNet line and the road to tiny LLMs/VLMs.
 viz_idea: Timeline of memory budgets vs model capability.
 script: scripts/tinyml/runtimes-benchmarks/tinyml-progress-futures.md
 scene: null
+film: animations/tinyml/runtimes-benchmarks/tinyml-progress-futures/film.py

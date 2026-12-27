@@ -1,0 +1,210 @@
+{
+ "1": [
+  {
+   "text": "SqueezeNet saved on numbers. Fifty times fewer. And then it needed more than twice as much computing.",
+   "seconds": 6.293,
+   "key": "4645bed220d3"
+  },
+  {
+   "text": "For a phone in twenty seventeen, that's the wrong currency. It has gigabytes of storage. What it lacks is time and battery. The camera delivers thirty images per second. So there's a thirtieth of a second for each, and then the next one's there.",
+   "seconds": 14.507,
+   "key": "fb1e103bf7ea"
+  },
+  {
+   "text": "The time depends on the number of multiplications. So let's count those. Not how much is written down. How much is done.",
+   "seconds": 7.168,
+   "key": "3572dd042920"
+  },
+  {
+   "text": "And for that, you have to look at the workhorse. The ordinary three-by-three convolution. It does nearly all the work in most networks. And it does two things at the same time, without anyone having asked it to.",
+   "seconds": 12.245,
+   "key": "20b3dbc82843"
+  }
+ ],
+ "2": [
+  {
+   "text": "Take a layer in the middle of the network. The image is fourteen by fourteen, and five hundred and twelve channels deep. Five hundred and twelve should come out again.",
+   "seconds": 9.301,
+   "key": "7e3eaaaa53c3"
+  },
+  {
+   "text": "What does one filter do? It looks at a three-by-three window. In all five hundred and twelve channels at once. It multiplies everything, adds it up, one number. Then the next filter does the same again.",
+   "seconds": 11.968,
+   "key": "c3fa9abd386c"
+  },
+  {
+   "text": "So there are two things in it. It looks around in space: is there an edge here? And it mixes the channels: edge plus red plus round gives apple.",
+   "seconds": 8.448,
+   "key": "99203c7d652d"
+  },
+  {
+   "text": "The bill: nine, times five hundred and twelve, times five hundred and twelve, times a hundred and ninety-six places. Four hundred and sixty-two million multiplications. For a single layer.",
+   "seconds": 12.117,
+   "key": "125ecd82dd73"
+  },
+  {
+   "text": "The two jobs are multiplied with each other. Nine times five hundred and twelve. And whenever something's multiplied, you should ask whether you could add it instead.",
+   "seconds": 9.621,
+   "key": "86c24b76c4e5"
+  }
+ ],
+ "3": [
+  {
+   "text": "So, one after the other. First only looking. Each channel gets its own small filter, three by three, one layer thick. It doesn't look at the other channels. That's called depthwise.",
+   "seconds": 11.499,
+   "key": "7dab4188e802"
+  },
+  {
+   "text": "Cost: nine times five hundred and twelve times a hundred and ninety-six. Zero point nine million. That's practically nothing.",
+   "seconds": 7.573,
+   "key": "99c643292731"
+  },
+  {
+   "text": "Then only mixing. A one-by-one filter, that at every place goes through all five hundred and twelve channels. It doesn't look at any neighbours. That's called pointwise. And there are five hundred and twelve of them. Fifty-one million.",
+   "seconds": 13.504,
+   "key": "39fbf75a969b"
+  },
+  {
+   "text": "Together: fifty-two. Instead of four hundred and sixty-two. Nearly nine times less.",
+   "seconds": 5.141,
+   "key": "f64909232110"
+  },
+  {
+   "text": "The formula for it is beautifully short. One over the number of output channels, plus one over the window size squared. The first is tiny. So what remains is a ninth. Just as if the looking had become free.",
+   "seconds": 13.12,
+   "key": "5170631b2edf"
+  }
+ ],
+ "4": [
+  {
+   "text": "That can't be free of charge. An ordinary filter can look for an edge in the red channel, and for a spot in the green one, and combine the two. And the next one can combine a different edge with a different spot.",
+   "seconds": 12.245,
+   "key": "085d12f767d0"
+  },
+  {
+   "text": "After the separation, there's only one single look per channel. All five hundred and twelve outputs have to be mixed from the same five hundred and twelve pre-processed images. There's no longer a separate look for each output.",
+   "seconds": 13.504,
+   "key": "c93e2f73ded7"
+  },
+  {
+   "text": "In the language of linear algebra: fix one input channel. The filters for all outputs form a matrix. Nine rows for the places, one column per output. Before, any matrix was allowed. Now, only a column times a row. Rank one.",
+   "seconds": 15.787,
+   "key": "2d1b63348842"
+  },
+  {
+   "text": "And how much does that hurt? They build the same network twice. With ordinary convolutions: seventy-one point seven percent. With separated ones: seventy point six. One point. For eight and a half times less work and seven times fewer numbers. That's one of the best deals in the history of this field.",
+   "seconds": 18.773,
+   "key": "1ec0bc20994b"
+  }
+ ],
+ "5": [
+  {
+   "text": "The rest of the construction is nearly boring. One ordinary layer at the front. Then thirteen pairs: look, mix. Look, mix. Now and then, a step of two, so that the image gets smaller, and in return the channels get more. Average, classifier, done. Twenty-eight layers.",
+   "seconds": 17.131,
+   "key": "866b706c96ba"
+  },
+  {
+   "text": "After every layer, normalisation and a ReLU. No branches. No shortcuts.",
+   "seconds": 5.056,
+   "key": "bec3e3f0df12"
+  },
+  {
+   "text": "And where does the time go now? Ninety-five percent into the mixing. Three percent into the looking. We've made the looking so cheap that it no longer matters.",
+   "seconds": 8.896,
+   "key": "1a0d2f7ae2ca"
+  },
+  {
+   "text": "That has a practical consequence. A one-by-one convolution is nothing but a matrix multiplication. Pixels by channels, times channels by channels. And matrix multiplications are what every chip has been optimised for, for decades. So it's not only fewer calculations. They're also the kind that the hardware likes best.",
+   "seconds": 20.245,
+   "key": "1fee43fbc6e1"
+  }
+ ],
+ "6": [
+  {
+   "text": "And now something that the paper owes much of its success to. It's not one network. It's a family.",
+   "seconds": 5.589,
+   "key": "65531df00812"
+  },
+  {
+   "text": "There are two sliders. The first is called alpha, and makes every layer thinner. At a half, every layer has half the channels. Half going in, half coming out: a quarter of the cost.",
+   "seconds": 10.56,
+   "key": "4605f99ef004"
+  },
+  {
+   "text": "The second is called rho, and makes the image smaller. Half the edge length: also a quarter of the cost. The parameters stay the same.",
+   "seconds": 7.915,
+   "key": "ab012c61c438"
+  },
+  {
+   "text": "Alpha has four positions, rho as well. Sixteen networks. The largest has five hundred and sixty-nine million operations and seventy point six percent. With a quarter of the width, forty-one million, and fifty point six.",
+   "seconds": 14.08,
+   "key": "1599f75b7da3"
+  },
+  {
+   "text": "Why does that matter so much? Because no two devices are the same. With this, you don't look for a network. You look at your budget, and pull the slider to it. If you draw the accuracy over the logarithm of the cost, you get almost a straight line. So each halving costs you roughly the same number of points.",
+   "seconds": 17.451,
+   "key": "684fd2b9c33e"
+  }
+ ],
+ "7": [
+  {
+   "text": "If you have to save, you could also leave layers out. What's better: a thin, deep network or a wide, short one?",
+   "seconds": 6.592,
+   "key": "8a463d3b593d"
+  },
+  {
+   "text": "They try it out, with the same budget. Three quarters of the width: sixty-eight point four percent. Five layers fewer: sixty-five point three. So thin wins, by three points.",
+   "seconds": 10.795,
+   "key": "aa38cef05b3c"
+  },
+  {
+   "text": "Why? Every looking step widens the field of view. If you remove five of them, then the network sees less of the picture in the end. And between the steps, there are nonlinearities, which are lost as well.",
+   "seconds": 11.605,
+   "key": "0a1b42c0e6d0"
+  },
+  {
+   "text": "But hold on to this: it's an experiment at one point. EfficientNet asks this question systematically, two videos from now. Width, depth, resolution: how do you divide a budget between three sliders? And it'll turn out that you should never pull only one.",
+   "seconds": 15.573,
+   "key": "dc265c715455"
+  }
+ ],
+ "8": [
+  {
+   "text": "Against the big names. V G G sixteen, the workhorse of these years: seventy-one point five percent, with fifteen billion operations. MobileNet: seventy point six, with half a billion. One point less, twenty-seven times less work.",
+   "seconds": 15.445,
+   "key": "b4537ac17b0e"
+  },
+  {
+   "text": "Against SqueezeNet, with half the width and a smaller picture: more accurate by almost three points, and twenty-two times less work. With about the same number of parameters. Here you see the difference between the two currencies.",
+   "seconds": 12.629,
+   "key": "afcaf042c8d8"
+  },
+  {
+   "text": "And it isn't only for sorting photos. It finds objects, it recognises faces, and it guesses where a photo was taken. Often with a trick: a large network as a teacher, and the small one learns from its answers. We'll get to that in the video about distillation.",
+   "seconds": 16.491,
+   "key": "2a5d149ba26f"
+  }
+ ],
+ "9": [
+  {
+   "text": "For a phone, that was the breakthrough. For a microcontroller, one question remains, and you know it. What about the RAM?",
+   "seconds": 7.083,
+   "key": "f3986d26a3c1"
+  },
+  {
+   "text": "The first layers have large images. A hundred and twelve by a hundred and twelve, times sixty-four channels. That's eight hundred kilobytes for a single intermediate result. The chip has three hundred.",
+   "seconds": 12.331,
+   "key": "d0a4212e42c9"
+  },
+  {
+   "text": "So the sliders have to go a long way down. A quarter of the width, a picture of ninety-six pixels. Then it fits. Exactly this network is the \"is there a person?\" test in the MLPerf benchmark for tiny devices.",
+   "seconds": 13.995,
+   "key": "e0a391d0b786"
+  },
+  {
+   "text": "The idea has outlived many of its successors. When you see \"separable\" somewhere today, that's this. Two jobs, that had always been done together. If you ever have a product of two large numbers in your code, take a look. Perhaps there's a sum hidden in it.",
+   "seconds": 14.912,
+   "key": "66881a9b0d02"
+  }
+ ]
+}

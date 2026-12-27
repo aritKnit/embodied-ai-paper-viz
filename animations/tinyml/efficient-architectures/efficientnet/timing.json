@@ -1,0 +1,225 @@
+{
+ "1": [
+  {
+   "text": "You have a network. It works. Then somebody comes along, and gives you twice as much computing power. What do you do with it?",
+   "seconds": 7.061,
+   "key": "34a9573480b3"
+  },
+  {
+   "text": "Put more layers on top? That's what the ResNet people did: eighteen, fifty, a hundred and one, a hundred and fifty-two. Or make each layer wider? That's the slider from MobileNet. Or put in larger pictures? Others did that.",
+   "seconds": 14.229,
+   "key": "195fc9dd80b5"
+  },
+  {
+   "text": "Three sliders. In twenty nineteen, most people turned the one that they liked best. By hand, according to feeling. And everybody made the same discovery: at first it helps. And then it helps less and less.",
+   "seconds": 12.608,
+   "key": "cda77689d748"
+  },
+  {
+   "text": "This paper asks the obvious question that nobody had asked properly. Is there a rule for how you should divide it up?",
+   "seconds": 6.827,
+   "key": "d9a382d60f38"
+  }
+ ],
+ "2": [
+  {
+   "text": "Look at the three individually. With their small basic network, seventy-seven percent.",
+   "seconds": 5.077,
+   "key": "a9bdd0f9ae28"
+  },
+  {
+   "text": "Four times as deep: seventy-nine. Twice as wide: seventy-eight point nine. Twice the resolution: seventy-nine point one. In all three cases, about four and a half times as much computing. And each time, not quite two points.",
+   "seconds": 14.997,
+   "key": "96237d84d8bb"
+  },
+  {
+   "text": "Why do they get tired? If the picture's twice as large, then there are twice as many pixels across the same ear. A network that isn't any deeper doesn't get to see the entire ear at once any more. It's got better glasses, but it's standing too close.",
+   "seconds": 14.485,
+   "key": "ffedf16664a2"
+  },
+  {
+   "text": "If the network's deeper, but the picture stays coarse, then there are twenty layers to think about a few pixels. There's nothing left to find.",
+   "seconds": 7.765,
+   "key": "62bf51cdb451"
+  },
+  {
+   "text": "So they aren't independent. More pixels need more layers, so that the field of view grows with them. And more channels, so that the finer patterns fit in somewhere.",
+   "seconds": 9.387,
+   "key": "7b659e5a987b"
+  }
+ ],
+ "3": [
+  {
+   "text": "Before we divide, we need the prices.",
+   "seconds": 2.155,
+   "key": "355de3bd4661"
+  },
+  {
+   "text": "Depth. Twice as many layers, twice as much work. The price is d.",
+   "seconds": 3.925,
+   "key": "fd5d4a327f70"
+  },
+  {
+   "text": "Width. Twice as many channels. But each layer has channels going in and coming out. Two times two. The price is w squared.",
+   "seconds": 8.021,
+   "key": "0e388c34a276"
+  },
+  {
+   "text": "Resolution. Twice the edge length, that's four times the area. Price: r squared.",
+   "seconds": 4.928,
+   "key": "273c0f8bc7dd"
+  },
+  {
+   "text": "So the total bill is d, times w squared, times r squared. Now we want: with each step up, the bill should double. Then d times w squared times r squared equals two. That's a budget with three items, of which two are expensive.",
+   "seconds": 15.04,
+   "key": "4fe19abdff5e"
+  },
+  {
+   "text": "That's an optimisation problem you can hold in your hand. Maximise the accuracy, on the surface on which this product equals two.",
+   "seconds": 7.893,
+   "key": "c503c84d267a"
+  }
+ ],
+ "4": [
+  {
+   "text": "They look for the best point with a small grid search, on the small network. That's cheap, because it's small.",
+   "seconds": 5.867,
+   "key": "c9af07499459"
+  },
+  {
+   "text": "The result: depth times one point two. Width times one point one. Resolution times one point one five. Check it: one point two, times one point two one, times one point three two. One point nine two. Good enough for two.",
+   "seconds": 15.125,
+   "key": "9b342a821c19"
+  },
+  {
+   "text": "And now comes the bold part. They claim: this ratio's right not only for the first step. It's right for all of them. So a single number, phi, is enough. Phi equals one: everything once. Phi equals three: each factor to the power of three.",
+   "seconds": 14.955,
+   "key": "493764080ba5"
+  },
+  {
+   "text": "A single slider, that pulls all three. In the right proportion. That's why it's called compound scaling.",
+   "seconds": 6.016,
+   "key": "e3aa53f9a518"
+  },
+  {
+   "text": "Is that proven? No. It's a rule of thumb that works. The authors say themselves that a search on the large networks might find something better. But it'd cost a fortune.",
+   "seconds": 9.963,
+   "key": "78ed406d6d6a"
+  }
+ ],
+ "5": [
+  {
+   "text": "The fair test. The same small network, the same budget. One point eight billion operations each.",
+   "seconds": 6.123,
+   "key": "d4d6c563f136"
+  },
+  {
+   "text": "Only one slider: seventy-nine percent, whichever you take. All three together: eighty-one point one. Two more points, for the same price.",
+   "seconds": 8.512,
+   "key": "1c38a12a3bfe"
+  },
+  {
+   "text": "And if you look into the network, at the places that it reacts to, you see the difference. The networks with only one slider miss object details, or look past the object. The balanced one covers the relevant regions, with more detail.",
+   "seconds": 13.931,
+   "key": "6804f0d90bae"
+  },
+  {
+   "text": "It works for other people's networks, too. MobileNet, wider: seventy-four point two. Balanced: seventy-five point six. ResNet, deeper: seventy-eight point one. Balanced: seventy-eight point eight. There, it's only seven tenths of a point. The gain isn't the same everywhere. But in their tables, it's always there.",
+   "seconds": 20.288,
+   "key": "d91c48b5ebd9"
+  }
+ ],
+ "6": [
+  {
+   "text": "A rule for enlarging doesn't make a bad network good. You need a decent beginning. They have it searched for.",
+   "seconds": 6.059,
+   "key": "7eaa5cc32534"
+  },
+  {
+   "text": "A programme builds many small networks from the bricks of MobileNetV2, and scores them. The score has two parts. The accuracy, times a penalty for the cost. If a network has twice the desired operations, its score is multiplied by two to the power of minus zero point zero seven. That's zero point nine five. So it has to be five percent better in order to make up for it.",
+   "seconds": 23.083,
+   "key": "df515f22ca8d"
+  },
+  {
+   "text": "You could read this as reinforcement learning. In the work that it builds on, that's how it's done: there's a policy that builds networks brick by brick, and this score's its reward. The gradient's the one from the foundations. Log probability, times advantage.",
+   "seconds": 15.637,
+   "key": "f0c4baf53981"
+  },
+  {
+   "text": "The result's called B zero. Seventy-seven percent, with zero point four billion. And from there up with phi, to B seven: eighty-four point three.",
+   "seconds": 9.216,
+   "key": "d6d570196da8"
+  }
+ ],
+ "7": [
+  {
+   "text": "B seven has sixty-six million parameters. The best network before it had the same accuracy with five hundred and fifty-seven. Eight point four times smaller. On an ordinary processor, about six times faster.",
+   "seconds": 13.589,
+   "key": "d19e4d387d6e"
+  },
+  {
+   "text": "But look at the ladder. From B zero to B seven, accuracy climbs by seven points. The operations by a factor of ninety-five. That's six and a half doublings. So about one point per doubling. At the bottom, more than two. At the top, zero point three.",
+   "seconds": 15.765,
+   "key": "a9a2a4e2af63"
+  },
+  {
+   "text": "The compound slider gets tired as well. Only later.",
+   "seconds": 3.307,
+   "key": "bf4c5fd95d00"
+  },
+  {
+   "text": "And a warning about \"operations\". These networks consist of depthwise convolutions. Many graphics cards don't get their full speed out of those. The number of calculations isn't the time. You'll hear that from me again and again.",
+   "seconds": 13.824,
+   "key": "7d3b3273c69e"
+  }
+ ],
+ "8": [
+  {
+   "text": "We're in the TinyML part. We don't want up. We want down. Does it work the other way round?",
+   "seconds": 5.419,
+   "key": "404cf3e204d7"
+  },
+  {
+   "text": "In principle, yes. Phi equals minus one, minus two. But two things are different.",
+   "seconds": 5.099,
+   "key": "570aa30cc91d"
+  },
+  {
+   "text": "First: the price list changes. On a microcontroller, it's often not the operations that are scarce, but the RAM. And what does that depend on? On the width once, on the resolution squared, and on the depth not at all. So depth is free there! Then the best mixture is a completely different one: more layers, smaller pictures.",
+   "seconds": 19.179,
+   "key": "db53fc551d3c"
+  },
+  {
+   "text": "And second: at the bottom, rounding's coarse. A layer with one point three repeats doesn't exist.",
+   "seconds": 5.717,
+   "key": "5be6a184d728"
+  },
+  {
+   "text": "That's why MCUNet doesn't scale by a fixed rule. It searches anew for each chip, with the prices of that chip. So take the method with you, not the numbers. One point two, one point one, one point one five are valid for this price list.",
+   "seconds": 15.189,
+   "key": "2b3c7b8f4f09"
+  }
+ ],
+ "9": [
+  {
+   "text": "What stays? Not B seven. It's been overtaken.",
+   "seconds": 2.837,
+   "key": "3ae2258c89b4"
+  },
+  {
+   "text": "What stays is the question. If you have a budget and several sliders, don't look at each one for itself. Write down the price of each. Look for the best point on the surface. And check whether the ratio still holds when things get larger.",
+   "seconds": 13.845,
+   "key": "3e351dfffbc7"
+  },
+  {
+   "text": "A question of exactly this kind came back later, with language models. More parameters or more text, for the same money? There, too, people had mostly pulled one slider. And there, too, the answer was: both, together.",
+   "seconds": 13.568,
+   "key": "5c99336040f7"
+  },
+  {
+   "text": "When something gets tired, don't pull harder. Look at which other slider is standing still.",
+   "seconds": 4.949,
+   "key": "9bfa9c7aa7df"
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 id: squeezenet
+number: T01
 title: 'SqueezeNet: AlexNet-level Accuracy with 50x Fewer Parameters and <0.5MB Model Size'
 year: 2016
 venue: arXiv
@@ -15,3 +16,4 @@ why_it_matters: Fire modules (squeeze 1x1 then expand) shrank CNNs to under 0.5 
 viz_idea: 'Fire module: narrow squeeze channel then wide expand, parameter counter falling.'
 script: scripts/tinyml/efficient-architectures/squeezenet.md
 scene: null
+film: animations/tinyml/efficient-architectures/squeezenet/film.py

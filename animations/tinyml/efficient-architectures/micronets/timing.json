@@ -1,0 +1,220 @@
+{
+ "1": [
+  {
+   "text": "You want to know how fast your network is on a small chip. So: convert the model. Compile it. Plug in the cable. Flash it. Start it, and stop the time. If it goes well, a minute.",
+   "seconds": 10.965,
+   "key": "c4f72b251472"
+  },
+  {
+   "text": "Now you want to let a programme search for the best network. It'd like to try out a hundred thousand. That's ten weeks. For one chip.",
+   "seconds": 7.531,
+   "key": "9f8f7510fecf"
+  },
+  {
+   "text": "With large networks, you help yourself. You count the operations, and say: that'll be the time, more or less. And then somebody always stands up and says: that isn't true! The number of operations isn't the time. In this series, I've said it several times myself.",
+   "seconds": 15.701,
+   "key": "c8f42c1982ec"
+  },
+  {
+   "text": "This paper takes a chip, a stopwatch and a power meter. And finds out that both sides are right.",
+   "seconds": 5.568,
+   "key": "ea051a54e1bc"
+  }
+ ],
+ "2": [
+  {
+   "text": "First, single layers. Ordinary convolution, depthwise, fully connected, many sizes. Draw the time over the number of operations.",
+   "seconds": 8.491,
+   "key": "2f4ae938bbcc"
+  },
+  {
+   "text": "The points are scattered all over the place. Two layers with the same number of operations can take very different times. Depthwise convolutions, for example, are slow per operation.",
+   "seconds": 11.307,
+   "key": "17bc6b1db6d7"
+  },
+  {
+   "text": "And then there are curiosities. A layer with a hundred and thirty-eight channels: thirty-seven milliseconds. Now make it larger, a hundred and forty channels. Twenty-one! More work, and almost half the time.",
+   "seconds": 12.373,
+   "key": "5680f2fa105b"
+  },
+  {
+   "text": "Why? The fast routines process channels in groups of four. A hundred and forty is divisible by four. A hundred and thirty-eight isn't. So the slow path has to help out.",
+   "seconds": 10.517,
+   "key": "34f8290f8190"
+  },
+  {
+   "text": "The first lesson, then: whoever says that counting's no use is right. For a single layer.",
+   "seconds": 5.056,
+   "key": "60aa231afd21"
+  }
+ ],
+ "3": [
+  {
+   "text": "Then the second experiment. They take entire networks. Many of them, randomly assembled from the same kit. And again: time over operations.",
+   "seconds": 9.301,
+   "key": "03fd5ca52ee3"
+  },
+  {
+   "text": "A straight line. Almost perfect. It explains between ninety-five and ninety-nine percent of the differences.",
+   "seconds": 6.272,
+   "key": "83fdf5ea94e4"
+  },
+  {
+   "text": "How's that possible, if the parts are so scattered? Because in networks from the same kit, the mixture's always similar. So much of this kind, so much of that. The special cases average out. It's like a supermarket. A single article may be cheap or expensive. But two full trolleys, filled by the same family, cost about the same per kilo.",
+   "seconds": 20.608,
+   "key": "ab6317a28c2f"
+  },
+  {
+   "text": "But only by the same family! With a different kit, there's also a straight line. With a different slope. The kit for speech is forty percent faster per operation than the one for small images.",
+   "seconds": 11.499,
+   "key": "bbb1ed3b287f"
+  },
+  {
+   "text": "So the second lesson: within one search space, you may count. Between two of them, you mayn't.",
+   "seconds": 5.035,
+   "key": "79f4744c0297"
+  }
+ ],
+ "4": [
+  {
+   "text": "Now the power meter. Four hundred networks, of all sizes. How much power does the chip draw while it's calculating?",
+   "seconds": 7.083,
+   "key": "2463b62d5981"
+  },
+  {
+   "text": "Always the same. The variation's under one percent. The chip doesn't care which network it's running. It's on, or it's off.",
+   "seconds": 7.317,
+   "key": "1d68843a5032"
+  },
+  {
+   "text": "That makes the energy simple. Energy is power times time. If the power's constant, then only the time counts. And the time's proportional to the operations. So: half as many operations, half as much battery.",
+   "seconds": 13.973,
+   "key": "c0ab9caa4ace"
+  },
+  {
+   "text": "And one more consequence that's surprising. Compare two chips. The larger one's twice as fast, but draws three times the power. Then it needs more energy per image, although it's finished earlier. If you've got time, take the slow one.",
+   "seconds": 14.187,
+   "key": "bb32f47897fa"
+  },
+  {
+   "text": "With large processors, all this is messier. They clock up and down, they've got caches and many cores. The simplicity of small chips is a gift. You can still calculate with a pencil.",
+   "seconds": 11.072,
+   "key": "0aeb785433ea"
+  }
+ ],
+ "5": [
+  {
+   "text": "So: counting's allowed. And operations have a wonderful property compared with a stopwatch. You can differentiate them.",
+   "seconds": 7.275,
+   "key": "237ed4dd3312"
+  },
+  {
+   "text": "The search works like this. Build a super-network. At every layer, there isn't a single width, but ten candidates. Ten percent, twenty percent, up to a hundred. And each candidate has a slider z, that says how much it contributes. The sliders add up to one.",
+   "seconds": 15.979,
+   "key": "4e4696ead7c6"
+  },
+  {
+   "text": "The output of the layer is the mixture. In the beginning, everybody has a say. During training, two things are learned at the same time: the weights of the filters, and the sliders. In the end, only one slider's left at one, and the others are at zero.",
+   "seconds": 14.933,
+   "key": "9c9a9bf6c53d"
+  },
+  {
+   "text": "So a choice has been turned into a mixture. You can't differentiate a choice. You can a mixture. With the R T one tokens, we saw the opposite move. There, something continuous was made discrete, so that you could classify. Here, something discrete is made continuous, so that you can climb.",
+   "seconds": 17.835,
+   "key": "9a3e44533304"
+  }
+ ],
+ "6": [
+  {
+   "text": "And now the three bills. All three can be written with the sliders.",
+   "seconds": 3.435,
+   "key": "2b5424f33187"
+  },
+  {
+   "text": "Flash: the sum of the weights, each weighted with its slider. Time: the sum of the operations, weighted in the same way. That's simple, because both add up over the layers.",
+   "seconds": 10.069,
+   "key": "85644ebdb924"
+  },
+  {
+   "text": "The RAM is trickier. It doesn't add up. What counts is the worst moment. So for each layer: everything that has to be in memory at the same time, inputs plus outputs. And over that, the maximum.",
+   "seconds": 12.821,
+   "key": "ea032556a98a"
+  },
+  {
+   "text": "Then a penalty. If you're under the budget, it's zero. If you're over it, it costs. The gradient flows back to the sliders, and says: take the narrower one here.",
+   "seconds": 9.088,
+   "key": "71c7a757dd28"
+  },
+  {
+   "text": "The maximum has a peculiarity. The gradient only goes to the one layer that's the peak at the moment. All the others feel nothing. If this one shrinks, another becomes the peak. So the search files down one mountain after the other, until everything's equally flat. You've seen this picture. It's the memory profile from MCUNet.",
+   "seconds": 20.075,
+   "key": "bae6b50d167b"
+  }
+ ],
+ "7": [
+  {
+   "text": "They search for three kinds of tasks that small chips really do. Is there a person in the picture? Which of twelve words was spoken? Does this machine sound strange?",
+   "seconds": 9.472,
+   "key": "47224c66c943"
+  },
+  {
+   "text": "For words, on the smallest of the three chips, one that costs about three dollars: ninety-five point eight percent, with a hundred and three kilobytes of RAM. A known network with the same accuracy needs twice as much. And doesn't fit.",
+   "seconds": 14.421,
+   "key": "f7db4f3ddc40"
+  },
+  {
+   "text": "For the machine sounds, the difference is even larger. The usual small solution scores eighty-five. The networks that they found: ninety-five to ninety-seven, still on the chip.",
+   "seconds": 10.517,
+   "key": "482166c4e9f6"
+  },
+  {
+   "text": "For the person in the picture, it's less clear. There, others reach more, on the largest chip. And the open runtime from Google that the authors use takes a share of the memory for itself. The strongest rival, MCUNet, comes with its own.",
+   "seconds": 14.592,
+   "key": "4c47a9dd309a"
+  }
+ ],
+ "8": [
+  {
+   "text": "And a trick at the end. If the memory's short, could you go from eight bits to four? Everything half as large?",
+   "seconds": 6.187,
+   "key": "65e6e9413186"
+  },
+  {
+   "text": "The chip can't calculate with four bits. It has to unpack each pair into two larger numbers, calculate, and pack them again. That costs time. About twenty to thirty percent.",
+   "seconds": 10.923,
+   "key": "924b6f5e0280"
+  },
+  {
+   "text": "But in return, twice as large a network fits. And a larger one with four bits beats a smaller one with eight: half a point better, with a similar memory.",
+   "seconds": 9.216,
+   "key": "66afa023a835"
+  },
+  {
+   "text": "Here, too, there's an exchange rate, then. You're paying with time, and buying memory. Whether that's a good deal depends on what you're short of. Do you notice how often this sentence comes up? In TinyML, there's no \"better\". There's only \"better for this chip\".",
+   "seconds": 14.272,
+   "key": "5dd947cb81c3"
+  }
+ ],
+ "9": [
+  {
+   "text": "Let's finish the argument from the beginning. \"Operations aren't the time.\" True, for a single layer, for different kits, for a phone with eight cores.",
+   "seconds": 8.597,
+   "key": "4d890ab94a84"
+  },
+  {
+   "text": "\"Operations predict the time.\" Also true. For whole networks, from the same kit, on a simple chip.",
+   "seconds": 6.037,
+   "key": "0527710d9925"
+  },
+  {
+   "text": "Both sides had measured properly. They'd only measured different things. That's worth remembering for more than just this topic. If two experts contradict each other, ask first about the conditions.",
+   "seconds": 11.669,
+   "key": "e124075a4159"
+  },
+  {
+   "text": "And for your next project, a recipe. Take your kit. Measure twenty random networks on your chip. Draw the line. If it fits, throw away the cable, and count.",
+   "seconds": 9.707,
+   "key": "813d1bdef921"
+  }
+ ]
+}

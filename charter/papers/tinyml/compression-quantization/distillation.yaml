@@ -1,4 +1,5 @@
 id: distillation
+number: T10
 title: Distilling the Knowledge in a Neural Network
 year: 2015
 venue: NeurIPS DL Workshop 2014
@@ -14,3 +15,4 @@ why_it_matters: Soft targets from a big teacher train a small student.
 viz_idea: Softmax with temperature T flattening; dark knowledge appearing in the small bars.
 script: scripts/tinyml/compression-quantization/distillation.md
 scene: null
+film: animations/tinyml/compression-quantization/distillation/film.py

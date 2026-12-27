@@ -1,4 +1,5 @@
 id: mobilenets
+number: T02
 title: 'MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications'
 year: 2017
 venue: arXiv
@@ -15,3 +16,4 @@ viz_idea: A 3D conv kernel splitting into per-channel depthwise slices plus a 1x
   count shrinking.
 script: scripts/tinyml/efficient-architectures/mobilenets.md
 scene: null
+film: animations/tinyml/efficient-architectures/mobilenets/film.py

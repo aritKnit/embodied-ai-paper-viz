@@ -1,4 +1,5 @@
 id: efficientnet
+number: T04
 title: 'EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks'
 year: 2019
 venue: ICML 2019
@@ -16,3 +17,4 @@ why_it_matters: Compound scaling of depth, width and resolution together.
 viz_idea: A 3D box scaled along three axes with a single coefficient phi.
 script: scripts/tinyml/efficient-architectures/efficientnet.md
 scene: null
+film: animations/tinyml/efficient-architectures/efficientnet/film.py

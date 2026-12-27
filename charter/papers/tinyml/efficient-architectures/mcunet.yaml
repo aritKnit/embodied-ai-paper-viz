@@ -1,4 +1,5 @@
 id: mcunet
+number: T05
 title: 'MCUNet: Tiny Deep Learning on IoT Devices'
 year: 2020
 venue: NeurIPS 2020
@@ -18,3 +19,4 @@ why_it_matters: 'TinyNAS + TinyEngine co-design: first ImageNet >70% top-1 on an
 viz_idea: Two gears (NAS and engine) meshing; memory bar fitting under a 320 KB SRAM line.
 script: scripts/tinyml/efficient-architectures/mcunet.md
 scene: null
+film: animations/tinyml/efficient-architectures/mcunet/film.py

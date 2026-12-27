@@ -1,4 +1,5 @@
 id: lottery-ticket
+number: T11
 title: 'The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks'
 year: 2018
 venue: ICLR 2019
@@ -17,3 +18,4 @@ why_it_matters: Dense nets contain sparse subnetworks that train to full accurac
 viz_idea: Network edges fading out over pruning rounds; a winning sparse ticket remains.
 script: scripts/tinyml/compression-quantization/lottery-ticket.md
 scene: null
+film: animations/tinyml/compression-quantization/lottery-ticket/film.py

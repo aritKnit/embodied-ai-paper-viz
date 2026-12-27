@@ -91,7 +91,7 @@ T=\frac{L-l}{s}+1=\frac{1000-40}{20}+1=49,\qquad 49\cdot10=490
 
 ## 6. Eight bits, for free
 
-> The weights and the intermediate results then get eight bits instead of thirty-two. You know this from the last cluster. And what does it cost in accuracy?
+> The weights and the intermediate results then get eight bits instead of thirty-two. You know this from the integer quantisation film. And what does it cost in accuracy?
 >
 > Nothing. In some cases, it even gets a touch better. The fully connected one goes from eighty-six point seven to eighty-seven point six.
 >

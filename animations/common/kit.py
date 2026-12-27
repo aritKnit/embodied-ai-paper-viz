@@ -465,6 +465,39 @@ def heat(vals, cell=.4, at=(0, 0), color=YELLOW, gap=.03, vmax=None):
                     .move_to([(c - (C - 1) / 2) * cell, ((R - 1) / 2 - r) * cell, 0]) for r in range(R) for c in range(C)]).move_to([*at, 0])
 
 
+# ---- chips and convolutions -----------------------------------------------------------------
+def filt(at, k=3, depth=1.6, s=.22, color=TEAL):
+    """A convolution filter as a block: k by k in front, `depth` long."""
+    g = VGroup()
+    d = np.array([depth * .8, depth * .35, 0])
+    w = k * s
+    g.add(Polygon([0, w, 0], [w, w, 0], np.array([w, w, 0]) + d, np.array([0, w, 0]) + d, color=color, stroke_width=2, fill_color=color, fill_opacity=.35),
+          Polygon([w, 0, 0], [w, w, 0], np.array([w, w, 0]) + d, np.array([w, 0, 0]) + d, color=color, stroke_width=2, fill_color=color, fill_opacity=.2))
+    for i in range(k):
+        for j in range(k):
+            g.add(Square(s, color=color, stroke_width=2, fill_color=color, fill_opacity=.6).move_to([(i + .5) * s, (j + .5) * s, 0]))
+    return g.move_to([*at, 0])
+
+
+def chip(at=(0, 0), s=1.0, color=TEAL, text="", size=26):
+    """A microcontroller seen from above, with its pins."""
+    g = VGroup(Square(1, color=color, stroke_width=4, fill_color=PANEL, fill_opacity=1))
+    for k in (-.3, 0, .3):
+        for d in (-1, 1):
+            g.add(Line([d * .5, k, 0], [d * .66, k, 0], color=color, stroke_width=4), Line([k, d * .5, 0], [k, d * .66, 0], color=color, stroke_width=4))
+    g.scale(s, about_point=ORIGIN)
+    if text:
+        g.add(tx(text, size))
+    return g.shift([*at, 0])
+
+
+def fill(value, at=(0, 0), w=3.0, h=.4, vmax=1.0, color=TEAL):
+    """A container and how full it is. Over the limit, the bar sticks out. Returns (frame, bar)."""
+    fr = Rectangle(width=w, height=h, color=DIM, stroke_width=3).move_to([*at, 0])
+    b = Rectangle(width=max(.02, value / vmax * w), height=h - .06, stroke_width=0, fill_color=color, fill_opacity=.85).move_to(fr.get_left(), aligned_edge=LEFT)
+    return VGroup(fr, b)
+
+
 # ---- the scene ------------------------------------------------------------------------------
 class Film(NarratedScene):
     domain = "robot-rl"

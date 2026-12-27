@@ -1,4 +1,5 @@
 id: tflite-micro
+number: T16
 title: 'TensorFlow Lite Micro: Embedded Machine Learning on TinyML Systems'
 year: 2020
 venue: MLSys 2021
@@ -16,3 +17,4 @@ why_it_matters: Portable interpreter-based runtime for KB-scale devices.
 viz_idea: 'Arena allocator: tensors packing into a single fixed memory block.'
 script: scripts/tinyml/runtimes-benchmarks/tflite-micro.md
 scene: null
+film: animations/tinyml/runtimes-benchmarks/tflite-micro/film.py

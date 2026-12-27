@@ -1,0 +1,200 @@
+{
+ "1": [
+  {
+   "text": "A single addition of two numbers costs a chip about a picojoule. A millionth of a millionth. Fetching a number from the small memory right next to it: five. And fetching it from the large memory outside: six hundred and forty.",
+   "seconds": 13.995,
+   "key": "9fb6ff0eaddd"
+  },
+  {
+   "text": "So calculating is almost free. Fetching is expensive. Seven hundred times as expensive.",
+   "seconds": 5.995,
+   "key": "ddd4229210e2"
+  },
+  {
+   "text": "Now take a network with a billion connections, twenty images a second. Each weight has to come from outside. Multiply: a billion, times twenty, times six hundred and forty picojoules. Twelve point eight watts. Only for the carrying. No phone can afford that.",
+   "seconds": 16.704,
+   "key": "9d650219d933"
+  },
+  {
+   "text": "So the size of a network isn't just a question of storage space. It's a question of the battery. If it were so small that it fitted into the memory on the chip, then each access would cost less than a hundredth. That's the goal. And this paper gets there in three steps.",
+   "seconds": 15.339,
+   "key": "8266f774c013"
+  }
+ ],
+ "2": [
+  {
+   "text": "Look at the weights of a trained layer as a histogram. Most are near zero. A weight of zero point zero zero one contributes practically nothing. So set it to zero.",
+   "seconds": 10.624,
+   "key": "cd8a2b854a9c"
+  },
+  {
+   "text": "If you do that with a few percent, you don't notice anything. Take too many, and the accuracy sinks. So the naive idea ends there.",
+   "seconds": 7.616,
+   "key": "90d11e6587f3"
+  },
+  {
+   "text": "The trick's what comes afterwards. Train on. The surviving weights are allowed to adjust, those thrown away stay at zero. The survivors take over the tasks of the missing ones. The accuracy comes back.",
+   "seconds": 12.139,
+   "key": "b4a47574e51a"
+  },
+  {
+   "text": "With AlexNet, in the end, eleven percent of the weights are left. Sixty-one million become under seven. With V G G, seven and a half percent. Without any loss in accuracy.",
+   "seconds": 10.944,
+   "key": "20c2dc5f18e1"
+  },
+  {
+   "text": "And it's unevenly distributed. In the first layer, that looks at the pixels, eighty-four percent stay. In the large ones at the back, nine.",
+   "seconds": 8.448,
+   "key": "594acfce43b1"
+  }
+ ],
+ "3": [
+  {
+   "text": "Now there are only a few numbers left in a large table. How do you store that? You need the values. And you need to know where they belong.",
+   "seconds": 7.637,
+   "key": "21dae89a577a"
+  },
+  {
+   "text": "The places cost. If each value has thirty-two bits, and you write down a thirty-two-bit address for each one, then half of the space goes on addresses.",
+   "seconds": 9.173,
+   "key": "f78a67a1201d"
+  },
+  {
+   "text": "So don't write down the place. Write down the distance to the previous one. \"Four further on. Then one further on. Then six.\" These are small numbers. For the large layers, five bits are enough.",
+   "seconds": 11.84,
+   "key": "b4c6081e2ed4"
+  },
+  {
+   "text": "And if a gap is larger than what fits into five bits? Then you put a zero in between, a real one, as a stepping stone. A small loss, that's rarely needed.",
+   "seconds": 9.728,
+   "key": "40dc1ef4cdaf"
+  }
+ ],
+ "4": [
+  {
+   "text": "The surviving weights still have thirty-two bits. Four billion possible values. Do we need them?",
+   "seconds": 5.632,
+   "key": "3a805b03efa9"
+  },
+  {
+   "text": "Take all the weights in a layer, and form thirty-two groups. Everything that's close together ends up in the same one. That's k-means, in one dimension. Then each weight only stores the number of its group. Five bits. And next to that, there's a little table with the thirty-two mean values, in full precision.",
+   "seconds": 18.155,
+   "key": "0b69bd675985"
+  },
+  {
+   "text": "An example from the paper. Sixteen weights, four groups. Before: sixteen times thirty-two bits. After: sixteen times two bits for the numbers, plus four times thirty-two for the table. A hundred and sixty. Three point two times smaller. And with a large layer, the table no longer counts at all.",
+   "seconds": 18.816,
+   "key": "8bcc0661ffea"
+  }
+ ],
+ "5": [
+  {
+   "text": "Rounding hurts, too. So the same recipe: train on. But how do you train something that consists of group numbers?",
+   "seconds": 6.699,
+   "key": "4c477e44b42c"
+  },
+  {
+   "text": "The groups stay fixed. What's learned is the table. For each weight, you calculate the gradient as usual. Then you look at who belongs to group three, and add up their gradients. And with this sum, you shift the mean value of group three. All its members move along.",
+   "seconds": 15.595,
+   "key": "0148207970b9"
+  },
+  {
+   "text": "It's nothing but the chain rule. If a number appears in seven places, then its gradient's the sum of the seven. With convolutions, you've been doing exactly that all along.",
+   "seconds": 10.24,
+   "key": "992d93f6f92a"
+  },
+  {
+   "text": "One detail that decides a lot: where do the groups start? If you distribute the starting points where most of the weights are, then nearly all of them land near the crowd. The few large weights get a bad approximation. But those are the important ones. So distribute them evenly between the smallest and the largest. Then the large ones have somebody, too.",
+   "seconds": 20.459,
+   "key": "f2bf968ee4a0"
+  }
+ ],
+ "6": [
+  {
+   "text": "The last step doesn't change anything about the network. It's pure bookkeeping.",
+   "seconds": 4.117,
+   "key": "7a1fdb208cc9"
+  },
+  {
+   "text": "Some group numbers occur more often than others. Some distances as well: small gaps are frequent, large ones rare. So don't give everyone five bits. Give the frequent ones short codes, and the rare ones long ones. As in Morse code, where \"E\" is a single dot.",
+   "seconds": 16.149,
+   "key": "5673d3730289"
+  },
+  {
+   "text": "An example. Four symbols, that occur with a half, a quarter, an eighth, an eighth. Fixed length: two bits each. With codes of one, two, three and three bits: one point seven five on average. That's exactly the entropy. You can't get below that, symbol by symbol.",
+   "seconds": 16.021,
+   "key": "e0c9cc432d85"
+  },
+  {
+   "text": "It's called Huffman coding, it's from nineteen fifty-two, and saves another twenty to thirty percent. Without any loss, because nothing's being rounded.",
+   "seconds": 8.875,
+   "key": "ad5f8bd406e4"
+  }
+ ],
+ "7": [
+  {
+   "text": "AlexNet: from two hundred and forty megabytes to six point nine. Thirty-five times smaller. V G G: from five hundred and fifty-two to eleven point three. Forty-nine times. The accuracy's the same, or even a touch better.",
+   "seconds": 14.869,
+   "key": "43304b2358f2"
+  },
+  {
+   "text": "The interesting question's whether the steps get in each other's way. After all, they live off the same surplus. The answer's a clear no. If you only prune, the accuracy starts to drop at about eight percent of the size. If you only quantise, at about eight as well. Together, you get down to three.",
+   "seconds": 17.6,
+   "key": "ae3a35deb1ca"
+  },
+  {
+   "text": "One reason: after the pruning, there are fewer weights left. Seven million instead of sixty. The thirty-two groups now have to represent fewer numbers, so they do it better. One step makes the next one easier.",
+   "seconds": 12.587,
+   "key": "6a7fe49cde1d"
+  },
+  {
+   "text": "And how many bits are left per surviving weight? Six point nine megabytes for just under seven million weights. A good eight bits. Including the address.",
+   "seconds": 8.789,
+   "key": "11c12d668617"
+  }
+ ],
+ "8": [
+  {
+   "text": "Now the usual question about the small print. It fits into the memory on the chip. For energy, that's the prize. But is it faster?",
+   "seconds": 7.787,
+   "key": "9265cca30d7a"
+  },
+  {
+   "text": "For the pruned layers, they measure three to four times. But with one single image at a time. If you process sixty-four at once, a graphics card is often faster with the full matrix. It loves regular patterns. Zeros scattered at random are poison for it.",
+   "seconds": 15.957,
+   "key": "c5abb3b0d3d5"
+  },
+  {
+   "text": "And the version with the group numbers? They openly write that they couldn't measure it. The usual libraries can't look up a value in a table while they multiply. For that, they propose their own hardware.",
+   "seconds": 11.349,
+   "key": "31520d4013a8"
+  },
+  {
+   "text": "For your microcontroller, that means: this method makes your flash small. The time stays the same, if your software unpacks everything again first. If you want to have it faster, throw away entire channels, not single weights. Then a small, dense network's left. That's less elegant, but every chip understands it.",
+   "seconds": 18.859,
+   "key": "06f162361e74"
+  }
+ ],
+ "9": [
+  {
+   "text": "Ninety percent of the connections are superfluous, once the network's been trained. So why did we train them?",
+   "seconds": 6.059,
+   "key": "6e83657ad68d"
+  },
+  {
+   "text": "You could suspect that they were only necessary for the learning. Like scaffolding on a building. When the house is standing, you take it down.",
+   "seconds": 7.701,
+   "key": "dd954ff48a11"
+  },
+  {
+   "text": "Or could you have started with the small network straight away? The common experience at the time said: no, that doesn't work, it learns worse. A few years later, somebody took a closer look, and found an astonishing exception. That's the paper about the lottery tickets.",
+   "seconds": 15.488,
+   "key": "8ab971a2af63"
+  },
+  {
+   "text": "The three steps have remained. Most tools today that make a network small ask the same questions: which numbers do I need? How exactly? And how do I write them down?",
+   "seconds": 10.133,
+   "key": "00b4cefe88b0"
+  }
+ ]
+}

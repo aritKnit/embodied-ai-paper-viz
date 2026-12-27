@@ -1,4 +1,5 @@
 id: hello-edge
+number: T14
 title: 'Hello Edge: Keyword Spotting on Microcontrollers'
 year: 2017
 venue: arXiv
@@ -16,3 +17,4 @@ why_it_matters: Established the KWS-on-MCU design space that became the 'hello w
 viz_idea: MFCC spectrogram scrolling into a DS-CNN, 'yes/no' lighting up.
 script: scripts/tinyml/runtimes-benchmarks/hello-edge.md
 scene: null
+film: animations/tinyml/runtimes-benchmarks/hello-edge/film.py

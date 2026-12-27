@@ -149,7 +149,7 @@ M=2^{-n}M_0,\ M_0\in[0.5,1):\quad 0.002=2^{-8}\cdot0.512,\qquad \text{round}(0.5
 >
 > And check the closed loop. In the test set, you see one percent less accuracy. In the loop, a small, systematic rounding error can turn into a drift, always in the same direction. The same thing as with the zero in section three.
 >
-> Fixed-point arithmetic is older than neural networks on chips. What this paper's done is to spell out every single step, until no decimal point was left. That's what engineering is, sometimes. A scheme like this one is at the bottom of the runtimes that we'll look at next.
+> Fixed-point arithmetic is older than neural networks on chips. What this paper's done is to spell out every single step, until no decimal point was left. That's what engineering is, sometimes. A scheme like this one is at the bottom of the runtimes that come later in this series.
 
 **On screen:** a motor with 256 steps. Then a balancing robot that slowly drifts to one side. A corrective: the last layer in 16 bits. In the end, the overall equation once more, with not a single decimal point.
 

@@ -1510,6 +1510,7 @@
     },
     {
       "id": "deep-compression",
+      "number": "T08",
       "title": "Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding",
       "year": 2015,
       "venue": "ICLR 2016",
@@ -1527,10 +1528,12 @@
       "why_it_matters": "Three-stage pipeline shrinking networks 35-49x with no accuracy loss.",
       "viz_idea": "Weight matrix: zeros knocked out, remaining values snapping to k-means centroids, then Huffman bits.",
       "script": "scripts/tinyml/compression-quantization/deep-compression.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/compression-quantization/deep-compression/film.py"
     },
     {
       "id": "distillation",
+      "number": "T10",
       "title": "Distilling the Knowledge in a Neural Network",
       "year": 2015,
       "venue": "NeurIPS DL Workshop 2014",
@@ -1546,10 +1549,12 @@
       "why_it_matters": "Soft targets from a big teacher train a small student.",
       "viz_idea": "Softmax with temperature T flattening; dark knowledge appearing in the small bars.",
       "script": "scripts/tinyml/compression-quantization/distillation.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/compression-quantization/distillation/film.py"
     },
     {
       "id": "integer-quantization",
+      "number": "T09",
       "title": "Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference",
       "year": 2017,
       "venue": "CVPR 2018",
@@ -1566,10 +1571,12 @@
       "why_it_matters": "The affine int8 scheme (scale + zero-point) behind TFLite and nearly all MCU deployment.",
       "viz_idea": "Real number line mapped onto int8 ticks via r = S(q - Z).",
       "script": "scripts/tinyml/compression-quantization/integer-quantization.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/compression-quantization/integer-quantization/film.py"
     },
     {
       "id": "lottery-ticket",
+      "number": "T11",
       "title": "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks",
       "year": 2018,
       "venue": "ICLR 2019",
@@ -1588,10 +1595,12 @@
       "why_it_matters": "Dense nets contain sparse subnetworks that train to full accuracy from their original init.",
       "viz_idea": "Network edges fading out over pruning rounds; a winning sparse ticket remains.",
       "script": "scripts/tinyml/compression-quantization/lottery-ticket.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/compression-quantization/lottery-ticket/film.py"
     },
     {
       "id": "pulp-dronet",
+      "number": "T19",
       "title": "A 64mW DNN-based Visual Navigation Engine for Autonomous Nano-Drones",
       "year": 2018,
       "venue": "IEEE IoT Journal 2019",
@@ -1610,10 +1619,12 @@
       "why_it_matters": "Fully onboard CNN navigation on a 27 g Crazyflie nano-drone at ~64 mW.",
       "viz_idea": "Power budget pie of a nano-drone with the CNN slice highlighted.",
       "script": "scripts/tinyml/edge-robotics/pulp-dronet.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/edge-robotics/pulp-dronet/film.py"
     },
     {
       "id": "smolvla",
+      "number": "T21",
       "title": "SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics",
       "year": 2025,
       "venue": "arXiv",
@@ -1634,10 +1645,12 @@
       "why_it_matters": "~450M-parameter VLA trained on community data that runs on consumer hardware.",
       "viz_idea": "Async inference: action chunk executing while the next one is computed.",
       "script": "scripts/tinyml/edge-robotics/smolvla.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/edge-robotics/smolvla/film.py"
     },
     {
       "id": "tinyvla",
+      "number": "T20",
       "title": "TinyVLA: Towards Fast, Data-Efficient Vision-Language-Action Models for Robotic Manipulation",
       "year": 2024,
       "venue": "IEEE RA-L 2025",
@@ -1657,10 +1670,12 @@
       "why_it_matters": "Compact VLAs with a diffusion head: faster inference, no large-scale robot pretraining needed.",
       "viz_idea": "Parameter-count and latency bars, TinyVLA vs OpenVLA.",
       "script": "scripts/tinyml/edge-robotics/tinyvla.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/edge-robotics/tinyvla/film.py"
     },
     {
       "id": "efficientnet",
+      "number": "T04",
       "title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
       "year": 2019,
       "venue": "ICML 2019",
@@ -1679,10 +1694,12 @@
       "why_it_matters": "Compound scaling of depth, width and resolution together.",
       "viz_idea": "A 3D box scaled along three axes with a single coefficient phi.",
       "script": "scripts/tinyml/efficient-architectures/efficientnet.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/efficient-architectures/efficientnet/film.py"
     },
     {
       "id": "mcunet",
+      "number": "T05",
       "title": "MCUNet: Tiny Deep Learning on IoT Devices",
       "year": 2020,
       "venue": "NeurIPS 2020",
@@ -1703,10 +1720,12 @@
       "why_it_matters": "TinyNAS + TinyEngine co-design: first ImageNet >70% top-1 on an off-the-shelf MCU.",
       "viz_idea": "Two gears (NAS and engine) meshing; memory bar fitting under a 320 KB SRAM line.",
       "script": "scripts/tinyml/efficient-architectures/mcunet.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/efficient-architectures/mcunet/film.py"
     },
     {
       "id": "mcunetv2",
+      "number": "T07",
       "title": "MCUNetV2: Memory-Efficient Patch-based Inference for Tiny Deep Learning",
       "year": 2021,
       "venue": "NeurIPS 2021",
@@ -1725,10 +1744,12 @@
       "why_it_matters": "Patch-by-patch inference for the memory-heavy early layers cuts peak SRAM ~4-8x.",
       "viz_idea": "Activation map tiled into patches processed one at a time, peak-memory curve flattening.",
       "script": "scripts/tinyml/efficient-architectures/mcunetv2.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/efficient-architectures/mcunetv2/film.py"
     },
     {
       "id": "micronets",
+      "number": "T06",
       "title": "MicroNets: Neural Network Architectures for Deploying TinyML Applications on Commodity Microcontrollers",
       "year": 2020,
       "venue": "MLSys 2021",
@@ -1747,10 +1768,12 @@
       "why_it_matters": "Shows MCU latency is ~linear in ops, enabling cheap differentiable NAS for MCUs.",
       "viz_idea": "Scatter of ops vs latency with a straight fit line.",
       "script": "scripts/tinyml/efficient-architectures/micronets.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/efficient-architectures/micronets/film.py"
     },
     {
       "id": "mobilenets",
+      "number": "T02",
       "title": "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications",
       "year": 2017,
       "venue": "arXiv",
@@ -1766,10 +1789,12 @@
       "why_it_matters": "Depthwise-separable convolutions cut compute ~8-9x vs standard convolutions.",
       "viz_idea": "A 3D conv kernel splitting into per-channel depthwise slices plus a 1x1 pointwise mix, FLOP count shrinking.",
       "script": "scripts/tinyml/efficient-architectures/mobilenets.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/efficient-architectures/mobilenets/film.py"
     },
     {
       "id": "mobilenetv2",
+      "number": "T03",
       "title": "MobileNetV2: Inverted Residuals and Linear Bottlenecks",
       "year": 2018,
       "venue": "CVPR 2018",
@@ -1787,10 +1812,12 @@
       "why_it_matters": "Inverted residual blocks: the backbone of most MCU vision models since.",
       "viz_idea": "Narrow -> wide -> narrow block with a linear (no-ReLU) bottleneck.",
       "script": "scripts/tinyml/efficient-architectures/mobilenetv2.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/efficient-architectures/mobilenetv2/film.py"
     },
     {
       "id": "squeezenet",
+      "number": "T01",
       "title": "SqueezeNet: AlexNet-level Accuracy with 50x Fewer Parameters and <0.5MB Model Size",
       "year": 2016,
       "venue": "arXiv",
@@ -1807,10 +1834,12 @@
       "why_it_matters": "Fire modules (squeeze 1x1 then expand) shrank CNNs to under 0.5 MB.",
       "viz_idea": "Fire module: narrow squeeze channel then wide expand, parameter counter falling.",
       "script": "scripts/tinyml/efficient-architectures/squeezenet.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/efficient-architectures/squeezenet/film.py"
     },
     {
       "id": "on-device-training-256kb",
+      "number": "T13",
       "title": "On-Device Training Under 256KB Memory",
       "year": 2022,
       "venue": "NeurIPS 2022",
@@ -1830,10 +1859,12 @@
       "why_it_matters": "Quantization-aware scaling + sparse layer updates make training fit in 256 KB SRAM.",
       "viz_idea": "Backward graph pruned to a sparse subset of layers, fitting under a 256 KB line.",
       "script": "scripts/tinyml/on-device-learning/on-device-training-256kb.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/on-device-learning/on-device-training-256kb/film.py"
     },
     {
       "id": "tinytl",
+      "number": "T12",
       "title": "TinyTL: Reduce Memory, Not Parameters for Efficient On-Device Learning",
       "year": 2020,
       "venue": "NeurIPS 2020",
@@ -1852,10 +1883,12 @@
       "why_it_matters": "Freeze weights, learn biases + lite residuals: training memory is about activations, not parameters.",
       "viz_idea": "Memory bar split into weights vs activations, activations shrinking.",
       "script": "scripts/tinyml/on-device-learning/tinytl.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/on-device-learning/tinytl/film.py"
     },
     {
       "id": "cmsis-nn",
+      "number": "T15",
       "title": "CMSIS-NN: Efficient Neural Network Kernels for Arm Cortex-M CPUs",
       "year": 2018,
       "venue": "arXiv",
@@ -1875,10 +1908,12 @@
       "why_it_matters": "Optimized int8/int16 kernels giving ~4.6x speed and ~4.9x energy gains on Cortex-M.",
       "viz_idea": "SIMD lanes processing four int8 MACs per cycle.",
       "script": "scripts/tinyml/runtimes-benchmarks/cmsis-nn.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/runtimes-benchmarks/cmsis-nn/film.py"
     },
     {
       "id": "hello-edge",
+      "number": "T14",
       "title": "Hello Edge: Keyword Spotting on Microcontrollers",
       "year": 2017,
       "venue": "arXiv",
@@ -1897,10 +1932,12 @@
       "why_it_matters": "Established the KWS-on-MCU design space that became the 'hello world' of TinyML.",
       "viz_idea": "MFCC spectrogram scrolling into a DS-CNN, 'yes/no' lighting up.",
       "script": "scripts/tinyml/runtimes-benchmarks/hello-edge.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/runtimes-benchmarks/hello-edge/film.py"
     },
     {
       "id": "mlperf-tiny",
+      "number": "T17",
       "title": "MLPerf Tiny Benchmark",
       "year": 2021,
       "venue": "NeurIPS 2021 Datasets & Benchmarks",
@@ -1918,10 +1955,12 @@
       "why_it_matters": "Standard four-task benchmark (KWS, VWW, image classification, anomaly detection) for tiny inference.",
       "viz_idea": "Four task cards each with latency/energy dials.",
       "script": "scripts/tinyml/runtimes-benchmarks/mlperf-tiny.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/runtimes-benchmarks/mlperf-tiny/film.py"
     },
     {
       "id": "tflite-micro",
+      "number": "T16",
       "title": "TensorFlow Lite Micro: Embedded Machine Learning on TinyML Systems",
       "year": 2020,
       "venue": "MLSys 2021",
@@ -1940,10 +1979,12 @@
       "why_it_matters": "Portable interpreter-based runtime for KB-scale devices.",
       "viz_idea": "Arena allocator: tensors packing into a single fixed memory block.",
       "script": "scripts/tinyml/runtimes-benchmarks/tflite-micro.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/runtimes-benchmarks/tflite-micro/film.py"
     },
     {
       "id": "tinyml-progress-futures",
+      "number": "T18",
       "title": "Tiny Machine Learning: Progress and Futures",
       "year": 2024,
       "venue": "IEEE Circuits and Systems Magazine 2023",
@@ -1962,7 +2003,8 @@
       "why_it_matters": "Survey of the MCUNet line and the road to tiny LLMs/VLMs.",
       "viz_idea": "Timeline of memory budgets vs model capability.",
       "script": "scripts/tinyml/runtimes-benchmarks/tinyml-progress-futures.md",
-      "scene": null
+      "scene": null,
+      "film": "animations/tinyml/runtimes-benchmarks/tinyml-progress-futures/film.py"
     }
   ]
 }

@@ -1,4 +1,5 @@
 id: cmsis-nn
+number: T15
 title: 'CMSIS-NN: Efficient Neural Network Kernels for Arm Cortex-M CPUs'
 year: 2018
 venue: arXiv
@@ -17,3 +18,4 @@ why_it_matters: Optimized int8/int16 kernels giving ~4.6x speed and ~4.9x energy
 viz_idea: SIMD lanes processing four int8 MACs per cycle.
 script: scripts/tinyml/runtimes-benchmarks/cmsis-nn.md
 scene: null
+film: animations/tinyml/runtimes-benchmarks/cmsis-nn/film.py

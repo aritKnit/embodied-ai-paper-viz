@@ -1,0 +1,210 @@
+{
+ "1": [
+  {
+   "text": "Twenty twelve. A network called AlexNet wins the big image competition, and with it, deep learning takes off. It's sixty-one million numbers. As a file: two hundred and forty megabytes.",
+   "seconds": 12.053,
+   "key": "317999f1b895"
+  },
+  {
+   "text": "Now imagine you want this network in a drone. Or in a car that gets its updates over the mobile network. Or on a chip that has half a megabyte of storage altogether.",
+   "seconds": 10.219,
+   "key": "52f5f43b3a50"
+  },
+  {
+   "text": "For years, the competition had only one direction. More layers, more accuracy, more numbers. Hardly anyone asked the question the other way round. If I'm satisfied with AlexNet's marks, what's the smallest network that gets them?",
+   "seconds": 14.464,
+   "key": "a71ef5ed49bc"
+  },
+  {
+   "text": "The answer was a shock. Four point eight megabytes. Fifty times smaller, and just as good. So nearly all of AlexNet's numbers were unnecessary. The question is: which ones? And how do you avoid them from the beginning?",
+   "seconds": 13.632,
+   "key": "33b003fca061"
+  }
+ ],
+ "2": [
+  {
+   "text": "Let's count. A convolution slides a little window over an image. Three by three. But the image has depth: ninety-six channels, say. So a single filter has three times three times ninety-six numbers. And you want a hundred and twenty-eight of these filters.",
+   "seconds": 15.936,
+   "key": "5a075b4359fb"
+  },
+  {
+   "text": "Multiply. Nine, times ninety-six, times a hundred and twenty-eight. A hundred and ten thousand numbers. For one single layer.",
+   "seconds": 7.936,
+   "key": "ee5a737de1fe"
+  },
+  {
+   "text": "Look at the formula. There are three knobs in it. The size of the window, squared. The number of channels that go in. And the number that come out.",
+   "seconds": 8.0,
+   "key": "2363c85fb82c"
+  },
+  {
+   "text": "And something's missing from it: the size of the image. A filter's the same everywhere. Whether it walks over ten pixels or ten thousand, it's still the same numbers. Remember that. It'll come back later, and cause trouble.",
+   "seconds": 13.141,
+   "key": "22dcff725669"
+  }
+ ],
+ "3": [
+  {
+   "text": "Three knobs, three rules.",
+   "seconds": 1.536,
+   "key": "346de03e1964"
+  },
+  {
+   "text": "One: replace three-by-three with one-by-one, wherever you can. A one-by-one filter has nine times fewer numbers. It can't see any neighbours. It only mixes the channels at one single point. But often, that's enough.",
+   "seconds": 13.653,
+   "key": "178bd65dd1f2"
+  },
+  {
+   "text": "Two: if you do need three by three, then don't let it look at so many channels. First squeeze them together, from ninety-six to sixteen. And only then the expensive window.",
+   "seconds": 10.091,
+   "key": "a72244d65f07"
+  },
+  {
+   "text": "Three is the odd one out. It has nothing to do with the number of parameters. It says: shrink the image late. Leave it large for as long as possible. That helps the accuracy, because fine details survive. And it costs, remember, not a single additional number.",
+   "seconds": 16.192,
+   "key": "853f7a6f983d"
+  },
+  {
+   "text": "Two rules that save, and one that buys accuracy back, in a currency that nobody's counting. That's clever. And a bit sneaky.",
+   "seconds": 7.872,
+   "key": "e7add6621cdf"
+  }
+ ],
+ "4": [
+  {
+   "text": "Put together, that gives you a building block. The authors call it Fire.",
+   "seconds": 3.669,
+   "key": "74d6cbe58a86"
+  },
+  {
+   "text": "First, the squeeze layer. Sixteen filters of one by one. The ninety-six channels are pressed into sixteen. Then expand: sixty-four filters of one by one, and next to them, sixty-four of three by three. Lay both outputs side by side: a hundred and twenty-eight channels. Just as many as with the ordinary layer.",
+   "seconds": 19.904,
+   "key": "6238b31da374"
+  },
+  {
+   "text": "Now count. The squeezing: one and a half thousand. The small expanding ones: a thousand. The large ones: nine thousand. Together, eleven thousand nine hundred and twenty. Against a hundred and ten thousand.",
+   "seconds": 13.419,
+   "key": "4a0f387a9364"
+  },
+  {
+   "text": "Nine times fewer. And what did we give up? The information has to pass through a bottleneck. At every point in the image, only sixteen numbers are allowed through. If there's more to say, it's lost. The bet is that there isn't.",
+   "seconds": 13.44,
+   "key": "286f04c81267"
+  }
+ ],
+ "5": [
+  {
+   "text": "Eight of these modules in a row, an ordinary convolution at the front and one at the back. One million two hundred and forty-eight thousand numbers in total.",
+   "seconds": 9.664,
+   "key": "d27241cc9af9"
+  },
+  {
+   "text": "And there's another saving that's easy to overlook. AlexNet ends in three large, fully connected layers. That's where the great majority of its numbers live. Every output is linked with every input.",
+   "seconds": 12.352,
+   "key": "739629712610"
+  },
+  {
+   "text": "SqueezeNet has none. The last convolution has a thousand filters, one for each class. Each paints a map: where in the picture does it look like a dog? Then simply take the average of each map. That's the mark for \"dog\". An average has no parameters.",
+   "seconds": 15.509,
+   "key": "c750895e0988"
+  },
+  {
+   "text": "If you look at a network, always look at the end first. If there's a fully connected layer there, you often find more savings in ten seconds than in the rest in a week.",
+   "seconds": 9.344,
+   "key": "68e009ac3eca"
+  }
+ ],
+ "6": [
+  {
+   "text": "Is that the minimum? No. That's only the shape. The numbers themselves can still be compressed.",
+   "seconds": 5.333,
+   "key": "1431b319a28b"
+  },
+  {
+   "text": "There's a method for this that has its own video: Deep Compression. Throw away small weights. Two thirds of them disappear. And the rest don't need thirty-two bits any more. With six bits each, sixty-four possible values, the accuracy's still the same.",
+   "seconds": 15.04,
+   "key": "5d8e1a9656ed"
+  },
+  {
+   "text": "In the end: zero point four seven megabytes. Five hundred and ten times smaller than AlexNet. With the same marks.",
+   "seconds": 7.275,
+   "key": "b7aeb774b247"
+  },
+  {
+   "text": "The surprising thing isn't the number. It's that it works at all. You might have thought: a network that's already been designed to be small has no fat left. Both ideas live off the same surplus. But they don't. One saves on the wiring, the other on the precision. So they multiply.",
+   "seconds": 17.088,
+   "key": "342367fc5f19"
+  }
+ ],
+ "7": [
+  {
+   "text": "The authors do something else that's rare. They don't just present one network. They turn the knobs, and show what happens.",
+   "seconds": 6.485,
+   "key": "0e76690b8df7"
+  },
+  {
+   "text": "How hard may you squeeze? At one eighth, you get eighty point three percent, counting the first five guesses. If you squeeze less, it goes up to eighty-six, with nineteen megabytes. After that, it stays flat, no matter how large you make it.",
+   "seconds": 14.187,
+   "key": "4c1e42fd349f"
+  },
+  {
+   "text": "How many of the filters need the large window? Half. More doesn't help.",
+   "seconds": 4.139,
+   "key": "be959c329c1a"
+  },
+  {
+   "text": "And a gift: a shortcut around every second module, that simply adds the input to the output. That costs no parameters at all. And it brings two point nine points. Why? The bottleneck in the module lets little through. The shortcut's a second road, on which nothing gets squeezed.",
+   "seconds": 17.067,
+   "key": "31972c8f71dd"
+  }
+ ],
+ "8": [
+  {
+   "text": "And now for the trouble that I promised. How fast is it?",
+   "seconds": 3.179,
+   "key": "bf0ea26f1e7c"
+  },
+  {
+   "text": "Remember the third rule. Keep the images large. Every filter has to visit every place. If the image has twice the width and twice the height, that's four times as much work. The parameters don't notice.",
+   "seconds": 12.565,
+   "key": "88350e92e7f0"
+  },
+  {
+   "text": "Count the multiplications. AlexNet: seven hundred and twenty million. SqueezeNet: one point seven billion. The small network does more than twice the work.",
+   "seconds": 10.176,
+   "key": "94a4400a540e"
+  },
+  {
+   "text": "And the memory during operation? The large images have to be kept somewhere, too. On a microcontroller, there's a quarter of a megabyte for that. The network's numbers are in the flash, the images are in the RAM. SqueezeNet is designed for the one, and bursts the other.",
+   "seconds": 16.683,
+   "key": "16cb1e26a16d"
+  },
+  {
+   "text": "So there are three different bills. Parameters: does it fit into the flash? Activations: does it fit into the RAM? Operations: how long does it take? This paper has optimised one of them, magnificently. The rest of this cluster is the story of the other two.",
+   "seconds": 16.661,
+   "key": "599c1f29de82"
+  }
+ ],
+ "9": [
+  {
+   "text": "Today, hardly anybody uses SqueezeNet any more. But almost everybody uses its parts. One-by-one filters to steer the channels. Bottlenecks. No large layers at the end.",
+   "seconds": 11.243,
+   "key": "086318c24a4e"
+  },
+  {
+   "text": "And its question. \"Hold the accuracy, and minimise the cost.\" Before that, it was usually the other way round. For anyone who works with small devices, it's the more sensible question.",
+   "seconds": 11.093,
+   "key": "a37d068ec8a1"
+  },
+  {
+   "text": "But always ask which cost. A number like \"fifty times smaller\" has a unit. It only counts if that unit is what you're short of.",
+   "seconds": 7.637,
+   "key": "9335f1fe384f"
+  },
+  {
+   "text": "The next paper takes the convolution itself apart. And finds that eight ninths of the work in it can be avoided.",
+   "seconds": 6.315,
+   "key": "5ea239097829"
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "1": [
+  {
+   "text": "MobileNet has a slider for the width. Pull it down, and the network gets thinner and cheaper. For a while, that goes well. And then, at a quarter, the accuracy suddenly breaks away. Down from sixty-four to fifty-one percent.",
+   "seconds": 13.696,
+   "key": "3342b8809dbe"
+  },
+  {
+   "text": "Why? You might say: well, fewer channels, less room. But then it ought to go down evenly. Here, something's breaking.",
+   "seconds": 6.869,
+   "key": "8e41c8f2fc56"
+  },
+  {
+   "text": "There's a suspect. It's in every layer, it's harmless, and you've used it a thousand times. The ReLU. Everything negative becomes zero.",
+   "seconds": 8.043,
+   "key": "6ade36adefe0"
+  },
+  {
+   "text": "With five hundred channels, that doesn't matter. If something's lost in one, it's still in another. But with four channels? Then a zero may have wiped out the only copy.",
+   "seconds": 9.792,
+   "key": "d07432c80c3e"
+  },
+  {
+   "text": "This paper takes the suspicion seriously. And builds one of the most successful blocks of all time from it.",
+   "seconds": 5.995,
+   "key": "0f33518569d4"
+  }
+ ],
+ "2": [
+  {
+   "text": "An experiment that you can copy in ten lines. Draw a spiral on a sheet of paper. Each point has two numbers. That's our information. Two-dimensional.",
+   "seconds": 9.259,
+   "key": "1c82a4ebfadf"
+  },
+  {
+   "text": "Now throw it into a larger space. Multiply by a random matrix, so that there are n numbers per point. Then a ReLU. Then try to get the spiral back.",
+   "seconds": 10.219,
+   "key": "4aba7d9249e4"
+  },
+  {
+   "text": "With n equal to two: a disaster. Whole parts of the spiral collapse onto a line or a point. With three: still crumpled. With fifteen or thirty: it's all still there.",
+   "seconds": 10.645,
+   "key": "a3a0b0be9578"
+  },
+  {
+   "text": "Why? In order to restore a point with two numbers, you need at least two channels that haven't been set to zero for it. With n equal to two, that's the case for a quarter of the points. With three, for half. With fifteen, for ninety-nine point seven percent.",
+   "seconds": 14.997,
+   "key": "ac1cd6a391bf"
+  },
+  {
+   "text": "So a ReLU is dangerous where the data is squeezed together. And harmless where it has room.",
+   "seconds": 5.483,
+   "key": "700bebe2b9c1"
+  }
+ ],
+ "3": [
+  {
+   "text": "But if you always need a lot of room, why not simply make everything wide? Because it costs.",
+   "seconds": 5.077,
+   "key": "7b9e2ab34a3e"
+  },
+  {
+   "text": "And because it isn't necessary. The authors assume: what really matters about an image at one place is little. Although there are five hundred channels, the values lie on a thin surface within. Like the spiral, which lives on a sheet of paper, even if you hang it in a hall. The name for this is manifold.",
+   "seconds": 18.304,
+   "key": "405a41953e47"
+  },
+  {
+   "text": "So you should be able to press the essentials into a few channels, twenty-four, for example. And store them like that. Only: no ReLU is allowed there. Because there, everything's packed tightly, every channel counts.",
+   "seconds": 12.523,
+   "key": "5679dfd6bb2d"
+  },
+  {
+   "text": "That's the first half of the idea. Thin places in the network remain linear. Multiply, and nothing after that. It's called a linear bottleneck.",
+   "seconds": 8.619,
+   "key": "2171ecbcb314"
+  },
+  {
+   "text": "They check it. A ReLU at the thin place costs clearly measurable accuracy.",
+   "seconds": 4.779,
+   "key": "eccba75e9c71"
+  }
+ ],
+ "4": [
+  {
+   "text": "And the second half. If the storage is thin, but you need room for the nonlinearity, then unpack for the work.",
+   "seconds": 6.187,
+   "key": "0219832956cf"
+  },
+  {
+   "text": "The block has three steps. First, one-by-one, from twenty-four channels to a hundred and forty-four. Six times as wide. Then a ReLU, there's enough room. Second, the depthwise filter, three by three. It looks around, on each of the hundred and forty-four channels. Another ReLU. Third, one-by-one, back to twenty-four. And no ReLU.",
+   "seconds": 21.141,
+   "key": "f7e5e6b00cce"
+  },
+  {
+   "text": "Why does the second step take place in the wide part? Because it's cheap there. You remember: depthwise costs practically nothing. If you want to filter in a hundred and forty-four channels, that's the way to afford it.",
+   "seconds": 12.48,
+   "key": "822f407e4a3c"
+  },
+  {
+   "text": "The analogy: a zip file. It's stored compressed. To work on it, you unpack it. Then you pack it again.",
+   "seconds": 6.101,
+   "key": "34bb21748c09"
+  }
+ ],
+ "5": [
+  {
+   "text": "Now the residual connection, that you know from ResNet. The input's carried around the block, and added at the end. In ResNet, it links the wide places. The inside is narrow.",
+   "seconds": 10.965,
+   "key": "0324b9c7b3b2"
+  },
+  {
+   "text": "Here, it's the other way round. The shortcut links the thin ends. The inside is wide. Hence the name: inverted residual.",
+   "seconds": 7.723,
+   "key": "2bd942e77681"
+  },
+  {
+   "text": "Why does that make sense? If the thin places really contain everything important, then that's what has to be passed on. The wide part is only a workbench. You don't carry the workbench from room to room.",
+   "seconds": 11.605,
+   "key": "33cd0793f4e1"
+  },
+  {
+   "text": "And there's a very practical gain. The shortcut has to be kept in memory, while the block's working. If it's six times thinner, then it takes six times less space. In the experiment, it's also the more accurate version.",
+   "seconds": 12.8,
+   "key": "180e51e27d1b"
+  }
+ ],
+ "6": [
+  {
+   "text": "Let's calculate one block. Image fifty-six by fifty-six, twenty-four channels in and out, expansion six.",
+   "seconds": 7.083,
+   "key": "0cc080ce74d7"
+  },
+  {
+   "text": "The cost has three parts: unpacking, looking, packing. Height times width, times the hundred and forty-four wide channels, times a bracket: twenty-four plus nine plus twenty-four. Fifty-seven. That makes twenty-six million.",
+   "seconds": 14.528,
+   "key": "8422ded1f83a"
+  },
+  {
+   "text": "Look at the bracket. The looking is again the smallest entry. And because the ends are so thin, the mixing's cheap, too. In the first MobileNet, at this size of image, there were a hundred and twenty-eight channels going in and a hundred and twenty-eight coming out.",
+   "seconds": 15.083,
+   "key": "07cea14f1b54"
+  },
+  {
+   "text": "The entire network: three hundred million operations and three point four million parameters. The first one had almost twice as many operations. And the new one's better: seventy-two instead of seventy point six percent. On a phone, seventy-five instead of a hundred and thirteen milliseconds.",
+   "seconds": 18.027,
+   "key": "142a8c229100"
+  }
+ ],
+ "7": [
+  {
+   "text": "And here it becomes interesting for small chips. How much RAM does this block need at the same time?",
+   "seconds": 5.824,
+   "key": "6d99b8eab7e7"
+  },
+  {
+   "text": "At first glance: too much. The wide part has a hundred and forty-four channels, at fifty-six by fifty-six. Four hundred and forty-one kilobytes. Once as the input of the filter, once as the output. Almost nine hundred.",
+   "seconds": 14.208,
+   "key": "dff4860462b0"
+  },
+  {
+   "text": "But look at what's happening. Depthwise means: each channel for itself. So you don't have to have all of the wide channels at the same time. Unpack only a few, filter them, add them straight into the thin result, and forget them. Then the next few.",
+   "seconds": 14.656,
+   "key": "b698b6eb7b4a"
+  },
+  {
+   "text": "That way, the wide part never exists as a whole. What remains are the thin ends: seventy-three kilobytes each. Plus a small workbench.",
+   "seconds": 8.448,
+   "key": "b65ef3d48661"
+  },
+  {
+   "text": "Behind the formula in the paper, there's a simple sentence: the memory's determined by the bottlenecks, not by the expansion. It's just that your software has to play along. If it calculates layer by layer, then you pay for the full nine hundred.",
+   "seconds": 14.421,
+   "key": "0b8fbed945f9"
+  }
+ ],
+ "8": [
+  {
+   "text": "The network's a stack of these blocks, with a few channels at the front and three hundred and twenty at the end. An expansion of six is the authors' choice for all their main experiments.",
+   "seconds": 10.517,
+   "key": "3eee88358172"
+  },
+  {
+   "text": "And then the block set off on a career that hardly any other has had. The next paper, EfficientNet, consists of it. MCUNet consists of it. Many of the automatic architecture searches of the following years used it as their brick.",
+   "seconds": 14.272,
+   "key": "db81f7970ca3"
+  },
+  {
+   "text": "For object recognition, they also separate the head of the detector. The result is as good as YOLO version two. With twenty times fewer operations.",
+   "seconds": 9.408,
+   "key": "8551e4252a19"
+  },
+  {
+   "text": "Why has it lasted so long? I think, because it can do two things at once. It gives the nonlinearity room, and the memory none. Before that, you had to choose.",
+   "seconds": 9.344,
+   "key": "b964916b1ac8"
+  }
+ ],
+ "9": [
+  {
+   "text": "Three thoughts.",
+   "seconds": 0.981,
+   "key": "a022c04fd0fe"
+  },
+  {
+   "text": "A ReLU is a sieve. In a wide stream, enough remains. In a thin one, the river may be gone.",
+   "seconds": 5.888,
+   "key": "b744d0fa2f6f"
+  },
+  {
+   "text": "Second: distinguish between storing and working. What's passed on may be thin. Where work's done, it should be wide.",
+   "seconds": 6.656,
+   "key": "3b2462a28784"
+  },
+  {
+   "text": "And third: the memory of a network isn't a property of the network alone. It's a property of the network and of the order in which you calculate. We'll take this thought to extremes with M C U Net version two. There, the image itself is cut up.",
+   "seconds": 14.507,
+   "key": "af5eaa026c8a"
+  }
+ ]
+}

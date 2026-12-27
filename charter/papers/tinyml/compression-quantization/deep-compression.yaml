@@ -1,4 +1,5 @@
 id: deep-compression
+number: T08
 title: 'Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman
   Coding'
 year: 2015
@@ -18,3 +19,4 @@ viz_idea: 'Weight matrix: zeros knocked out, remaining values snapping to k-mean
   bits.'
 script: scripts/tinyml/compression-quantization/deep-compression.md
 scene: null
+film: animations/tinyml/compression-quantization/deep-compression/film.py
